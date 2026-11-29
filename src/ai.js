@@ -53,13 +53,13 @@ const levels=[
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
   // Relaxed: basic economy, small army, no micro — attacks but won't outplay anyone.
-  relaxed:{think:3.2,workerTarget:9,maxMilitary:12,attackRatio:1.6,techPace:1.6,
+  relaxed:{think:10,workerTarget:9,maxMilitary:12,attackRatio:1.6,techPace:2,productionLimit:1,
    expansionLimit:1,expansionAt:240,expansionWorkers:12,
    focusFire:false,kite:false,abilities:false,flank:false,domainMicro:false,
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
   // Easy: starts using unit abilities and focus fire — first sign of micro.
-  easy:{think:9,workerTarget:10,maxMilitary:16,attackRatio:1.35,techPace:1.2,
+  easy:{think:9,workerTarget:10,maxMilitary:16,attackRatio:1.35,techPace:1.8,
    expansionLimit:2,expansionAt:240,expansionWorkers:10,
    // Weaker by decisions, not by getting stuck: slow, infrequent choices, a single production
    // building per kind, a small standing army, late expansion, no focus fire, kiting or

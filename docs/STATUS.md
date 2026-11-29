@@ -1,3 +1,7 @@
+# Market: uncapped prices, ten merchants, distance-scaled trade - 29 November 2026
+
+Shared market prices no longer have a hard ceiling or floor: each lot bought raises the price, each lot sold lowers it, and prices still drift back toward base over a few minutes (a sale always pays at least 1 credit). Each player may keep at most ten market merchants, counting those in training. A merchant delivery pays on the straight-line distance between the two markets, as 30 x (distance / 20)^1.6 credits: 10 at 10 tiles, 30 at 20, 91 at 40, 174 at 60. A far route therefore earns more per minute than a near one, not just the same amount spread over longer trips. Merchant ships and docks use the same payout. tests/market-trade.test.cjs covers the rules. The AI was not re-tuned to seek far markets.
+
 # Per-building tech tree; Colossal performance after it - 25 November 2026
 
 Tech tree: research that unlocks units now happens in the building that trains them (up to two

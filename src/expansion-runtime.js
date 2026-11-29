@@ -41,6 +41,15 @@ P.transportChoices=function(unit,destination,threats=[],fleet=null){
  }
  return choices.sort((a,b)=>a.score-b.score);
 };
+// Trade pays on the straight-line distance between the two ports, growing faster than the distance
+// itself: a route twice as long earns about three times as much per delivery, so far markets bring in
+// more credits per minute than near ones even though each trip takes longer.
+const TRADE_REFERENCE=20,TRADE_REFERENCE_INCOME=30,TRADE_EXPONENT=1.6,MERCHANT_LIMIT=10;
+P.tradeIncome=function(from,to){return Math.max(1,Math.round(TRADE_REFERENCE_INCOME*Math.pow(distance(from,to)/TRADE_REFERENCE,TRADE_EXPONENT)));};
+// Each player may keep at most ten market merchants, counting those in training.
+P.merchantCount=function(owner){return this.entities.filter(e=>e.owner===owner&&e.hp>0&&(e.kind==='unit'&&D.units[e.type]?.role==='merchant'||e.kind==='building'&&(e.queue||[]).some(q=>q.kind==='unit'&&D.units[q.type]?.role==='merchant'))).reduce((n,e)=>n+(e.kind==='unit'?1:e.queue.filter(q=>q.kind==='unit'&&D.units[q.type]?.role==='merchant').length),0);};
+P.merchantLimit=MERCHANT_LIMIT;
+const baseQueue=P.queue;P.queue=function(bid,type,kind='unit'){if(kind==='unit'&&D.units[type]?.role==='merchant'&&this.merchantCount(this.entity(bid)?.owner)>=MERCHANT_LIMIT)return{ok:false,reason:'At most '+MERCHANT_LIMIT+' merchants.'};return baseQueue.call(this,bid,type,kind);};
 P.tradePortKind=function(u){return this.def(u).navalRole==='merchant'?'dock':'market';};
 P.tradeLeg=function(u,port){
  const q=this.approach(u,port,1),path=this.path(u,q),end=path.at(-1)||u;
@@ -64,8 +73,8 @@ P.basePrice=function(resource){return MARKET_BASE[resource];};
 P.buyPrice=function(resource){return Math.round(this.marketPrices()[resource]);};
 P.sellPrice=function(resource,owner){return Math.max(1,Math.floor(this.marketPrices()[resource]*MARKET_SPREAD*(owner!=null&&this.hasResearchKind?.(owner,'trade')?1.25:1)));};
 P.hasMarket=function(owner){return this.entities.some(e=>e.owner===owner&&e.kind==='building'&&e.hp>0&&e.progress>=1&&['market','dock'].includes(this.def(e).kind));};
-P.exchange=function(owner,resource){const p=this.players[owner];if(!Number.isInteger(resource)||resource<0||resource>3)return{ok:false,reason:'Choose a resource.'};const price=this.buyPrice(resource);if((p.tradeCredits||0)<price)return{ok:false,reason:'Requires '+price+' Trade Credits.'};if(!this.hasMarket(owner))return{ok:false,reason:'Complete a market or dock first.'};p.tradeCredits-=price;p.stock[resource]+=10;const m=this.market.price;m[resource]=Math.min(MARKET_BASE[resource]*4,m[resource]*(1+MARKET_STEP));return{ok:true,price};};
-P.sellResource=function(owner,resource){const p=this.players[owner];if(!Number.isInteger(resource)||resource<0||resource>3)return{ok:false,reason:'Choose a resource.'};if(p.stock[resource]<10)return{ok:false,reason:'Requires 10 to sell.'};if(!this.hasMarket(owner))return{ok:false,reason:'Complete a market or dock first.'};const value=this.sellPrice(resource,owner);p.stock[resource]-=10;p.tradeCredits=(p.tradeCredits||0)+value;const m=this.market.price;m[resource]=Math.max(MARKET_BASE[resource]*.35,m[resource]*(1-MARKET_STEP));return{ok:true,value};};
+P.exchange=function(owner,resource){const p=this.players[owner];if(!Number.isInteger(resource)||resource<0||resource>3)return{ok:false,reason:'Choose a resource.'};const price=this.buyPrice(resource);if((p.tradeCredits||0)<price)return{ok:false,reason:'Requires '+price+' Trade Credits.'};if(!this.hasMarket(owner))return{ok:false,reason:'Complete a market or dock first.'};p.tradeCredits-=price;p.stock[resource]+=10;const m=this.market.price;m[resource]=m[resource]*(1+MARKET_STEP);return{ok:true,price};};
+P.sellResource=function(owner,resource){const p=this.players[owner];if(!Number.isInteger(resource)||resource<0||resource>3)return{ok:false,reason:'Choose a resource.'};if(p.stock[resource]<10)return{ok:false,reason:'Requires 10 to sell.'};if(!this.hasMarket(owner))return{ok:false,reason:'Complete a market or dock first.'};const value=this.sellPrice(resource,owner);p.stock[resource]-=10;p.tradeCredits=(p.tradeCredits||0)+value;const m=this.market.price;m[resource]=m[resource]*(1-MARKET_STEP);return{ok:true,value};};
 P.tickUnit=function(u,dt){if(u.embarkedBy){const carrier=this.entity(u.embarkedBy);if(carrier){u.x=carrier.x;u.y=carrier.y;u.action='idle';}return;}const d=this.def(u),o=u.order;if(d.air&&this.tickAviation(u,dt))return;if(o?.kind==='clearMines'&&d.disarmsMines){
   // Inspect a small area at walking distance; this does not grant map vision or
   // reveal the hidden mine to ordinary attackers. Progress is interruptible.
@@ -83,7 +92,7 @@ P.tickUnit=function(u,dt){if(u.embarkedBy){const carrier=this.entity(u.embarkedB
  if(![target,from,to].every(b=>b&&b.hp>0&&b.progress>=1&&this.def(b).kind===kind&&!this.hostile(u.owner,b.owner))){u.order=null;u.blockReason='Trade route lost a trading port.';return;}
  if(!o.leg||o.navVersion!==this.navVersion){o.leg=this.tradeLeg(u,target);o.navVersion=this.navVersion;if(!o.leg){u.blockReason='No connected route to the trading port.';u.action='idle';return;}u.blockReason=null;}
  if(distance(u,o.leg.point)<.65){
-  if(o.loaded){const income=Math.max(1,Math.floor((o.routeLength||distance(from,to))*1.5));this.players[u.owner].tradeCredits=(this.players[u.owner].tradeCredits||0)+income;u.tradeEarned=(u.tradeEarned||0)+income;}
+  if(o.loaded){const income=P.tradeIncome(from,to);this.players[u.owner].tradeCredits=(this.players[u.owner].tradeCredits||0)+income;u.tradeEarned=(u.tradeEarned||0)+income;}
   o.loaded=true;o.target=o.target===o.from?o.to:o.from;u.destination=null;u.path=[];o.leg=this.tradeLeg(u,this.entity(o.target));o.routeLength=o.leg?.length||0;
  }else this.go(u,o.leg.point,dt,.4);return;
  }

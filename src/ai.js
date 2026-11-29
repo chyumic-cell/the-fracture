@@ -53,15 +53,18 @@ const levels=[
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
   // Relaxed: basic economy, small army, no micro — attacks but won't outplay anyone.
-  relaxed:{think:3.2,workerTarget:9,maxMilitary:18,attackRatio:1.6,techPace:1.6,
+  relaxed:{think:3.2,workerTarget:9,maxMilitary:12,attackRatio:1.6,techPace:1.6,
    expansionLimit:1,expansionAt:240,expansionWorkers:12,
    focusFire:false,kite:false,abilities:false,flank:false,domainMicro:false,
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
   // Easy: starts using unit abilities and focus fire — first sign of micro.
-  easy:{think:2.4,workerTarget:13,maxMilitary:36,attackRatio:1.35,techPace:1.2,
-   expansionLimit:2,expansionAt:150,expansionWorkers:10,
-   focusFire:true,abilities:true,recoveryCoordination:true},
+  easy:{think:9,workerTarget:10,maxMilitary:16,attackRatio:1.35,techPace:1.2,
+   expansionLimit:2,expansionAt:240,expansionWorkers:10,
+   // Weaker by decisions, not by getting stuck: slow, infrequent choices, a single production
+   // building per kind, a small standing army, late expansion, no focus fire, kiting or
+   // abilities, and a defence that only reacts once the enemy reaches the headquarters.
+   productionLimit:1,focusFire:false,kite:false,abilities:false,lateDefense:true,recoveryCoordination:true},
 
   // Standard: the baseline — solid all-around play. Everything below gates off Standard features.
   standard:{techPace:.7,think:.15,workerTarget:40,maxMilitary:156,investmentBuffer:.55,
@@ -70,7 +73,9 @@ const levels=[
 
   // Challenging: Standard + commitment + adaptive garrison + early raids.
   // NEW: starts counterattacking after a successful defense, scouts more aggressively.
-  challenging:{techPace:.7,think:.14,workerTarget:44,maxMilitary:170,investmentBuffer:.5,
+  challenging:{
+   // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
+   goalRealism:true,spendDown:true,spendDownFloat:260,timingPush:true,adaptivePush:true,fieldControl:true,fieldShare:.2,techPace:.7,think:.14,workerTarget:44,maxMilitary:170,investmentBuffer:.5,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
    commitment:true,adaptiveGarrison:true,
    counterattackAfterDefense:true,  // NEW: launches attack right after repelling enemy
@@ -79,7 +84,9 @@ const levels=[
 
   // Veteran: Challenging + counter-production + choke point awareness.
   // NEW: picks unit composition to counter what it sees, fortifies choke points with towers.
-  veteran:{techPace:.7,think:.13,workerTarget:48,maxMilitary:185,investmentBuffer:.45,
+  veteran:{
+   // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
+   goalRealism:true,spendDown:true,spendDownFloat:160,timingPush:true,adaptivePush:true,fieldControl:true,fieldShare:.2,workforceSpend:true,huntSweep:true,techPace:.7,think:.13,workerTarget:48,maxMilitary:185,investmentBuffer:.45,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
    commitment:true,adaptiveGarrison:true,counterattackAfterDefense:true,aggressiveScouts:true,
    counterProduction:true,          // NEW: builds units that counter enemy composition
@@ -88,7 +95,9 @@ const levels=[
 
   // Expert: Veteran + economic raids + multi-prong attacks.
   // NEW: sends fast units to kill enemy workers/extractors while main army fights.
-  expert:{techPace:.7,think:.12,workerTarget:52,maxMilitary:200,investmentBuffer:.4,
+  expert:{
+   // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
+   goalRealism:true,spendDown:true,spendDownFloat:160,timingPush:true,adaptivePush:true,workforceSpend:true,huntSweep:true,armyAware:true,fieldControl:true,homeTowers:true,techPace:.7,think:.12,workerTarget:52,maxMilitary:200,investmentBuffer:.4,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
    commitment:true,adaptiveGarrison:true,counterattackAfterDefense:true,aggressiveScouts:true,
    counterProduction:true,chokePointTowers:true,
@@ -98,7 +107,9 @@ const levels=[
 
   // Master: Expert + choke point traps + reserve management + emergency production.
   // NEW: plants traps at narrow passes, keeps a reserve force for opportunities.
-  master:{techPace:.7,think:.11,workerTarget:56,maxMilitary:215,investmentBuffer:.36,
+  master:{
+   // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
+   goalRealism:true,spendDown:true,spendDownFloat:140,timingPush:true,adaptivePush:true,workforceSpend:true,huntSweep:true,armyAware:true,fieldControl:true,homeTowers:true,productionGrowth:true,techPace:.7,think:.11,workerTarget:56,maxMilitary:215,investmentBuffer:.36,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
    commitment:true,adaptiveGarrison:true,counterattackAfterDefense:true,aggressiveScouts:true,
    counterProduction:true,chokePointTowers:true,economicRaids:true,multiProngAttack:true,
@@ -109,7 +120,9 @@ const levels=[
 
   // Nightmare: Master + relentless pressure + map-wide harassment + tech rushing.
   // NEW: never lets up — constant raids, attacks while rebuilding, hits everywhere.
-  nightmare:{techPace:.65,think:.10,workerTarget:60,maxMilitary:230,investmentBuffer:.32,
+  nightmare:{
+   // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
+   goalRealism:true,spendDown:true,spendDownFloat:110,timingPush:true,adaptivePush:true,workforceSpend:true,huntSweep:true,armyAware:true,fieldControl:true,homeTowers:true,productionGrowth:true,decoyFeint:true,armyEdge:1.3,techPace:.65,think:.10,workerTarget:60,maxMilitary:230,investmentBuffer:.32,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
    commitment:true,adaptiveGarrison:true,counterattackAfterDefense:true,aggressiveScouts:true,
    counterProduction:true,chokePointTowers:true,economicRaids:true,multiProngAttack:true,
@@ -122,7 +135,9 @@ const levels=[
 
   // Apocalypse: Nightmare plus adaptive operational planning; strength is measured in matches.
   // Uses observed opportunities, paid counters and persistent reconnaissance.
-  apocalypse:{techPace:.6,think:.08,workerTarget:64,maxMilitary:250,investmentBuffer:.25,
+  apocalypse:{
+   // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
+   goalRealism:true,spendDown:true,spendDownFloat:80,timingPush:true,adaptivePush:true,workforceSpend:true,huntSweep:true,armyAware:true,fieldControl:true,homeTowers:true,productionGrowth:true,decoyFeint:true,economicTargeting:true,armyEdge:1.35,feintSize:5,fieldShare:.3,techPace:.6,think:.08,workerTarget:64,maxMilitary:250,investmentBuffer:.25,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
    commitment:true,adaptiveGarrison:true,counterattackAfterDefense:true,aggressiveScouts:true,
    counterProduction:true,chokePointTowers:true,economicRaids:true,multiProngAttack:true,
@@ -185,7 +200,7 @@ function explorationGoal(g,p,u,ctx){const s=state(p),n=g.n,radius=Math.min(10,D.
 }
 function scout(g,p,ctx){const s=state(p),candidates=ctx.military.filter(u=>D.units[u.type].role==='scout'&&u.hp>u.maxHp*.45&&!u.returning&&!(u.aiWithdrawUntil>g.time)).sort((a,b)=>D.units[b.type].speed-D.units[a.type].speed||a.id-b.id),stealth=ctx.knownEnemies.some(e=>D.units[e.type]?.stealth);let count=Math.min(ctx.config.scouts,Math.max(1,Math.floor(ctx.military.length/12)));if(ctx.config.aggressiveScouts)count=Math.min(ctx.config.scouts,Math.max(1,Math.floor(ctx.military.length/8)));if(ctx.config.scouts===0)count=0;if(stealth&&ctx.targets.length)count=Math.max(0,Math.min(count,candidates.length-1));let chosen=candidates.slice(0,count);
  const seekIncome=(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)&&(p.aiSustainability?.remaining[0]===0||p.aiState?.recovery?.stalled);
- if(!chosen.length&&!stealth&&g.time>(seekIncome?10:75)&&ctx.workers.length>=(seekIncome?2:8)&&(p.aiReconTarget||ctx.targets.length===0||seekIncome||ctx.config.recoveryCoordination&&p.aiSustainability?.cost.some((cost,r)=>p.stock[r]<cost&&(p.aiSustainability.remaining[r]||0)<cost-p.stock[r]))){const budget=seekIncome&&ctx.config.recoveryCoordination?Math.min(Math.max(1,ctx.workers.length-2),1+Math.floor((ctx.config.level-3)/3)):1;const active=ctx.workers.filter(u=>u.aiScoutUntil>g.time&&u.hp>u.maxHp*.45),free=ctx.workers.filter(u=>!active.includes(u)&&!u.aiLogistics&&!u.embarkedBy&&!['build','repair','extract'].includes(u.order?.kind)&&u.carry<1&&u.hp>u.maxHp*.8).sort((a,b)=>dist(b,p.home)-dist(a,p.home));chosen=[...active,...free].slice(0,budget);}
+ if(!chosen.length&&!stealth&&g.time>(seekIncome?10:75)&&ctx.workers.length>=(seekIncome?2:8)&&(p.aiReconTarget||ctx.targets.length===0||seekIncome||ctx.config.recoveryCoordination&&p.aiSustainability?.cost.some((cost,r)=>p.stock[r]<cost&&(p.aiSustainability.remaining[r]||0)<cost-p.stock[r]))){const noOre=!Object.values(p.knowledge||{}).some(e=>e.kind==='resource'&&e.resource===0&&e.amount>0),budget=noOre&&seekIncome?Math.min(3,Math.max(1,ctx.workers.length-1)):seekIncome&&ctx.config.recoveryCoordination?Math.min(Math.max(1,ctx.workers.length-2),1+Math.floor((ctx.config.level-3)/3)):1;const active=ctx.workers.filter(u=>u.aiScoutUntil>g.time&&u.hp>u.maxHp*.45),free=ctx.workers.filter(u=>!active.includes(u)&&!u.aiLogistics&&!u.embarkedBy&&!['build','repair','extract'].includes(u.order?.kind)&&u.carry<1&&u.hp>u.maxHp*.8).sort((a,b)=>dist(b,p.home)-dist(a,p.home));chosen=[...active,...free].slice(0,budget);}
  const chosenIds=new Set(chosen.map(u=>u.id));for(const u of [...ctx.military,...ctx.workers])if(u.aiScoutUntil>g.time&&!chosenIds.has(u.id)){u.aiScoutUntil=0;u.aiScoutGoal=null;}
  for(const u of chosen){u.aiScoutUntil=g.time+ctx.config.think+3;const ud=D.units[u.type],threat=ctx.enemy.filter(e=>{const d=g.def(e);return(d.damage>0||d.kind==='defense')&&(!ud.air||d.aa||d.kind==='defense')&&dist(u,e)<(d.kind==='defense'?10:(d.range||1)+2.3);}).sort((a,b)=>dist(u,a)-dist(u,b))[0];
  if(threat||u.hp<u.maxHp*.45){const away=threat?Math.atan2(u.y-threat.y,u.x-threat.x):Math.atan2(p.home.y-u.y,p.home.x-u.x);let goal={x:Math.max(1,Math.min(g.n-1,u.x+Math.cos(away)*6)),y:Math.max(1,Math.min(g.n-1,u.y+Math.sin(away)*6))};if(g.blocked(goal.x,goal.y,!!ud.air,p.id))goal={x:p.home.x+3,y:p.home.y+3};if(g.time>=(u.aiScoutReorder||0)){g.order([u.id],{kind:'move',...goal});u.aiScoutReorder=g.time+2;}if(u.aiScoutGoal)s.scoutVisited[u.aiScoutGoal.key]=g.time+35;u.aiScoutGoal=null;continue;}
@@ -196,6 +211,106 @@ function scout(g,p,ctx){const s=state(p),candidates=ctx.military.filter(u=>D.uni
  for(const [key,expiry]of Object.entries(s.scoutVisited))if(expiry+120<g.time)delete s.scoutVisited[key];
 }
 function context(g,p){const f=D.factions[p.faction],config=configuration(g,p),owned=g.ownedEntities?g.ownedEntities():g.entities,own=owned.filter(e=>e.hp>0&&e.owner===p.id),workers=own.filter(e=>e.kind==='unit'&&D.units[e.type].worker),military=own.filter(e=>e.kind==='unit'&&!D.units[e.type].worker),buildings=own.filter(e=>e.kind==='building'),ready=buildings.filter(b=>b.progress>=1),enemy=owned.filter(e=>e.hp>0&&e.owner!==undefined&&g.hostile(p.id,e.owner)&&g.visible(p.id,e)&&g.detectable(p.id,e)),ctx={f,own,workers,military,buildings,ready,enemy,config,difficulty:config.id};ctx.knownEnemies=observe(g,p,enemy,config);ctx.targets=targetList(g,p,ctx);ctx.target=ctx.targets[0]||null;return ctx;}
-function step(g,p){const s=state(p),config=configuration(g,p);if(g.time<(s.nextThink||0))return;s.nextThink=g.time+config.think-.04;s.metrics.decisions++;const ctx=context(g,p);if(config.externalStrategy)root.FractureOpenRouter?.request(g,p,ctx);const planner=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);planner.recover(g,p,ctx);if(g.time>=(s.nextEconomy||0))planner.sustainability(g,p,ctx);const logistics=root.FractureAILogistics||(typeof require!=='undefined'?require('./ai-logistics.js'):null);logistics?.step(g,p,ctx);ctx.military=ctx.military.filter(u=>!u.aiLogistics&&!u.embarkedBy&&!D.units[u.type].transport&&!D.units[u.type].naval&&D.units[u.type].role!=='merchant');ctx.workers=ctx.workers.filter(u=>!u.aiLogistics&&!u.embarkedBy&&u.order?.kind!=='extract');if((ctx.target?.id||null)!==(s.targetId||null)){s.targetId=ctx.target?.id||null;s.metrics.targetChanges++;}const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),combat=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);if(g.time>=(s.nextEconomy||0)){economy.step(g,p,{...ctx,military:ctx.own.filter(u=>u.kind==='unit'&&!D.units[u.type].worker&&!D.units[u.type].naval&&!D.units[u.type].transport&&D.units[u.type].role!=='merchant')});s.nextEconomy=g.time+Math.max(.8,config.think)-.04;}scout(g,p,ctx);combat.step(g,p,ctx);}
-root.FractureAI={step,context,observe,targetList,explorationGoal,scout,configs,levels,configFor,configuration};if(typeof module!=='undefined')module.exports=root.FractureAI;
+// Upper-tier economic judgement. These use the player's own stock, queues and
+// known income only, and buy everything at normal prices through the normal queue.
+// Goal realism: a savings goal whose missing resource has had no income for a long
+// time is shelved so that banked resources return to work instead of idling.
+function goalRealism(g,p,s){const e=p.aiState?.economy;if(!e)return;const h=s.stockHistory||(s.stockHistory=[]);if(!h.length||g.time-h.at(-1).t>=5){h.push({t:g.time,stock:[...p.stock],gathered:[...(p.gathered||[0,0,0,0])]});while(h.length>14)h.shift();}
+ if(!e.goal||!e.goalCost||g.time-(e.goalAt??g.time)<30||h.length<7)return;const old=h[0];
+ const starved=e.goalCost.some((c,i)=>c>p.stock[i]&&(p.gathered?.[i]||0)-(old.gathered[i]||0)<Math.max(8,(c-p.stock[i])*.15));
+ if(starved){e.failedSites=e.failedSites||{};e.failedSites[e.goal]=g.time+75;e.goal=null;e.goalAt=g.time;}}
+// Spend-down: idle production with a large bank is lost tempo. Queue the most
+// cost-effective available combat unit in each idle production building.
+function spendDown(g,p,ctx,config){const e=p.aiState?.economy||{},hold=e.goalCost||[0,0,0,0],threshold=config.spendDownFloat||260;if(p.stock[0]<hold[0]+threshold)return;
+ const crossing=p.aiLogistics?.needsTransport&&p.aiLogistics?.transportWanted;if(crossing&&ctx.military.length>=8&&!g.entities.some(u=>u.owner===p.id&&u.hp>0&&u.type===crossing))return;
+ const f=D.factions[p.faction];
+ // Workforce first: an idle headquarters below the paid worker target is lost income.
+ if(config.workforceSpend){const worker=f.units.find(u=>u.worker),hq=ctx.ready.find(b=>D.buildings[b.type]?.kind==='hq'&&!(b.queue||[]).length),count=g.entities.filter(u=>u.owner===p.id&&u.hp>0&&u.kind==='unit'&&D.units[u.type].worker).length;
+  // Never grow the workforce faster than the army that has to protect it.
+  const covered=ctx.military.length>=Math.max(4,count*.6)||!ctx.knownEnemies.some(e=>e.kind==='unit'&&D.units[e.type]?.damage>0&&g.time-(e.seenAt??0)<120);
+  if(worker&&hq&&covered&&count<config.workerTarget&&g.population(p.id)+(worker.pop||1)<=g.capacity(p.id)&&g.affordable(p.id,worker.cost))g.queue(hq.id,worker.id);}
+ const armed=ctx.military.length;if(armed>=config.maxMilitary)return;
+ for(const b of ctx.ready){const bd=D.buildings[b.type];if(!bd||!['inf','counter','armor','air','elite'].includes(bd.kind)||(b.queue||[]).length)continue;
+  const choices=f.units.filter(u=>u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
+  if(!choices.length)continue;const value=u=>(u.damage/(u.cooldown||1.25))*Math.sqrt(u.hp)*(1+(u.range||1)*.08)/Math.max(20,u.cost.reduce((a,c)=>a+c,0));
+  const u=choices.sort((a,c)=>value(c)-value(a))[0];if(g.queue(b.id,u.id).ok&&p.stock[0]<hold[0]+threshold)break;}}
+// Hunt: when no enemy structure is known and the field army is idle, search the
+// map in separate groups instead of waiting. Destinations are reachable cells
+// chosen from the player's own map knowledge, preferring places not recently seen.
+function huntSweep(g,p,ctx,config){const s=state(p);if(ctx.targets.length||p.operation||g.time<240||g.time<(s.huntAt||0))return;
+ const free=ctx.military.filter(u=>!D.units[u.type].air&&D.units[u.type].damage>0&&!(u.aiScoutUntil>g.time)&&!p.defenseIds?.includes(u.id)&&!p.aiRaid?.ids.includes(u.id)&&u.hp>u.maxHp*.5);if(free.length<Math.max(6,config.minAttack))return;
+ s.huntAt=g.time+18;s.huntSeen=s.huntSeen||{};const n=g.n,step=8,cells=[];
+ for(let y=4;y<n-4;y+=step)for(let x=4;x<n-4;x+=step){const q={x:x+.5,y:y+.5},key=x+':'+y;if(g.visible(p.id,q)||(s.huntSeen[key]||-999)>g.time-150||g.blocked(q.x,q.y,false,p.id))continue;cells.push({...q,key,score:Math.hypot(q.x-p.home.x,q.y-p.home.y)+(p.explored[Math.floor(q.y)*n+Math.floor(q.x)]?0:12)});}
+ cells.sort((a,b)=>b.score-a.score);const groups=Math.min(3,Math.floor(free.length/4)),guard=Math.floor(free.length*.15);let pool=free.slice().sort((a,b)=>Math.hypot(b.x-p.home.x,b.y-p.home.y)-Math.hypot(a.x-p.home.x,a.y-p.home.y)).slice(0,free.length-guard);
+ const size=Math.ceil(pool.length/Math.max(1,groups));const chosen=[];
+ for(const c of cells){if(chosen.length>=groups||!pool.length)break;if(chosen.some(o=>Math.hypot(o.x-c.x,o.y-c.y)<n/4))continue;const team=pool.sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y)).slice(0,size),lead=team[0],end=g.path(lead,c).at(-1)||lead;if(Math.hypot(end.x-c.x,end.y-c.y)>3){s.huntSeen[c.key]=g.time;continue;}
+  chosen.push(c);s.huntSeen[c.key]=g.time;pool=pool.filter(u=>!team.includes(u));g.order(team.map(u=>u.id),{kind:'attackMove',x:c.x,y:c.y,formation:'column'});}
+ if(chosen.length)p.plan='Sweeping the map in search groups for the remaining enemy';}
+// Production growth: a bank that stays high while every production building is
+// busy means production capacity, not money, is the limit. Pay for one more
+// building of the most used production kind, placed on open known ground near home.
+function productionGrowth(g,p,ctx,config){const s=state(p),e=p.aiState?.economy||{},hold=e.goalCost||[0,0,0,0];if(g.time<(s.growthAt||0)||g.time<200)return;s.growthAt=g.time+12;
+ const production=ctx.buildings.filter(b=>['inf','counter','armor','air','elite'].includes(D.buildings[b.type]?.kind));if(production.some(b=>b.progress<1))return;
+ const busy=production.every(b=>(b.queue||[]).length);if(!busy||p.stock[0]<hold[0]+(config.spendDownFloat||260)+120){s.floatSince=null;return;}
+ if(s.floatSince==null){s.floatSince=g.time;return;}if(g.time-s.floatSince<20||production.length>=(config.productionCap||10))return;
+ const count={};for(const b of production)count[b.type]=(count[b.type]||0)+1;const type=Object.keys(count).sort((a,b)=>count[a]-count[b])[0],d=D.buildings[type];
+ if(!d||!g.affordable(p.id,d.cost.map((v,i)=>v+hold[i]*.5)))return;
+ const worker=ctx.workers.filter(w=>['gather','returnCargo'].includes(w.order?.kind)||!w.order).sort((a,b)=>Math.hypot(a.x-p.home.x,a.y-p.home.y)-Math.hypot(b.x-p.home.x,b.y-p.home.y))[0];if(!worker)return;
+ for(const r of [8,10,12,14])for(let k=0;k<12;k++){const a=k*Math.PI/6+(g.time%7)*.1,q={x:Math.floor(p.home.x+Math.cos(a)*r)+.5,y:Math.floor(p.home.y+Math.sin(a)*r)+.5};
+  if(q.x<3||q.y<3||q.x>g.n-3||q.y>g.n-3||!g.known(p.id,q)||g.placement(type,p.id,q.x,q.y))continue;const end=g.path(worker,q).at(-1)||worker;if(Math.hypot(end.x-q.x,end.y-q.y)>d.size+2)continue;
+  if(g.build(type,p.id,q.x,q.y,[worker.id]).ok){s.floatSince=null;p.plan='Adding production capacity for a growing bank';return;}}}
+// Strategy — field control: an Ore field away from the headquarters is where a poorer
+// start wins or loses. Keep a standing guard on the most exposed own Ore collector (or the
+// planned one) so workers are not driven off by small raids.
+function fieldControl(g,p,ctx,config){const s=state(p);if(g.time<(s.fieldAt||0))return;s.fieldAt=g.time+8;
+ const fields=ctx.buildings.filter(b=>{const d=D.buildings[b.type];return d?.kind==='extractor'&&d.resource==='ore'&&Math.hypot(b.x-p.home.x,b.y-p.home.y)>12;});
+ const goal=p.aiState?.economy?.goal||'',planned=/^(expansion|ore-drop):/.test(goal)?Object.values(p.knowledge||{}).find(n=>n.kind==='resource'&&String(n.id)===goal.split(':')[1]):null;
+ const field=fields.sort((a,b)=>Math.hypot(b.x-p.home.x,b.y-p.home.y)-Math.hypot(a.x-p.home.x,a.y-p.home.y))[0]||planned;if(!field){s.fieldGuard=[];return;}
+ const busy=new Set([...(p.operation?.ids||[]),...(p.defenseIds||[]),...(p.aiRaid?.ids||[]),...(p.aiFeint?.ids||[])]),free=ctx.military.filter(u=>!busy.has(u.id)&&!D.units[u.type].air&&D.units[u.type].damage>0&&!(u.aiScoutUntil>g.time)&&!(u.aiWithdrawUntil>g.time));
+ const want=Math.min(free.length,Math.max(2,Math.ceil(ctx.military.length*(config.fieldShare||.25))));const guard=free.sort((a,b)=>Math.hypot(a.x-field.x,a.y-field.y)-Math.hypot(b.x-field.x,b.y-field.y)).slice(0,want);s.fieldGuard=guard.map(u=>u.id);
+ const away=guard.filter(u=>Math.hypot(u.x-field.x,u.y-field.y)>6&&!u.windup);if(away.length){const a=Math.atan2(field.y-p.home.y,field.x-p.home.x);g.order(away.map(u=>u.id),{kind:'attackMove',x:field.x-Math.cos(a)*2,y:field.y-Math.sin(a)*2,formation:'line'});}}
+// Tactics — home towers: when the strongest enemy army seen recently outweighs ours,
+// pay for a tower between the headquarters and the direction that army came from,
+// so the coming fight happens under friendly fire support.
+function homeTowers(g,p,ctx,config){const s=state(p);if(g.time<(s.towerAt||0)||g.time<150)return;s.towerAt=g.time+15;const C=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);
+ const seen=ctx.knownEnemies.filter(e=>e.kind==='unit'&&(D.units[e.type]?.damage||0)>0&&!D.units[e.type]?.worker&&g.time-(e.seenAt??0)<90);if(seen.length<3)return;
+ const towers=ctx.buildings.filter(b=>D.buildings[b.type]?.kind==='defense'&&Math.hypot(b.x-p.home.x,b.y-p.home.y)<14);if(towers.length>=(config.towerLimit||2)||towers.some(b=>b.progress<1))return;
+ if(C.power(g,ctx.military,seen)>=C.power(g,seen,ctx.military)*.9)return;const d=D.factions[p.faction].buildings.find(b=>b.kind==='defense');if(!d||!g.affordable(p.id,d.cost))return;
+ const c={x:seen.reduce((n,e)=>n+e.x,0)/seen.length,y:seen.reduce((n,e)=>n+e.y,0)/seen.length},a=Math.atan2(c.y-p.home.y,c.x-p.home.x),worker=ctx.workers.filter(w=>!['build','repair'].includes(w.order?.kind)).sort((x,y)=>Math.hypot(x.x-p.home.x,x.y-p.home.y)-Math.hypot(y.x-p.home.x,y.y-p.home.y))[0];if(!worker)return;
+ for(const r of [5,6.5,8])for(const da of [0,.35,-.35,.7,-.7]){const q={x:Math.floor(p.home.x+Math.cos(a+da)*r)+.5,y:Math.floor(p.home.y+Math.sin(a+da)*r)+.5};if(!g.known(p.id,q)||g.placement(d.id,p.id,q.x,q.y))continue;if(g.build(d.id,p.id,q.x,q.y,[worker.id]).ok){p.plan='Fortifying the approach of a stronger observed army';return;}}}
+// Deceit — decoy feint: as the main assault assembles, a few fast troops strike a
+// different known enemy structure far from the real objective, drawing defenders away
+// before the main army advances. They withdraw once hurt or after a short time.
+function decoyFeint(g,p,ctx,config){const op=p.operation,f=p.aiFeint;
+ if(f){const units=f.ids.map(id=>g.entity(id)).filter(u=>u&&u.hp>0);if(g.time>f.until||!units.length||units.every(u=>u.hp<u.maxHp*.5)){if(units.length)g.order(units.map(u=>u.id),{kind:'move',x:p.home.x,y:p.home.y,formation:'column'});p.aiFeint=null;p.nextFeint=g.time+60;}return;}
+ if(!op||op.phase!=='assemble'||op.feinted||g.time<(p.nextFeint||0))return;op.feinted=true;
+ const main=op.target,decoy=(ctx.targets||[]).filter(t=>Math.hypot(t.x-main.x,t.y-main.y)>18).sort((a,b)=>b.score-a.score)[0];if(!decoy)return;
+ const force=op.ids.map(id=>g.entity(id)).filter(Boolean),fast=force.filter(u=>{const d=D.units[u.type];return d.damage>0&&!d.air&&d.speed>=1.6&&!['siege','support','giant','tank'].includes(d.role);}).sort((a,b)=>D.units[b.type].speed-D.units[a.type].speed);
+ const n=Math.min(config.feintSize||4,Math.floor(force.length*.18));if(n<2||fast.length<n)return;const ids=fast.slice(0,n).map(u=>u.id),probe=g.entity(ids[0]),q=g.approach(probe,decoy,1);if(Math.hypot((g.path(probe,q).at(-1)||probe).x-q.x,(g.path(probe,q).at(-1)||probe).y-q.y)>3)return;
+ op.ids=op.ids.filter(id=>!ids.includes(id));op.initial=Math.max(op.ids.length,op.initial-ids.length);p.aiFeint={ids,target:decoy.id,until:g.time+50};g.order(ids,{kind:'attackMove',x:decoy.x,y:decoy.y,formation:'column'});op.changed=g.time;p.plan='Feinting toward a secondary target before the main assault';}
+// Army-aware timing: compare the whole field army with the enemy army actually
+// observed recently, not just the target's local guard, and strike when ahead.
+function armyAware(g,p,ctx,config){if(p.operation||!ctx.military.length)return;const C=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);
+ const seen=ctx.knownEnemies.filter(e=>e.kind==='unit'&&(D.units[e.type]?.damage||0)>0&&!D.units[e.type]?.worker&&g.time-(e.seenAt??0)<(config.armyMemory||120));if(!seen.length)return;
+ const ours=C.power(g,ctx.military.filter(u=>D.units[u.type].damage>0),seen),theirs=C.power(g,seen,ctx.military);
+ if(ctx.military.length<config.maxMilitary*.9&&ours<theirs*(config.armyEdge||1.2)){p.attackAt=Math.max(p.attackAt||0,g.time+2);p.plan='Massing until the field army outweighs the observed enemy army';}}
+// Strategy — timing attack: hold the workforce at a lean size and pour income into a
+// continuously produced army, then strike in a fixed window before the opponent's
+// greedier economy pays off. Afterwards the full economic plan resumes. Only the
+// AI's own spending and attack thresholds change; prices and rates do not.
+function timingPlan(g,p,config){if(!config.timingPush)return config;const at=config.pushAt||330,window=config.pushWindow||300;
+ if(g.time<at)return{...config,workerTarget:Math.min(config.workerTarget,config.pushWorkers||14),spendDown:true,spendDownFloat:Math.min(config.spendDownFloat||260,40)};
+ // An adaptive push keeps reading the enemy army it has seen: when behind, it holds under its
+ // towers and lets the enemy's push break first, then counter-attacks into the weakened opponent.
+ if(g.time<at+window)return{...config,attackRatio:Math.min(config.attackRatio,.75),minAttack:Math.min(config.minAttack,5),garrisonFraction:.06,regroupDelay:6,attackDelay:6,spendDown:true,spendDownFloat:Math.min(config.spendDownFloat||260,60),armyAware:!!config.adaptivePush,armyEdge:config.adaptivePush?1:config.armyEdge,counterattackAfterDefense:true,homeTowers:config.homeTowers||!!config.adaptivePush};
+ return config;}
+// Ore lifeline (all levels): Ore pays for every collector, transport and soldier. When it runs
+// dry while other resources pile up, use the shared market at its normal prices: spend Trade
+// Credits on Ore, or sell a lot of the largest surplus. Never sells into a price collapse.
+function oreLifeline(g,p){if(!g.hasMarket||!g.hasMarket(p.id)||p.stock[0]>=160)return;const s=state(p);if(g.time<(s.lifelineAt||0))return;s.lifelineAt=g.time+2;
+ if((p.tradeCredits||0)>=g.buyPrice(0)){g.exchange(p.id,0);return;}
+ const base=i=>g.basePrice?g.basePrice(i):[20,30,30,60][i],surplus=[1,2,3].filter(i=>p.stock[i]>=260&&g.marketPrices()[i]>=base(i)*.5).sort((a,b)=>(p.stock[b]-260)*g.sellPrice(b)-(p.stock[a]-260)*g.sellPrice(a))[0];
+ if(surplus!==undefined)g.sellResource(p.id,surplus);}
+function step(g,p){const s=state(p),config=timingPlan(g,p,configuration(g,p));if(g.time<(s.nextThink||0))return;s.nextThink=g.time+config.think-.04;s.metrics.decisions++;const ctx=context(g,p);if(config.externalStrategy)root.FractureOpenRouter?.request(g,p,ctx);const planner=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);planner.recover(g,p,ctx);if(g.time>=(s.nextEconomy||0))planner.sustainability(g,p,ctx);const logistics=root.FractureAILogistics||(typeof require!=='undefined'?require('./ai-logistics.js'):null);logistics?.step(g,p,ctx);ctx.military=ctx.military.filter(u=>!u.aiLogistics&&!u.embarkedBy&&!D.units[u.type].transport&&!D.units[u.type].naval&&D.units[u.type].role!=='merchant');ctx.workers=ctx.workers.filter(u=>!u.aiLogistics&&!u.embarkedBy&&u.order?.kind!=='extract');if((ctx.target?.id||null)!==(s.targetId||null)){s.targetId=ctx.target?.id||null;s.metrics.targetChanges++;}const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),combat=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);if(g.time>=(s.nextEconomy||0)){if(config.goalRealism)goalRealism(g,p,s);economy.step(g,p,{...ctx,config,military:ctx.own.filter(u=>u.kind==='unit'&&!D.units[u.type].worker&&!D.units[u.type].naval&&!D.units[u.type].transport&&D.units[u.type].role!=='merchant')});if(config.id!=='gentle')oreLifeline(g,p);if(config.spendDown)spendDown(g,p,ctx,config);if(config.productionGrowth)productionGrowth(g,p,ctx,config);s.nextEconomy=g.time+Math.max(.8,config.think)-.04;}scout(g,p,ctx);if(config.armyAware)armyAware(g,p,ctx,config);if(config.decoyFeint)decoyFeint(g,p,ctx,config);const held=new Set(p.aiFeint?.ids||[]);combat.step(g,p,held.size?{...ctx,config,military:ctx.military.filter(u=>!held.has(u.id)||p.defenseIds?.includes(u.id))}:{...ctx,config});if(config.fieldControl)fieldControl(g,p,ctx,config);if(config.homeTowers)homeTowers(g,p,ctx,config);if(config.huntSweep)huntSweep(g,p,ctx,config);}
+root.FractureAI={step,context,observe,targetList,explorationGoal,scout,configs,levels,configFor,configuration,competences:{goalRealism,spendDown,huntSweep,armyAware,productionGrowth,fieldControl,homeTowers,decoyFeint}};if(typeof module!=='undefined')module.exports=root.FractureAI;
 })(globalThis);

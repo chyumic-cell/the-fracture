@@ -1,5 +1,7 @@
 # Difficulty calibration and economic recovery
 
+> **Superseded requirement (25 November 2026):** Standard is now the fixed baseline, Gentle stays weak, and the adjacent target is 80-90% for the higher level and 10-20% for the lower. The current measurement and its failures are in [AI-LADDER-2026-11-25.md](AI-LADDER-2026-11-25.md). The 5-10% / Relaxed-anchor text below is historical.
+
 ## Current requirement
 
 Relaxed, the second-easiest setting, is the fixed baseline from commit `08ecc42cd2ec3c7923b29996de85baaab7280861`. This supersedes Standard, Expert and Challenging as anchors. Gentle is a forgiving learning mode and is excluded from the competitive win-rate target. Names and legacy save aliases remain unchanged.

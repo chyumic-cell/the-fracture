@@ -46,7 +46,7 @@ function tally(){
    lowerWinRateOfCompleted:done.length?+(lw/done.length).toFixed(3):null,
    observedInBand:done.length?(lw/done.length>=.05&&lw/done.length<=.10):null,
    batchStatus:S.batchRange(lw,cs.length,unresolved.length),
-   inTargetBand:S.batchRange(lw,cs.length,unresolved.length)==='within-5-to-10-percent',
+   inTargetBand:S.batchRange(lw,cs.length,unresolved.length)==='within-10-to-20-percent',
    lowerWinRateOfAll:cs.length?lw/cs.length:null,
    lowerWinRateUpper95:S.upperBound(lw+unresolved.length,cs.length),
    unresolved:unresolved.length,timeouts:cs.filter(c=>c.winner==='time-limit').length,

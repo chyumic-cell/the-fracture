@@ -23,7 +23,7 @@ test('Buying and immediately selling back always loses credits',()=>{
 test('Prices settle back toward their base over a few minutes',()=>{
  const g=game(),p=g.players[0];p.tradeCredits=5000;for(let k=0;k<20;k++)g.exchange(0,0);const peak=g.buyPrice(0);assert(peak>=40);
  g.time+=240;const later=g.buyPrice(0);assert(later<peak&&later>20,'Partly recovered after four minutes');g.time+=1800;assert.equal(g.buyPrice(0),20);
- p.stock[2]=1000;for(let k=0;k<30;k++)g.sellResource(0,2);assert(g.buyPrice(2)>=Math.ceil(30*.35),'Prices have a floor');
+ p.stock[2]=1000;for(let k=0;k<30;k++)g.sellResource(0,2);assert(g.buyPrice(2)<Math.ceil(30*.35),'No hard floor: heavy selling pushes the price below the old 35% floor');assert(g.sellPrice(2)>=1,'A sale always pays at least one credit');const low=g.buyPrice(2);g.time+=240;assert(g.buyPrice(2)>low,'A slumped price still recovers toward its base');
 });
 test('Trading needs a market and enough credits or stock',()=>{
  const g=game(),p=g.players[0];p.tradeCredits=10;assert(!g.exchange(0,0).ok);p.stock[3]=5;assert(!g.sellResource(0,3).ok);assert(!g.exchange(0,7).ok);

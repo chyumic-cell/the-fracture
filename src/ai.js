@@ -58,12 +58,14 @@ const levels=[
    focusFire:false,kite:false,abilities:false,flank:false,domainMicro:false,
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
-  // Easy: starts using unit abilities and focus fire — first sign of micro.
-  easy:{think:9,workerTarget:10,maxMilitary:16,attackRatio:1.35,techPace:1.8,
+  // Easy: a thin economy and a slow hand — it usually loses the first fight it picks.
+  easy:{think:12,workerTarget:10,maxMilitary:13,attackRatio:1.35,techPace:2,
    expansionLimit:2,expansionAt:240,expansionWorkers:10,
-   // Weaker by decisions, not by getting stuck: slow, infrequent choices, a single production
-   // building per kind, a small standing army, late expansion, no focus fire, kiting or
-   // abilities, and a defence that only reacts once the enemy reaches the headquarters.
+   // Weaker by decisions, not by getting stuck: slow tech and a small standing army (13) leave it
+   // light for the first fight that decides the game, its choices come infrequently so it reacts
+   // late, one production building per kind, late expansion, no focus fire, kiting or abilities,
+   // and a defence that only rouses once the enemy reaches the headquarters. workerTarget stays at
+   // 10 and techPace at Relaxed's 2 so the named ladder stays monotone (see ai-difficulty test).
    productionLimit:1,focusFire:false,kite:false,abilities:false,lateDefense:true,recoveryCoordination:true},
 
   // Standard: the baseline — solid all-around play. Everything below gates off Standard features.

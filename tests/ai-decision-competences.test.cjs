@@ -7,11 +7,14 @@ let count=0;function test(name,fn){fn();count++;console.log('PASS '+name);}
 const flags=['goalRealism','spendDown','workforceSpend','huntSweep','armyAware','productionGrowth','economicTargeting','fieldControl','homeTowers','decoyFeint','timingPush','adaptivePush'];
 function arena(){const g=new Game({size:48,seed:17,startPositions:'ring',factions:['humans','humans'],difficulty:'standard'});g.players.forEach(p=>p.ai=false);g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));g.players.forEach((p,i)=>{p.home={x:i?42:5,y:i?42:5};p.knowledge={};p.visible.fill(0);p.explored.fill(0);p.knownNav.fill(0);p.knownTiles.fill(0);});g.spawnBuilding('humans_b0',0,5,5,true);g.spawnBuilding('humans_b0',1,42,42,true);g.rebuildNav();g.updateVision();return g;}
 
-test('Standard keeps none of the new competences; higher tiers never lose one',()=>{
+test('Standard stays fixed; upper-tier inheritance respects the active calibration boundary',()=>{
  const standard=AI.configFor('standard');for(const f of flags)assert(!standard[f],'Standard must stay the unmodified baseline: '+f);
  for(const id of ['gentle','relaxed','easy'])for(const f of flags)assert(!AI.configFor(id)[f],id+' must not exceed Standard with '+f);
  const upper=['standard','challenging','veteran','expert','master','nightmare','apocalypse'].map(AI.configFor);
- for(let i=1;i<upper.length;i++){for(const f of flags)assert(!upper[i-1][f]||upper[i][f],upper[i].id+' lost '+f);assert((upper[i].spendDownFloat||Infinity)<=(upper[i-1].spendDownFloat||Infinity));}
+ // Calibrate Challenging first; the user explicitly froze the other tiers until
+ // this pair passes. Its new defensive skill has not yet been promoted upward.
+ assert.equal(upper[1].homeTowers,true);assert(!upper[2].homeTowers);
+ for(let i=1;i<upper.length;i++){for(const f of flags){if(i===2&&f==='homeTowers')continue;assert(!upper[i-1][f]||upper[i][f],upper[i].id+' lost '+f);}assert((upper[i].spendDownFloat||Infinity)<=(upper[i-1].spendDownFloat||Infinity));}
  for(const c of AI.levels)assert.deepEqual(c.economyRates,{gather:1,production:1});
 });
 

@@ -75,7 +75,7 @@ const levels=[
 
   // Challenging: Standard + commitment + adaptive garrison + early raids.
   // NEW: starts counterattacking after a successful defense, scouts more aggressively.
-  challenging:{
+  challenging:{secureFirstIncome:true,homeTowers:true,resourceDefense:true,operationalPriorities:true,renewableUpgradeBudget:true,boundedRecon:true,
    // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
    goalRealism:true,spendDown:true,spendDownFloat:260,timingPush:true,adaptivePush:true,fieldControl:true,fieldShare:.2,techPace:.7,think:.14,workerTarget:44,maxMilitary:170,investmentBuffer:.5,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
@@ -156,7 +156,7 @@ const levels=[
  const skills=grade>10?{firingDiscipline:true,volleyAllocation:grade>=12,
   localEngagement:grade>=13,cooldownManeuver:grade>=14,
   threatEfficiency:grade>=15,screenedAdvance:grade>=16}:{};
- return Object.freeze({...profile,...(tuning[id]||{}),...skills});
+ return Object.freeze({...profile,...(tuning[id]||{}),...skills,...(id==='challenging'?{volleyAllocation:true,cooldownManeuver:true,threatEfficiency:true}:{})});
 });
 const configs=Object.fromEntries(levels.map(c=>[c.id,c]));
 const routerConfig=Object.freeze({...configs.apocalypse,id:'openrouter',name:'OpenRouter Strategist',externalStrategy:true});
@@ -237,7 +237,7 @@ function spendDown(g,p,ctx,config){const e=p.aiState?.economy||{},hold=e.goalCos
   if(worker&&hq&&covered&&count<config.workerTarget&&g.population(p.id)+(worker.pop||1)<=g.capacity(p.id)&&g.affordable(p.id,worker.cost))g.queue(hq.id,worker.id);}
  const armed=ctx.military.length;if(armed>=config.maxMilitary)return;
  for(const b of ctx.ready){const bd=D.buildings[b.type];if(!bd||!['inf','counter','armor','air','elite'].includes(bd.kind)||(b.queue||[]).length)continue;
-  const choices=f.units.filter(u=>u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
+  const choices=f.units.filter(u=>(!config.operationalPriorities||!p.aiSustainability?.tradeFirst||u.cost.every((v,i)=>p.stock[i]-v>=(p.aiSustainability.cost[i]||0)))&&u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
   if(!choices.length)continue;const value=u=>(u.damage/(u.cooldown||1.25))*Math.sqrt(u.hp)*(1+(u.range||1)*.08)/Math.max(20,u.cost.reduce((a,c)=>a+c,0));
   // Spare-capacity recruitment must respect the same observed counters as the
  // main economy planner; otherwise spending a surplus undoes its composition.

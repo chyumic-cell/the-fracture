@@ -3,6 +3,53 @@ function island(difficulty,stock){const g=new Game({size:100,layout:'small-islan
 for(const [difficulty,stock,expected]of [['relaxed',1500,false],['easy',1500,true],['apocalypse',1500,true],['apocalypse',400,false]]){const g=island(difficulty,stock),p=g.players[0];L.step(g,p,A.context(g,p));console.log(difficulty,stock,p.aiLogistics.sortie?.phase);assert.equal(!!p.aiLogistics.sortie,expected);}
 console.log('PASS funded island armies launch real transports; recovery reserves and Relaxed behavior are preserved');
 
+{
+ const g=island('challenging',400),p=g.players[0];L.step(g,p,A.context(g,p));
+ assert(!p.aiLogistics.sortie,'Give the resource-expansion search priority initially');
+ g.time+=61;p.aiLogistics.next=0;L.step(g,p,A.context(g,p));
+ assert(p.aiLogistics.sortie,'A stranded field army can establish a foothold after the expansion search stalls');
+ assert.equal(p.aiLogistics.sortie.phase,'load','It must physically board the transport');
+ assert.deepEqual(p.stock,[400,500,500,50],'Reprioritizing a voyage grants no resources');
+}
+console.log('PASS Challenging releases an idle army from an unsuccessful expansion search without bypassing boarding');
+
+for(const difficulty of ['standard','challenging']){
+ const g=island(difficulty,400),p=g.players[0],t=g.entities.find(e=>e.type==='humans_transport_ship'),troops=g.entities.filter(e=>e.owner===0&&e.type==='humans_u2').slice(0,6);
+ p.aiLogistics.next=10000;p.aiLogistics.sortie={carrier:t.id,ids:troops.map(u=>u.id),phase:'load',pickup:{x:31,y:28},landing:{x:62,y:32},target:{x:70,y:30},started:g.time,budget:200};
+ L.step(g,p,A.context(g,p));
+ assert(troops.every(u=>!u.embarkedBy),'Issuing approach orders never teleports passengers');
+ assert.equal(troops.filter(u=>u.order?.kind==='board').length,difficulty==='challenging'?6:0,'Only the calibrated tier coordinates simultaneous boarding approaches');
+ if(difficulty==='challenging'){for(let i=0;i<400;i++)g.tick(.1);assert(g.transportLoad(t).length>0,'Passengers physically walk to the ship and board');}
+}
+console.log('PASS coordinated shore approach preserves physical boarding and Standard behavior');
+
+{
+ const g=island('challenging',1500),p=g.players[0],troops=g.entities.filter(e=>e.owner===0&&e.type==='humans_u2');
+ troops.forEach((u,i)=>{u.x=64+i*.2;u.y=32;});g.rebuildNav();g.updateVision();p.explored.fill(1);p.knownNav.set(g.nav);
+ L.step(g,p,A.context(g,p));assert(!p.aiLogistics.sortie,'Landed troops with a discovered walking route must not be embarked again');
+ assert(troops.every(u=>!u.aiLogistics),'Ground attack controller retains the landed force');
+}
+console.log('PASS logistics does not reclaim an army that can already walk to the enemy');
+
+{
+ const g=island('challenging',20),p=g.players[0];p.stock=[20,0,200,0];p.aiState={recovery:{stalled:true}};
+ g.spawnBuilding('humans_b1',0,12,10,true);g.spawnBuilding('humans_b1',0,18,10,true);
+ const market=g.spawnBuilding('humans_market',0,12,18,true);g.spawnBuilding('humans_market',0,20,18,true);
+ g.rebuildNav();g.updateVision();p.explored.fill(1);p.knownNav.set(g.nav);
+ for(let i=0;i<90&&!market.queue.length;i++){g.time+=5;L.step(g,p,A.context(g,p));}
+ assert(market.queue.some(q=>q.type==='humans_merchant'),'Liquidate spare materials to fund the first merchant on a viable route');
+ assert(p.stock[2]<200,'Materials are actually sold');assert(p.stock[0]<70,'The merchant pays its normal Ore price');
+}
+console.log('PASS exhausted Ore recovery buys a merchant using actual market sales');
+
+{
+ const g=island('challenging',20),p=g.players[0];p.stock=[20,0,60,0];p.aiState={recovery:{stalled:true}};
+ g.spawnBuilding('humans_market',0,12,18,true);g.spawnBuilding('humans_market',0,20,18,true);g.marketPrices();g.market.price[0]=1000;
+ g.rebuildNav();g.updateVision();p.explored.fill(1);p.knownNav.set(g.nav);L.step(g,p,A.context(g,p));
+ assert.equal(p.stock[2],60,'Do not liquidate the last materials when even the projected proceeds cannot fund the merchant');
+}
+console.log('PASS market recovery rejects an unaffordable liquidation plan');
+
 for(const recent of [true,false]){
  const g=island('apocalypse',400),p=g.players[0],mine=g.spawnBuilding('humans_deep_ore',0,12,20,true);mine.lastExtraction=g.time-(recent?2:50);
  g.rebuildNav();g.updateVision();p.explored.fill(1);p.visible.fill(1);p.knownNav.set(g.nav);L.step(g,p,A.context(g,p));

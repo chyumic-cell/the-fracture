@@ -58,7 +58,11 @@ function step(g,p,ctx){
  function waterBeside(q){let best=null,value=Infinity;for(let y=Math.floor(q.y)-4;y<=q.y+4;y++)for(let x=Math.floor(q.x)-4;x<=q.x+4;x++){const t={x:x+.5,y:y+.5},i=y*g.n+x;if(x<0||y<0||x>=g.n||y>=g.n||!p.explored[i]||g.blocked(t.x,t.y,'water',p.id))continue;const score=dist(t,q);if(score<value){value=score;best=t;}}return best;}
  function pickup(t){if(!g.def(t).naval)return{x:p.home.x+3,y:p.home.y+3};const dock=ready.find(b=>g.def(b).kind==='dock');return dock?waterBeside(dock):null;}
  if(carrier){carrier.aiLogistics=true;if(!s.sortie&&carrier.order&&(carrier.stuck>2||g.def(carrier).naval&&Number.isFinite(carrier.order.x)&&g.blocked(carrier.order.x,carrier.order.y,'water',p.id)))g.order([carrier.id],{kind:'stop'});if(s.sortie){const op=s.sortie,units=op.ids.map(id=>g.entity(id)).filter(Boolean);units.forEach(u=>u.aiLogistics=op.phase==='load'||!!u.embarkedBy);if(op.phase==='cross'){op.landedIds||=[];for(const u of units)if(!u.embarkedBy&&!op.landedIds.includes(u.id)){op.landedIds.push(u.id);if(op.target.recon)u.aiReconUntil=g.time+150;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}}if(op.phase==='load'){
-   if(carrier.returning&&!ctx.config.recoveryCoordination)return;if(!carrier.returning){if(dist(carrier,op.pickup)>2){if(!carrier.order)g.order([carrier.id],{kind:'move',...op.pickup});}
+   // Start the passengers' approach while the ship approaches the beach. The
+   // normal boarding controller still checks real reach, capacity and cliffs;
+   // waiting for the ship alone can leave both sides blocking the shoreline.
+   if(ctx.config.operationalPriorities&&!carrier.returning&&dist(carrier,op.pickup)<6)for(const u of units)if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],carrier.id,p.id);
+   if(carrier.returning&&!ctx.config.recoveryCoordination)return;if(!carrier.returning){if(dist(carrier,op.pickup)>2&&(!ctx.config.operationalPriorities||g.transportLoad(carrier).length<Math.min(6,units.length))){if(!carrier.order)g.order([carrier.id],{kind:'move',...op.pickup});}
    else{for(const u of units)if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],carrier.id,p.id);const load=g.transportLoad(carrier);if(load.length>=Math.min(6,units.length)||load.length>=3&&g.time-op.started>35){for(const u of units)if(!u.embarkedBy){u.aiLogistics=false;if(u.order?.kind==='board')g.order([u.id],{kind:'stop'});}op.ids=load.map(u=>u.id);op.phase='cross';g.order([carrier.id],{kind:'unload',...op.landing});}}}
   }else if(op.phase==='cross'&&!g.transportLoad(carrier).length){op.landed=true;for(const u of units){u.aiLogistics=false;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}s.sortie=null;g.order([carrier.id],{kind:'move',...pickup(carrier)});s.nextSortie=g.time+15;}
   else if(op.phase==='cross'&&!carrier.returning&&!carrier.order)g.order([carrier.id],{kind:'unload',...op.landing});
@@ -69,6 +73,21 @@ function step(g,p,ctx){
   u.aiLogistics=true;if(!u.order||u.stuck>3){const A=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),q=A.explorationGoal(g,p,u,ctx);if(q)g.order([u.id],{kind:'attackMove',x:q.x,y:q.y});}
  }
  if(g.time<s.next)return;s.next=g.time+5;
+ // An exhausted Ore field can leave two paid markets without the merchant
+ // that would restart income. Liquidate only for that concrete, viable route.
+ if(ctx.config.operationalPriorities&&p.aiSustainability?.remaining[0]===0&&p.aiState?.recovery?.stalled){
+  const merchant=D.units[p.faction+'_merchant'],ports=ready.filter(b=>g.def(b).kind==='market');
+  if(merchant&&ports.length>=2&&!own.some(e=>e.type===merchant.id||e.queue?.some(q=>q.type===merchant.id))){
+   const model={kind:'unit',type:merchant.id,owner:p.id,...g.approach({kind:'unit',type:merchant.id,owner:p.id,...ports[0]},ports[0],1)};
+   if(!unsafe(ports[0])&&ports.slice(1).some(b=>!unsafe(b)&&g.tradeLeg(model,b))){
+    if(g.affordable(p.id,merchant.cost)&&!g.missing(p.id,merchant,ports[0]).length)g.queue(ports[0].id,merchant.id);
+    else if(p.stock[0]<merchant.cost[0]&&(p.tradeCredits||0)+[1,2,3].reduce((n,i)=>n+Math.floor(Math.max(0,p.stock[i]-(merchant.cost[i]||0))/10)*g.sellPrice(i)*.8,0)>=Math.ceil((merchant.cost[0]-p.stock[0])/10)*g.buyPrice(0)*1.2){
+     if((p.tradeCredits||0)>=g.buyPrice(0))g.exchange(p.id,0);
+     else{const spare=[1,2,3].filter(i=>p.stock[i]>=10+(merchant.cost[i]||0)&&g.marketPrices()[i]>=g.basePrice(i)*.5).sort((a,b)=>g.sellPrice(b)-g.sellPrice(a))[0];if(spare!==undefined)g.sellResource(p.id,spare);}
+    }
+   }
+  }
+ }
  const layouts=root.FractureMapLayouts||(typeof require!=='undefined'?require('./map-layouts.js'):null),maritime=layouts?.isMaritime?layouts.isMaritime(g.options.layout):['rivers','narrows','continental','small-islands','large-islands','mediterranean','coastal'].includes(g.options.layout),probe=workers[0]||ctx.military.find(u=>!g.def(u).air);
  let target=null;for(const t of [...ctx.targets].sort((a,b)=>(['hq','inf','armor','air','elite'].includes(g.def(b)?.kind)?1:0)-(['hq','inf','armor','air','elite'].includes(g.def(a)?.kind)?1:0)).slice(0,5)){if(!probe)break;const q=g.approach(probe,t,2),path=g.path(probe,q);if(dist(path.at(-1)||probe,q)>4){target=t;break;}}
  if(!target&&maritime)target=ctx.knownEnemies.find(e=>e.kind==='unit'&&!D.units[e.type]?.air&&!D.units[e.type]?.naval&&dist(e,p.home)>20);
@@ -105,7 +124,14 @@ function step(g,p,ctx){
  const recoveryEnabled=ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled;
  // Actual recent extraction, not merely an owned mine, proves that home income survives.
  const renewableOre=ready.some(b=>b.type===p.faction+'_deep_ore'&&b.lastExtraction>g.time-30);
- const urgentRelocation=p.aiSustainability?.relocation&&(!recoveryEnabled||!renewableOre&&p.stock[0]<(p.aiSustainability.cost[0]||0)+600);
+ let urgentRelocation=p.aiSustainability?.relocation&&(!recoveryEnabled||!renewableOre&&p.stock[0]<(p.aiSustainability.cost[0]||0)+600);
+ // When repeated expansion searches find no viable site, a waiting army may
+ // secure a foothold instead. A real active expansion keeps its transport.
+ if(ctx.config.operationalPriorities){
+  if(urgentRelocation&&!s.expansion&&!s.sortie){s.relocationWaitSince??=g.time;
+   if(g.time-s.relocationWaitSince>60&&ctx.military.filter(u=>g.def(u).damage>0&&!g.def(u).air&&!g.def(u).naval).length>=8)urgentRelocation=false;
+  }else s.relocationWaitSince=null;
+ }
  // Recover real cargo from an expired ferry or a stranded remote work party.
  // A remembered deposit is not spendable income until its workers can bank it.
  if(ctx.config.macroForecast&&!s.expansion&&!s.sortie){
@@ -149,7 +175,7 @@ function step(g,p,ctx){
   }
  }
  if(carrier&&!s.sortie&&!s.expansion&&!urgentRelocation&&!protectIncome&&g.time>(s.nextSortie||0)&&!carrier.returning){
-  if(target){const available=ctx.military.filter(u=>!g.def(u).air&&!g.def(u).naval&&g.def(u).damage>0&&!u.embarkedBy&&u.hp>u.maxHp*.65);let embark=pickup(carrier),group=available;
+  if(target){const available=ctx.military.filter(u=>!g.def(u).air&&!g.def(u).naval&&g.def(u).damage>0&&!u.embarkedBy&&u.hp>u.maxHp*.65&&(!ctx.config.operationalPriorities||!g.knownRoute(u,g.approach(u,target,1))));let embark=pickup(carrier),group=available;
    // Collect stranded forward armies as well as fresh units at the home dock.
    const anchor=[...available].sort((a,b)=>available.filter(u=>dist(u,b)<8).length-available.filter(u=>dist(u,a)<8).length||dist(a,target)-dist(b,target))[0];
    if(anchor){if(!g.def(carrier).naval)embark={x:anchor.x,y:anchor.y};else{let best=Infinity;for(let r=2;r<=15;r+=3)for(let k=0;k<12;k++){const a=k*Math.PI/6,q=waterBeside({x:anchor.x+Math.cos(a)*r,y:anchor.y+Math.sin(a)*r});if(!q||unsafe(q)||dist(q,anchor)>best)continue;const land=g.approach(anchor,{...q,size:.4},1),route=g.path(anchor,land);if(dist(route.at(-1)||anchor,q)<2.8&&dist(g.path(carrier,q).at(-1)||carrier,q)<2){embark=q;best=dist(q,anchor);}}}}
@@ -268,7 +294,7 @@ function step(g,p,ctx){
    for(const w of workers.filter(w=>!['extract','build','repair'].includes(w.order?.kind)&&!w.aiLogistics&&!(urgentOre&&w.order?.kind==='gather'&&(()=>{const n=g.entity(w.order.target)||p.knowledge?.[w.order.target];return n?.resource>0&&p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80;})())).sort((a,c)=>dist(a,b)-dist(c,b)).filter(w=>{const q=g.approach(w,b,1);return dist(g.path(w,q).at(-1)||w,q)<2;}).slice(0,Math.max(0,needed-assigned.length)))g.order([w.id],{kind:'extract',target:b.id});
   }
   }
-  if(!unsafe(p.home)&&(g.time>360&&p.stock[0]>300||p.aiSustainability?.tradeRecovery||(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)&&own.some(e=>g.def(e)?.kind==='market'))){const id=p.faction+'_market',markets=ready.filter(b=>b.type===id);if(!markets.length)ensure(id);else if(markets.length<2&&!own.some(b=>b.type===id&&b.progress<1)){const w=workers.find(w=>!['extract','build','repair'].includes(w.order?.kind));if(w&&canBuy(D.buildings[id])){if((ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)){const d=D.buildings[id],first=markets[0],merchant={kind:'unit',type:p.faction+'_merchant',owner:p.id,...g.approach(w,first,1)};let built=false;for(const radius of [8,10,12,14,18,24,30,38]){for(let k=0;k<32;k++){const q={x:first.x+Math.cos(k*Math.PI/16)*radius,y:first.y+Math.sin(k*Math.PI/16)*radius};if(!g.known(p.id,q)||unsafe(q)||g.placement(id,p.id,q.x,q.y)||Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.resource<2&&n.amount<=0&&dist(n,q)<d.size+1.8))continue;const port={kind:'building',type:id,owner:p.id,size:d.size,...q},approach=g.approach(w,port,1),route=g.path(w,approach);if(dist(route.at(-1)||w,approach)>1.5||!g.tradeLeg(merchant,port))continue;if(g.build(id,p.id,q.x,q.y,[w.id]).ok){built=true;break;}}if(built)break;}}else g.aiBuild(p,D.buildings[id],[w],{x:p.home.x+16,y:p.home.y});}}else if(markets.length>=2){const merchants=own.filter(u=>g.def(u).role==='merchant');if(canBuy(D.units[p.faction+'_merchant'])&&merchants.length<2&&!own.some(b=>b.queue?.some(q=>q.type===p.faction+'_merchant')))g.queue(markets[0].id,p.faction+'_merchant');for(const u of merchants)if(merchantNeedsRoute(u))g.order([u.id],{kind:'trade',target:markets[1].id});}}
+  if(!unsafe(p.home)&&(g.time>360&&p.stock[0]>300||p.aiSustainability?.tradeRecovery||(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)&&own.some(e=>g.def(e)?.kind==='market'))){const id=p.faction+'_market',markets=ready.filter(b=>b.type===id);if(!markets.length)ensure(id);else if(markets.length<2&&!own.some(b=>b.type===id&&b.progress<1)){const w=workers.find(w=>!['extract','build','repair'].includes(w.order?.kind));if(w&&canBuy(D.buildings[id])&&(!ctx.config.operationalPriorities||p.stock[0]>=D.buildings[id].cost[0]+D.units[p.faction+'_merchant'].cost[0])){if((ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)){const d=D.buildings[id],first=markets[0],merchant={kind:'unit',type:p.faction+'_merchant',owner:p.id,...g.approach(w,first,1)};let built=false;for(const radius of [8,10,12,14,18,24,30,38]){for(let k=0;k<32;k++){const q={x:first.x+Math.cos(k*Math.PI/16)*radius,y:first.y+Math.sin(k*Math.PI/16)*radius};if(!g.known(p.id,q)||unsafe(q)||g.placement(id,p.id,q.x,q.y)||Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.resource<2&&n.amount<=0&&dist(n,q)<d.size+1.8))continue;const port={kind:'building',type:id,owner:p.id,size:d.size,...q},approach=g.approach(w,port,1),route=g.path(w,approach);if(dist(route.at(-1)||w,approach)>1.5||!g.tradeLeg(merchant,port))continue;if(g.build(id,p.id,q.x,q.y,[w.id]).ok){built=true;break;}}if(built)break;}}else g.aiBuild(p,D.buildings[id],[w],{x:p.home.x+16,y:p.home.y});}}else if(markets.length>=2){const merchants=own.filter(u=>g.def(u).role==='merchant');if(canBuy(D.units[p.faction+'_merchant'])&&merchants.length<2&&!own.some(b=>b.queue?.some(q=>q.type===p.faction+'_merchant')))g.queue(markets[0].id,p.faction+'_merchant');for(const u of merchants)if(merchantNeedsRoute(u))g.order([u.id],{kind:'trade',target:markets[1].id});}}
   if(!unsafe(p.home)){const r=tradeResource();if((p.tradeCredits||0)>=g.buyPrice(r))g.exchange(p.id,r);}
   // The market is shared: AIs also sell a large surplus to fund the resource they are short of, which
   // lowers that price for everyone. Only near or above the base price, so they never dump into a slump.

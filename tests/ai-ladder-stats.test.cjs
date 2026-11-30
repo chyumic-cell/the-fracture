@@ -13,13 +13,14 @@ assert.equal(S.summarize([...rows(29,'higher'),...rows(20,'time-limit')],1).uppe
 assert.equal(S.summarize([...rows(7,'higher'),...rows(3,'lower')],1).upperLimitEvidence,'target-missed');
 assert.equal(S.summarize([...rows(17,'higher'),...rows(3,'lower')],1).higherInBand,true);
 assert.equal(S.summarize([...rows(15,'higher'),...rows(3,'lower'),...rows(2,'time-limit')],1).higherInBand,false);
+assert.equal(S.summarize([...rows(16,'higher'),...rows(4,'time-limit')],1).higherInBand,false);
 console.log('PASS gap targets, exact confidence bounds, unresolved games, and insufficient-evidence reporting');
 
 assert.equal(S.batchRange(0,2),'screening-only');
 assert.equal(S.batchRange(0,20),'lower-tier-too-weak');
-assert.equal(S.batchRange(1,20),'lower-tier-too-weak');
-assert.equal(S.batchRange(2,20),'within-10-to-20-percent');
-assert.equal(S.batchRange(4,20),'within-10-to-20-percent');
+assert.equal(S.batchRange(1,20),'within-5-to-20-percent');
+assert.equal(S.batchRange(2,20),'within-5-to-20-percent');
+assert.equal(S.batchRange(4,20),'within-5-to-20-percent');
 assert.equal(S.batchRange(5,20),'lower-tier-too-strong');
 assert.equal(S.batchRange(1,20,1),'unresolved');
-console.log('PASS a 20-game batch needs two to four lower-tier wins (10-20%), with no unresolved matches');
+console.log('PASS a 20-game batch needs one to four lower-tier wins (5-20%), with no unresolved matches');

@@ -152,7 +152,11 @@ const levels=[
    regroupDelay:5,retreatRatio:1.1,flankFraction:.42,flankLimit:12,
    reinforceDelay:6,reinforceMinimum:2,reinforceReserve:0,assembleTime:8}
  };
- return Object.freeze(tuning[id]?{...profile,...tuning[id]}:profile);
+ // Cumulative decision skills; Standard and all lower profiles remain unchanged.
+ const skills=grade>10?{firingDiscipline:true,volleyAllocation:grade>=12,
+  localEngagement:grade>=13,cooldownManeuver:grade>=14,
+  threatEfficiency:grade>=15,screenedAdvance:grade>=16}:{};
+ return Object.freeze({...profile,...(tuning[id]||{}),...skills});
 });
 const configs=Object.fromEntries(levels.map(c=>[c.id,c]));
 const routerConfig=Object.freeze({...configs.apocalypse,id:'openrouter',name:'OpenRouter Strategist',externalStrategy:true});
@@ -235,7 +239,12 @@ function spendDown(g,p,ctx,config){const e=p.aiState?.economy||{},hold=e.goalCos
  for(const b of ctx.ready){const bd=D.buildings[b.type];if(!bd||!['inf','counter','armor','air','elite'].includes(bd.kind)||(b.queue||[]).length)continue;
   const choices=f.units.filter(u=>u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
   if(!choices.length)continue;const value=u=>(u.damage/(u.cooldown||1.25))*Math.sqrt(u.hp)*(1+(u.range||1)*.08)/Math.max(20,u.cost.reduce((a,c)=>a+c,0));
-  const u=choices.sort((a,c)=>value(c)-value(a))[0];if(g.queue(b.id,u.id).ok&&p.stock[0]<hold[0]+threshold)break;}}
+  // Spare-capacity recruitment must respect the same observed counters as the
+ // main economy planner; otherwise spending a surplus undoes its composition.
+ const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);
+ const army=[...ctx.military.map(u=>D.units[u.type]),...ctx.ready.flatMap(b=>(b.queue||[]).filter(q=>q.kind==='unit').map(q=>D.units[q.type]).filter(Boolean))];
+ const score=u=>value(u)*(config.counterProduction?Math.exp(economy.counterDemand(u,ctx.knownEnemies||[],army,g.time,config.adaptiveComposition)/24):1);
+ const u=choices.sort((a,c)=>score(c)-score(a)||a.id.localeCompare(c.id))[0];if(g.queue(b.id,u.id).ok&&p.stock[0]<hold[0]+threshold)break;}}
 // Hunt: when no enemy structure is known and the field army is idle, search the
 // map in separate groups instead of waiting. Destinations are reachable cells
 // chosen from the player's own map knowledge, preferring places not recently seen.

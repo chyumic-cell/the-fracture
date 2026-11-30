@@ -1,0 +1,1619 @@
+{
+  "fingerprint": "a2b1bf1dbc6437b1e4f2e4fdc5592716a276da29cd68355fa6e66992589e1fe2",
+  "settings": {
+    "rotate": true,
+    "rounds": 1,
+    "seeds": [
+      42
+    ],
+    "factions": [
+      "humans",
+      "reptilians",
+      "machines",
+      "insects",
+      "primates",
+      "wizards",
+      "elders",
+      "myth",
+      "dragons",
+      "night",
+      "infernal",
+      "symbiotes"
+    ],
+    "layouts": [
+      "natural",
+      "small-islands",
+      "labyrinth",
+      "rivers",
+      "narrows",
+      "large-islands",
+      "mountain-passes",
+      "coastal",
+      "steppes",
+      "mediterranean",
+      "continental"
+    ],
+    "sizes": [
+      100
+    ],
+    "gaps": [
+      1
+    ],
+    "highs": [
+      8,
+      9,
+      10
+    ],
+    "limit": 1800,
+    "resourceAmount": 1,
+    "placement": "balanced",
+    "varyConditions": true,
+    "conditionSeed": 90210,
+    "interleaveEvery": 0,
+    "crossSeed": 90210
+  },
+  "sourceHashes": {
+    "ai-combat.js": "b1c431c8fbc6509484d3d08ef64b949656b127be3671da8e6a4e33a76b7f3334",
+    "ai-domain-combat.js": "239b2b710d36c090594bbb804c4897e4d19a32208fde67eebe021f1bee54d7a5",
+    "ai-economy.js": "7d626f0589b1690cc0c2ff40a9421ff4a260cff91d592dcfdbe2723e9d063c4d",
+    "ai-logistics.js": "439b1b3c7d5422fbab62a423a8e38b7cfd61c5fdbbb814895e5b394c52d763cf",
+    "ai.js": "85e013f55e57e89a3c207bed562d7ed66e9618216ce011cd9e8d46642bc11e19",
+    "app.js": "4744cd8909bb4022ecaacfa83f13cdba313b9879066f156891eb0277092a997a",
+    "art-review.js": "10be5c80799c04e4fdceced39e3ac2b3775051fcb7fa0df0478e76e12b019b33",
+    "art.js": "86caf15d788c649e186aba5ca93c4dcce794254d150ee618a6e9b4da936eb211",
+    "async-art.js": "bbc68f151ecc4a31a9b02b4ddab1fdddcc166f2067e68754f967d7d37fa0a884",
+    "audio.js": "435166a69cd33a28569a41aa0431e9f04bfaf0c32acbe1762a72b8763168f8e6",
+    "building-art.js": "bc7c0f46d391dbb281127ff22c859d2e5252c9acf29784ac77bae5f291d6f97e",
+    "campaign-landmarks.js": "a76bdf5b397aec4bcd690ac5813eefa2d98041b673cacbc86f356d44cb0e018b",
+    "campaign-missions.js": "9c24f12f9a1ef5701b3c573f07f0b26cdc27ad208b92d7e4e5db55da0c4d4c34",
+    "campaign-story.js": "d0a39578c767ca5643f70e3100ba4f6d38365af480146b42fd250dc45cea9cc3",
+    "campaign-ui.js": "4b56ed5cab22eb87efff2816ee982ab90c47b3bdc75afdbe7545182fa0e81e40",
+    "campaign.js": "b58b2a9250eed74224b259226e0561b7f6b3da77205e786d7555868933351ab3",
+    "cinematic-player.js": "5a2016a507880e9f4ed298ad4a5540302b66e4cb5d28ab00d09932a96c72b515",
+    "combat.js": "61fd579c0c0a24ec0ced7b6e3b25723a2e4e9fee7dc06d53c6df1119bbdd3972",
+    "construction-art.js": "15c8381de07df8f1b66c26f888100ef19fb9a6778ef8f25c758c5189da94c543",
+    "data.js": "b66371ea307f3c72ae3e8cb35592baa25422641e8d9fdecfc4999f70d73bc3cc",
+    "detail-art.js": "141eb668db107e4a349dbdcc32dcf4c717f54f25749e2891a172e718e24f0fb5",
+    "environment-art.js": "a5dbcfee446578a94051f6bb6bbc8910b01f6c8114906c6d67a9e9673a638b69",
+    "environments.js": "230fcb916b48761f8f9bdb6272b2a8b769c8e2a994933be2ab021dd1f09efc94",
+    "expansion-art.js": "efadf24285eb6f781223b343fb1b355e399642a860a5b0ebec766ca6b5de8d9b",
+    "expansion-data.js": "786454f7375c7dee01f09675d7cb379bc5e5edb0dd614f30435f01ff43a89db2",
+    "expansion-runtime.js": "ee428e96955f10559cc09dbfd3f795e50550feae47d12ddaeb3d93875db45f8e",
+    "extension-art.js": "773291f7aae79ce1d08fd24cad764763059c4541977986b92dc1d3742e3fee1b",
+    "fortification-art.js": "a7b2a1a5a715e6a90ee12f0cda00c0fad2b6d7c4e493704db511ff647ad8aac5",
+    "help.js": "a1874370cd61f0150a479e5e471bbace6a54a8bc59ec0603659228680d93c90c",
+    "identity-art.js": "2613db13191c04acce3d438ecd83035e87da2aafd6dd27017db73b7b2757e8d7",
+    "machine-art.js": "c317d7785f2098c4447c3295377f727112b443e6ee430044094caab7cc94b7e2",
+    "map-layouts.js": "e6bc45c6c499208ff1f91584ad59cdf9e3a0a1e6fafa3683feccdfdaeaa254e2",
+    "march.js": "5d229f0bc054a923e2c01e53a27c4ce9ae32474188b9dacf3f0f8a31b54549fb",
+    "openrouter-strategist.js": "35f56ea7e5a67d3f40ee84a7549b80d5f996b13682b88140d05977bddb0d3d65",
+    "primate-art.js": "33a484874d788b3e7a6f4ea330d348194ad9a613a264825cc172de1775e4f08b",
+    "projectiles.js": "6270b6065efabca4431c0b6f376ab8bf736d994ef7730f5c9cc9d509ca2b7d05",
+    "reptilian-art.js": "a6b2f4e12d61f93bf4679a27465a5505c6eb9b626aec049dcb4bdbefcd451857",
+    "ruins-art.js": "8300d853d0c75ea50b188c3c17de25ad4d64090caaeb45c0390d73035fba628f",
+    "save-codec.js": "2c4ab3c0e909dce2aacc6020c233541aa66f3bf9c44f2a30c0f02592e3c11ea5",
+    "simulation.js": "ff699b3579524f6e31de52ae4ac736da0bfb4e22432e9ff8252e4488a17888e4",
+    "specialist-art.js": "8b8fc38da5df759f0100d22b9b0bc62ab865f4544a10f254d7b1a98fa066180d",
+    "sprite-mesh.js": "84842d5c8c1532a7bbc91ced9409d15cadcda7d0b89073b242e028a67d61c164",
+    "sprite-worker.js": "096ec003a3da205e916be91f2dfeb7c7de0b114ea3c3f6343b7552eb98964acb",
+    "startup.js": "8a085430f9ef5c15b44c2fb3d22179b65c399ff775925f031891b956d93b94ad",
+    "symbiote-art.js": "0f4cbfa2adec8e652a2c73e57ab1128e5b592bb2ea237a4983e0ffd674fd22d2",
+    "symbiote-host-art.js": "78fbe52fbded8cd096d3ddb96915e339ddfbd26cb14847ff619e6e42d3eb5829",
+    "tactics.js": "2b3a1fc328140cc911158713ebf67339cc600802b15ce920b468ec8d2dfe09ef",
+    "terrain.js": "b4bcf1bb975077778d5563324a4406d94e27fc23db92445ab735d7c46a77bb06",
+    "trade-art.js": "5f6eb91581ea6ed2bdb1e319e26574025d90bbdc2c006838728240ba1236c3d2",
+    "voice-bank.js": "c186485909d7fc07f999b4814a675500a7160af79a8c23ba0c79b4281b529fd6",
+    "walls.js": "5a3a6d0c6841d161a9bafb89994180c5ef719af038486ce273557369dd33ddce"
+  },
+  "runnerHashes": {
+    "ai-ladder-calibration.cjs": "6836860911688e552dcd1d497e0921b673c3eceb7fff8deb6b175cb753853153",
+    "ai-cross-tier-schedule.cjs": "b31f9ce8e4915181835cf192cec7e874743b4ab965141696b23e6fcb59b17df0",
+    "ai-ladder-stats.cjs": "dc97e2f164a145f774635356b43f6796fc42510c885cd67a11abdb24c597723e"
+  },
+  "createdAt": "2026-11-30T17:35:19.821Z",
+  "scope": "Normal paid games with private fog. Draws/time limits remain unresolved. Per-pair 95% confidence bounds are not a universal or simultaneous guarantee.",
+  "cases": [
+    {
+      "seed": 42,
+      "faction": "wizards",
+      "layout": "large-islands",
+      "size": 100,
+      "high": 8,
+      "low": 7,
+      "gap": 1,
+      "side": 0,
+      "resourceAmount": 0.5,
+      "placement": "random",
+      "startingResources": true,
+      "key": "{\"seed\":42,\"faction\":\"wizards\",\"layout\":\"large-islands\",\"size\":100,\"high\":8,\"low\":7,\"gap\":1,\"side\":0,\"resourceAmount\":0.5,\"placement\":\"random\",\"startingResources\":true}",
+      "winner": "higher",
+      "winnerLevel": 8,
+      "higherTierDefeats": [],
+      "seconds": 1609,
+      "wallSeconds": 129,
+      "damage": [
+        11451,
+        6064
+      ],
+      "paid": [
+        10905,
+        5260
+      ],
+      "players": [
+        {
+          "difficulty": "master",
+          "faction": "wizards",
+          "economicSilenceSeconds": 8,
+          "stock": [
+            278,
+            374,
+            563,
+            165
+          ],
+          "gathered": [
+            10098,
+            900,
+            927,
+            220
+          ],
+          "tech": [
+            "wizards_economy",
+            "wizards_weapons1",
+            "wizards_advanced",
+            "wizards_deep_extraction"
+          ],
+          "goal": "deep:104",
+          "plan": "Preparing a transport landing beyond the enemy defenses",
+          "units": [
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u2",
+            "wizards_u2",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u5",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_merchant",
+            "wizards_transport_ship",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3"
+          ],
+          "buildings": [
+            {
+              "type": "wizards_b0",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b2",
+              "progress": 1
+            },
+            {
+              "type": "wizards_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_aetherwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_deep_ore",
+              "progress": 1
+            },
+            {
+              "type": "wizards_dock",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b3",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b4",
+              "progress": 1
+            },
+            {
+              "type": "wizards_orewell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b2",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b3",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b2",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b2",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_market",
+              "progress": 1
+            },
+            {
+              "type": "wizards_market",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "difficulty": "expert",
+          "faction": "wizards",
+          "economicSilenceSeconds": 7,
+          "stock": [
+            90,
+            260,
+            255,
+            165
+          ],
+          "gathered": [
+            4200,
+            900,
+            900,
+            220
+          ],
+          "tech": [
+            "wizards_economy",
+            "wizards_weapons1",
+            "wizards_advanced",
+            "wizards_deep_extraction"
+          ],
+          "goal": null,
+          "plan": "Drawing the attack into supporting tower fire",
+          "units": [
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_scout_boat",
+            "wizards_u2",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u0"
+          ],
+          "buildings": [
+            {
+              "type": "wizards_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b3",
+              "progress": 1
+            },
+            {
+              "type": "wizards_orewell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_dock",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_market",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b9",
+              "progress": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "faction": "wizards",
+      "layout": "large-islands",
+      "size": 100,
+      "high": 8,
+      "low": 7,
+      "gap": 1,
+      "side": 1,
+      "resourceAmount": 0.5,
+      "placement": "random",
+      "startingResources": true,
+      "key": "{\"seed\":42,\"faction\":\"wizards\",\"layout\":\"large-islands\",\"size\":100,\"high\":8,\"low\":7,\"gap\":1,\"side\":1,\"resourceAmount\":0.5,\"placement\":\"random\",\"startingResources\":true}",
+      "winner": "lower",
+      "winnerLevel": 7,
+      "higherTierDefeats": [
+        {
+          "player": 1,
+          "difficulty": "master",
+          "faction": "wizards"
+        }
+      ],
+      "seconds": 1319,
+      "wallSeconds": 78,
+      "damage": [
+        17517,
+        1955
+      ],
+      "paid": [
+        11600,
+        5130
+      ],
+      "players": [
+        {
+          "difficulty": "expert",
+          "faction": "wizards",
+          "economicSilenceSeconds": 3,
+          "stock": [
+            182,
+            399,
+            378,
+            332
+          ],
+          "gathered": [
+            9972,
+            839,
+            693,
+            367
+          ],
+          "tech": [
+            "wizards_economy",
+            "wizards_armor1",
+            "wizards_weapons1",
+            "wizards_advanced",
+            "wizards_deep_extraction",
+            "wizards_dock_doctrine_1"
+          ],
+          "goal": "house",
+          "plan": "Coordinated assault with a separate flank",
+          "units": [
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u2",
+            "wizards_u2",
+            "wizards_transport_ship",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_scout_boat",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_escort_ship",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_merchant",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_warship",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_merchant",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u0",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3",
+            "wizards_u3"
+          ],
+          "buildings": [
+            {
+              "type": "wizards_b0",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b2",
+              "progress": 1
+            },
+            {
+              "type": "wizards_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_deep_rift",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_aetherwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_deep_ore",
+              "progress": 1
+            },
+            {
+              "type": "wizards_dock",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b3",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b4",
+              "progress": 1
+            },
+            {
+              "type": "wizards_deep_ore",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_market",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_market",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b2",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            },
+            {
+              "type": "wizards_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "wizards_b1",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "difficulty": "master",
+          "faction": "wizards",
+          "economicSilenceSeconds": 2,
+          "stock": [
+            90,
+            260,
+            258,
+            165
+          ],
+          "gathered": [
+            4200,
+            900,
+            723,
+            220
+          ],
+          "tech": [
+            "wizards_economy",
+            "wizards_weapons1",
+            "wizards_advanced",
+            "wizards_deep_extraction"
+          ],
+          "goal": null,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "units": [],
+          "buildings": []
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "faction": "elders",
+      "layout": "mountain-passes",
+      "size": 100,
+      "high": 9,
+      "low": 8,
+      "gap": 1,
+      "side": 0,
+      "resourceAmount": 4,
+      "placement": "balanced",
+      "startingResources": false,
+      "key": "{\"seed\":42,\"faction\":\"elders\",\"layout\":\"mountain-passes\",\"size\":100,\"high\":9,\"low\":8,\"gap\":1,\"side\":0,\"resourceAmount\":4,\"placement\":\"balanced\",\"startingResources\":false}",
+      "winner": "higher",
+      "winnerLevel": 9,
+      "higherTierDefeats": [],
+      "seconds": 1195,
+      "wallSeconds": 61,
+      "damage": [
+        19414,
+        8212
+      ],
+      "paid": [
+        10440,
+        5690
+      ],
+      "players": [
+        {
+          "difficulty": "nightmare",
+          "faction": "elders",
+          "economicSilenceSeconds": 1,
+          "stock": [
+            230,
+            57,
+            90,
+            30
+          ],
+          "gathered": [
+            9654,
+            307,
+            320,
+            85
+          ],
+          "tech": [
+            "elders_economy",
+            "elders_armor1",
+            "elders_advanced",
+            "elders_deep_extraction"
+          ],
+          "goal": null,
+          "plan": "Reinforcing the assault in a protected group",
+          "units": [
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u1",
+            "elders_u0",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u3",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u6",
+            "elders_u6",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u3",
+            "elders_u0"
+          ],
+          "buildings": [
+            {
+              "type": "elders_b0",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b3",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_aetherwell",
+              "progress": 1
+            },
+            {
+              "type": "elders_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b6",
+              "progress": 1
+            },
+            {
+              "type": "elders_b4",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 0
+            },
+            {
+              "type": "elders_b1",
+              "progress": 0.6749999999999997
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 0.16666666666666666
+            }
+          ]
+        },
+        {
+          "difficulty": "master",
+          "faction": "elders",
+          "economicSilenceSeconds": 21,
+          "stock": [
+            32,
+            169,
+            388,
+            179
+          ],
+          "gathered": [
+            5402,
+            109,
+            328,
+            169
+          ],
+          "tech": [],
+          "goal": null,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "units": [],
+          "buildings": []
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "faction": "elders",
+      "layout": "mountain-passes",
+      "size": 100,
+      "high": 9,
+      "low": 8,
+      "gap": 1,
+      "side": 1,
+      "resourceAmount": 4,
+      "placement": "balanced",
+      "startingResources": false,
+      "key": "{\"seed\":42,\"faction\":\"elders\",\"layout\":\"mountain-passes\",\"size\":100,\"high\":9,\"low\":8,\"gap\":1,\"side\":1,\"resourceAmount\":4,\"placement\":\"balanced\",\"startingResources\":false}",
+      "winner": "lower",
+      "winnerLevel": 8,
+      "higherTierDefeats": [
+        {
+          "player": 1,
+          "difficulty": "nightmare",
+          "faction": "elders"
+        }
+      ],
+      "seconds": 869,
+      "wallSeconds": 42,
+      "damage": [
+        9373,
+        6767
+      ],
+      "paid": [
+        11040,
+        2180
+      ],
+      "players": [
+        {
+          "difficulty": "master",
+          "faction": "elders",
+          "economicSilenceSeconds": 2,
+          "stock": [
+            121,
+            271,
+            183,
+            29
+          ],
+          "gathered": [
+            10526,
+            356,
+            258,
+            54
+          ],
+          "tech": [
+            "elders_economy",
+            "elders_armor1",
+            "elders_advanced"
+          ],
+          "goal": "research:elders_weapons1",
+          "plan": "Staging armor, ranged troops and support",
+          "units": [
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u0",
+            "elders_u0",
+            "elders_u3",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u6",
+            "elders_u0",
+            "elders_u6",
+            "elders_u3",
+            "elders_u6",
+            "elders_u3",
+            "elders_u0",
+            "elders_u3",
+            "elders_u6",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u3",
+            "elders_u6",
+            "elders_u3",
+            "elders_u6",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u1",
+            "elders_u6",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u1",
+            "elders_u6",
+            "elders_u0",
+            "elders_u1",
+            "elders_u3",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u3",
+            "elders_u6",
+            "elders_u0",
+            "elders_u6",
+            "elders_u0",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u3",
+            "elders_u3",
+            "elders_u6",
+            "elders_u6",
+            "elders_u3",
+            "elders_u0",
+            "elders_u6",
+            "elders_u3"
+          ],
+          "buildings": [
+            {
+              "type": "elders_b0",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b3",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_aetherwell",
+              "progress": 1
+            },
+            {
+              "type": "elders_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b6",
+              "progress": 1
+            },
+            {
+              "type": "elders_b4",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_orewell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "elders_b3",
+              "progress": 1
+            },
+            {
+              "type": "elders_b6",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_b6",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_b3",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 1
+            },
+            {
+              "type": "elders_b1",
+              "progress": 0.632142857142857
+            }
+          ]
+        },
+        {
+          "difficulty": "nightmare",
+          "faction": "elders",
+          "economicSilenceSeconds": 12,
+          "stock": [
+            8,
+            60,
+            60,
+            10
+          ],
+          "gathered": [
+            1891,
+            0,
+            0,
+            0
+          ],
+          "tech": [],
+          "goal": null,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "units": [],
+          "buildings": []
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "faction": "myth",
+      "layout": "coastal",
+      "size": 100,
+      "high": 10,
+      "low": 9,
+      "gap": 1,
+      "side": 0,
+      "resourceAmount": 0.5,
+      "placement": "contested",
+      "startingResources": false,
+      "key": "{\"seed\":42,\"faction\":\"myth\",\"layout\":\"coastal\",\"size\":100,\"high\":10,\"low\":9,\"gap\":1,\"side\":0,\"resourceAmount\":0.5,\"placement\":\"contested\",\"startingResources\":false}",
+      "winner": "lower",
+      "winnerLevel": 9,
+      "higherTierDefeats": [
+        {
+          "player": 0,
+          "difficulty": "apocalypse",
+          "faction": "myth"
+        }
+      ],
+      "seconds": 432,
+      "wallSeconds": 5,
+      "damage": [
+        397,
+        5823
+      ],
+      "paid": [
+        780,
+        4670
+      ],
+      "players": [
+        {
+          "difficulty": "apocalypse",
+          "faction": "myth",
+          "economicSilenceSeconds": 13,
+          "stock": [
+            8,
+            60,
+            60,
+            10
+          ],
+          "gathered": [
+            468,
+            0,
+            0,
+            0
+          ],
+          "tech": [],
+          "goal": null,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "units": [],
+          "buildings": [
+            {
+              "type": "myth_dock",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "difficulty": "nightmare",
+          "faction": "myth",
+          "economicSilenceSeconds": 3,
+          "stock": [
+            696,
+            204,
+            202,
+            59
+          ],
+          "gathered": [
+            4606,
+            386,
+            340,
+            49
+          ],
+          "tech": [],
+          "goal": "build:myth_dock",
+          "plan": "Reinforcing the assault in a protected group",
+          "units": [
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u3",
+            "myth_u3",
+            "myth_u0",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u1",
+            "myth_u3",
+            "myth_u0",
+            "myth_u2",
+            "myth_u0",
+            "myth_u3",
+            "myth_u3",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u3",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0"
+          ],
+          "buildings": [
+            {
+              "type": "myth_b0",
+              "progress": 1
+            },
+            {
+              "type": "myth_orewell",
+              "progress": 1
+            },
+            {
+              "type": "myth_orewell",
+              "progress": 1
+            },
+            {
+              "type": "myth_b3",
+              "progress": 1
+            },
+            {
+              "type": "myth_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "myth_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "myth_aetherwell",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b3",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b3",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 0.9321428571428559
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "faction": "myth",
+      "layout": "coastal",
+      "size": 100,
+      "high": 10,
+      "low": 9,
+      "gap": 1,
+      "side": 1,
+      "resourceAmount": 0.5,
+      "placement": "contested",
+      "startingResources": false,
+      "key": "{\"seed\":42,\"faction\":\"myth\",\"layout\":\"coastal\",\"size\":100,\"high\":10,\"low\":9,\"gap\":1,\"side\":1,\"resourceAmount\":0.5,\"placement\":\"contested\",\"startingResources\":false}",
+      "winner": "higher",
+      "winnerLevel": 10,
+      "higherTierDefeats": [],
+      "seconds": 421,
+      "wallSeconds": 5,
+      "damage": [
+        563,
+        5823
+      ],
+      "paid": [
+        780,
+        4670
+      ],
+      "players": [
+        {
+          "difficulty": "nightmare",
+          "faction": "myth",
+          "economicSilenceSeconds": 12,
+          "stock": [
+            8,
+            60,
+            60,
+            10
+          ],
+          "gathered": [
+            468,
+            0,
+            0,
+            0
+          ],
+          "tech": [],
+          "goal": null,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "units": [],
+          "buildings": [
+            {
+              "type": "myth_dock",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "difficulty": "apocalypse",
+          "faction": "myth",
+          "economicSilenceSeconds": 2,
+          "stock": [
+            432,
+            218,
+            204,
+            59
+          ],
+          "gathered": [
+            4342,
+            400,
+            342,
+            49
+          ],
+          "tech": [],
+          "goal": "build:myth_dock",
+          "plan": "Reinforcing the assault in a protected group",
+          "units": [
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u0",
+            "myth_u3",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u3",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0",
+            "myth_u3",
+            "myth_u0",
+            "myth_u2",
+            "myth_u2",
+            "myth_u0"
+          ],
+          "buildings": [
+            {
+              "type": "myth_b0",
+              "progress": 1
+            },
+            {
+              "type": "myth_orewell",
+              "progress": 1
+            },
+            {
+              "type": "myth_orewell",
+              "progress": 1
+            },
+            {
+              "type": "myth_b3",
+              "progress": 1
+            },
+            {
+              "type": "myth_riftwell",
+              "progress": 1
+            },
+            {
+              "type": "myth_oilwell",
+              "progress": 1
+            },
+            {
+              "type": "myth_aetherwell",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b3",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b3",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 1
+            },
+            {
+              "type": "myth_b1",
+              "progress": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "higher": "Master",
+      "lower": "Expert",
+      "gap": 1,
+      "matches": 2,
+      "higherWins": 1,
+      "lowerWins": 1,
+      "unresolved": 0,
+      "lowerWinRate": 0.5,
+      "higherWinRate": 0.5,
+      "higherInBand": false,
+      "target": 0.2,
+      "minimum": 0.05,
+      "batchStatus": "screening-only",
+      "upper95": 0.9746794344808964,
+      "conservativeUpper95": 0.9746794344808964,
+      "upperLimitEvidence": "target-missed",
+      "zeroLowerWinsSampleNeeded": 14
+    },
+    {
+      "higher": "Nightmare",
+      "lower": "Master",
+      "gap": 1,
+      "matches": 2,
+      "higherWins": 1,
+      "lowerWins": 1,
+      "unresolved": 0,
+      "lowerWinRate": 0.5,
+      "higherWinRate": 0.5,
+      "higherInBand": false,
+      "target": 0.2,
+      "minimum": 0.05,
+      "batchStatus": "screening-only",
+      "upper95": 0.9746794344808964,
+      "conservativeUpper95": 0.9746794344808964,
+      "upperLimitEvidence": "target-missed",
+      "zeroLowerWinsSampleNeeded": 14
+    },
+    {
+      "higher": "Apocalypse",
+      "lower": "Nightmare",
+      "gap": 1,
+      "matches": 2,
+      "higherWins": 1,
+      "lowerWins": 1,
+      "unresolved": 0,
+      "lowerWinRate": 0.5,
+      "higherWinRate": 0.5,
+      "higherInBand": false,
+      "target": 0.2,
+      "minimum": 0.05,
+      "batchStatus": "screening-only",
+      "upper95": 0.9746794344808964,
+      "conservativeUpper95": 0.9746794344808964,
+      "upperLimitEvidence": "target-missed",
+      "zeroLowerWinsSampleNeeded": 14
+    }
+  ],
+  "completed": 6,
+  "planned": 6,
+  "finishedAt": "2026-11-30T17:40:39.325Z",
+  "sourceUnchanged": true
+}

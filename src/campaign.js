@@ -97,7 +97,7 @@ function update(g,dt){const c=g.campaign;if(!c||c.status!=='active')return;const
  unlockTargets(g);for(const o of c.objectives)o.active=activeObjective(g,o);
 }
 function create(missionId,difficulty='standard'){
- const m=get(missionId);if(!m)throw Error('Unknown mission '+missionId);const A=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),level=A.configFor(difficulty).level||4;
+ const m=get(missionId);if(!m)throw Error('Unknown mission '+missionId);const A=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),level=A.configFor(difficulty=A.playable?A.playable(difficulty):difficulty).level||4;
  const allied=(m.allies||[]).map(a=>typeof a==='string'?a:a.faction),factions=[m.faction,m.enemyFaction||m.enemies?.[0]?.faction||'symbiotes',...allied,m.faction],neutral=factions.length-1;
  const g=new (sim().Game)({size:m.size||100,seed:m.seed||7000+m.number,theme:m.theme||m.biome||'Kareth',environment:m.environment,layout:m.layout||'natural',factions,teams:[0,1,...allied.map(()=>0),0],difficulty,startingResources:false,resourceAmount:.5,resourcePlacement:'balanced'});
  const decor=g.entities.filter(e=>e.kind==='tree');g.entities=[];g.projectiles=[];g.effects=[];g.nextId=1;g.players.forEach(p=>{p.ai=false;p.stock=[0,0,0,0];p.tech=[];p.special=0;p.gathered=[0,0,0,0];p.explored.fill(0);g.forgetExploredCount?.(p);p.visible.fill(0);p.knownNav.fill(0);p.knownTiles.fill(0);p.knowledge={};});

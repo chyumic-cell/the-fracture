@@ -9,11 +9,11 @@ const D=root.FD||(typeof require!=='undefined'?require('./data.js'):null),dist=(
 // former Apocalypse controller, preserved exactly, and now the reference baseline.
 const levels=[
  // id,name,grade,think,workerTarget,maxMilitary,minAttack,attackRatio,memory,scouts,techPace,productionLimit
- ['gentle','Gentle',1,4,7,16,12,1.85,35,1,1.8,1],
+ ['gentle','Sandbox',1,4,7,16,12,1.85,35,1,1.8,1],
  ['relaxed','Relaxed',2,3.2,9,24,11,1.6,40,1,1.5,1],
  ['easy','Easy',4,2.4,10,32,9,1.4,45,1,1.25,2],
  ['standard','Standard',10,.3,32,136,6,1.0,180,3,.8,4],
- ['challenging','Challenging',11,.3,32,136,6,1.0,180,3,.8,4],
+ ['challenging','Hard',11,.3,32,136,6,1.0,180,3,.8,4],
  ['veteran','Veteran',12,.3,32,136,6,1.0,180,3,.8,4],
  ['expert','Expert',13,.3,32,136,6,1.0,180,3,.8,4],
  ['master','Master',14,.3,32,136,6,1.0,180,3,.8,4],
@@ -161,6 +161,9 @@ const levels=[
 const configs=Object.fromEntries(levels.map(c=>[c.id,c]));
 const routerConfig=Object.freeze({...configs.apocalypse,id:'openrouter',name:'OpenRouter Strategist',externalStrategy:true});
 // Original save IDs remain valid; only the ten named levels appear in setup.
+// Players choose Sandbox through Hard. Stronger profiles remain for tests and calibration only.
+const playableIds=['gentle','relaxed','easy','standard','challenging'];
+function playable(value){if(value==='openrouter'||playableIds.includes(value))return value;if(value==='normal')return'standard';return value==='hard'||configs[value]?'challenging':'standard';}
 function configFor(value){if(value==='openrouter')return routerConfig;return configs[value==='normal'?'standard':value==='hard'?'expert':value]||configs.standard;}
 function configuration(g,p){return configFor(p?.aiDifficulty||g.options.difficulty);}
 
@@ -323,5 +326,5 @@ function oreLifeline(g,p){if(!g.hasMarket||!g.hasMarket(p.id)||p.stock[0]>=160)r
  const base=i=>g.basePrice?g.basePrice(i):[20,30,30,60][i],surplus=[1,2,3].filter(i=>p.stock[i]>=260&&g.marketPrices()[i]>=base(i)*.5).sort((a,b)=>(p.stock[b]-260)*g.sellPrice(b)-(p.stock[a]-260)*g.sellPrice(a))[0];
  if(surplus!==undefined)g.sellResource(p.id,surplus);}
 function step(g,p){const s=state(p),config=timingPlan(g,p,configuration(g,p));if(g.time<(s.nextThink||0))return;s.nextThink=g.time+config.think-.04;s.metrics.decisions++;const ctx=context(g,p);if(config.externalStrategy)root.FractureOpenRouter?.request(g,p,ctx);const planner=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);planner.recover(g,p,ctx);if(g.time>=(s.nextEconomy||0))planner.sustainability(g,p,ctx);const logistics=root.FractureAILogistics||(typeof require!=='undefined'?require('./ai-logistics.js'):null);logistics?.step(g,p,ctx);ctx.military=ctx.military.filter(u=>!u.aiLogistics&&!u.embarkedBy&&!D.units[u.type].transport&&!D.units[u.type].naval&&D.units[u.type].role!=='merchant');ctx.workers=ctx.workers.filter(u=>!u.aiLogistics&&!u.embarkedBy&&u.order?.kind!=='extract');if((ctx.target?.id||null)!==(s.targetId||null)){s.targetId=ctx.target?.id||null;s.metrics.targetChanges++;}const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),combat=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);if(g.time>=(s.nextEconomy||0)){if(config.goalRealism)goalRealism(g,p,s);economy.step(g,p,{...ctx,config,military:ctx.own.filter(u=>u.kind==='unit'&&!D.units[u.type].worker&&!D.units[u.type].naval&&!D.units[u.type].transport&&D.units[u.type].role!=='merchant')});if(config.id!=='gentle')oreLifeline(g,p);if(config.spendDown)spendDown(g,p,ctx,config);if(config.productionGrowth)productionGrowth(g,p,ctx,config);s.nextEconomy=g.time+Math.max(.8,config.think)-.04;}scout(g,p,ctx);if(config.armyAware)armyAware(g,p,ctx,config);if(config.decoyFeint)decoyFeint(g,p,ctx,config);const held=new Set(p.aiFeint?.ids||[]);combat.step(g,p,held.size?{...ctx,config,military:ctx.military.filter(u=>!held.has(u.id)||p.defenseIds?.includes(u.id))}:{...ctx,config});if(config.fieldControl)fieldControl(g,p,ctx,config);if(config.homeTowers)homeTowers(g,p,ctx,config);if(config.huntSweep)huntSweep(g,p,ctx,config);}
-root.FractureAI={step,context,observe,targetList,explorationGoal,scout,configs,levels,configFor,configuration,competences:{goalRealism,spendDown,huntSweep,armyAware,productionGrowth,fieldControl,homeTowers,decoyFeint}};if(typeof module!=='undefined')module.exports=root.FractureAI;
+root.FractureAI={step,context,observe,targetList,explorationGoal,scout,configs,levels,playableIds,playable,configFor,configuration,competences:{goalRealism,spendDown,huntSweep,armyAware,productionGrowth,fieldControl,homeTowers,decoyFeint}};if(typeof module!=='undefined')module.exports=root.FractureAI;
 })(globalThis);

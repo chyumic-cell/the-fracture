@@ -48,11 +48,24 @@ console.log('PASS all twelve civilizations can spend the renewable reserve on a 
 }
 console.log('PASS a selected trade recovery plan does not also reserve an unaffordable drilling chain');
 {
- const g=arena(),p=g.players[0],b=g.spawnBuilding('humans_b2',0,14,10,true);p.aiSustainability={tradeFirst:['humans_market','humans_merchant'],cost:[250,0,0,0]};p.stock=[270,0,0,0];
- A.competences.spendDown(g,p,A.context(g,p),A.configFor('challenging'));assert.equal(b.queue.length,0,'Opportunistic recruitment must not consume the selected income plan');
- p.stock[0]=400;A.competences.spendDown(g,p,A.context(g,p),A.configFor('challenging'));assert.equal(b.queue.length,1,'Genuine surplus still funds an ordinary combat unit');assert(p.stock[0]>=250);
+ const E=require('../src/ai-economy'),workers=Array.from({length:20},(_,i)=>({id:i,kind:'unit',type:'humans_u0',seenAt:200})),enemy={id:30,kind:'unit',type:'humans_u2',seenAt:200};
+ for(const u of D.factions.humans.units.filter(u=>u.damage>0))assert.equal(E.counterDemand(u,[enemy,...workers],[],200,true,true),E.counterDemand(u,[enemy],[],200,true,true),'Armed workers do not distort the military counter mix');
+ for(const u of D.factions.humans.units.filter(u=>u.damage>0))assert.equal(E.counterDemand(u,workers,[],200,true,true),0,'An exposed economy is not an observed army');
 }
-console.log('PASS opportunistic recruitment respects the concrete income-recovery reserve');
+console.log('PASS military counter production distinguishes workers from enemy combat formations');
+{
+ const g=arena(),p=g.players[0];g.entities=g.entities.filter(e=>e.owner!==1);g.spawnBuilding('humans_b2',1,52,52,true);g.time=900;p.stock=[0,0,0,0];g.spawnUnit('humans_u2',0,40,40);g.spawnUnit('humans_u2',0,41,40);g.rebuildNav();p.visible.fill(1);
+ const ctx=A.context(g,p);ctx.enemy=[];ctx.knownEnemies=[];ctx.targets=g.entities.filter(e=>e.owner===1&&e.kind==='building').map(e=>({...e,seenAt:g.time}));
+ C.step(g,p,ctx);assert(p.operation,'A small surviving force may exploit a scouted undefended position rather than wait for unaffordable reinforcements');
+}
+console.log('PASS surviving troops exploit a visibly undefended position without granting replacements');
+{
+ const g=arena(),p=g.players[0];g.time=900;p.stock=[0,0,0,0];const troops=[g.spawnUnit('humans_u2',0,12,12),g.spawnUnit('humans_u2',0,13,12)];g.rebuildNav();p.visible.fill(0);
+ const ctx=A.context(g,p);ctx.targets=[];A.competences.huntSweep(g,p,ctx,A.configFor('challenging'));
+ assert(troops.every(u=>u.order?.kind==='attackMove'),'Survivors search discovered routes instead of waiting forever for a six-unit army');
+ assert.deepEqual(p.stock,[0,0,0,0]);
+}
+console.log('PASS an unfunded small army can search for the remaining enemy');
 {
  const E=require('../src/ai-economy'),g=arena(),p=g.players[0];p.knowledge={};p.stock=[376,270,658,250];p.gathered=[2400,600,1000,600];p.tech=['humans_economy'];g.time=1800;
  g.spawnUnit('humans_u0',0,5,5);g.spawnUnit('humans_u0',0,5,6);

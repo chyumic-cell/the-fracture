@@ -43,6 +43,13 @@ The authoritative starting revision is `e34959e`. The D-drive checkout also has
 uncommitted collector-economy changes; those are a separate gameplay revision
 and are not included in this calibration's source hashes.
 
+The AI changes were also integrated into `D:\TheFracture`, retaining those local
+collector edits. The merged local game passes 41 simulation checks, 11 legacy
+checks, 23 collector checks, and the new AI calibration regressions. These
+compatibility checks do not transfer the GitHub-version win rates to the
+different local collector rules. The pre-existing edits remain uncommitted,
+with a patch backup and the merge autostash retained.
+
 The harness runs paid matches with each player's private fog and side-swapped
 starts. The 24-game schedules rotate all twelve civilizations and eleven map
 layouts on 100-cell maps, varying resource abundance, placement, and nearby

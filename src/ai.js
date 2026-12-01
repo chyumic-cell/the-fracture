@@ -75,7 +75,7 @@ const levels=[
 
   // Challenging: Standard + commitment + adaptive garrison + early raids.
   // NEW: starts counterattacking after a successful defense, scouts more aggressively.
-  challenging:{secureFirstIncome:true,homeTowers:true,resourceDefense:true,operationalPriorities:true,renewableUpgradeBudget:true,boundedRecon:true,
+  challenging:{militaryIntelligence:true,smallForceExploitation:true,counterProduction:true,adaptiveComposition:true,economicRaids:true,precisionStrike:true,huntSweep:true,secureFirstIncome:true,homeTowers:true,resourceDefense:true,operationalPriorities:true,renewableUpgradeBudget:true,boundedRecon:true,
    // Decision competences (economic judgement, finishing, timing): see ai.js helpers.
    goalRealism:true,spendDown:true,spendDownFloat:260,timingPush:true,adaptivePush:true,fieldControl:true,fieldShare:.2,techPace:.7,think:.14,workerTarget:44,maxMilitary:170,investmentBuffer:.5,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
@@ -237,22 +237,22 @@ function spendDown(g,p,ctx,config){const e=p.aiState?.economy||{},hold=e.goalCos
   if(worker&&hq&&covered&&count<config.workerTarget&&g.population(p.id)+(worker.pop||1)<=g.capacity(p.id)&&g.affordable(p.id,worker.cost))g.queue(hq.id,worker.id);}
  const armed=ctx.military.length;if(armed>=config.maxMilitary)return;
  for(const b of ctx.ready){const bd=D.buildings[b.type];if(!bd||!['inf','counter','armor','air','elite'].includes(bd.kind)||(b.queue||[]).length)continue;
-  const choices=f.units.filter(u=>(!config.operationalPriorities||!p.aiSustainability?.tradeFirst||u.cost.every((v,i)=>p.stock[i]-v>=(p.aiSustainability.cost[i]||0)))&&u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
+  const choices=f.units.filter(u=>u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
   if(!choices.length)continue;const value=u=>(u.damage/(u.cooldown||1.25))*Math.sqrt(u.hp)*(1+(u.range||1)*.08)/Math.max(20,u.cost.reduce((a,c)=>a+c,0));
   // Spare-capacity recruitment must respect the same observed counters as the
  // main economy planner; otherwise spending a surplus undoes its composition.
  const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);
  const army=[...ctx.military.map(u=>D.units[u.type]),...ctx.ready.flatMap(b=>(b.queue||[]).filter(q=>q.kind==='unit').map(q=>D.units[q.type]).filter(Boolean))];
- const score=u=>value(u)*(config.counterProduction?Math.exp(economy.counterDemand(u,ctx.knownEnemies||[],army,g.time,config.adaptiveComposition)/24):1);
+ const score=u=>value(u)*(config.counterProduction?Math.exp(economy.counterDemand(u,ctx.knownEnemies||[],army,g.time,config.adaptiveComposition,config.militaryIntelligence)/24):1);
  const u=choices.sort((a,c)=>score(c)-score(a)||a.id.localeCompare(c.id))[0];if(g.queue(b.id,u.id).ok&&p.stock[0]<hold[0]+threshold)break;}}
 // Hunt: when no enemy structure is known and the field army is idle, search the
 // map in separate groups instead of waiting. Destinations are reachable cells
 // chosen from the player's own map knowledge, preferring places not recently seen.
 function huntSweep(g,p,ctx,config){const s=state(p);if(ctx.targets.length||p.operation||g.time<240||g.time<(s.huntAt||0))return;
- const free=ctx.military.filter(u=>!D.units[u.type].air&&D.units[u.type].damage>0&&!(u.aiScoutUntil>g.time)&&!p.defenseIds?.includes(u.id)&&!p.aiRaid?.ids.includes(u.id)&&u.hp>u.maxHp*.5);if(free.length<Math.max(6,config.minAttack))return;
+ const free=ctx.military.filter(u=>!D.units[u.type].air&&D.units[u.type].damage>0&&!(u.aiScoutUntil>g.time)&&!p.defenseIds?.includes(u.id)&&!p.aiRaid?.ids.includes(u.id)&&u.hp>u.maxHp*.5);const smallSearch=config.smallForceExploitation&&g.time>600&&p.stock[0]<100;if(free.length<(smallSearch?2:Math.max(6,config.minAttack)))return;
  s.huntAt=g.time+18;s.huntSeen=s.huntSeen||{};const n=g.n,step=8,cells=[];
  for(let y=4;y<n-4;y+=step)for(let x=4;x<n-4;x+=step){const q={x:x+.5,y:y+.5},key=x+':'+y;if(g.visible(p.id,q)||(s.huntSeen[key]||-999)>g.time-150||g.blocked(q.x,q.y,false,p.id))continue;cells.push({...q,key,score:Math.hypot(q.x-p.home.x,q.y-p.home.y)+(p.explored[Math.floor(q.y)*n+Math.floor(q.x)]?0:12)});}
- cells.sort((a,b)=>b.score-a.score);const groups=Math.min(3,Math.floor(free.length/4)),guard=Math.floor(free.length*.15);let pool=free.slice().sort((a,b)=>Math.hypot(b.x-p.home.x,b.y-p.home.y)-Math.hypot(a.x-p.home.x,a.y-p.home.y)).slice(0,free.length-guard);
+ cells.sort((a,b)=>b.score-a.score);const groups=Math.min(3,Math.max(smallSearch?1:0,Math.floor(free.length/4))),guard=Math.floor(free.length*.15);let pool=free.slice().sort((a,b)=>Math.hypot(b.x-p.home.x,b.y-p.home.y)-Math.hypot(a.x-p.home.x,a.y-p.home.y)).slice(0,free.length-guard);
  const size=Math.ceil(pool.length/Math.max(1,groups));const chosen=[];
  for(const c of cells){if(chosen.length>=groups||!pool.length)break;if(chosen.some(o=>Math.hypot(o.x-c.x,o.y-c.y)<n/4))continue;const team=pool.sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y)).slice(0,size),lead=team[0],end=g.path(lead,c).at(-1)||lead;if(Math.hypot(end.x-c.x,end.y-c.y)>3){s.huntSeen[c.key]=g.time;continue;}
   chosen.push(c);s.huntSeen[c.key]=g.time;pool=pool.filter(u=>!team.includes(u));g.order(team.map(u=>u.id),{kind:'attackMove',x:c.x,y:c.y,formation:'column'});}

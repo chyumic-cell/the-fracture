@@ -8,8 +8,8 @@ const queueOf=b=>b.queue||[];
 // Identify narrow passages on the map between the AI's base and known enemy positions.
 // A choke point is a walkable tile where the number of walkable tiles in a small radius
 // is unusually low — a bottleneck. Only considers explored terrain on paths toward enemies.
-function counterDemand(u,known,army,time,adaptive=false){
- const enemies=known.filter(e=>e.kind==='unit'&&D.units[e.type]?.damage>0&&time-(e.seenAt??time)<75);
+function counterDemand(u,known,army,time,adaptive=false,militaryOnly=false){
+ const enemies=known.filter(e=>e.kind==='unit'&&D.units[e.type]?.damage>0&&(!militaryOnly||!D.units[e.type].worker)&&time-(e.seenAt??time)<75);
  if(!enemies.length)return 0;
  let score=0,total=0;
  for(const e of enemies){const t=D.units[e.type],fresh=Math.max(.15,1-(time-(e.seenAt??time))/75);
@@ -221,7 +221,7 @@ function step(g,p,ctx={}){
   // Match the real unit schema and combat multipliers, and discount counters
   // already recruited/queued. No invented antiAir/antiArmor role names.
   if(config.counterProduction&&ctx.knownEnemies?.length&&u.damage>0){
-   value+=counterDemand(u,ctx.knownEnemies,armyDefs,time,config.adaptiveComposition);
+   value+=counterDemand(u,ctx.knownEnemies,armyDefs,time,config.adaptiveComposition,config.militaryIntelligence);
   }
   if(u.role==='scout'&&count>=roles.scout)value-=35;
   if(u.role==='support'&&count>=roles.support)value-=30;

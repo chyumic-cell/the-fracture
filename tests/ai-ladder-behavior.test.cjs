@@ -81,9 +81,9 @@ console.log('PASS air intrusions receive capable defenders and leave ground-only
 {
  const g=arena('master'),p=g.players[0];g.time=240;p.stock=[80,1000,1000,1000];p.tech=['humans_economy'];for(let i=0;i<8;i++)g.spawnUnit('humans_u0',0,8+i*.3,12);
  const lab=g.spawnBuilding('humans_b3',0,28,23,true);for(let i=0;i<30;i++)g.spawnUnit('humans_u2',0,14+i*.2,16);for(let i=0;i<5;i++)g.spawnBuilding('humans_b1',0,10+i*6,40,true);
- g.add({kind:'resource',resource:0,x:10,y:14,hp:1,amount:5000,size:.85});g.rebuildNav();g.updateVision();
+ g.add({kind:'resource',resource:0,x:10,y:14,hp:1,amount:5000,size:.85});g.spawnBuilding('humans_orewell',0,10,14,true);g.rebuildNav();g.updateVision();
  E.step(g,p,A.context(g,p));assert.equal(p.aiState.economy.goal,'research:humans_weapons1');assert(p.aiReserve[0]>=90);assert.equal(lab.queue.length,0);assert.equal(p.stock[0],80,'Do not spend the upgrade savings on another cheap infantry unit');
- const w=g.entities.find(e=>e.owner===0&&g.def(e).worker);w.x=9;w.y=8;w.carry=10;w.carryType=0;g.order([w.id],{kind:'returnCargo'});g.tickWorker(w,.1);assert.equal(p.stock[0],90);
+ const w=g.entities.find(e=>e.owner===0&&g.def(e).worker);w.x=10;w.y=11.5;w.carry=10;w.carryType=0;g.order([w.id],{kind:'returnCargo'});g.tickWorker(w,.1);assert.equal(p.stock[0],90);
  g.time+=2;E.step(g,p,A.context(g,p));assert(lab.queue.some(q=>q.type==='humans_weapons1'));assert.equal(p.stock[0],0);
 }
 console.log('PASS stronger AI saves the final Ore for a feasible upgrade, then pays its full cost after a real delivery');

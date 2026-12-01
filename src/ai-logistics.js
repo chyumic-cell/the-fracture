@@ -138,7 +138,7 @@ function step(g,p,ctx){
   for(const t of carriers.filter(t=>!t.returning)){
    const load=g.transportLoad(t),w=load.find(u=>g.def(u).worker);if(!w)continue;
    for(const port of ready.filter(b=>['dock','hq','extractor','deepMine'].includes(g.def(b).kind))){
-    const land=g.approach(w,port,1),model={...w,...land,collectionRoute:null};if(!g.known(p.id,land)||g.blocked(land.x,land.y,false,p.id)||unsafe(land)||!g.collectionPoint(model))continue;
+    const land=g.approach(w,port,1),model={...w,...land,collectionRoute:null};if(!g.known(p.id,land)||g.blocked(land.x,land.y,false,p.id)||unsafe(land)||w.carry>0&&!g.collectionPoint(model))continue;
     const d=g.def(t),water=d.naval?g.coastApproach(t,land):land;if(!water||d.naval&&dist(water,land)>4)continue;
     const route=g.path(t,water);if(dist(route.at(-1)||t,water)>1.5||d.air&&(dist(t,land)/d.speed+8>(t.flight||0)||!g.eligibleAirfields({...t,...land}).length))continue;
     s.expansion={rescue:true,ferry:true,carrier:t.id,ids:load.map(u=>u.id),pickup:{x:t.x,y:t.y},returnLanding:land,phase:'return',started:g.time,budget:240+route.length*5};
@@ -212,7 +212,7 @@ function step(g,p,ctx){
  }
  if(s.lastExpansion?.depot&&!unsafe(s.lastExpansion)){
   const site=s.lastExpansion,d=D.buildings[site.depot],crew=workers.filter(w=>!w.aiLogistics&&dist(w,site)<18&&!['build','repair','extract'].includes(w.order?.kind));
-  if(crew.length&&!own.some(b=>b.kind==='building'&&(g.def(b)?.kind==='hq'&&d.resource==='ore'||['extractor','deepMine'].includes(g.def(b)?.kind)&&g.def(b)?.resource===d.resource)&&dist(b,site)<10)&&canBuy(d))g.aiBuild(p,d,crew,g.entity(site.node)||site,ctx.config.macroForecast?10:4.2);
+  if(crew.length&&!own.some(b=>b.kind==='building'&&['extractor','deepMine'].includes(g.def(b)?.kind)&&g.def(b)?.resource===d.resource&&dist(b,site)<10)&&canBuy(d))g.aiBuild(p,d,crew,g.entity(site.node)||site,ctx.config.macroForecast?10:4.2);
  }
  if(s.lastExpansion&&g.time-s.lastExpansion.at>12&&!unsafe(s.lastExpansion)){
   const dock=D.buildings[p.faction+'_dock'],near=workers.filter(u=>dist(u,s.lastExpansion)<18&&!['build','repair','extract'].includes(u.order?.kind));

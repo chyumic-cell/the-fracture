@@ -12,7 +12,7 @@ console.log('PASS all eight tiers above Relaxed retain wounded combatants when h
 }
 console.log('PASS wounded soldiers still withdraw to actual healing support');
 for(const profile of A.levels.slice(2)){
- const g=arena(profile.id),p=g.players[0],w=g.spawnUnit('humans_u0',0,22,12);w.carry=12;w.carryType=0;w.order={kind:'move',x:42,y:12};chart(g);const start=p.stock[0];E.step(g,p,A.context(g,p));assert.equal(w.order?.kind,'returnCargo',profile.id+' failed to bank cargo');
+ const g=arena(profile.id),p=g.players[0],w=g.spawnUnit('humans_u0',0,22,12);g.add({kind:'resource',resource:0,x:16.5,y:16.5,hp:1,amount:900,maxAmount:900,size:.85});g.spawnBuilding('humans_orewell',0,16.5,16.5,true);w.carry=12;w.carryType=0;w.order={kind:'move',x:42,y:12};chart(g);const start=p.stock[0];E.step(g,p,A.context(g,p));assert.equal(w.order?.kind,'returnCargo',profile.id+' failed to bank cargo');
  for(let i=0;i<240&&w.carry;i++){if(i%10===0)E.step(g,p,A.context(g,p));g.tick(.1);}
  assert.equal(w.carry,0);assert.equal(p.gathered[0],12);assert.equal(p.stock[0],start+12,'cargo must be deposited exactly once through normal movement');
 }
@@ -49,8 +49,8 @@ console.log('PASS impossible cliff mines switch to paid trade using private terr
 {
  const g=arena('apocalypse'),p=g.players[0],w=g.spawnUnit('humans_u0',0,16,12);
  for(let y=0;y<42;y++)g.tile(20,y).height=4;
- const a=g.add({kind:'resource',resource:0,x:24,y:12,hp:1,amount:5000,maxAmount:5000,size:.85}),b=g.add({kind:'resource',resource:0,x:16,y:27,hp:1,amount:5000,maxAmount:5000,size:.85});chart(g);p.knowledge[a.id]={...a};p.knowledge[b.id]={...b};
- E.step(g,p,A.context(g,p));const state=p.aiState.economy;assert.equal(state.workers[w.id].node,b.id,'use the shorter real round trip rather than the closer deposit behind the cliff');assert(state.routes[w.id+':'+a.id].travel>state.routes[w.id+':'+b.id].travel*2);assert(state.haulRoutes[a.id].length>state.haulRoutes[b.id].length*2);
+ const a=g.add({kind:'resource',resource:0,x:24,y:12,hp:1,amount:5000,maxAmount:5000,size:.85}),b=g.add({kind:'resource',resource:0,x:16,y:27,hp:1,amount:5000,maxAmount:5000,size:.85});for(const n of [a,b])g.spawnBuilding('humans_orewell',0,n.x,n.y,true);chart(g);p.knowledge[a.id]={...a};p.knowledge[b.id]={...b};
+ E.step(g,p,A.context(g,p));const state=p.aiState.economy;assert.equal(state.workers[w.id].node,b.id,'use the shorter real round trip rather than the closer deposit behind the cliff');assert(state.routes[w.id+':'+a.id].travel>state.routes[w.id+':'+b.id].travel*2);
 }
 console.log('PASS resource choices account for actual outward and return routes around winding terrain');
 

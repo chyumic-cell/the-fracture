@@ -11,7 +11,7 @@ for(const f of Object.values(D.factions)){
 }
 console.log('PASS complete paid prerequisite budgets for all twelve civilizations');
 {
- const g=arena(),p=g.players[0];for(let y=0;y<100;y++)for(let x=40;x<55;x++)g.tile(x,y).water=true;const homeOre=node(g,0,27,25,100),remote=node(g,0,60,25,1000);const landed=g.spawnUnit('humans_u0',0,59,25);g.spawnBuilding('humans_orewell',0,64,27,true);chart(g);p.stock=[100,0,0,0];E.step(g,p,A.context(g,p));assert.equal(landed.order?.target,remote.id,'landed worker gathers on the destination island');for(const w of g.entities.filter(u=>u.owner===0&&g.def(u)?.worker&&u.x<40))assert.notEqual(w.order?.target,remote.id,'home workers do not walk across water');
+ const g=arena(),p=g.players[0];for(let y=0;y<100;y++)for(let x=40;x<55;x++)g.tile(x,y).water=true;const homeOre=node(g,0,27,25,100),remote=node(g,0,60,25,1000);const landed=g.spawnUnit('humans_u0',0,57,25);g.spawnBuilding('humans_orewell',0,60,25,true);chart(g);p.stock=[100,0,0,0];E.step(g,p,A.context(g,p));assert.equal(landed.order?.target,remote.id,'landed worker gathers on the destination island');for(const w of g.entities.filter(u=>u.owner===0&&g.def(u)?.worker&&u.x<40))assert.notEqual(w.order?.target,remote.id,'home workers do not walk across water');
  landed.x=56;landed.y=25;const misleading=g.spawnBuilding('humans_orewell',0,39,25,true);g.spawnBuilding('humans_orewell',0,80,25,true);chart(g);assert.notEqual(g.collectionPoint(landed)?.id,misleading.id,'collection requires a real path');
  landed.aiLogistics=true;landed.order={kind:'board',target:987};E.step(g,p,A.context(g,p));assert.equal(landed.order.kind,'board','economic assignment preserves boarding');checks++;
 }

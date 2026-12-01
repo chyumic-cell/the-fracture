@@ -266,3 +266,5 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 .market-board button:hover:not(:disabled){border-color:var(--gold);background:#24231f}.market-board button:disabled{opacity:.42;cursor:default}
 .market-board .mk-buy::before{content:'Buy ';color:#9b937f;font-weight:400}.market-board .mk-sell::before{content:'Sell ';color:#9b937f;font-weight:400}
 .market-board .mk-note{font-size:10px;line-height:1.35;color:#8f8a7c;padding:4px 2px}
+
+#tabs[hidden],#tabs button[hidden]{display:none}

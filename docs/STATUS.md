@@ -1,3 +1,7 @@
+# Same-level production exits - 6 December 2026
+
+Ground unit production searches around the building for a clear, continuous exit on its own elevation. It cannot jump cliffs or trenches to another free tile. Ground-production building placement requires a usable exit; completed units remain queued if an existing building becomes blocked, and emerge once an exit opens. Aircraft and dock launching retain their existing rules. Regression tests cover both sides of cliffs across all twelve factions, every ground production building, alternate exits, enclosed-site rejection and queue recovery. Simulation (41) and legacy gameplay (11) checks pass.
+
 # Collector sites and deposit reserves - 6 December 2026
 
 Newly generated deposits reserve level, dry ground for a collector and its working edge, remain clear of starting headquarters, and have enough separation for neighboring collectors. Existing saved deposit positions are preserved. Selected collectors display current and initial deposit quantities, including exhaustion; deep mines display renewable extraction. Generation checks cover every deposit across Labyrinth, Narrows, Rivers, Islands and Mountain Passes at all seven sizes (seed 42). Collector, resource settings, simulation and legacy gameplay regressions pass. Browser checks verify live reserves, exhaustion, renewable deep extraction, and the full gameplay smoke suite.

@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),D=require('../src/data.js'),{Game}=require('../src/simulation.js');
+function arena(fid='humans'){const g=new Game({size:48,seed:42,factions:[fid,'machines']});g.entities=[];g.map.forEach(t=>{t.height=0;t.water=false;});g.players.forEach(p=>{p.ai=false;p.explored.fill(1);p.visible.fill(1);p.stock=[1e5,1e5,1e5,1e5];p.tech=D.factions[p.faction].research.map(r=>r.id);});g.rebuildNav();return g;}
+function terrain(g,fn){g.map.forEach((t,i)=>t.height=fn(i%g.n,Math.floor(i/g.n)));g.rebuildNav();g.updateVision();g.players.forEach(p=>{p.explored.fill(1);p.visible.fill(1);});}
+for(const fid of Object.keys(D.factions))for(const high of [0,3]){const g=arena(fid),d=D.factions[fid].buildings.find(d=>d.kind==='inf'),u=D.factions[fid].units.find(u=>u.building===d.id&&!u.air&&!u.naval),b=g.spawnBuilding(d.id,0,20,20,true);b.rally={x:35,y:20};terrain(g,x=>x>=Math.ceil(20+d.size)?3-high:high);const q=g.groundProductionExit(b,true);assert(q,fid);assert.equal(g.height(q.x,q.y),high);assert(q.x<Math.ceil(20+d.size));b.queue=[{type:u.id,kind:'unit',remaining:0,total:1}];g.tickBuilding(b,.1);const unit=g.entities.find(e=>e.kind==='unit');assert(unit,fid);assert.equal(g.height(unit.x,unit.y),high);}
+console.log('PASS all twelve civilizations spawn beside upper and lower cliff edges');
+const g=arena(),d=D.factions.humans.buildings.find(d=>d.kind==='inf'),b=g.spawnBuilding(d.id,0,20,20,true),u=D.factions.humans.units.find(u=>u.building===d.id&&!u.air&&!u.naval);
+terrain(g,(x,y)=>x>=Math.floor(20-d.size)&&x<Math.ceil(20+d.size)&&y>=Math.floor(20-d.size)&&y<Math.ceil(20+d.size)?3:0);
+assert.equal(g.groundProductionExit(b,true),null);assert.match(g.placement(d.id,0,20,20,true,b.id,true),/unit exit/);b.queue=[{type:u.id,kind:'unit',remaining:0,total:1}];g.tickBuilding(b,.1);assert.equal(b.queue.length,1);assert.equal(g.entities.filter(e=>e.kind==='unit').length,0);
+// Open a level western exit; the held unit emerges without another payment.
+terrain(g,(x,y)=>y>=Math.floor(20-d.size)&&y<Math.ceil(20+d.size)&&x<Math.ceil(20+d.size)?3:0);const stock=[...g.players[0].stock];g.tickBuilding(b,.1);assert.equal(b.queue.length,0);assert.equal(g.entities.filter(e=>e.kind==='unit').length,1);assert.deepEqual(g.players[0].stock,stock);
+console.log('PASS enclosed site rejected, completed unit held, alternate exit resumes production');
+terrain(g,()=>3);for(let y=15;y<=25;y++)g.map[y*g.n+22].height=0;assert(g.groundProductionExit(b,true).x<22,'cannot jump a cliff trench to same-height terrain');console.log('PASS no spawning across a cliff trench');
+// An obstruction on the preferred side must make production use another side.
+{const g=arena(),d=D.factions.humans.buildings.find(d=>d.kind==='inf'),b=g.spawnBuilding(d.id,0,20,20,true);b.rally={x:35,y:20};g.rebuildNav();const first=g.groundProductionExit(b,true);g.add({kind:'tree',x:first.x,y:first.y,size:.4,hp:1});g.rebuildNav();const other=g.groundProductionExit(b,true);assert(other);assert.notDeepEqual(other,first);}
+for(const f of Object.values(D.factions)){const g=arena(f.id);for(const d of f.buildings.filter(d=>f.units.some(u=>u.building===d.id&&!u.air&&!u.naval))){g.entities=[];g.rebuildNav();const b=g.spawnBuilding(d.id,0,20,20,true);g.rebuildNav();assert(g.groundProductionExit(b,true),d.id);}}
+console.log('PASS obstructed preferred exit and every ground production building');

@@ -5,6 +5,22 @@ const config=(g,p)=>(root.FractureAI||(typeof require!=='undefined'?require('./a
 const def=e=>e.kind==='unit'?D.units[e.type]:D.buildings[e.type];
 function expectedHit(g,u,t){const d=def(u),td=def(t),weapons=g.players[u.owner].tech.filter(id=>D.research[id]?.kind==='weapons').length,damage=d.damage*(1+weapons*.12)*(u.focusUntil>g.time?1.18:1)*C.multiplier(d,td,t.kind==='building')*(g.height(u.x,u.y)>g.height(t.x,t.y)?1.1:1);return Math.max(1,damage-(td.armor||0)-(t.bracedUntil>g.time?5:0));}
 function detachedIds(p){return new Set([...(p.aiRaid?.ids||[]),...(p.aiRaidExtra?.ids||[]),...(p.aiSecondary?.ids||[])]);}
+function exploitBreach(g,p,ctx){
+ const op=p.operation;if(!op||op.phase!=='advance'||g.time<(op.breachReviewAt||0))return;op.breachReviewAt=g.time+5;
+ const force=op.ids.map(id=>g.entity(id)).filter(u=>u&&u.hp>0&&!u.embarkedBy&&!u.aiLogistics&&!def(u).air&&!def(u).naval);
+ if(!force.length||!ctx.enemy.some(e=>def(e)?.kind==='wall'&&force.some(u=>dist(u,e)<12)))return;
+ const old=g.entity(op.target.id),wallTarget=D.buildings[op.target.type]?.kind==='wall'||old&&def(old).kind==='wall';
+ const candidates=(wallTarget?ctx.targets:[op.target,...ctx.targets]).filter(t=>t.type&&D.buildings[t.type]?.kind!=='wall');
+ for(const target of candidates.slice(0,4)){
+  const probe=force[0],goal=g.approach(probe,target,1),route=g.path(probe,goal);
+  if(dist(route.at(-1)||probe,goal)>2.5)continue;
+  if(wallTarget){op.target={id:target.id,type:target.type,kind:target.kind,x:target.x,y:target.y};op.changed=g.time;op.flank=[];}
+  for(const u of force){u.aiBypassWallsUntil=g.time+7;const current=g.entity(u.order?.target);if((wallTarget||current&&def(current)?.kind==='wall')&&!u.windup)g.order([u.id],{kind:'attackMove',x:target.x,y:target.y,formation:'column'});}
+  p.plan='Exploiting an open breach to attack the position behind the walls';return;
+ }
+ // A new obstruction removes the bypass on the next review; normal breaching resumes.
+ for(const u of force)u.aiBypassWallsUntil=0;
+}
 function center(us,fallback){return us.length?{x:us.reduce((n,u)=>n+u.x,0)/us.length,y:us.reduce((n,u)=>n+u.y,0)/us.length}:fallback;}
 function power(g,units,opponents=[]){return units.reduce((n,u)=>{const d=def(u);if(!d||u.hp<=0)return n;const damage=d.kind==='defense'?23:d.damage||0;if(!damage)return n+(d.heal||0)*6;const compatible=opponents.length?opponents.filter(e=>{const td=def(e);return(!td.air||d.aa||d.kind==='defense')&&(!d.airOnly||td.air);}):[];if(opponents.length&&!compatible.length)return n;let match=1;if(compatible.length)match=compatible.reduce((n,e)=>n+C.multiplier(d,def(e),e.kind==='building'),0)/compatible.length;return n+Math.sqrt(u.maxHp||d.hp)*(u.hp/(u.maxHp||d.hp))*damage/(d.cooldown||(d.kind==='defense'?1.5:1.25))*match*(d.splash?1.15:1);},0);}
 function order(g,u,o,delay=1.8){if(u.windup&&!u.windup.fired&&(['move','hold'].includes(o.kind)||o.kind==='attack'&&o.target!==u.windup.target))return false;const old=u.order;if(old?.kind===o.kind&&(o.kind==='attack'?old.target===o.target:o.x===undefined||Math.hypot((old.x??0)-o.x,(old.y??0)-o.y)<1.2))return false;if(g.time<(u.aiOrderAt||0)&&o.kind!=='attack')return false;g.order([u.id],o);u.aiOrderAt=g.time+delay;return true;}
@@ -151,7 +167,7 @@ function chooseAttack(g,p,ctx){if(g.time<Math.max(p.attackAt||0,ctx.config.attac
    // with the normal combat controller. This grants no vision or hidden targets.
   }else if(stale){if(!p.aiReconRequestedAt||g.time-p.aiReconRequestedAt>34){p.aiReconTarget={id:candidate.id,x:candidate.x,y:candidate.y};p.aiReconRequestedAt=g.time;p.plan='Refreshing reconnaissance before committing the field army';}return;}
   const guard=ctx.knownEnemies.filter(e=>dist(e,candidate)<10&&g.time-e.seenAt<65),friendlyPower=power(g,force,guard);if(!guard.length||friendlyPower>power(g,guard,force)*(ctx.military.length>=ctx.config.maxMilitary*.75||g.time>900?Math.min(1,ctx.config.attackRatio):ctx.config.attackRatio)){target=candidate;break;}}
- if(!target){p.plan=ctx.targets?.length?'Building counters before challenging the defended position':'Scouting for resources and enemy positions while developing the economy';return;}const c=center(force,p.home),a=Math.atan2(target.y-c.y,target.x-c.x),origin=dist(c,p.home)>13?c:p.home;let rally={x:origin.x+Math.cos(a)*(origin===p.home?6:1),y:origin.y+Math.sin(a)*(origin===p.home?6:1)};const probe=force.find(u=>!def(u).air)||force[0];if(g.blocked(rally.x,rally.y,!!def(probe).air,p.id))rally={x:probe.x,y:probe.y};const fast=force.filter(u=>def(u).damage>0&&def(u).speed>=1.65&&!['siege','support','giant','tank'].includes(def(u).role)),op={ids:force.map(u=>u.id),initial:force.length,phase:'assemble',changed:g.time,rally,target:{id:target.id,type:target.type,kind:target.kind,x:target.x,y:target.y},flank:[]};if(ctx.config.flank&&force.length>=12&&fast.length>=4){op.side=flankPoint(g,p,op,force,ctx.enemy);if(op.side)op.flank=fast.sort((a,b)=>def(b).speed-def(a).speed).slice(0,Math.min(ctx.config.flankLimit,Math.floor(force.length*ctx.config.flankFraction))).map(u=>u.id);}p.operation=op;p.attackAt=g.time+ctx.config.attackDelay;g.order(op.ids,{kind:'move',...rally,formation:'line',face:a});p.plan='Gathering a balanced attack group';}
+ if(!target){p.plan=ctx.targets?.length?'Building counters before challenging the defended position':'Scouting for resources and enemy positions while developing the economy';return;}const c=center(force,p.home),a=Math.atan2(target.y-c.y,target.x-c.x),origin=dist(c,p.home)>13?c:p.home;let rally={x:origin.x+Math.cos(a)*(origin===p.home?6:1),y:origin.y+Math.sin(a)*(origin===p.home?6:1)};const probe=force.find(u=>!def(u).air)||force[0];if(g.blocked(rally.x,rally.y,!!def(probe).air,p.id))rally={x:probe.x,y:probe.y};const fast=force.filter(u=>def(u).damage>0&&def(u).speed>=1.65&&!['siege','support','giant','tank'].includes(def(u).role)),op={ids:force.map(u=>u.id),initial:force.length,phase:'assemble',changed:g.time,rally,target:{id:target.id,type:target.type,kind:target.kind,x:target.x,y:target.y},flank:[]};if((ctx.config.flank||ctx.config.playbook?.flanking)&&force.length>=(ctx.config.playbook?.rank===2?8:12)&&fast.length>=4){op.side=flankPoint(g,p,op,force,ctx.enemy);if(op.side)op.flank=fast.sort((a,b)=>def(b).speed-def(a).speed).slice(0,Math.min(ctx.config.flankLimit,Math.floor(force.length*ctx.config.flankFraction))).map(u=>u.id);}p.operation=op;p.attackAt=g.time+ctx.config.attackDelay;g.order(op.ids,{kind:'move',...rally,formation:'line',face:a});p.plan='Gathering a balanced attack group';}
 // Allocate shots from visible intelligence only. Never chase a distant priority
 // target while a useful, unsaturated target can be hit from the current position.
 function firingCandidates(g,ctx,u,targets,committed){
@@ -173,7 +189,7 @@ function micro(g,p,ctx){const committed=new Map();for(const shot of g.projectile
   if(d.heal){const wounded=(ctx.own||ctx.military).filter(v=>v.kind==='unit'&&!def(v).worker&&!v.embarkedBy&&v!==u&&v.hp>0&&v.hp<v.maxHp*.9&&!(v.aiScoutUntil>g.time)).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];if(wounded&&dist(u,wounded)>4.3){const away=Math.atan2(p.home.y-wounded.y,p.home.x-wounded.x),q={x:wounded.x+Math.cos(away)*2.4,y:wounded.y+Math.sin(away)*2.4};order(g,u,{kind:'move',...q},2);}else if(!wounded&&dist(u,frontCenter)>7)order(g,u,{kind:'move',x:frontCenter.x+(p.home.x-frontCenter.x)*.12,y:frontCenter.y+(p.home.y-frontCenter.y)*.12},3);if(wounded&&ctx.military.filter(v=>v.hp<v.maxHp*.7&&dist(u,v)<5).length>=2)g.ability([u.id]);continue;}
   if(d.damage<=0)continue;
   if(ctx.config.grade>=9&&!u.windup&&u.cooldown>.2){const danger=g.projectiles.find(shot=>shot.splash>0&&g.hostile(p.id,shot.owner)&&g.visible(p.id,shot)&&shot.target!==u.id&&g.entity(shot.target)&&dist(u,g.entity(shot.target))<shot.splash+.2&&(()=>{const remaining=(shot.flight||0)-(shot.elapsed||0),escape=(shot.splash+.3-dist(u,g.entity(shot.target)))/Math.max(.1,d.speed);return remaining<1.4&&remaining>escape+.1&&u.cooldown>escape+.2;})());if(danger){const impact=g.entity(danger.target),a=Math.atan2(u.y-impact.y,u.x-impact.x),step=Math.max(.6,danger.splash+.4-dist(u,impact)),q=safePoint(g,p,u,{x:u.x+Math.cos(a)*step,y:u.y+Math.sin(a)*step},ctx.enemy),travel=q?dist(u,q)/Math.max(.1,d.speed):Infinity,remaining=(danger.flight||0)-(danger.elapsed||0);if(q&&dist(q,impact)>danger.splash+.1&&travel+.1<Math.min(remaining,u.cooldown)&&order(g,u,{kind:'move',...q},travel)){u.aiMoveUntil=g.time+travel;continue;}}}
-  const targets=ctx.enemy.filter(e=>g.canTarget(u,e)&&dist(u,e)<=Math.max(6.5,g.range(u)+1)+(e.size||.35));if(!targets.length){if(u.aiPursuitHeld){const resume=u.aiPursuitResume;u.aiPursuitHeld=false;u.aiPursuitResume=null;if(u.order?.kind==='hold'&&resume)order(g,u,resume,1);}continue;}
+  const targets=ctx.enemy.filter(e=>!(u.aiBypassWallsUntil>g.time&&def(e).kind==='wall')&&g.canTarget(u,e)&&dist(u,e)<=Math.max(6.5,g.range(u)+1)+(e.size||.35));if(!targets.length){if(u.aiPursuitHeld){const resume=u.aiPursuitResume;u.aiPursuitHeld=false;u.aiPursuitResume=null;if(u.order?.kind==='hold'&&resume)order(g,u,resume,1);}continue;}
   if(u.windup){if(!ctx.config.forecastFire&&!u.windup.fired)committed.set(u.windup.target,(committed.get(u.windup.target)||0)+d.damage);continue;}
   if(ctx.config.screenArtillery&&d.minRange){const close=targets.filter(e=>e.kind==='unit'&&!def(e).air&&dist(u,e)<d.minRange+(e.size||.35)+.8).sort((a,b)=>dist(a,u)-dist(b,u))[0];if(close){const a=Math.atan2(u.y-close.y,u.x-close.x),q=safePoint(g,p,u,{x:u.x+Math.cos(a)*2.5,y:u.y+Math.sin(a)*2.5},ctx.enemy);if(q&&dist(q,close)>dist(u,close)+.5){order(g,u,{kind:'move',...q},.8);u.aiMoveUntil=g.time+.8;continue;}}}
   // Spread ranged troops during weapon cooldown before a visible artillery
@@ -205,7 +221,7 @@ function reinforce(g,p,ctx){const op=p.operation;if(!op||op.phase!=='advance'||g
 // A small separate raid is justified only by observed, lightly defended workers.
 // It cannot inspect hidden economies and gives up quickly when defenders respond.
 function raid(g,p,ctx){
- if(ctx.config.grade<9)return;
+ if(ctx.config.grade<9&&!ctx.config.playbook?.raids)return;
  const danger=ctx.enemy.filter(e=>def(e).damage>0&&!def(e).worker&&dist(e,p.home)<13),active=p.aiRaid;
  if(active){const units=active.ids.map(id=>g.entity(id)).filter(Boolean),target=ctx.enemy.find(e=>e.id===active.target),guards=target?ctx.enemy.filter(e=>e.id!==target.id&&def(e).damage>0&&dist(e,target)<8):[];
   if(danger.length>=2||units.length<2||units.some(u=>u.hp<u.maxHp*.45)||g.time-active.started>35||!target||power(g,guards,units)>power(g,units,guards)*.8){for(const u of units)if(!u.windup)g.order([u.id],{kind:'attackMove',...fallbackPoint(g,p,units)});p.aiRaid=null;p.nextRaid=g.time+25;return;}
@@ -213,16 +229,16 @@ function raid(g,p,ctx){
  }
  if(danger.length||ctx.military.length<(ctx.config.grade>=14?3:ctx.config.grade>=11?4:ctx.config.grade===10?4:6)||g.time<(p.nextRaid||(ctx.config.grade>=14?40:ctx.config.grade>=11?55:ctx.config.grade===10?70:100)))return;
  // Upper tiers also raid enemy extractors and depots — economic harassment
- const raidTargets=ctx.config.economicRaids?[...ctx.enemy.filter(e=>def(e).worker&&dist(e,p.home)>15),...ctx.enemy.filter(e=>e.kind==='building'&&['extractor','depot'].includes(def(e)?.kind)&&dist(e,p.home)>15)].filter(e=>!ctx.knownEnemies.some(v=>v.id!==e.id&&def(v).damage>0&&!def(v).worker&&dist(v,e)<(def(v).range||1)+4)):ctx.enemy.filter(e=>def(e).worker&&dist(e,p.home)>15&&!ctx.knownEnemies.some(v=>v.id!==e.id&&def(v).damage>0&&!def(v).worker&&dist(v,e)<(def(v).range||1)+4));
+ const raidTargets=(ctx.config.economicRaids||ctx.config.playbook?.economicDenial)?[...ctx.enemy.filter(e=>(def(e).worker||def(e).role==='merchant')&&dist(e,p.home)>15),...ctx.enemy.filter(e=>e.kind==='building'&&['extractor','depot'].includes(def(e)?.kind)&&dist(e,p.home)>15)].filter(e=>!ctx.knownEnemies.some(v=>v.id!==e.id&&def(v).damage>0&&!def(v).worker&&dist(v,e)<(def(v).range||1)+4)):ctx.enemy.filter(e=>(def(e).worker||def(e).role==='merchant')&&dist(e,p.home)>15&&!ctx.knownEnemies.some(v=>v.id!==e.id&&def(v).damage>0&&!def(v).worker&&dist(v,e)<(def(v).range||1)+4));
  const workers=raidTargets.sort((a,b)=>dist(a,p.home)-dist(b,p.home));
  const target=workers[0];if(!target)return;const available=ctx.military.filter(u=>!def(u).air&&def(u).damage>0&&def(u).speed>=1.6&&!['siege','support','tank','giant'].includes(def(u).role)&&u.hp>u.maxHp*.8&&!p.defenseIds?.includes(u.id)&&!p.operation?.ids.includes(u.id)&&!p.aiSecondary?.ids.includes(u.id)&&!p.aiRaidExtra?.ids.includes(u.id)&&!(u.aiScoutUntil>g.time)&&!(u.aiWithdrawUntil>g.time)&&!u.returning).sort((a,b)=>dist(a,target)-dist(b,target)),units=available.slice(0,ctx.config.grade>=14?5:ctx.config.grade>=11?4:ctx.config.grade===10?3:2);if(units.length<2)return;
  const route=g.path(units[0],g.approach(units[0],target,1));if(dist(route.at(-1)||units[0],target)>3)return;
- p.aiRaid={ids:units.map(u=>u.id),target:target.id,started:g.time};g.order(p.aiRaid.ids,{kind:'attackMove',x:target.x,y:target.y,formation:'wedge'});p.plan='Raiding exposed workers while the main army holds together';
+ p.aiRaid={ids:units.map(u=>u.id),target:target.id,started:g.time};g.order(p.aiRaid.ids,{kind:'attackMove',x:target.x,y:target.y,formation:'wedge'});p.plan='Raiding exposed workers and trade routes while preserving the main army';
 }
 // A real bait-and-withdraw maneuver, based only on visible opponents and
 // completed friendly defenses. Nothing changes the enemy's orders or statistics.
 function raidExtra(g,p,ctx){
- if(!ctx.config.simultaneousRaids)return;
+ if(!ctx.config.simultaneousRaids&&!ctx.config.playbook?.concurrentRaids)return;
  const first=p.aiRaid,next=p.nextRaid,second=p.aiRaidExtra,secondNext=p.nextRaidExtra;
  const occupied=new Set(first?.ids||[]);
  p.aiRaid=second||null;p.aiRaidExtra=first||null;p.nextRaid=secondNext||0;
@@ -230,7 +246,7 @@ function raidExtra(g,p,ctx){
  finally{p.aiRaidExtra=p.aiRaid;p.nextRaidExtra=p.nextRaid;p.aiRaid=first;p.nextRaid=next;}
 }
 function ambush(g,p,ctx){
- if(ctx.config.grade<8)return;
+ if(ctx.config.grade<8&&!ctx.config.playbook?.ambushes)return;
  let op=p.aiAmbush;
  if(op){const bait=g.entity(op.bait),tower=g.entity(op.tower),enemy=ctx.enemy.find(e=>e.id===op.target),guards=op.guards.map(id=>g.entity(id)).filter(Boolean);
   const release=()=>{p.aiAmbush=null;p.nextAmbush=g.time+65;};
@@ -243,18 +259,18 @@ function ambush(g,p,ctx){
  }
  if(g.time<(p.nextAmbush||180)||ctx.military.length<6)return;
  const towers=ctx.ready.filter(b=>def(b).kind==='defense'),free=ctx.military.filter(u=>!p.operation?.ids.includes(u.id)&&!p.aiRaid?.ids.includes(u.id)&&!(u.aiScoutUntil>g.time)&&!u.returning&&u.hp>u.maxHp*.8&&def(u).damage>0&&!def(u).air);
- for(const tower of towers){const traps=ctx.own.filter(e=>e.kind==='building'&&def(e).kind==='trap'&&e.progress>=1&&dist(e,tower)<9);if(!traps.length)continue;
+ for(const tower of towers){const traps=ctx.own.filter(e=>e.kind==='building'&&def(e).kind==='trap'&&e.progress>=1&&dist(e,tower)<9);if(!traps.length&&!ctx.config.playbook?.ambushes)continue;
   const enemy=ctx.enemy.find(e=>e.kind==='unit'&&!def(e).air&&!def(e).naval&&!def(e).worker&&dist(e,tower)>g.range(tower)+1&&dist(e,tower)<19);if(!enemy)continue;
   const bait=free.filter(u=>def(u).speed>=Math.max(1.65,def(enemy).speed+.1)&&dist(u,tower)<9).sort((a,b)=>def(b).speed-def(a).speed)[0],guards=free.filter(u=>u!==bait&&dist(u,tower)<10).slice(0,5);if(!bait||guards.length<3)continue;
   const q=g.approach(bait,enemy,1),route=g.path(bait,q);if(dist(route.at(-1)||bait,q)>2)continue;
   const opposition=ctx.enemy.filter(e=>dist(e,enemy)<8);if(power(g,opposition,guards)>power(g,[...guards,tower],opposition)*1.15)continue;
-  p.aiAmbush={bait:bait.id,guards:guards.map(u=>u.id),tower:tower.id,target:enemy.id,x:enemy.x,y:enemy.y,phase:'probe',started:g.time};g.order(p.aiAmbush.guards,{kind:'hold'});g.order([bait.id],{kind:'attack',target:enemy.id});p.plan='Drawing a visible patrol toward a mined defensive position';return;
+  p.aiAmbush={bait:bait.id,guards:guards.map(u=>u.id),tower:tower.id,target:enemy.id,x:enemy.x,y:enemy.y,phase:'probe',started:g.time};g.order(p.aiAmbush.guards,{kind:'hold'});g.order([bait.id],{kind:'attack',target:enemy.id});p.plan=traps.length?'Drawing a visible patrol toward a mined defensive position':'Drawing a visible patrol into tower fire and waiting guards';return;
  }
 }
 // Multi-prong pressure: grade >= 13 sends a secondary harassment force toward a different target
 // while the main army is engaged, splitting the enemy's attention.
 function secondaryPressure(g,p,ctx){
- if(!ctx.config.multiProngAttack||!p.operation||p.operation.phase!=='advance'||p.aiSecondary)return;
+ if(!(ctx.config.multiProngAttack||ctx.config.playbook?.multiProng)||!p.operation||p.operation.phase!=='advance'||p.aiSecondary)return;
  if(g.time<(p.nextSecondary||300))return;
  const mainTarget=p.operation.target,assigned=new Set([...p.operation.ids,...(p.defenseIds||[]),...detachedIds(p)]);
  const available=ctx.military.filter(u=>!assigned.has(u.id)&&def(u).damage>0&&u.hp>u.maxHp*.7&&!u.returning&&!(u.aiScoutUntil>g.time)&&!(u.aiWithdrawUntil>g.time));
@@ -288,6 +304,6 @@ function tickSecondary(g,p,ctx){
   p.aiSecondary=null;p.nextSecondary=g.time+30;return;
  }
 }
-function step(g,p,ctx){ctx.config={...config(g,p),...ctx.config};ctx.knownEnemies=ctx.knownEnemies||[];ambush(g,p,ctx);if(p.aiAmbush){const held=new Set([p.aiAmbush.bait,...p.aiAmbush.guards]);ctx={...ctx,military:ctx.military.filter(u=>!held.has(u.id))};}defend(g,p,ctx);raid(g,p,ctx);raidExtra(g,p,ctx);reassess(g,p,ctx);if(p.operation)operationStep(g,p,ctx.enemy);if(!p.operation)chooseAttack(g,p,ctx);secondaryPressure(g,p,ctx);tickSecondary(g,p,ctx);reinforce(g,p,ctx);micro(g,p,ctx);}
-root.FractureAICombat={step,operationStep,power,firingCandidates,safePursuit,micro,ambush,siegeScreen,reinforce,secondaryPressure,tickSecondary,defend,raid,raidExtra,detachedIds};if(typeof module!=='undefined')module.exports=root.FractureAICombat;
+function step(g,p,ctx){ctx.config={...config(g,p),...ctx.config};ctx.knownEnemies=ctx.knownEnemies||[];ambush(g,p,ctx);if(p.aiAmbush){const held=new Set([p.aiAmbush.bait,...p.aiAmbush.guards]);ctx={...ctx,military:ctx.military.filter(u=>!held.has(u.id))};}defend(g,p,ctx);raid(g,p,ctx);raidExtra(g,p,ctx);reassess(g,p,ctx);exploitBreach(g,p,ctx);if(p.operation)operationStep(g,p,ctx.enemy);if(!p.operation)chooseAttack(g,p,ctx);secondaryPressure(g,p,ctx);tickSecondary(g,p,ctx);reinforce(g,p,ctx);micro(g,p,ctx);}
+root.FractureAICombat={step,exploitBreach,operationStep,power,firingCandidates,safePursuit,micro,ambush,siegeScreen,reinforce,secondaryPressure,tickSecondary,defend,raid,raidExtra,detachedIds};if(typeof module!=='undefined')module.exports=root.FractureAICombat;
 })(globalThis);

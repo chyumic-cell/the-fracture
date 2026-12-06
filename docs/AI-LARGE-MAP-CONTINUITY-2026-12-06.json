@@ -3,36 +3,56 @@
   "seed": 836651,
   "difficulty": "challenging (Hard)",
   "opponent": "inactive human player; development smoke, not a balance match",
+  "sourceHashes": {
+    "src/ai.js": "31ee9632e6f8714cea77c396f3dc5f5ef3d01814a024583d4465c18010c2d3d1",
+    "src/ai-economy.js": "b4073f6595a220f3cd0a3687c1acbce7cd9397ab863f18e3d4bfbb9f645c6285",
+    "src/ai-combat.js": "6026c2203063cc83648c07833ecbd2173ffccfc7c5bb66252a1bd9f291051dc2",
+    "src/ai-logistics.js": "9d966f29a4b2eea9b4bda4beac940db0dad0c5a2e3feedc1a2c1e9a5870b8272",
+    "src/simulation.js": "0269a81bf803709b415f3b503f71e5d1628301cac020403a014d4911a3df7fb8"
+  },
+  "runnerHash": "e2fac06328cda40a10b9253336e21152e9e5247a901bec834f42e55e423b8df0",
   "results": [
     {
       "size": 300,
       "samples": [
         {
           "time": 300.00000000000017,
-          "explored": 5539,
-          "gathered": 1814,
+          "explored": 5568,
+          "gathered": 1835,
           "units": 21,
           "collectors": 6,
+          "walls": 1,
+          "towers": 0,
+          "mines": 0,
+          "gates": 0,
           "scoutOrders": 19,
-          "plan": "Waiting for reconnaissance"
+          "plan": "Scouting for resources and enemy positions while developing the economy"
         },
         {
           "time": 599.9999999999548,
-          "explored": 11955,
-          "gathered": 3254,
-          "units": 35,
+          "explored": 12268,
+          "gathered": 3426,
+          "units": 33,
           "collectors": 6,
-          "scoutOrders": 45,
-          "plan": "Waiting for reconnaissance"
+          "walls": 5,
+          "towers": 1,
+          "mines": 0,
+          "gates": 1,
+          "scoutOrders": 42,
+          "plan": "Scouting for resources and enemy positions while developing the economy"
         },
         {
           "time": 899.9999999999093,
-          "explored": 23191,
-          "gathered": 6806,
-          "units": 58,
-          "collectors": 11,
+          "explored": 18676,
+          "gathered": 5518,
+          "units": 41,
+          "collectors": 9,
+          "walls": 20,
+          "towers": 1,
+          "mines": 6,
+          "gates": 1,
           "scoutOrders": 67,
-          "plan": "Waiting for reconnaissance"
+          "plan": "Scouting for resources and enemy positions while developing the economy"
         }
       ]
     },
@@ -41,30 +61,42 @@
       "samples": [
         {
           "time": 300.00000000000017,
-          "explored": 4992,
-          "gathered": 2208,
-          "units": 24,
+          "explored": 5914,
+          "gathered": 1968,
+          "units": 22,
           "collectors": 7,
+          "walls": 1,
+          "towers": 2,
+          "mines": 1,
+          "gates": 0,
           "scoutOrders": 6,
-          "plan": "Waiting for reconnaissance"
+          "plan": "Scouting for resources and enemy positions while developing the economy"
         },
         {
           "time": 599.9999999999548,
-          "explored": 11681,
-          "gathered": 4892,
-          "units": 55,
+          "explored": 12855,
+          "gathered": 4311,
+          "units": 37,
           "collectors": 8,
-          "scoutOrders": 24,
-          "plan": "Waiting for reconnaissance"
+          "walls": 7,
+          "towers": 2,
+          "mines": 4,
+          "gates": 1,
+          "scoutOrders": 30,
+          "plan": "Scouting for resources and enemy positions while developing the economy"
         },
         {
           "time": 899.9999999999093,
-          "explored": 18628,
-          "gathered": 7345,
-          "units": 79,
-          "collectors": 9,
-          "scoutOrders": 45,
-          "plan": "Waiting for reconnaissance"
+          "explored": 19230,
+          "gathered": 6793,
+          "units": 58,
+          "collectors": 11,
+          "walls": 19,
+          "towers": 4,
+          "mines": 10,
+          "gates": 1,
+          "scoutOrders": 64,
+          "plan": "Scouting for resources and enemy positions while developing the economy"
         }
       ]
     }

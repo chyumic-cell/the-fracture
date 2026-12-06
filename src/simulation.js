@@ -425,7 +425,7 @@ class Game{
    const bucket=map.get(cx+','+cy);if(!bucket)continue;
    for(const i of bucket){const e=list[i];
     if(e.kind!=='unit'&&e.kind!=='building')continue;
-    if(e.hp<=0)continue;
+    if(e.hp<=0||u.aiBypassWallsUntil>this.time&&this.def(e)?.kind==='wall')continue;
     const dd=dist(u,e);if(dd>r+(e.size||0))continue;
     const v=dd+(e.kind==='building'?3:0);if(v>bv||(v===bv&&i>bi))continue;
     if(!this.canTarget(u,e))continue;

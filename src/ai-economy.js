@@ -43,7 +43,7 @@ function findChokePoints(g,p,config){
     if(!g.blocked(x+.5,y+.5,false,p.id))walkable++;
    }
    const ratio=walkable/Math.max(1,total);
-   if(!unknown&&ratio>.08&&ratio<.68)results.push({x:cx+.5,y:cy+.5,narrow:ratio});
+   if(!unknown&&ratio>.08&&ratio<.68)results.push({x:cx+.5,y:cy+.5,narrow:ratio,approach:Math.atan2((route[k+1]||q).y-route[k-1].y,(route[k+1]||q).x-route[k-1].x)});
   }
  }
  results.sort((a,b)=>a.narrow-b.narrow);const unique=[];

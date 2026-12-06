@@ -278,4 +278,8 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 #selection{height:auto;min-height:118px;max-height:190px;overflow-y:auto}
 
 #actions{min-height:0}
-#minimap{width:min(270px,32.68vh);height:auto;aspect-ratio:27/19;max-height:none;align-self:center}
+#minimap{width:calc(100% - 28px);height:auto;aspect-ratio:1;max-height:none;align-self:center;border:0;box-shadow:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* Preserve full-size tactical terrain and usable commands on short windows. */
+#command{overflow-y:auto;scrollbar-width:thin}
+#actions{min-height:100px}

@@ -221,10 +221,12 @@ function drawMini(){
   else{let x0=n,y0=n,x1=-1,y1=-1;const mark=i=>{paint(i);const x=i%n,y=(i/n)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;};for(const i of miniCells)mark(i);for(const i of p.visibleCells)mark(i);if(x1>=0)c.putImageData(miniImage,0,0,x0,y0,x1-x0+1,y1-y0+1);}
   miniCells=p.visibleCells.slice();miniRevision=game.visionRevision;miniSpectate=spectate;}
 
- // Project the cached square grid into the same 2:1 diamond as the main view.
- poly(mc,[[135,32.5],[260,95],[135,157.5],[10,95]],'#0d181e','#46575e');
- mc.save();const k=125/170;mc.transform(k,k/2,-k,k/2,135-40*k,32.5-30*k);mc.beginPath();mc.rect(ox,10,170,170);mc.clip();
- mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,ox,10,170,170);for(const e of game.entities){if(e.hp<=0||!isVisible(e)||e.kind==='tree')continue;mc.fillStyle=e.kind==='resource'?['#c2b27a','#52646c','#8fcab2','#ba9bda'][e.resource]:colors[e.owner];const sz=e.kind==='building'?4:2;mc.fillRect(ox+e.x*scale-sz/2,10+e.y*scale-sz/2,sz,sz);}window.FractureCampaignUI?.miniMarkers(mc,game,scale,ox);const v=viewport(),corners=[[0,48],[v.w,48],[v.w,v.h+48],[0,v.h+48]].map(([x,y])=>unproject(x,y)).map(p=>[ox+p.x*scale,10+p.y*scale]);poly(mc,corners,null,'#dfdcc0');mc.restore();}
+ // Rotate the grid into a full-pane diamond without perspective foreshortening.
+ poly(mc,[[135,0],[270,95],[135,190],[0,95]],'#091117','#8b8057');
+ mc.save();const k=135/170,j=95/170;mc.transform(k,j,-k,j,135-40*k,-60*j);mc.beginPath();mc.rect(ox,10,170,170);mc.clip();
+ mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,ox,10,170,170);for(const e of game.entities){if(e.hp<=0||!isVisible(e)||e.kind==='tree')continue;mc.fillStyle=e.kind==='resource'?['#c2b27a','#52646c','#8fcab2','#ba9bda'][e.resource]:colors[e.owner];const sz=e.kind==='building'?4:2;mc.fillRect(ox+e.x*scale-sz/2,10+e.y*scale-sz/2,sz,sz);}// Hollow, muted markers are last-seen enemy buildings, never live fog intelligence.
+ if(!game.options.spectate){mc.save();mc.globalAlpha=.65;mc.lineWidth=1;for(const e of Object.values(game.players[0].knowledge||{})){if(e.kind!=='building'||!game.hostile(0,e.owner)||game.visible(0,e))continue;mc.strokeStyle=colors[e.owner]||'#bd8b79';mc.strokeRect(ox+e.x*scale-2.5,10+e.y*scale-2.5,5,5);}mc.restore();}
+ window.FractureCampaignUI?.miniMarkers(mc,game,scale,ox);const v=viewport(),corners=[[0,48],[v.w,48],[v.w,v.h+48],[0,v.h+48]].map(([x,y])=>unproject(x,y)).map(p=>[ox+p.x*scale,10+p.y*scale]);poly(mc,corners,null,'#dfdcc0');mc.restore();}
 
 
 
@@ -423,7 +425,7 @@ world.addEventListener('pointerup',e=>{if(!playing)return;if(game.options.specta
 
 world.addEventListener('dblclick',e=>{const hit=pick(e.clientX,e.clientY);if(hit?.kind==='unit'&&hit.owner===0)choose(game.entities.filter(u=>u.kind==='unit'&&u.type===hit.type&&u.owner===0&&isVisible(u)).map(u=>u.id));});world.addEventListener('wheel',e=>{if(!playing||loading)return;e.preventDefault();if(pendingView)zoom=pendingView.zoom;zoom=Math.max(.65,Math.min(2,zoom*(e.deltaY>0?.9:1.1)));if(pendingView)pendingView.zoom=zoom;},{passive:false});world.addEventListener('pointerleave',()=>{if(!drag&&!rightDrag&&!middle)mouse={x:-1,y:-1};});
 
-mini.addEventListener('pointerdown',e=>{if(!playing)return;const r=mini.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*270-135,py=(e.clientY-r.top)/r.height*190-32.5,k=125/game.n,x=(px+2*py)/(2*k),y=(2*py-px)/(2*k);if(x>=0&&y>=0&&x<=game.n&&y<=game.n)center({x,y});});
+mini.addEventListener('pointerdown',e=>{if(!playing)return;const r=mini.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*270-135,py=(e.clientY-r.top)/r.height*190,k=135/game.n,j=95/game.n,x=(px/k+py/j)/2,y=(py/j-px/k)/2;if(x>=0&&y>=0&&x<=game.n&&y<=game.n)center({x,y});});
 
 window.addEventListener('keydown',e=>{if(!playing||loading||document.querySelector('#result[open],#campaignMenu[open],#campaignBriefing[open],#campaignResult[open],#cinematic[open]')||document.activeElement?.matches('input,select'))return;const k=e.key.toLowerCase();if(k==='.'||k==='>'){selectIdle(e.shiftKey);e.preventDefault();return;}if(['f5','f9',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='f5'){save();return;}if(k==='f9'){load();return;}if(k==='escape'){if(buildType||mode){buildType=null;mode=null;}else if(!$('help').open&&!$('pauseMenu').open&&!$('result').open)openMenu();return;}if($('pauseMenu').open||$('help').open)return;keys.add(k);if(e.repeat)return;
 

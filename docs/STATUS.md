@@ -1,3 +1,7 @@
+# Full-pane tactical diamond and remembered enemy buildings - 6 December 2026
+
+The tactical map is now a full-width, equal-diagonal diamond pane with no rectangular border or unused internal margins. The rotated grid fills the diamond without perspective flattening; world rendering is unchanged. Short windows can scroll the command sidebar. Click navigation uses the matching inverse projection. Hollow muted enemy-building markers reuse saved player knowledge outside current sight; they do not reveal hidden movement or destruction and clear when the location is re-scouted. Hovering the map explains solid versus hollow markers. Focused browser tests verify shape, navigation, worker controls, memory persistence, hidden destruction and re-scouting; full browser gameplay checks pass.
+
 # Selectable deep miners and aligned tactical map - 6 December 2026
 
 Selecting an owned deep mine exposes individual assigned workers and Select all miners, including underground workers. Selection preserves extraction; issuing a new order releases the miner. Long selection details no longer overlap commands. The tactical map now projects the cached terrain, fog, entities, campaign markers and camera footprint into the main view's 2:1 diamond orientation. Click navigation uses the inverse projection; empty corners do not move the camera. The main world projection and scoreboard placement are unchanged. Focused browser tests cover miner selection/reassignment and multiple projected camera targets. The full browser gameplay suite passes.

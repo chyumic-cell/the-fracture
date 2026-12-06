@@ -98,11 +98,17 @@ P.tickUnit=function(u,dt){if(u.embarkedBy){const carrier=this.entity(u.embarkedB
  }
  if(o?.kind==='extract')return this.tickDeepWorker(u,dt);
  return base.tickUnit.call(this,u,dt);};
-P.tickDeepWorker=function(u,dt){const mine=this.entity(u.order?.target);if(!mine||mine.progress<1||mine.owner!==u.owner){delete u.insideMine;u.order=null;return;}const p=this.players[u.owner],r=D.resources.indexOf(this.def(mine).resource),workers=this.entities.filter(v=>v.hp>0&&v.order?.kind==='extract'&&v.order.target===mine.id).sort((a,b)=>a.id-b.id),rank=workers.indexOf(u),miner=rank<Math.max(1,Math.ceil(workers.length/2)),solo=workers.length===1;
- if(u.carry>0){delete u.insideMine;const drop=this.collectionPoint(u);if(!drop){u.blockReason='A headquarters or collection station is needed.';return;}if(distance(u,drop)<drop.size+1.8){p.stock[u.carryType]+=u.carry;p.gathered[u.carryType]+=u.carry;u.carry=0;u.mineTimer=0;u.path=[];u.destination=null;}else this.go(u,this.approach(u,drop,1),dt,.05);return;}
- if(distance(u,mine)>mine.size+1.7){delete u.insideMine;this.go(u,this.approach(u,mine,1),dt);return;}u.face=Math.atan2(mine.y-u.y,mine.x-u.x);u.action='gather';u.phase+=dt*4;mine.stockpile=mine.stockpile||0;
- if(!miner){const take=Math.min(12*Math.max(1,this.aiEconomicRate(u.owner,'gather')),mine.stockpile);if(take>=6){mine.stockpile-=take;u.carry=take;u.carryType=r;}return;}
- u.mineTimer=(u.mineTimer||0)+dt;if(u.mineTimer<8){if(mine.stockpile<144)u.insideMine=mine.id;return;}delete u.insideMine;if(!u.mineProduced&&mine.stockpile<144){mine.stockpile=Math.min(144,mine.stockpile+6*this.aiEconomicRate(u.owner,'gather'));u.mineProduced=true;mine.lastExtraction=this.time;}if(u.mineTimer>=10){u.mineTimer=0;u.mineProduced=false;if(solo){u.carry=Math.min(12*Math.max(1,this.aiEconomicRate(u.owner,'gather')),mine.stockpile);u.carryType=r;mine.stockpile-=u.carry;}}};
+P.tickDeepWorker=function(u,dt){
+ const mine=this.entity(u.order?.target);if(!mine||mine.hp<=0||mine.progress<1||mine.owner!==u.owner){delete u.insideMine;u.order=null;return;}
+ const p=this.players[u.owner],r=D.resources.indexOf(this.def(mine).resource);
+ if(u.carry>0){delete u.insideMine;const drop=this.collectionPoint(u);if(!drop){u.blockReason=this.dropReason(u.carryType);return;}const spot=this.workSpot(u,drop);if(!spot){u.blockReason='No accessible loading edge.';return;}if(distance(u,spot)>.25||this.height(u.x,u.y)!==this.height(drop.x,drop.y)){this.go(u,spot,dt,.15);return;}p.stock[u.carryType]+=u.carry;p.gathered[u.carryType]+=u.carry;u.carry=0;u.mineTimer=0;u.path=[];u.destination=null;return;}
+ const spot=this.workSpot(u,mine);if(!spot){delete u.insideMine;u.blockReason='No accessible mine entrance.';return;}if(distance(u,spot)>.25||this.height(u.x,u.y)!==this.height(mine.x,mine.y)){delete u.insideMine;this.go(u,spot,dt,.15);return;}
+ u.blockReason=null;u.face=Math.atan2(mine.y-u.y,mine.x-u.x);u.action='gather';u.phase+=dt*4;
+ // Drain saved loading-area cargo without stranding it after the old miner/hauler split.
+ if((mine.stockpile||0)>0){u.carry=Math.min(12,mine.stockpile);mine.stockpile-=u.carry;u.carryType=r;u.mineTimer=0;u.mineProduced=false;delete u.insideMine;return;}
+ u.mineTimer=(u.mineTimer||0)+dt;if(u.mineTimer<10){u.insideMine=mine.id;return;}
+ delete u.insideMine;u.mineTimer=0;u.mineProduced=false;u.carry=6*this.aiEconomicRate(u.owner,'gather');u.carryType=r;mine.lastExtraction=this.time;
+};
 P.damage=function(e,value,source){if(this.def(e)?.concealedTrap)return;const was=e.hp>0,cargo=this.def(e)?.transport?this.transportLoad(e):[];base.damage.call(this,e,value,source);if(was&&e.hp<=0){for(const u of cargo)base.damage.call(this,u,999999,source);for(const u of this.entities)if(u.insideMine===e.id){delete u.insideMine;u.order=null;u.action='idle';}}};
 P.demolish=function(ids,owner=0){const cargo=ids.flatMap(id=>{const e=this.entity(id);return e?.owner===owner?this.transportLoad(e).map(u=>u.id):[];});const removed=new Set(ids.filter(id=>this.entity(id)?.owner===owner));for(const u of this.entitiesByKind('unit'))if(removed.has(u.insideMine)){delete u.insideMine;u.order=null;u.mineTimer=0;u.mineProduced=false;u.action='idle';u.path=[];u.destination=null;}return base.demolish.call(this,[...new Set([...ids,...cargo])],owner);};
 }

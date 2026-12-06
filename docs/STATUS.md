@@ -1,3 +1,7 @@
+# Independent miners and close same-level work - 6 December 2026
+
+Each deep-mine worker now mines and delivers independently, up to the existing six-worker cap. A controlled 120-second Human Ore test delivered 66, 132, 198, 264, 330 and 396 Ore with one through six workers. All twelve factions pass increasing-throughput checks. Existing loading-area stock is recovered rather than discarded. Workers approach close, walkable collision-edge positions for ordinary collectors, deep mines, construction, repair and unloading; they cannot work from another elevation. Tests cover wrong-level work denial, collector behavior, simulation, legacy gameplay, production exits, browser gameplay and an Elder worker placement screenshot.
+
 # Same-level production exits - 6 December 2026
 
 Ground unit production searches around the building for a clear, continuous exit on its own elevation. It cannot jump cliffs or trenches to another free tile. Ground-production building placement requires a usable exit; completed units remain queued if an existing building becomes blocked, and emerge once an exit opens. Aircraft and dock launching retain their existing rules. Regression tests cover both sides of cliffs across all twelve factions, every ground production building, alternate exits, enclosed-site rejection and queue recovery. Simulation (41) and legacy gameplay (11) checks pass.

@@ -1,0 +1,72 @@
+{
+  "baseline": "f12e87d",
+  "seed": 836651,
+  "difficulty": "challenging (Hard)",
+  "opponent": "inactive human player; development smoke, not a balance match",
+  "results": [
+    {
+      "size": 300,
+      "samples": [
+        {
+          "time": 300.00000000000017,
+          "explored": 5539,
+          "gathered": 1814,
+          "units": 21,
+          "collectors": 6,
+          "scoutOrders": 19,
+          "plan": "Waiting for reconnaissance"
+        },
+        {
+          "time": 599.9999999999548,
+          "explored": 11955,
+          "gathered": 3254,
+          "units": 35,
+          "collectors": 6,
+          "scoutOrders": 45,
+          "plan": "Waiting for reconnaissance"
+        },
+        {
+          "time": 899.9999999999093,
+          "explored": 23191,
+          "gathered": 6806,
+          "units": 58,
+          "collectors": 11,
+          "scoutOrders": 67,
+          "plan": "Waiting for reconnaissance"
+        }
+      ]
+    },
+    {
+      "size": 700,
+      "samples": [
+        {
+          "time": 300.00000000000017,
+          "explored": 4992,
+          "gathered": 2208,
+          "units": 24,
+          "collectors": 7,
+          "scoutOrders": 6,
+          "plan": "Waiting for reconnaissance"
+        },
+        {
+          "time": 599.9999999999548,
+          "explored": 11681,
+          "gathered": 4892,
+          "units": 55,
+          "collectors": 8,
+          "scoutOrders": 24,
+          "plan": "Waiting for reconnaissance"
+        },
+        {
+          "time": 899.9999999999093,
+          "explored": 18628,
+          "gathered": 7345,
+          "units": 79,
+          "collectors": 9,
+          "scoutOrders": 45,
+          "plan": "Waiting for reconnaissance"
+        }
+      ]
+    }
+  ]
+}

@@ -405,14 +405,14 @@ function step(g,p,ctx={}){
   }
  }
 
- if((strategyTime>(config.expansionAt??110)&&workers.length>=(config.expansionWorkers??9)||config.recoveryCoordination&&sustainable.collectionRecovery)&&!threatened){
+ if((strategyTime>(config.expansionAt??110)&&workers.length>=Math.min(config.expansionWorkers??9,config.workerTarget)||config.recoveryCoordination&&sustainable.collectionRecovery)&&!threatened){
   // Collection capacity is a competence, not a bonus: stronger controllers charter and pay for
   // more collection sites per resource and can hold several foundations in flight at once.
   // Each resource is delivered only to its own collector, so the first collector for Oil, Aetherite and
   // Rift Crystals is a basic requirement, not an expansion: claim the nearest safe deposit of each.
   for(let r=1;r<4;r++){if(buildings.some(b=>serves(b,r)))continue;const n=safeNodes.filter(n=>n.resource===r&&n.amount>0).sort((a,b)=>distance(a,home)-distance(b,home))[0],d=n&&f.buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[r]);if(d)plan({kind:'build',def:d,near:n,priority:r===1?103:r===2?102:101,key:'collector:'+r});}
   const siteCap=config.expansionLimit??3,inFlight=config.expansionSites??1;
-  const candidates=safeNodes.filter(n=>n.amount>180&&(n.resource===0||stock[n.resource]<60)&&buildings.filter(b=>definition(b)?.resource===D.resources[n.resource]&&definition(b)?.kind==='extractor').length<siteCap&&!buildings.some(b=>serves(b,n.resource)&&distance(b,n)<7)).map(n=>({n,score:(n.resource===0?12:3)+(oreLeft<500&&n.resource===0?15:0)-distance(n,home)*.25})).sort((a,b)=>b.score-a.score);
+  const candidates=safeNodes.filter(n=>n.amount>180&&(n.resource===0||stock[n.resource]<60)&&buildings.filter(b=>definition(b)?.resource===D.resources[n.resource]&&definition(b)?.kind==='extractor'&&nodes.some(deposit=>deposit.resource===n.resource&&deposit.amount>0&&distance(deposit,b)<7)).length<siteCap&&!buildings.some(b=>serves(b,n.resource)&&distance(b,n)<7)).map(n=>({n,score:(n.resource===0?12:3)+(oreLeft<500&&n.resource===0?15:0)-distance(n,home)*.25})).sort((a,b)=>b.score-a.score);
   const picks=[];for(const c of candidates){if(picks.length>=inFlight)break;if(picks.some(q=>distance(q.n,c.n)<7))continue;picks.push(c);}
   for(const expansion of picks)if(oreLeft<650||stock[0]>260||expansion.n.resource===0&&drops.filter(b=>serves(b,0)).every(b=>distance(b,expansion.n)>13)){const n=expansion.n,d=f.buildings.find(b=>b.resource===D.resources[n.resource]);plan({kind:'build',def:d,near:n,priority:config.recoveryCoordination&&sustainable.ids.includes(d.id)?133:oreLeft<350?82:45,key:'expansion:'+n.id});}
  }

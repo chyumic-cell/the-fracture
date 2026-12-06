@@ -1,3 +1,7 @@
+# Selectable deep miners and aligned tactical map - 6 December 2026
+
+Selecting an owned deep mine exposes individual assigned workers and Select all miners, including underground workers. Selection preserves extraction; issuing a new order releases the miner. Long selection details no longer overlap commands. The tactical map now projects the cached terrain, fog, entities, campaign markers and camera footprint into the main view's 2:1 diamond orientation. Click navigation uses the inverse projection; empty corners do not move the camera. The main world projection and scoreboard placement are unchanged. Focused browser tests cover miner selection/reassignment and multiple projected camera targets. The full browser gameplay suite passes.
+
 # Skirmish scores, after-action reports and observing - 6 December 2026
 
 The command sidebar lists every player civilization, aggregate score and active/defeated/resigned/winner status. Score is delivered resources plus the ordinary resource cost of hostile units and buildings destroyed; friendly kills and repeated damage to dead entities award nothing. The after-action report includes per-resource collection, battle score, kills/losses, destroyed buildings, peak army, most-trained unit, research count, damage and sampled score history. Major engagements group nearby casualties within 20 seconds and display those with at least three losses or 300 resource value destroyed. Battle history and production totals persist in saves; older saves begin recording detail when resumed.

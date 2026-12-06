@@ -221,7 +221,10 @@ function drawMini(){
   else{let x0=n,y0=n,x1=-1,y1=-1;const mark=i=>{paint(i);const x=i%n,y=(i/n)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;};for(const i of miniCells)mark(i);for(const i of p.visibleCells)mark(i);if(x1>=0)c.putImageData(miniImage,0,0,x0,y0,x1-x0+1,y1-y0+1);}
   miniCells=p.visibleCells.slice();miniRevision=game.visionRevision;miniSpectate=spectate;}
 
- mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,ox,10,170,170);for(const e of game.entities){if(e.hp<=0||!isVisible(e)||e.kind==='tree')continue;mc.fillStyle=e.kind==='resource'?['#c2b27a','#52646c','#8fcab2','#ba9bda'][e.resource]:colors[e.owner];const sz=e.kind==='building'?4:2;mc.fillRect(ox+e.x*scale-sz/2,10+e.y*scale-sz/2,sz,sz);}window.FractureCampaignUI?.miniMarkers(mc,game,scale,ox);const v=viewport(),corners=[[0,48],[v.w,48],[v.w,v.h+48],[0,v.h+48]].map(([x,y])=>unproject(x,y)).map(p=>[ox+p.x*scale,10+p.y*scale]);poly(mc,corners,null,'#dfdcc0');}
+ // Project the cached square grid into the same 2:1 diamond as the main view.
+ poly(mc,[[135,32.5],[260,95],[135,157.5],[10,95]],'#0d181e','#46575e');
+ mc.save();const k=125/170;mc.transform(k,k/2,-k,k/2,135-40*k,32.5-30*k);mc.beginPath();mc.rect(ox,10,170,170);mc.clip();
+ mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,ox,10,170,170);for(const e of game.entities){if(e.hp<=0||!isVisible(e)||e.kind==='tree')continue;mc.fillStyle=e.kind==='resource'?['#c2b27a','#52646c','#8fcab2','#ba9bda'][e.resource]:colors[e.owner];const sz=e.kind==='building'?4:2;mc.fillRect(ox+e.x*scale-sz/2,10+e.y*scale-sz/2,sz,sz);}window.FractureCampaignUI?.miniMarkers(mc,game,scale,ox);const v=viewport(),corners=[[0,48],[v.w,48],[v.w,v.h+48],[0,v.h+48]].map(([x,y])=>unproject(x,y)).map(p=>[ox+p.x*scale,10+p.y*scale]);poly(mc,corners,null,'#dfdcc0');mc.restore();}
 
 
 
@@ -281,6 +284,12 @@ function updateUI(){if(!playing)return;$('scoreboard').innerHTML=FractureScoreUI
 
  if(d?.kind==='neutral'){button('Recruit volunteer','120 Ore · 30 Aetherite',()=>execute(game.recruitNeutral(e.id)),(e.recruits?.[0]||0)>=2,'Bring a unit within six tiles. Recruit up to two local volunteers per settlement; normal population limits apply.');$('selection').lastElementChild.lastElementChild.textContent='Neutral refuge · '+(2-(e.recruits?.[0]||0))+' volunteers available. Bring a unit nearby to recruit.';}
  if(e?.owner===0&&d?.transport){$('selection').lastElementChild.lastElementChild.textContent='Passengers '+game.transportLoad(e).length+' / '+d.transport+' \u00B7 U to unload'+(d.air?' | Endurance '+Math.ceil(e.flight||0)+' / '+Math.ceil(game.flightEndurance(e))+'s'+(e.returning?' - returning':''):'');}
+ if(e?.owner===0&&d?.kind==='deepMine'){
+  const miners=()=>game.entities.filter(u=>u.hp>0&&u.owner===e.owner&&u.kind==='unit'&&game.def(u).worker&&u.order?.kind==='extract'&&u.order.target===e.id);
+  const assigned=miners();
+  button('Select all miners',assigned.length+' assigned',()=>choose(miners().map(u=>u.id)),!assigned.length,'Select assigned workers, including underground miners, without interrupting their work. Give a new order to reassign them.');
+  for(const u of assigned)button(game.def(u).name+' #'+u.id,u.insideMine?'Underground':u.carry>0?'Delivering resources':'Approaching mine',()=>{if(miners().some(w=>w.id===u.id))choose([u.id]);},false,'Select this miner without stopping extraction. Move or Stop brings them out of the mine.');
+ }
  if(e?.owner===0&&d?.kind==='deepMine'){$('selection').lastElementChild.lastElementChild.textContent+=' | Loading area: '+Math.floor(e.stockpile||0)+' / 144 · '+game.entities.filter(u=>u.order?.kind==='extract'&&u.order.target===e.id).length+' workers assigned';}if(e?.owner===0&&d?.kind==='deepMine')button('Assign workers','RIGHT-CLICK',()=>{const idle=game.entities.filter(u=>u.owner===0&&u.kind==='unit'&&game.def(u).worker&&!u.order).slice(0,game.constructor.MINE_WORKERS||6);game.order(idle.map(u=>u.id),{kind:'extract',target:e.id});toast(idle.length?'Assigned '+idle.length+' idle workers.':'Select workers and right-click this mine.');},false,'Workers enter the mine, bring six resources to the loading area, and haul them to a collection building. Each worker independently mines and delivers a load; every additional worker increases output.');
  if(e?.owner===0&&['market','dock'].includes(d?.kind))marketBoard(p,names);
  // Destructive actions live behind a separate disclosure, only in Orders.
@@ -414,7 +423,7 @@ world.addEventListener('pointerup',e=>{if(!playing)return;if(game.options.specta
 
 world.addEventListener('dblclick',e=>{const hit=pick(e.clientX,e.clientY);if(hit?.kind==='unit'&&hit.owner===0)choose(game.entities.filter(u=>u.kind==='unit'&&u.type===hit.type&&u.owner===0&&isVisible(u)).map(u=>u.id));});world.addEventListener('wheel',e=>{if(!playing||loading)return;e.preventDefault();if(pendingView)zoom=pendingView.zoom;zoom=Math.max(.65,Math.min(2,zoom*(e.deltaY>0?.9:1.1)));if(pendingView)pendingView.zoom=zoom;},{passive:false});world.addEventListener('pointerleave',()=>{if(!drag&&!rightDrag&&!middle)mouse={x:-1,y:-1};});
 
-mini.addEventListener('pointerdown',e=>{const r=mini.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*270,y=(e.clientY-r.top)/r.height*190,s=170/game.n,ox=(270-game.n*s)/2;center({x:Math.max(0,Math.min(game.n,(x-ox)/s)),y:Math.max(0,Math.min(game.n,(y-10)/s))});});
+mini.addEventListener('pointerdown',e=>{if(!playing)return;const r=mini.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*270-135,py=(e.clientY-r.top)/r.height*190-32.5,k=125/game.n,x=(px+2*py)/(2*k),y=(2*py-px)/(2*k);if(x>=0&&y>=0&&x<=game.n&&y<=game.n)center({x,y});});
 
 window.addEventListener('keydown',e=>{if(!playing||loading||document.querySelector('#result[open],#campaignMenu[open],#campaignBriefing[open],#campaignResult[open],#cinematic[open]')||document.activeElement?.matches('input,select'))return;const k=e.key.toLowerCase();if(k==='.'||k==='>'){selectIdle(e.shiftKey);e.preventDefault();return;}if(['f5','f9',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='f5'){save();return;}if(k==='f9'){load();return;}if(k==='escape'){if(buildType||mode){buildType=null;mode=null;}else if(!$('help').open&&!$('pauseMenu').open&&!$('result').open)openMenu();return;}if($('pauseMenu').open||$('help').open)return;keys.add(k);if(e.repeat)return;
 

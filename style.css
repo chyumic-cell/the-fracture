@@ -273,3 +273,9 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 .score-heading{color:#d3bb78;font-size:10px;letter-spacing:.12em;margin-bottom:5px}.score-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.score-row small{color:#9eaeb2;margin-left:6px}.score-row b{color:#f0d88f;font-variant-numeric:tabular-nums}
 #result{width:min(1100px,94vw);max-width:94vw;max-height:90vh;overflow:auto}#resultStats{font-size:13px;line-height:1.5}#resultStats h3{margin-top:20px;color:#e1ca87}.report-scroll{overflow:auto}#resultStats table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#resultStats th,#resultStats td{text-align:left;padding:8px;border-bottom:1px solid #435258;white-space:nowrap}#resultStats th{color:#d2c190}.score-chart{width:100%;max-height:220px;background:#111f25;border:1px solid #435258}#result button{margin:12px 8px 0 0}#resultStats li{margin:8px 0}
 #resultTitle:focus{outline:none}
+
+/* Long mine details must stay above the command tabs. */
+#selection{height:auto;min-height:118px;max-height:190px;overflow-y:auto}
+
+#actions{min-height:0}
+#minimap{width:min(270px,32.68vh);height:auto;aspect-ratio:27/19;max-height:none;align-self:center}

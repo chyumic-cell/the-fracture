@@ -1,3 +1,7 @@
+# Collector sites and deposit reserves - 6 December 2026
+
+Newly generated deposits reserve level, dry ground for a collector and its working edge, remain clear of starting headquarters, and have enough separation for neighboring collectors. Existing saved deposit positions are preserved. Selected collectors display current and initial deposit quantities, including exhaustion; deep mines display renewable extraction. Generation checks cover every deposit across Labyrinth, Narrows, Rivers, Islands and Mountain Passes at all seven sizes (seed 42). Collector, resource settings, simulation and legacy gameplay regressions pass. Browser checks verify live reserves, exhaustion, renewable deep extraction, and the full gameplay smoke suite.
+
 # Aircraft endurance halved — 6 December 2026
 
 All aircraft, bombers and flying transports now operate for 31.5 seconds per refuel (47.25 with specialization), half the previous endurance. AI transport procurement uses the same endurance calculation. Existing saves halve remaining endurance once; automatic return remains fuel-free and geographic corridor rules are unchanged. Aviation regressions cover all twelve civilizations, refueling, diversion, crashes and save migration.

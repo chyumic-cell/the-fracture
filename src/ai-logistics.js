@@ -169,7 +169,7 @@ function step(g,p,ctx){
  // than letting the map name decide between a ship and an aircraft.
  if(target&&probe&&s.transportWanted){const plans=[];
   for(const suffix of ['transport_ship','air_transport']){const def=D.units[p.faction+'_'+suffix],facility=ready.find(b=>b.type===def.building);if(!facility||g.missing(p.id,def,facility).length)continue;
-   const model={kind:'unit',type:def.id,owner:p.id,id:-1,hp:def.hp,x:facility.x,y:facility.y,flight:63,refuelOrigin:{x:facility.x,y:facility.y,id:facility.id}},start=g.approach(model,facility,1.7);Object.assign(model,start);
+   const model={kind:'unit',type:def.id,owner:p.id,id:-1,hp:def.hp,x:facility.x,y:facility.y,flight:g.flightEndurance({kind:'unit',type:def.id,owner:p.id}),refuelOrigin:{x:facility.x,y:facility.y,id:facility.id}},start=g.approach(model,facility,1.7);Object.assign(model,start);
    const pickup=def.naval?g.approach(probe,facility,1):probe,dest=g.approach(probe,target,2),choice=g.transportChoices({...probe,...pickup},dest,ctx.enemy,[model]).find(c=>c.carrier);
    if(choice)plans.push({type:def.id,score:choice.score+def.time+def.cost.reduce((sum,v)=>sum+v,0)/8});
   }if(plans.length)s.transportWanted=plans.sort((a,b)=>a.score-b.score)[0].type;

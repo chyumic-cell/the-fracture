@@ -121,7 +121,7 @@ class Game{
   for(const i of candidates){if(this.rng.next()>=chance)continue;const p={x:i%n+this.rng.next()*2,y:Math.floor(i/n)+this.rng.next()*2};if(available(p.x,p.y,.4)&&this.starts.every(h=>dist(h,p)>9)&&spaced(p.x,p.y,1.7))remember(this.add({...p,kind:'tree',hp:1,size:.4,variant:Math.floor(this.rng.next()*4)}));}}
  delete this.routeMask;delete this.playableCells;delete this.forestCells;
  }
- spawnUnit(type,owner,x,y){const d=D.units[type];return this.add({kind:'unit',type,owner,x,y,hp:d.hp,maxHp:d.hp,face:2,order:null,path:[],carry:0,carryType:0,cooldown:0,action:'idle',phase:0,stuck:0,flight:d.air?63:null});}
+ spawnUnit(type,owner,x,y){const d=D.units[type];return this.add({kind:'unit',type,owner,x,y,hp:d.hp,maxHp:d.hp,face:2,order:null,path:[],carry:0,carryType:0,cooldown:0,action:'idle',phase:0,stuck:0,flight:d.air?this.flightEndurance({kind:'unit',type,owner}):null,enduranceVersion:2});}
  spawnBuilding(type,owner,x,y,complete=false){const d=D.buildings[type];const b=this.add({kind:'building',type,owner,x,y,hp:complete?d.hp:d.hp*.15,maxHp:d.hp,progress:complete?1:0,queue:[],rally:{x:x+3,y:y+3},extension:null,size:d.size,attackTimer:0});this.navVersion++;return b;}
  population(owner){return this.combatEntities().filter(e=>e.owner===owner&&e.hp>0).reduce((n,e)=>n+(e.kind==='unit'?D.units[e.type].pop:(e.queue||[]).reduce((a,q)=>a+(q.kind==='unit'?D.units[q.type].pop:0),0)),0);}
  // Difficulty changes decisions only. The same rules govern both sides, including old saves.

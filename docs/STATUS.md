@@ -1,3 +1,7 @@
+# Aircraft endurance halved — 6 December 2026
+
+All aircraft, bombers and flying transports now operate for 31.5 seconds per refuel (47.25 with specialization), half the previous endurance. AI transport procurement uses the same endurance calculation. Existing saves halve remaining endurance once; automatic return remains fuel-free and geographic corridor rules are unchanged. Aviation regressions cover all twelve civilizations, refueling, diversion, crashes and save migration.
+
 # AI continuity, tactical playbooks and gated defenses — 6 December 2026
 
 Shared AI reliability fixes keep moving scouts and armies committed on long routes, give idle troops frontier patrols, and remove expansion prerequisites that exceeded the weaker tiers' workforce targets. Exhausted collectors no longer consume active expansion capacity. Relaxed through Hard receive cumulative tactical playbooks; Sandbox receives no new tactical book. Standard and Hard recognize charted narrow passages and construct gated wall lines. All non-Sandbox factions can stage paid town defenses with towers, mines and gates. Economy bootstrap, trade recovery and island relocation take priority over new perimeters. Once a reachable breach exists, an advancing AI redirects toward inner targets and stops automatically acquiring bypassable walls.

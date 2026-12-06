@@ -81,7 +81,7 @@ P.tickUnit=function(u,dt){if(u.embarkedBy){const carrier=this.entity(u.embarkedB
   const nearby=this.entitiesByKind('building').filter(b=>b.hp>0&&this.def(b).kind==='trap'&&b.progress>=1&&this.hostile(u.owner,b.owner)&&distance(b,u)<2.6&&distance(b,o)<5.5).sort((a,b)=>distance(a,u)-distance(b,u));
   let mine=this.entity(o.mine);if(!mine||mine.hp<=0||distance(mine,u)>3)mine=nearby[0];
   if(mine){if(o.mine!==mine.id){o.mine=mine.id;o.elapsed=0;}if(distance(u,mine)>1.55){const a=Math.atan2(u.y-mine.y,u.x-mine.x);this.go(u,{x:mine.x+Math.cos(a)*1.4,y:mine.y+Math.sin(a)*1.4},dt);return;}
-   u.action='gather';u.face=Math.atan2(mine.y-u.y,mine.x-u.x);u.phase+=dt*3;o.elapsed=this.time-(u.hitAt??-100)<.4?0:(o.elapsed||0)+dt;u.blockReason='Dismantling mine ï¿½ '+Math.floor(o.elapsed)+' / 12s';if(o.elapsed>=12){mine.hp=0;mine.disarmed=true;o.mine=null;o.elapsed=0;u.blockReason=null;this.effects.push({kind:'disarm',x:mine.x,y:mine.y,owner:u.owner,time:.4,max:.4});}return;
+   u.action='gather';u.face=Math.atan2(mine.y-u.y,mine.x-u.x);u.phase+=dt*3;o.elapsed=this.time-(u.hitAt??-100)<.4?0:(o.elapsed||0)+dt;u.blockReason='Dismantling mine · '+Math.floor(o.elapsed)+' / 12s';if(o.elapsed>=12){mine.hp=0;mine.disarmed=true;o.mine=null;o.elapsed=0;u.blockReason=null;this.effects.push({kind:'disarm',x:mine.x,y:mine.y,owner:u.owner,time:.4,max:.4});}return;
   }
   o.mine=null;o.elapsed=0;u.blockReason='Inspecting ground for hidden mines';const k=o.sweep||0;if(k>=16){u.order=null;u.blockReason=null;u.action='idle';return;}const q={x:o.x-3+(k%4)*2,y:o.y-3+Math.floor(k/4)*2};if(this.blocked(q.x,q.y,false,u.owner)){o.sweep=k+1;return;}if(distance(u,q)<.45||this.go(u,q,dt*.55,.4))o.sweep=k+1;return;
  }

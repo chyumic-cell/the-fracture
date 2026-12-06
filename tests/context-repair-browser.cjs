@@ -1,0 +1,11 @@
+require('./browser-runtime.cjs');
+const assert=require('node:assert/strict'),{chromium}=require('C:/Users/pc1/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{const p=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:4088');await p.waitForFunction(()=>window.fracture);
+for(const type of ['humans_orewell','humans_deep_ore','humans_b1']){
+const ids=await p.evaluate(type=>{const g=new FractureSim.Game({size:100,seed:42,factions:['humans','machines']});g.entities=[];g.map.forEach(t=>{t.height=0;t.water=false;});g.players.forEach(p=>p.ai=false);g.spawnBuilding('humans_b0',0,10,10,true);g.spawnBuilding('machines_b0',1,85,85,true);const b=g.spawnBuilding(type,0,25,25,true);b.hp-=100;if(type!=='humans_b1')g.add({kind:'resource',resource:0,x:25,y:25,size:.85,hp:1,amount:1000,maxAmount:1000});const u=g.spawnUnit('humans_u0',0,21,25);g.rebuildNav();g.updateVision();fracture.activate(g);fracture.center(b);fracture.choose([u.id]);return{u:u.id,b:b.id};},type);await p.waitForTimeout(500);const q=await p.evaluate(id=>{const b=fracture.game.entity(id);return fracture.point(b.x,b.y);},ids.b);await p.mouse.move(q.x,q.y-35);await p.mouse.click(q.x,q.y-35,{button:'right'});
+assert.equal(await p.evaluate(id=>fracture.game.entity(id).order?.kind,ids.u),'repair',type+' right-click must repair damaged building');
+const repaired=await p.evaluate(ids=>{const g=fracture.game,b=g.entity(ids.b),before=b.hp;for(let i=0;i<300;i++)g.tick(.1);return b.hp>before;},ids);assert(repaired,type+' repair delivers actual health');
+if(type!=='humans_b1'){await p.evaluate(ids=>{fracture.game.entity(ids.b).hp=fracture.game.entity(ids.b).maxHp;fracture.choose([ids.u]);},ids);await p.mouse.click(q.x,q.y-35,{button:'right'});assert.equal(await p.evaluate(id=>fracture.game.entity(id).order?.kind,ids.u),type==='humans_deep_ore'?'extract':'gather','healthy facility retains mining command');}
+console.log('PASS contextual repair and subsequent normal use: '+type);
+}
+assert.deepEqual(errors,[]);}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

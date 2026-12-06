@@ -1,3 +1,7 @@
+# Upper-left scores and opaque minimap fog - 6 December 2026
+
+Moved floating scores to the upper-left below the resource bar, preserving their transparent backing and readable glow. Kept the tactical map at the same lower-left position and restored opaque black inside the diamond behind unexplored terrain; outside corners remain transparent. Terrain preparation status is offset to avoid covering scores. Browser checks verify score/map bounds at 900/720/600 pixel heights, black opaque unexplored pixels, transparent outer pixels, mining controls and minimap navigation. Full browser gameplay suite passes.
+
 # Floating left battlefield overview - 6 December 2026
 
 Moved civilization scores and the diamond tactical map out of the command sidebar into a lower-left battlefield overlay. Removed panel and minimap backing fills, added subtle light/dark text shadows for readable scores, retained the diamond outline and camera navigation, and gave the command list the freed vertical space. Score text is pointer-transparent so battlefield clicks pass through; the minimap remains interactive. The overlay scales down on short windows and follows match/setup visibility.

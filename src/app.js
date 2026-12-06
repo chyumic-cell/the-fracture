@@ -222,7 +222,7 @@ function drawMini(){
   miniCells=p.visibleCells.slice();miniRevision=game.visionRevision;miniSpectate=spectate;}
 
  // Rotate the grid into a full-pane diamond without perspective foreshortening.
- poly(mc,[[135,0],[270,95],[135,190],[0,95]],null,'#b7a46e');
+ poly(mc,[[135,0],[270,95],[135,190],[0,95]],'#000','#b7a46e');
  mc.save();const k=135/170,j=95/170;mc.transform(k,j,-k,j,135-40*k,-60*j);mc.beginPath();mc.rect(ox,10,170,170);mc.clip();
  mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,ox,10,170,170);for(const e of game.entities){if(e.hp<=0||!isVisible(e)||e.kind==='tree')continue;mc.fillStyle=e.kind==='resource'?['#c2b27a','#52646c','#8fcab2','#ba9bda'][e.resource]:colors[e.owner];const sz=e.kind==='building'?4:2;mc.fillRect(ox+e.x*scale-sz/2,10+e.y*scale-sz/2,sz,sz);}// Hollow, muted markers are last-seen enemy buildings, never live fog intelligence.
  if(!game.options.spectate){mc.save();mc.globalAlpha=.65;mc.lineWidth=1;for(const e of Object.values(game.players[0].knowledge||{})){if(e.kind!=='building'||!game.hostile(0,e.owner)||game.visible(0,e))continue;mc.strokeStyle=colors[e.owner]||'#bd8b79';mc.strokeRect(ox+e.x*scale-2.5,10+e.y*scale-2.5,5,5);}mc.restore();}

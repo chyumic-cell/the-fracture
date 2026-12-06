@@ -146,9 +146,9 @@ function recover(g,p,ctx){
  if(r.income===undefined||income>r.income+.5||signature!==r.work)r.lastProgress=g.time;
  r.income=income;r.work=signature;r.stalled=g.time-r.lastProgress>=75;
  const ids=new Set();for(const u of own.filter(e=>e.kind==='unit'&&definition(e)?.worker)){
-  ids.add(u.id);const key=JSON.stringify(u.order||null),old=r.workers[u.id];
-  if(!old||old.key!==key||distance(old,u)>.6||Math.abs(old.carry-(u.carry||0))>.4){r.workers[u.id]={key,x:u.x,y:u.y,carry:u.carry||0,at:g.time};continue;}
-  if(!r.stalled||g.time-old.at<35||u.aiLogistics||u.embarkedBy||u.aiScoutUntil>g.time||u.carry>0||u.order?.kind==='extract'||!u.order)continue;
+  ids.add(u.id);const key=JSON.stringify(u.order||null),old=r.workers[u.id],target=g.entity?.(u.order?.target),workProgress=target&&['build','repair'].includes(u.order?.kind)?[target.progress,target.hp].join(':'):null;
+  if(!old||old.key!==key||distance(old,u)>.6||Math.abs(old.carry-(u.carry||0))>.4||old.workProgress!==workProgress){r.workers[u.id]={key,x:u.x,y:u.y,carry:u.carry||0,workProgress,at:g.time};continue;}
+  if(g.time-old.at<(r.stalled?35:90)||u.aiLogistics||u.embarkedBy||u.aiScoutUntil>g.time||u.carry>0||u.order?.kind==='extract'||!u.order)continue;
   if(['move','gather','build','repair'].includes(u.order.kind)){g.order([u.id],{kind:'stop'});delete state.economy?.workers?.[u.id];old.at=g.time;}
  }
  for(const id of Object.keys(r.workers))if(!ids.has(Number(id)))delete r.workers[id];

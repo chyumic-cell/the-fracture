@@ -158,7 +158,7 @@ function step(g,p,ctx){
    let gain=0;for(let dy=-8;dy<=8;dy+=4)for(let dx=-8;dx<=8;dx+=4)if(x+dx>=0&&y+dy>=0&&x+dx<g.n&&y+dy<g.n&&!p.explored[(y+dy)*g.n+x+dx])gain++;
    if(!gain)continue;const water=waterBeside(q);if(water&&dist(water,q)<2.8)candidates.push({...q,water,score:gain*5-dist(q,carrier)*.2});
   }
-  for(const q of candidates.sort((a,b)=>b.score-a.score).slice(0,8)){if(dist(g.path(probe,q).at(-1)||probe,q)<3||dist(g.path(carrier,q.water).at(-1)||carrier,q.water)>2)continue;target={...q,size:.3,recon:true};break;}
+  for(const q of candidates.sort((a,b)=>b.score-a.score).slice(0,8)){if(g.knownRoute(probe,q)||dist(g.path(carrier,q.water).at(-1)||carrier,q.water)>2)continue;target={...q,size:.3,recon:true};break;}
  }
  if(target&&probe&&!s.sortie&&!s.expansion){const choice=g.transportChoices(probe,target,ctx.enemy).find(c=>c.carrier);if(choice){carrier=g.entity(choice.carrier);s.needAirTransport=choice.mode==='air';}}
  s.needsTransport=!!target||maritime&&!ctx.targets.length||!!p.aiSustainability?.relocation;
@@ -221,7 +221,7 @@ function step(g,p,ctx){
  if(!s.expansion&&!s.sortie&&(!(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)||urgentRelocation||!assaultReady)&&g.time>(s.nextExpansion||100)&&workers.length>=(p.aiSustainability?.relocation?4:8)){
   s.nextExpansion=g.time+30;const w=workers.find(u=>!u.aiLogistics&&!['extract','build','repair'].includes(u.order?.kind));
   const nodes=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>180&&!unsafe(n)&&dist(n,p.home)>20&&(!ctx.config.macroForecast||n.resource===0||p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80)).sort((a,b)=>(p.aiSustainability?.relocation?Number(b.resource===0)-Number(a.resource===0):0)||(p.stock[a.resource]-(p.aiSustainability?.cost[a.resource]||0))-(p.stock[b.resource]-(p.aiSustainability?.cost[b.resource]||0))||b.amount-a.amount).slice(0,8);
-  if(w)for(const node of nodes){const goal=g.approach(w,node,2),ground=g.path(w,goal);if(dist(ground.at(-1)||w,goal)<2)continue;
+  if(w)for(const node of nodes){const goal=g.approach(w,node,2);if(g.knownRoute(w,goal))continue;
    const docks=ready.filter(b=>g.def(b).kind==='dock'),departures=[{x:w.x,y:w.y},...docks.map(b=>g.approach(w,b,1))];let best=null;
    for(const departure of departures){if(dist(g.path(w,departure).at(-1)||w,departure)>2)continue;for(const radius of (ctx.config.macroForecast?[4,8,12,16].slice(0,2+Math.floor((ctx.config.grade-4)/3)):[4]))for(let k=0;k<12;k++){const a=k*Math.PI/6,q={x:node.x+Math.cos(a)*radius,y:node.y+Math.sin(a)*radius},i=Math.floor(q.y)*g.n+Math.floor(q.x);if(!p.explored[i]||g.blocked(q.x,q.y,false,p.id)||unsafe(q))continue;
     if(ctx.config.macroForecast){const landed={...w,...q,gatherPosition:null},access=g.gatherSpot(landed,node);if(!access)continue;const route=g.path(landed,access);if(dist(route.at(-1)||landed,access)>.75||route.some(v=>!g.known(p.id,v)))continue;}

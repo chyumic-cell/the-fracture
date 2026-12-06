@@ -32,13 +32,14 @@ function install(Game,D){
    g.travelled=(g.travelled||0)+distance(previousAnchor,g.anchor);
    if(distance(g.history.at(-1),g.anchor)>.35){g.history.push({...g.anchor});if(g.history.length>us.length*6+40)g.history.shift();}
    if(g.cursor>=g.route.length-1){settle(us);for(const u of us){u.order=u.march.final;delete u.march;u.destination=null;u.path=[];}continue;}
-   const next=g.route[Math.min(g.cursor+3,g.route.length-1)],face=Math.atan2(next.y-g.anchor.y,next.x-g.anchor.x),slots=g.offsets?us.map(u=>{const o=g.offsets[u.id];return {unit:u,x:g.anchor.x+o.x*Math.cos(face)-o.y*Math.sin(face),y:g.anchor.y+o.x*Math.sin(face)+o.y*Math.cos(face)};}):this.formationLayout(us,g.kind,g.anchor,face),owner=us[0].owner;
+   const next=g.route[Math.min(g.cursor+5,g.route.length-1)],desired=Math.atan2(next.y-g.anchor.y,next.x-g.anchor.x);g.heading??=Math.atan2(g.destination.y-g.start.y,g.destination.x-g.start.x);const turn=Math.atan2(Math.sin(desired-g.heading),Math.cos(desired-g.heading));g.heading+=Math.max(-dt*1.5,Math.min(dt*1.5,turn));const face=g.heading,slots=g.offsets?us.map(u=>{const o=g.offsets[u.id];return {unit:u,x:g.anchor.x+o.x*Math.cos(face)-o.y*Math.sin(face),y:g.anchor.y+o.x*Math.sin(face)+o.y*Math.cos(face)};}):this.formationLayout(us,g.kind,g.anchor,face),owner=us[0].owner;
    const clear=(a,b)=>{const n=Math.max(1,Math.ceil(distance(a,b)*3));for(let j=1;j<=n;j++){const q={x:a.x+(b.x-a.x)*j/n,y:a.y+(b.y-a.y)*j/n},prev={x:a.x+(b.x-a.x)*(j-1)/n,y:a.y+(b.y-a.y)*(j-1)/n};if(!this.canTraverse(prev.x,prev.y,q.x,q.y,false,owner))return false;}return true;};
    const blocked=slots.some(s=>!clear(g.anchor,s)||!clear(s,{x:s.x+Math.cos(face)*2,y:s.y+Math.sin(face)*2}));
    if(blocked)g.clearSince=null;else g.clearSince??=this.time;
    g.narrow=blocked||g.narrow&&this.time-g.clearSince<1.8;
+   g.columnBlend=Math.max(0,Math.min(1,(g.columnBlend||0)+(g.narrow?1:-1)*dt*.65));
    const sorted=[...us].sort((a,b)=>g.trailOrder?g.trailOrder.indexOf(a.id)-g.trailOrder.indexOf(b.id):this.formationRank(a)-this.formationRank(b)||a.id-b.id);
-   for(const [i,u]of sorted.entries()){const slot=g.narrow?trail(g,i*.78):slots.find(s=>s.unit.id===u.id);const blend=Math.min(1,(g.travelled||0)/(g.blendDistance||1)),initial=g.initial?.[u.id],x=initial?g.anchor.x+initial.x+(slot.x-g.anchor.x-initial.x)*blend:slot.x,y=initial?g.anchor.y+initial.y+(slot.y-g.anchor.y-initial.y)*blend:slot.y;// A column place behind the unit (early in a march the walked trail is still short, so it reaches
+   for(const [i,u]of sorted.entries()){const wide=slots.find(s=>s.unit.id===u.id),column=trail(g,i*.78),slot={x:wide.x+(column.x-wide.x)*g.columnBlend,y:wide.y+(column.y-wide.y)*g.columnBlend};const blend=Math.min(1,(g.travelled||0)/(g.blendDistance||1)),initial=g.initial?.[u.id],x=initial?g.anchor.x+initial.x+(slot.x-g.anchor.x-initial.x)*blend:slot.x,y=initial?g.anchor.y+initial.y+(slot.y-g.anchor.y-initial.y)*blend:slot.y;// A column place behind the unit (early in a march the walked trail is still short, so it reaches
     // back to the start) means waiting for the column, not turning around to walk back to it.
     let tx=x,ty=y;if(g.narrow&&((x-u.x)*Math.cos(face)+(y-u.y)*Math.sin(face))<-.3&&Math.abs(-(x-u.x)*Math.sin(face)+(y-u.y)*Math.cos(face))<1.2){tx=u.x;ty=u.y;}
     u.order={...u.march.final,x:Math.max(.5,Math.min(this.n-.5,tx)),y:Math.max(.5,Math.min(this.n-.5,ty)),face};u.march.speed=g.speed;u.march.narrow=g.narrow;}
@@ -46,6 +47,7 @@ function install(Game,D){
   }this.marches=keep;
  };
  P.go=function(u,p,dt,near){if(u.march&&u.order===p&&!u.windup){const speed=this.def(u).speed,lag=distance(u,p);dt*=Math.min(1,u.march.speed/speed*(lag>3?1.25:1));
+ if(lag<.04){u.action='idle';u.stuck=0;return false;}
  if(lag<5){let clear=true,prev=u;const steps=Math.max(1,Math.ceil(lag*4));for(let i=1;i<=steps;i++){const q={x:u.x+(p.x-u.x)*i/steps,y:u.y+(p.y-u.y)*i/steps};if(!this.canTraverse(prev.x,prev.y,q.x,q.y,false,u.owner,true)){clear=false;break;}prev=q;}
  if(clear){const step=Math.min(lag,speed*dt),a=Math.atan2(p.y-u.y,p.x-u.x);u.x+=Math.cos(a)*step;u.y+=Math.sin(a)*step;u.face=a;u.action='walk';u.phase+=step*9;u.stuck=0;u.path=[];u.destination=null;return lag-step<Math.max(.12,near||.25);}}
  }return base.go.call(this,u,p,dt,near);};

@@ -11,8 +11,8 @@ console.log('PASS all playable tiers retain moving scouts beyond the old 40-seco
 for(const size of [100,200,300,400,500,600,700]){
  const p={id:0,home:{x:12,y:12},aiState:{},explored:new Uint8Array(size*size)};for(let y=10;y<30;y++)for(let x=10;x<30;x++)p.explored[y*size+x]=1;
  const u={id:1,type:'humans_u2',x:20,y:20},ctx={config:AI.configFor('relaxed'),targets:[],enemy:[],military:[u],workers:[]};let calls=0;
- const g={n:size,time:100,blocked:()=>false,path:(unit,q)=>{calls++;return calls===1?[]:[q];}};
- const q=AI.explorationGoal(g,p,u,ctx);assert(q,'Reachable frontier after blocked first choice at '+size);assert(calls>=2);assert(calls<=12,'Bounded path probes');
+ let labels=0;const g={n:size,time:100,blocked:()=>false,navRegions:()=>({label:()=>++labels===1?2:1}),regionsFrom:()=>new Set([1]),path:()=>{calls++;throw Error('Frontier checks must not run A*');}};
+ const q=AI.explorationGoal(g,p,u,ctx);assert(q,'Reachable frontier after blocked first choice at '+size);assert(labels>=2);assert.equal(calls,0,'Connectivity avoids path probes');
 }
 console.log('PASS all seven map sizes skip unreachable frontier candidates with bounded path probes');
 const g=new Game({size:100,seed:42,factions:['humans','humans']});g.entities=[];g.map.forEach(t=>{t.water=false;t.height=0;});g.players.forEach(p=>p.ai=false);g.rebuildNav();
@@ -26,7 +26,7 @@ for(const id of AI.playableIds){
 }
 console.log('PASS every playable tier dispatches and retains idle search patrols without free resources');
 {
- p.explored.fill(1);p.aiState={};g.time=1200;const u=g.entities.find(e=>e.kind==='unit'),ctx=AI.context(g,p);ctx.targets=[];
+ p.explored.fill(1);g.forgetExploredCount(p);p.aiState={};g.time=1200;const u=g.entities.find(e=>e.kind==='unit'),ctx=AI.context(g,p);ctx.targets=[];
  const q=AI.explorationGoal(g,p,u,ctx);assert(q?.key.startsWith('revisit:'),'Search already charted ground when no enemy location is known');assert(!g.visible(p.id,q));
 }
 console.log('PASS fully charted maps still receive reconnaissance of unseen areas');

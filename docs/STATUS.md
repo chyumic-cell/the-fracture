@@ -1,3 +1,9 @@
+# Floating left battlefield overview - 6 December 2026
+
+Moved civilization scores and the diamond tactical map out of the command sidebar into a lower-left battlefield overlay. Removed panel and minimap backing fills, added subtle light/dark text shadows for readable scores, retained the diamond outline and camera navigation, and gave the command list the freed vertical space. Score text is pointer-transparent so battlefield clicks pass through; the minimap remains interactive. The overlay scales down on short windows and follows match/setup visibility.
+
+Validation: full browser gameplay suite and miner/minimap browser checks pass. Visual inspection and an additional browser check verified transparent backgrounds, text shadows, score click-through, expanded command space, overlay bounds at 900/720/600 pixel heights, and setup hide/show. No gameplay or artwork assets changed.
+
 # Exploratory gameplay QA - 6 December 2026
 
 Loaded the supplied 700x700 saved match in Chrome, used minimap jumps, inspected screenshots and browser errors, and exercised fresh-game controls plus focused economy/combat fixtures. Fixed two reproduced bugs: contextual right-click commands now prioritize construction/repair of damaged friendly collectors and deep mines before gathering/extraction (with a Repair cursor hint), and landmines no longer detonate on embarked passengers or underground miners. Healthy facilities retain their usual mining commands, and exposed ground troops still trigger mines. No artwork or balance changes.

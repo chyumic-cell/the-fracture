@@ -208,7 +208,7 @@ let miniColors=null,miniTerrain=null,miniGame=null,miniRevision=-1,miniSpectate=
 
 function drawMini(){
 
- mc.fillStyle='#091117';mc.fillRect(0,0,270,190);const scale=170/game.n,ox=50;
+ mc.clearRect(0,0,270,190);const scale=170/game.n,ox=50;
 
  if(miniGame!==game){miniTerrain=document.createElement('canvas');miniTerrain.width=miniTerrain.height=game.n;miniGame=game;miniColors=FractureEnvironments.miniColors(game);miniRevision=-1;miniImage=null;miniCells=[];miniFull=true;miniFullAt=0;}
 
@@ -222,7 +222,7 @@ function drawMini(){
   miniCells=p.visibleCells.slice();miniRevision=game.visionRevision;miniSpectate=spectate;}
 
  // Rotate the grid into a full-pane diamond without perspective foreshortening.
- poly(mc,[[135,0],[270,95],[135,190],[0,95]],'#091117','#8b8057');
+ poly(mc,[[135,0],[270,95],[135,190],[0,95]],null,'#b7a46e');
  mc.save();const k=135/170,j=95/170;mc.transform(k,j,-k,j,135-40*k,-60*j);mc.beginPath();mc.rect(ox,10,170,170);mc.clip();
  mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,ox,10,170,170);for(const e of game.entities){if(e.hp<=0||!isVisible(e)||e.kind==='tree')continue;mc.fillStyle=e.kind==='resource'?['#c2b27a','#52646c','#8fcab2','#ba9bda'][e.resource]:colors[e.owner];const sz=e.kind==='building'?4:2;mc.fillRect(ox+e.x*scale-sz/2,10+e.y*scale-sz/2,sz,sz);}// Hollow, muted markers are last-seen enemy buildings, never live fog intelligence.
  if(!game.options.spectate){mc.save();mc.globalAlpha=.65;mc.lineWidth=1;for(const e of Object.values(game.players[0].knowledge||{})){if(e.kind!=='building'||!game.hostile(0,e.owner)||game.visible(0,e))continue;mc.strokeStyle=colors[e.owner]||'#bd8b79';mc.strokeRect(ox+e.x*scale-2.5,10+e.y*scale-2.5,5,5);}mc.restore();}
@@ -357,7 +357,7 @@ $('players').addEventListener('change', updateOpponentSelectors);
 updateOpponentSelectors();
 
  
- function activate(g,preparedTerrain=null){pendingView=null;lastReadyView=null;terrain.dispose?.();game=g;playing=true;window.FractureAudio?.update(game);selection=[];mode=null;buildType=null;groups=game.controlGroups||{};resultShown=false;terrain=preparedTerrain||art.terrain(game);zoom=1.2;center(game.starts[0]);$('setup').hidden=true;for(const id of ['hud','command','status'])$(id).hidden=false;choose(game.entities.filter(e=>e.owner===0&&e.kind==='unit'&&D.units[e.type].worker).map(e=>e.id));toast(game.campaign?'Mission ready. Your objectives are at the upper left.':game.options.startingResources===false?'Five workers ready. Scout for resource clusters and secure a deposit.':'Five workers ready. Build an Ore collector on a nearby Ore deposit, then right-click it to gather.');uiAt=0;window.dispatchEvent(new Event('fracture-ready'));}
+ function activate(g,preparedTerrain=null){pendingView=null;lastReadyView=null;terrain.dispose?.();game=g;playing=true;window.FractureAudio?.update(game);selection=[];mode=null;buildType=null;groups=game.controlGroups||{};resultShown=false;terrain=preparedTerrain||art.terrain(game);zoom=1.2;center(game.starts[0]);$('setup').hidden=true;for(const id of ['hud','command','status','battlefieldOverview'])$(id).hidden=false;choose(game.entities.filter(e=>e.owner===0&&e.kind==='unit'&&D.units[e.type].worker).map(e=>e.id));toast(game.campaign?'Mission ready. Your objectives are at the upper left.':game.options.startingResources===false?'Five workers ready. Scout for resource clusters and secure a deposit.':'Five workers ready. Build an Ore collector on a nearby Ore deposit, then right-click it to gather.');uiAt=0;window.dispatchEvent(new Event('fracture-ready'));}
 
 async function launchMatch(create){if(loading)return;loading=true;$('loading').hidden=false;$('loadingProgress').value=0;$('loadingText').textContent='Preparing the battlefield';const report=(value,text)=>{$('loadingProgress').value=value;$('loadingText').textContent=text;};
 
@@ -407,7 +407,7 @@ function showMatchReport(){
  game.paused=true;$('resultTitle').textContent=ended?(game.winner===-1?'Draw':game.winner===game.players[0].team&&!defeated?'Victory':'Team '+(game.winner+1)+' wins'):defeated?(game.players[0].surrendered?'You resigned':'Defeat'):'Match summary';
  $('resultStats').innerHTML=FractureScoreUI.report(game);$('watchMatch').textContent=ended?'VIEW BATTLEFIELD':game.options.spectate?'CONTINUE WATCHING':'RETURN TO MATCH';if(!$('result').open)$('result').showModal();$('resultTitle').setAttribute('tabindex','-1');$('resultTitle').focus({preventScroll:true});$('result').scrollTop=0;uiAt=0;
 }
-function openMenu(){if(!playing)return;game.paused=true;$('pauseMenu').showModal();}function resume(){game.paused=false;$('pauseMenu').close();}function setup(){if(window.FractureCampaignUI)document.getElementById('campaignObjectives').hidden=true;playing=false;game.paused=true;window.FractureAudio?.update(game);$('setup').hidden=false;for(const id of ['hud','command','status'])$(id).hidden=true;$('pauseMenu').close();$('result').close();}
+function openMenu(){if(!playing)return;game.paused=true;$('pauseMenu').showModal();}function resume(){game.paused=false;$('pauseMenu').close();}function setup(){if(window.FractureCampaignUI)document.getElementById('campaignObjectives').hidden=true;playing=false;game.paused=true;window.FractureAudio?.update(game);$('setup').hidden=false;for(const id of ['hud','command','status','battlefieldOverview'])$(id).hidden=true;$('pauseMenu').close();$('result').close();}
 
 $('menuButton').onclick=openMenu;$('resume').onclick=resume;$('quit').onclick=()=>{if(game.campaign){setup();return;}$('pauseMenu').close();if(!game.options.spectate)game.resign(0);game.paused=false;game.tick(.01);showMatchReport();};$('matchReport').onclick=()=>{$('pauseMenu').close();showMatchReport();};$('result').addEventListener('cancel',()=>{game.paused=false;});$('watchMatch').onclick=()=>{$('result').close();game.paused=false;uiAt=0;};$('another').onclick=setup;$('pause').onclick=()=>{game.paused=!game.paused;uiAt=0;};$('idleWorkers').onclick=e=>selectIdle(e.shiftKey);$('pauseMenu').addEventListener('cancel',()=>game.paused=false);
 

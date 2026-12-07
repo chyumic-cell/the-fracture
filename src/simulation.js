@@ -402,9 +402,9 @@ class Game{
   if(Math.floor(end.x)===Math.floor(point.x)&&Math.floor(end.y)===Math.floor(point.y)){(this.gatherCache??=new WeakMap()).set(u,{x:point.x,y:point.y,target:t.id,nav:this.navVersion,until:this.time+2});return point;}
  }
  return null;}
- order(ids,order){this.gatherIndex=null;const list=ids.map(id=>this.entity(id)).filter(e=>e?.kind==='unit');const facing=order.face??(list.length?Math.atan2((order.y??list[0].y)-list[0].y,(order.x??list[0].x)-list[0].x):0),slots=['move','attackMove','patrol'].includes(order.kind)?this.formationLayout(list,order.formation||'line',order,facing):[];const target=order.target?this.entity(order.target):null;
+ order(ids,order){if(order.kind==='explore'){for(const id of ids){const u=this.entity(id);if(u?.kind!=='unit'||this.def(u).role!=='scout'||u.embarkedBy)continue;this.order([id],{kind:'stop'});u.autoExplore={visited:{},next:0};}return;}this.gatherIndex=null;const list=ids.map(id=>this.entity(id)).filter(e=>e?.kind==='unit');const facing=order.face??(list.length?Math.atan2((order.y??list[0].y)-list[0].y,(order.x??list[0].x)-list[0].x):0),slots=['move','attackMove','patrol'].includes(order.kind)?this.formationLayout(list,order.formation||'line',order,facing):[];const target=order.target?this.entity(order.target):null;
  list.forEach((u,i)=>{const d=this.def(u);if(['build','gather','repair','returnCargo'].includes(order.kind)&&!d.worker)return;if(order.kind==='gather'&&(!target||target.kind!=='resource'||!this.visible(u.owner,target)))return;if(order.kind==='attack'&&(!target||!this.visible(u.owner,target)||!this.hostile(u.owner,target.owner)))return;
- const continuingStrike=u.windup&&(['attackMove','patrol','hold'].includes(order.kind)||order.kind==='attack'&&order.target===u.windup.target)?u.windup:null;
+ delete u.autoExplore;const continuingStrike=u.windup&&(['attackMove','patrol','hold'].includes(order.kind)||order.kind==='attack'&&order.target===u.windup.target)?u.windup:null;
  u.order=order.kind==='stop'?null:{...order};if(order.kind==='hold')u.stance='hold';if(['attack','attackMove','stop'].includes(order.kind))u.stance='normal';if(order.kind==='attack'&&target)u.order.lastSeen={x:target.x,y:target.y};u.path=[];u.destination=null;u.attackTarget=null;u.windup=continuingStrike;u.stuck=0;
  if(['move','attackMove','patrol'].includes(order.kind)){const slot=slots.find(s=>s.unit.id===u.id);u.order.x=clamp(slot?.x??order.x,1,this.n-1);u.order.y=clamp(slot?.y??order.y,1,this.n-1);u.order.face=slot?.face??facing;u.order.origin={x:u.x,y:u.y};}
  if(['stop','hold'].includes(order.kind))u.action='idle';});}
@@ -506,7 +506,24 @@ class Game{
  }
  if(['build','repair'].includes(o.kind)){if(!t||t.owner!==u.owner){u.order=null;return true;}const work=this.workSpot(u,t);if(!work||dist(u,work)>.25||this.height(u.x,u.y)!==this.height(t.x,t.y)){if(work)this.go(u,work,dt,.15);if(t.pendingSite){if(!o.sitePosition||dist(u,o.sitePosition)>.25){o.sitePosition={x:u.x,y:u.y};t.siteProgressAt=this.time;}else if(this.time-(t.siteProgressAt??this.time)>30)this.refundConstructionSite(t,'Workers could not reach the site');}return true;}if(t.pendingSite&&!this.startConstructionSite(t))return true;u.action='build';u.face=Math.atan2(t.y-u.y,t.x-u.x);u.phase+=dt*5;if(t.progress<1){const inc=dt/this.def(t).time*this.aiEconomicRate(u.owner,'production');t.progress=Math.min(1,t.progress+inc);t.hp=Math.min(t.maxHp,t.hp+t.maxHp*.85*inc);}else if(o.kind==='repair'&&t.hp<t.maxHp){if(p.stock[0]>=dt){p.stock[0]-=dt;t.hp=Math.min(t.maxHp,t.hp+dt*12);}}else{const next=this.entitiesByKind('building').filter(e=>e.kind==='building'&&e.owner===u.owner&&e.progress<1&&e.hp>0&&this.visible(u.owner,e)).sort((a,b)=>dist(u,a)-dist(u,b))[0];u.order=next?{kind:'build',target:next.id}:null;u.action='idle';}return true;}return false;
  }
- tickUnit(u,dt){if(u.embarkedBy||u.insideMine)return;const d=this.def(u),p=this.players[u.owner];u.action='idle';u.cooldown=Math.max(0,u.cooldown-dt);u.abilityCooldown=Math.max(0,(u.abilityCooldown||0)-dt);
+ tickAutoExplore(u){
+  const s=u.autoExplore;if(!s||u.returning||u.windup||this.time<(s.next||0))return;s.next=this.time+2;
+  const p=this.players[u.owner],mode=this.movementMode(u),n=this.n;
+  if(s.goal){if(!s.last||dist(u,s.last)>.6){s.last={x:u.x,y:u.y};s.progressAt=this.time;}
+   if(u.order&&dist(u,s.goal)>1.5&&this.time-(s.progressAt||0)<18)return;
+   s.visited[s.goal.key]=this.time+90;s.goal=null;u.order=null;u.path=[];u.destination=null;
+  }
+  for(const key of Object.keys(s.visited))if(s.visited[key]<this.time)delete s.visited[key];
+  this.exploreFrontiers??=new Map();const cacheKey=u.owner+':'+mode+':'+(this.def(u).vision||6);let cache=this.exploreFrontiers.get(cacheKey);
+  if(!cache||this.time-cache.at>3||cache.nav!==this.navVersion){const points=[];for(let y=1;y<n-1;y+=2)for(let x=1;x<n-1;x+=2){if(!p.explored[y*n+x]||this.blocked(x+.5,y+.5,mode,u.owner))continue;let gain=0;const radius=Math.min(8,this.def(u).vision||6);for(let dy=-radius;dy<=radius;dy+=2)for(let dx=-radius;dx<=radius;dx+=2){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<n&&yy<n&&dx*dx+dy*dy<=radius*radius&&!p.explored[yy*n+xx])gain++;}if(gain)points.push({x:x+.5,y:y+.5,key:x+':'+y,gain});}cache={at:this.time,nav:this.navVersion,points};this.exploreFrontiers.set(cacheKey,cache);}
+  const regions=mode===false?this.navRegions(u.owner,false):null,from=regions?this.regionsFrom(regions,u.x,u.y):null;
+  const enemies=this.entities.filter(e=>e.hp>0&&e.owner!==undefined&&this.hostile(u.owner,e.owner)&&this.visible(u.owner,e)&&this.detectable(u.owner,e)&&this.def(e)?.damage>0);
+  const others=this.entities.filter(e=>e.id!==u.id&&e.owner===u.owner&&e.autoExplore?.goal);
+  const options=cache.points.filter(q=>!s.visited[q.key]&&dist(u,q)>2&&(!regions||from.has(regions.label(Math.floor(q.y)*n+Math.floor(q.x))))&&!enemies.some(e=>dist(q,e)<(this.def(e).range||1)+5)).map(q=>({...q,score:q.gain*2-dist(u,q)-others.reduce((a,e)=>a+(dist(q,e.autoExplore.goal)<8?20:0),0)})).sort((a,b)=>b.score-a.score);
+  for(const q of options.slice(0,4)){if(mode==='water'&&!this.knownRoute(u,q)){s.visited[q.key]=this.time+60;continue;}s.goal={x:q.x,y:q.y,key:q.key};s.last={x:u.x,y:u.y};s.progressAt=this.time;u.order={kind:'move',x:q.x,y:q.y};u.path=[];u.destination=null;u.stance='normal';return;}
+  s.next=this.time+10;
+ }
+ tickUnit(u,dt){if(u.embarkedBy||u.insideMine)return;this.tickAutoExplore(u);const d=this.def(u),p=this.players[u.owner];u.action='idle';u.cooldown=Math.max(0,u.cooldown-dt);u.abilityCooldown=Math.max(0,(u.abilityCooldown||0)-dt);
  if(u.windup){const tracked=this.entity(u.windup.target);if(tracked)u.face=Math.atan2(tracked.y-u.y,tracked.x-u.x);u.action='attack';u.windup.time-=dt;if(!u.windup.fired&&u.windup.time<.24){const t=this.entity(u.windup.target);if(t&&this.canTarget(u,t)&&dist(u,t)<=this.attackReach(u,t)+1&&(!d.minRange||dist(u,t)>=d.minRange+(t.size||.35)))this.strike(u,t);u.windup.fired=true;}if(u.windup.time<=0)u.windup=null;return;}
  if(d.air&&this.tickAviation(u,dt))return;
  if(d.worker&&this.tickWorker(u,dt))return;

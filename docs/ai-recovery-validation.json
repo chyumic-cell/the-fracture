@@ -1,0 +1,179 @@
+{
+  "fixture": "130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules",
+  "size": 100,
+  "layout": "rivers",
+  "seed": 91,
+  "samples": [
+    {
+      "time": 300,
+      "wallSeconds": 7,
+      "maxTickMs": 183,
+      "slowTicks": 3,
+      "players": [
+        {
+          "id": 0,
+          "stock": [
+            89,
+            283,
+            40,
+            71
+          ],
+          "ore": 1584,
+          "workers": 11,
+          "army": 5,
+          "idle": 5,
+          "kills": 6,
+          "lost": 7,
+          "operationAge": null,
+          "attackAt": 90,
+          "plan": "Raiding exposed workers and trade routes while preserving the main army",
+          "walls": 0,
+          "finishedWalls": 0,
+          "gates": 0,
+          "goals": "research:humans_advanced",
+          "decisions": 1000
+        },
+        {
+          "id": 1,
+          "stock": [
+            90,
+            93,
+            92,
+            95
+          ],
+          "ore": 1799,
+          "workers": 14,
+          "army": 7,
+          "idle": 4,
+          "kills": 7,
+          "lost": 6,
+          "operationAge": null,
+          "attackAt": 272.1000000000062,
+          "plan": "Intercepting threats with a local defense group",
+          "walls": 0,
+          "finishedWalls": 0,
+          "gates": 0,
+          "goals": "build:machines_dock",
+          "decisions": 1000
+        }
+      ]
+    },
+    {
+      "time": 7200,
+      "wallSeconds": 138,
+      "maxTickMs": 120,
+      "slowTicks": 10,
+      "players": [
+        {
+          "id": 0,
+          "stock": [
+            104,
+            98,
+            89,
+            97
+          ],
+          "ore": 27449,
+          "workers": 23,
+          "army": 20,
+          "idle": 4,
+          "kills": 25,
+          "lost": 422,
+          "operation": "advance",
+          "operationAge": 52,
+          "attackAt": 7157.949999994351,
+          "plan": "Coordinated assault with a separate flank",
+          "walls": 3,
+          "finishedWalls": 3,
+          "gates": 0,
+          "goals": "ore-drop:18",
+          "decisions": 24001
+        },
+        {
+          "id": 1,
+          "stock": [
+            0,
+            99,
+            99,
+            90
+          ],
+          "ore": 1799,
+          "workers": 8,
+          "army": 0,
+          "idle": 0,
+          "kills": 422,
+          "lost": 25,
+          "operationAge": null,
+          "attackAt": 619.3999999999521,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "walls": 0,
+          "finishedWalls": 0,
+          "gates": 0,
+          "goals": "build:machines_b3",
+          "decisions": 24000
+        }
+      ]
+    },
+    {
+      "time": 7800,
+      "wallSeconds": 149,
+      "maxTickMs": 128,
+      "slowTicks": 10,
+      "players": [
+        {
+          "id": 0,
+          "stock": [
+            128,
+            94,
+            89,
+            101
+          ],
+          "ore": 29573,
+          "workers": 23,
+          "army": 22,
+          "idle": 3,
+          "kills": 25,
+          "lost": 460,
+          "operation": "advance",
+          "operationAge": 103,
+          "attackAt": 7706.949999993019,
+          "plan": "Reinforcing the assault in a protected group",
+          "walls": 3,
+          "finishedWalls": 3,
+          "gates": 0,
+          "goals": "ore-drop:18",
+          "decisions": 26001
+        },
+        {
+          "id": 1,
+          "stock": [
+            0,
+            99,
+            99,
+            90
+          ],
+          "ore": 1799,
+          "workers": 8,
+          "army": 0,
+          "idle": 0,
+          "kills": 460,
+          "lost": 25,
+          "operationAge": null,
+          "attackAt": 619.3999999999521,
+          "plan": "Massing until the field army outweighs the observed enemy army",
+          "walls": 0,
+          "finishedWalls": 0,
+          "gates": 0,
+          "goals": "build:machines_b3",
+          "decisions": 26000
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Protected HQ endurance fixture; not a normal win-rate test.",
+    "Run includes recovery and construction budgets before the final lone-soldier scouting exclusion and player auto-explore UI. Those are covered by focused tests.",
+    "The defeated economy remains bankrupt in this diagnostic; no free recovery assets are granted."
+  ],
+  "peakTickMs": 183,
+  "slowTicks": 136
+}

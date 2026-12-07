@@ -3,7 +3,7 @@
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function install(Game,D){
  const P=Game.prototype,base={order:P.order,tick:P.tick,tickUnit:P.tickUnit,go:P.go};
- P.order=function(ids,order){if(root.fracture?.game===this)root.FractureAudio?.order(ids,order);for(const id of ids){const u=this.entity(id);if(u)delete u.march;}const result=base.order.call(this,ids,order);
+ P.order=function(ids,order){if(root.fracture?.game===this)root.FractureAudio?.order(ids,order);for(const id of ids){const u=this.entity(id);if(u){delete u.march;if(order.kind!=='explore')delete u.autoExplore;}}const result=base.order.call(this,ids,order);
   if(!['move','attackMove'].includes(order.kind)||ids.length<3)return result;
   const units=ids.map(id=>this.entity(id)).filter(u=>u?.kind==='unit'&&!this.movementMode(u)&&!u.embarkedBy&&u.order?.kind===order.kind);
   if(units.length<3)return result;

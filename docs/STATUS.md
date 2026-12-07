@@ -1,3 +1,13 @@
+# Scout auto-explore and endgame recovery - 7 December 2026
+
+Scouts now have an Auto-explore / Stop exploring toggle in Orders, including naval scout units. They physically reveal fog by moving to reachable charted frontier positions, spread destinations between exploring scouts and reject destinations close to visible threats. No hidden enemies or terrain are exposed. Progress stalls defer that destination; no available frontier leaves exploration waiting for new reachable opportunities. Manual movement, Hold, Stop and transport orders cancel the mode. The mode and progress survive saves. Mixed selections apply the button only to scouts.
+
+AI endgame fixes: visible survivors can be pursued after all known enemy buildings are gone, including a lone soldier finishing a last worker. The scouting fallback no longer diverts that soldier from visible enemy survivors. Expired patrols release their own old movement order so the troops can receive a fresh search destination. Escaped workers without an HQ re-anchor rebuilding at a safe survivor position; a surviving HQ with no workers buys a normal-price worker before optional savings plans. There are no extra resources, units or stat changes.
+
+Construction placement checks now resume from a saved cursor, with at most 256 candidate checks and three approach-path probes per economy update. Deferred work is not blacklisted as failure. Existing route-preservation checks still run for viable candidates; the budget is not a universal cap on every pathfinding call in the game.
+
+Validation: new endgame and exploration regressions, full AI-loop last-survivor victory, real browser toggle/cancellation, full browser gameplay, simulation (41), legacy gameplay (11), difficulty, sustainability, operational recovery/decisions, fortifications, invasion response and generated-map access checks pass. The latest 130-minute river endurance diagnostic retained ongoing gathering and attacks after two hours; its besieged opponent exhausted Ore and did not recover. Protected HQs are an explicit fixture device, not normal match balance. This does not certify every large-map hitch fixed or guarantee a comeback without sufficient funds. Latest record: ai-recovery-validation.json.
+
 # Elimination requires the last unit or building - 7 December 2026
 
 Skirmish defeat and team victory now count every living owned unit and actual building, including workers, housing, walls and construction already begun. An unstarted placement blueprint does not keep an otherwise eliminated player alive. Losing headquarters and production alone no longer disables a player's surviving army or workers. Resignation remains available. Save/load preserves active survivors; already concluded old saves are not reopened.

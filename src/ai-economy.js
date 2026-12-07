@@ -207,6 +207,8 @@ function step(g,p,ctx={}){
  const buildings=(ctx.buildings||own.filter(e=>e.kind==='building')).filter(alive),ready=buildings.filter(b=>b.progress>=1),stock=p.stock,tech=p.tech||[];
  if(!workers.length&&!ready.some(b=>definition(b)?.kind==='hq'))return;
  const config=ctx.config||(root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null)).configuration(g,p),strategyTime=time/(config.techPace||1),difficulty=typeof ctx.difficulty==='string'?ctx.difficulty:g.options?.difficulty||'normal';
+ // A wiped-out workforce must be replaced before reserving money for optional plans.
+ if(!own.some(e=>e.kind==='unit'&&definition(e)?.worker)&&!buildings.some(b=>(b.queue||[]).some(q=>D.units[q.type]?.worker))){const worker=f.units.find(u=>u.worker),base=ready.find(b=>definition(b)?.kind==='hq'&&!(b.queue||[]).length);if(worker&&base&&g.affordable(p.id,worker.cost)&&g.queue(base.id,worker.id).ok){p.plan='Replacing the last lost worker to restart the economy';return;}}
  const sustainable=sustainability(g,p,ctx);
  const deepWorkers=own.filter(e=>e.kind==='unit'&&definition(e)?.worker&&e.order?.kind==='extract').length;
  const firstIncomeDefense=config.secureFirstIncome&&g.options.startingResources===false&&(p.gathered?.[0]||0)<500;
@@ -219,7 +221,10 @@ function step(g,p,ctx={}){
  const threats=[...seen,...memories.filter(e=>time-(e.seenAt??-999)<18)].filter(e=>{const d=definition(e);return d&&(d.damage>0&&!d.worker||d.kind==='defense');});
  const dangerous=(point,margin=4)=>threats.some(e=>distance(e,point)<(definition(e)?.range||5)+margin);
  const safeRoute=(a,b)=>!threats.some(e=>segmentDistance(e,a,b)<(definition(e)?.range||5)+2.8);
- const home=ready.filter(b=>definition(b)?.kind==='hq').sort((a,b)=>distance(a,p.home)-distance(b,p.home))[0]||p.home||workers[0]||buildings[0];if(!home)return;
+ let home=ready.filter(b=>definition(b)?.kind==='hq').sort((a,b)=>distance(a,p.home)-distance(b,p.home))[0]||p.home||workers[0]||buildings[0];if(!home)return;
+ // Survivors rebuild where they escaped to instead of repeatedly trying the lost town.
+ if(!buildings.some(b=>definition(b)?.kind==='hq')&&workers.length){const refuges=workers.filter(w=>!dangerous(w,8)&&!w.insideMine);if(refuges.length){const ore=knownResources(g,p).filter(n=>n.resource===0&&n.amount>0&&!dangerous(n,8)),score=w=>Math.min(g.n,...ore.map(n=>distance(w,n)))+distance(w,home)*.05;refuges.sort((a,b)=>score(a)-score(b)||a.id-b.id);home=refuges[0];p.home={x:home.x,y:home.y};}}
+
  const localThreats=threats.filter(e=>distance(e,home)<14),incomeThreatened=config.macroForecast&&threats.some(e=>workers.some(w=>!(w.aiScoutUntil>time)&&['gather','returnCargo','extract'].includes(w.order?.kind)&&distance(w,e)<(definition(e)?.range||1)+5)||ready.some(b=>definition(b)?.kind==='extractor'&&distance(b,e)<12)),threatened=incomeThreatened||localThreats.length>=3||localThreats.reduce((n,e)=>n+(definition(e)?.damage||23),0)>=40;
  // Cache routes against private map knowledge; distant deposits on another island
  // cannot receive builders or gatherers until a transport establishes a foothold.
@@ -496,6 +501,7 @@ function step(g,p,ctx={}){
  state.goalCost=action?.def?.cost||[0,0,0,0];
  function freeWorker(w){if(w.aiLogistics||w.embarkedBy||w.order?.kind==='extract')return false;const s=state.workers[w.id]||{};return w.aiScoutUntil<=time||!w.aiScoutUntil?!dangerous(w,2)&&!(s.fleeUntil>time)&&!['build','repair'].includes(w.order?.kind):false;}
  function builder(near){return workers.filter(freeWorker).filter(w=>safeRoute(w,near)).sort((a,b)=>(a.carry||0)*2+distance(a,near)-(b.carry||0)*2-distance(b,near))[0];}
+ let placementChecks=0,placementPaths=0;
  function buildAction(a){
   if(!a.def||g.missing(p.id,a.def).length||!g.affordable(p.id,a.def.cost))return false;
   let near=a.near||home,w=builder(near);
@@ -515,21 +521,25 @@ function step(g,p,ctx={}){
   }
   const anchors=a.near?[a.near]:[near,...drops.filter(b=>distance(b,near)>10&&safeRoute(near,b))];
   const routeGoals=[],baseRoutes=new Map();if(config.recoveryCoordination){for(const radius of [8,14,22])for(let k=0;k<8;k++){const q={x:Math.floor(home.x+Math.cos(k*Math.PI/4)*radius)+.5,y:Math.floor(home.y+Math.sin(k*Math.PI/4)*radius)+.5};if(g.known(p.id,q)&&!g.blocked(q.x,q.y,false,p.id))routeGoals.push(q);}routeGoals.push(...workers.filter(v=>v.id!==w.id).slice(0,6),...nodes.slice(0,8).map(n=>g.approach(w,n,.7)));}
+  const scans=state.buildScans||(state.buildScans={}),signature=[a.def.id,w.id,Math.floor(near.x),Math.floor(near.y),anchors.length].join(':');
+  let scan=scans[a.key];if(!scan||scan.signature!==signature)scan=scans[a.key]={signature,cursor:0,phase:Math.floor(time/20)%4};let index=0;
   for(const center of anchors){
    const seed=(p.id*.63+(a.def.id.length%5)*.37),radii=a.exact||a.near&&a.def.kind==='extractor'?[0]:a.near?(config.macroForecast?[3.3,4.1,6,8,10]:[3.3,4.1]):[5,7.5,10,12.5,15,18,21,25,30];
    for(const r of radii)for(let i=0;i<18;i++){
-    const angle=seed+i*Math.PI/9+(Math.floor(time/20)%4)*Math.PI/36,point={x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r};
+    const current=index++;if(current<scan.cursor)continue;
+    if(placementChecks>=256||placementPaths>=3){scan.cursor=current;a.deferred=true;return false;}placementChecks++;scan.cursor=current+1;
+    const angle=seed+i*Math.PI/9+scan.phase*Math.PI/36,point={x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r};
     if(a.def.kind!=='extractor'&&Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.resource<2&&n.amount<=0&&distance(n,point)<a.def.size+1.8))continue;
     if(dangerous(point,4)||!safeRoute(w,point)||g.placement(a.def.id,p.id,point.x,point.y))continue;
     // A foundation must never trap a friendly unit in its newly blocked nav cells.
     if(own.some(u=>u.kind==='unit'&&!definition(u)?.air&&Math.hypot(Math.floor(u.x)+.5-point.x,Math.floor(u.y)+.5-point.y)<a.def.size+.5))continue;
-    const approach=g.approach(w,{...point,size:a.def.size},1.3),route=g.path(w,approach),end=route.at(-1)||w;if(distance(end,point)>a.def.size+1.8)continue;
+    placementPaths++;const approach=g.approach(w,{...point,size:a.def.size},1.3),route=g.path(w,approach),end=route.at(-1)||w;if(distance(end,point)>a.def.size+1.8)continue;
     // Leave the east side of every extension-capable building usable.
     if(f.extensions.some(ex=>ex.building===a.def.id&&!ex.upgradeTo)&&g.extensionFits&&!g.extensionFits({kind:'building',owner:p.id,type:a.def.id,x:point.x,y:point.y,size:a.def.size,id:-1}))continue;
-    const urgent=a.priority>=100&&['house','inf','hq','air'].includes(a.def.kind),crew=urgent&&workers.length>=10?workers.filter(v=>v.id!==w.id&&freeWorker(v)&&!v.carry&&safeRoute(v,point)).sort((a,b)=>distance(a,point)-distance(b,point)).slice(0,(config.constructionCrew||1)-1):[];if(config.recoveryCoordination&&!keepsRoutes(g,p,a.def,point,w,routeGoals,baseRoutes))continue;if(g.build(a.def.id,p.id,point.x,point.y,[w.id,...crew.map(v=>v.id)]).ok){state.lastBuild=time;return true;}
+    const urgent=a.priority>=100&&['house','inf','hq','air'].includes(a.def.kind),crew=urgent&&workers.length>=10?workers.filter(v=>v.id!==w.id&&freeWorker(v)&&!v.carry&&safeRoute(v,point)).sort((a,b)=>distance(a,point)-distance(b,point)).slice(0,(config.constructionCrew||1)-1):[];if(config.recoveryCoordination&&!keepsRoutes(g,p,a.def,point,w,routeGoals,baseRoutes))continue;if(g.build(a.def.id,p.id,point.x,point.y,[w.id,...crew.map(v=>v.id)]).ok){state.lastBuild=time;delete scans[a.key];return true;}
    }
   }
-  state.failedSites[a.key]=time+10;return false;
+  delete scans[a.key];state.failedSites[a.key]=time+10;return false;
  }
  // Rescue abandoned projects and repair vulnerable key structures with bounded labor.
  const usable=workers.filter(w=>!w.aiLogistics&&!w.embarkedBy&&w.order?.kind!=='extract'&&!(w.aiScoutUntil>time));
@@ -573,10 +583,10 @@ function step(g,p,ctx={}){
  }
  if(mayBuy)bought=attempt(action);
  if(bought){state.goal=null;state.lastInvestment=time;}
- else if(mayBuy&&!action.looking&&g.affordable(p.id,action.def.cost))state.failedSites[action.key]=Math.max(state.failedSites[action.key]||0,time+6);
+ else if(mayBuy&&!action.looking&&!action.deferred&&g.affordable(p.id,action.def.cost))state.failedSites[action.key]=Math.max(state.failedSites[action.key]||0,time+6);
  // A top choice that cannot be carried out right now (its site is being inspected, or it failed)
  // must not freeze the essential plans below it, such as housing, collectors and barracks.
- if(!bought&&mayBuy&&(action.looking||g.affordable(p.id,action.def.cost)))for(const alt of priorities.filter(a=>a!==action&&a.priority>=100&&!((state.failedSites[a.key]||0)>time)).slice(0,4))if(keepsFloor(alt)&&g.affordable(p.id,alt.def.cost)&&attempt(alt)){bought=true;state.lastInvestment=time;break;}
+ if(!bought&&mayBuy&&!action.deferred&&(action.looking||g.affordable(p.id,action.def.cost)))for(const alt of priorities.filter(a=>a!==action&&a.priority>=100&&!((state.failedSites[a.key]||0)>time)).slice(0,4))if(keepsFloor(alt)&&g.affordable(p.id,alt.def.cost)&&attempt(alt)){bought=true;state.lastInvestment=time;break;}
  // Do not reserve an impossible resource forever. Stock accumulation still funds tech,
  // while a paced Ore-only replacement can keep the player alive during a shortage.
  const reserve=[...(!bought&&action&&action.priority>=45?state.goalCost:[0,0,0,0])];for(let i=0;i<4;i++){const survival=sustainable.cost[i]-(bought&&sustainable.ids.includes(action.def.id)?action.def.cost[i]:0);reserve[i]=config.macroForecast&&!bought&&action&&action.priority>=45&&!sustainable.ids.includes(action.def.id)?reserve[i]+survival:Math.max(reserve[i],survival);}reserve[0]=Math.max(reserve[0]||0,oreFloor);p.aiReserve=reserve;

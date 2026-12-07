@@ -1,0 +1,13 @@
+require('./browser-runtime.cjs');
+const assert=require('assert/strict'),{chromium}=require('C:/Users/pc1/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+try{const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4088');await page.waitForFunction(()=>window.fracture&&document.querySelector('#skirmishButton'));
+assert.deepEqual(await page.locator('#setup button:visible').allTextContents(),['Skirmish →Create your own battle. Choose a civilization, an opponent and a world.','Campaign →Follow the story across three worlds, one mission at a time.']);
+await page.screenshot({path:'.test-tmp/main-menu.png'});
+await page.locator('#campaignButton').click();assert(await page.locator('#campaignMenu').isVisible());await page.locator('#campaignClose').click();assert(await page.locator('#skirmishButton').isVisible());
+await page.locator('#skirmishButton').click();assert(await page.locator('#faction').isVisible());assert(await page.locator('#difficulty').isVisible());assert(!(await page.locator('#seed').isVisible()));
+await page.locator('#battlefieldSettings summary').click();await page.locator('#theme').selectOption('Elyndra');await page.locator('#size').selectOption('300');await page.locator('#advancedSettings summary').click();await page.locator('#seed').fill('12345');await page.locator('#resourceAmount').selectOption('2');
+await page.locator('#setupBack').click();await page.locator('#skirmishButton').click();assert.equal(await page.locator('#seed').inputValue(),'12345');assert.equal(await page.locator('#theme').inputValue(),'Elyndra');assert.equal(await page.locator('#resourceAmount').inputValue(),'2');
+for(const viewport of [{width:1440,height:900},{width:1280,height:600},{width:600,height:800}]){await page.setViewportSize(viewport);await page.locator('#start').scrollIntoViewIfNeeded();assert(await page.locator('#start').isVisible());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+await page.setViewportSize({width:1440,height:900});await page.locator('#setupBack').click();await page.locator('#skirmishButton').click();await page.locator('#battlefieldSettings summary').click();await page.locator('#advancedSettings summary').click();await page.screenshot({path:'.test-tmp/skirmish-menu.png'});assert.deepEqual(errors,[]);console.log('PASS main menu: two choices, campaign/back, all settings, persistence, desktop and short/narrow layouts');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

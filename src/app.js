@@ -392,7 +392,7 @@ $('start').onclick=async()=>{const roster=window.FractureRoster?.read();if(roste
 for (let i = 2; i < n; i++) {
   fs.push($('opponent' + i).value);
 }
-launchMatch(()=>new Game({factions:fs,size:Number($('size').value),theme:$('theme').value,environment:$('environment').value,layout:$('layout').value,resourceAmount:Number($('resourceAmount').value),resourcePlacement:$('resourcePlacement').value,startingResources:$('startingResources').checked,neutralSettlements:$('neutralSettlements').checked,seed:Number($('seed').value)||Math.floor(Math.random()*999999),difficulty:$('difficulty').value,teams:roster?.teams||($('players').value==='team'?[0,1,0,1]:fs.map((_,i)=>i)),difficulties:roster?.difficulties,spectate:$('spectate').checked}));};
+launchMatch(()=>new Game({factions:fs,size:Number($('size').value),theme:$('theme').value,environment:$('environment').value,layout:$('layout').value,resourceAmount:Number($('resourceAmount').value),resourcePlacement:$('resourcePlacement').value,startingResources:$('startingResources').checked,neutralSettlements:$('neutralSettlements').checked,seed:$('seed').value.trim()?Number($('seed').value):window.FractureSkirmishRandom.seed(),difficulty:$('difficulty').value,teams:roster?.teams||($('players').value==='team'?[0,1,0,1]:fs.map((_,i)=>i)),difficulties:roster?.difficulties,spectate:$('spectate').checked}));};
 
 function save(){if(game.campaign)return window.FractureCampaignUI?.save();try{localStorage.setItem('the-fracture-save-v1',game.serialize());toast('Match saved on this computer.');}catch(e){toast('Local save failed. Use Export Save File instead.');}}
 

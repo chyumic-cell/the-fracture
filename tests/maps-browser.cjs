@@ -36,7 +36,7 @@ async function minimap(page,qx,qy){
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[],report={sizes:[],pan:[],fog:null};
   page.on('pageerror',e=>errors.push(e.message));
-  stage('loading browser');await page.goto(url);await page.locator('#skirmishButton').click();await page.locator('#battlefieldSettings summary').click();await page.locator('#advancedSettings summary').click();await page.waitForFunction(()=>window.fracture&&window.FractureSim);stage('setup loaded');
+  stage('loading browser');await page.goto(url);await require('./skirmish-fixture.cjs')(page);await page.locator('#skirmishButton').click();await page.locator('#battlefieldSettings summary').click();await page.locator('#advancedSettings summary').click();await page.waitForFunction(()=>window.fracture&&window.FractureSim);stage('setup loaded');
   await page.evaluate(()=>{
    window.mapDrawTimings={cold:[],warm:[]};const proto=FractureTerrain.Layer.prototype,draw=proto.draw;
    proto.draw=function(...args){const before=new Set(this.chunks.keys()),start=performance.now(),result=draw.apply(this,args),ms=performance.now()-start,added=[...this.chunks.keys()].filter(key=>!before.has(key)).length;if(added)mapDrawTimings.cold.push({size:this.game.n,chunks:added,ms});else if(mapDrawTimings.warm.length<4000)mapDrawTimings.warm.push(ms);return result;};
@@ -97,7 +97,7 @@ async function minimap(page,qx,qy){
   // Direct-file, network-offline launch exercises the same largest-map renderer.
   stage('offline largest-map launch');const offline=await browser.newContext({viewport:{width:1440,height:900},offline:true}),file=await offline.newPage();
   file.on('pageerror',e=>errors.push(e.message));
-  await file.goto('file:///D:/TheFracture/index.html');await file.locator('#skirmishButton').click();await file.locator('#battlefieldSettings summary').click();await file.locator('#advancedSettings summary').click();await file.waitForFunction(()=>window.fracture);
+  await file.goto('file:///D:/TheFracture/index.html');await require('./skirmish-fixture.cjs')(file);await file.locator('#skirmishButton').click();await file.locator('#battlefieldSettings summary').click();await file.locator('#advancedSettings summary').click();await file.waitForFunction(()=>window.fracture);
   await file.locator('#layout').selectOption('mountain-passes');await file.locator('#size').selectOption('700');await file.locator('#seed').fill('42');await file.locator('#start').click();await file.waitForFunction(()=>fracture.playing&&!fracture.loading,{},{timeout:120000});
   await file.evaluate(()=>{fracture.game.paused=true;});await frames(file);await detailed(file);assert(await file.evaluate(()=>fracture.playing&&fracture.game.n===700&&fracture.game.options.layout==='mountain-passes'));bounded(await cacheState(file));await minimap(file,.9,.9);bounded(await cacheState(file));
   assert.deepEqual(errors,[],'Browser errors: '+errors.join('; '));

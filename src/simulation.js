@@ -20,20 +20,20 @@ class Game{
  // Meandering land passages ensure every starting base is connected.
  for(let k=1;k<this.starts.length;k++){const a=this.starts[k-1],b=this.starts[k],bend=this.rng.between(-5,5),steps=Math.ceil(dist(a,b)*3);for(let j=0;j<=steps;j++){const t=j/steps,x=a.x+(b.x-a.x)*t+Math.sin(t*Math.PI)*bend,y=a.y+(b.y-a.y)*t-Math.sin(t*Math.PI)*bend;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const tile=this.tile(x+dx,y+dy);if(tile&&Math.hypot(dx,dy)<2.3){tile.water=false;if(Math.hypot(dx,dy)<1.5)tile.height=0;}}}}
  {
- const layouts=root.FractureMapLayouts||(typeof require!=='undefined'?require('./map-layouts.js'):null),result=layouts.apply({map:this.map,n:this.n,starts:this.starts,rng:this.rng,seed:this.options.seed,layout:this.options.layout});this.routeMask=result.protectedCells;this.playableCells=result.playableCells;this.forestCells=result.forestCells;
+ const layouts=root.FractureMapLayouts||(typeof require!=='undefined'?require('./map-layouts.js'):null),result=layouts.apply({map:this.map,n:this.n,starts:this.starts,rng:this.rng,seed:this.options.seed,layout:this.options.layout,minStartSeparation:!this.options.starts&&this.options.startPositions!=='ring'?Math.max(26,this.n*(this.players.length<=2?.22:.18)):20});this.routeMask=result.protectedCells;this.playableCells=result.playableCells;this.forestCells=result.forestCells;
  }
  this.generateResources();
  this.players.forEach((p,i)=>{p.home={...this.starts[i]};const f=D.factions[p.faction];this.spawnBuilding(f.buildings[0].id,i,p.home.x,p.home.y,true);for(let j=0;j<5;j++)this.spawnUnit(f.units[0].id,i,p.home.x-2+j*.8,p.home.y+3);});
  this.rebuildNav();this.updateVision();if(this.options.neutralSettlements&&!this.campaign)this.generateSettlements();
  }
  // Starting positions are drawn at random from the seed, not from a fixed ring. A minimum
- // separation keeps openings playable, and candidate sets are scored so that no player is
- // dropped into materially worse ground than the others. Falls back to the old ring if the
+ // separation keeps openings playable, and suitable candidate sets are accepted without
+ // maximizing terrain quality or forcing edge/corner sectors. Falls back to the old ring if the
  // map cannot satisfy the constraints.
  ringStarts(){return this.players.map((p,i)=>{const a=Math.PI*2*i/this.players.length+Math.PI*.72;return{x:Math.round(this.n/2+Math.cos(a)*this.n*.31),y:Math.round(this.n/2+Math.sin(a)*this.n*.31)};});}
  randomStarts(){
-  const n=this.n,count=this.players.length,margin=Math.max(12,Math.round(n*.09));
-  const minSep=Math.max(26,n*(count<=2?.4:count<=4?.29:.22));
+  const n=this.n,count=this.players.length,margin=12;
+  const minSep=Math.max(26,n*(count<=2?.22:count<=4?.18:.15));
   const quality=(x,y)=>{let land=0,flat=0,total=0;for(let dy=-8;dy<=8;dy+=2)for(let dx=-8;dx<=8;dx+=2){const t=this.tile(x+dx,y+dy);if(!t)continue;total++;if(!t.water)land++;if(!t.water&&t.height===this.tile(x,y)?.height)flat++;}return total?(land/total)*.7+(flat/total)*.3:0;};
   // Naval access must stay possible from every start, so a position is only accepted when
   // water lies inside the radius the game itself searches when siting a dock. Sampled on a
@@ -49,7 +49,7 @@ class Game{
     for(let tries=0;tries<150;tries++){
      const x=Math.round(this.rng.between(margin,n-margin)),y=Math.round(this.rng.between(margin,n-margin));
      if(picks.some(q=>dist(q,{x,y})<minSep))continue;
-     if(!nearWater(x,y))continue;
+     if(['coastal','continental','mediterranean','small-islands','large-islands'].includes(this.options.layout)&&!nearWater(x,y))continue;
      placed={x,y};break;
     }
     if(!placed)break;
@@ -59,7 +59,8 @@ class Game{
    const qs=picks.map(q=>quality(q.x,q.y)),mean=qs.reduce((a,b)=>a+b,0)/count,spread=Math.max(...qs)-Math.min(...qs);
    const score=mean-spread*1.6;
    if(score>bestScore){bestScore=score;best=picks;}
-   if(bestScore>.82)break;
+   // Accept the first suitable set instead of optimizing everyone toward similar terrain.
+   if(Math.min(...qs)>=.58&&spread<=.3)return picks;
   }
   return best||this.ringStarts();
  }

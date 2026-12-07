@@ -36,8 +36,9 @@ function maritime(state,kind){
  if(kind.endsWith('islands')){const large=kind==='large-islands';for(const p of starts)island(p.x,p.y,large?Math.max(17,n*.11):13+rand()*3);const count=Math.max(3,Math.floor(n*n/(large?12000:3200)));for(let i=0;i<count;i++){const radius=large?12+rand()*Math.min(22,n*.045):5+rand()*7,c={x:radius+3+rand()*(n-radius*2-6),y:radius+3+rand()*(n-radius*2-6)};if(starts.every(p=>Math.hypot(c.x-p.x,c.y-p.y)>radius+(large?Math.max(17,n*.11):16)+7))island(c.x,c.y,radius);}}
  if(kind==='mediterranean')for(let i=0;i<Math.max(2,n/100);i++)island(n*(.34+rand()*.34),n*(.4+rand()*.2),3+rand()*Math.max(3,n*.02));
  const placed=[];
- for(const start of starts){let best=null,score=Infinity;for(let y=11;y<n-11;y+=2)for(let x=11;x<n-11;x+=2){if(placed.some(p=>Math.hypot(x-p.x,y-p.y)<20))continue;let dry=true;for(let a=0;a<16;a++){const xx=Math.floor(x+Math.cos(a*Math.PI/8)*10),yy=Math.floor(y+Math.sin(a*Math.PI/8)*10);if(map[yy*n+xx].water){dry=false;break;}}if(!dry||map[y*n+x].water)continue;const d=Math.hypot(x-start.x,y-start.y);if(d<score){score=d;best={x,y};}}
- if(best){start.x=best.x;start.y=best.y;}else island(start.x,start.y,13);placed.push({...start});disc(state,start.x,start.y,9,0);
+ for(const start of starts){let best=null,score=Infinity;for(let y=11;y<n-11;y+=2)for(let x=11;x<n-11;x+=2){if(placed.some(p=>Math.hypot(x-p.x,y-p.y)<(state.minStartSeparation||20)))continue;let dry=true;for(let a=0;a<16;a++){const xx=Math.floor(x+Math.cos(a*Math.PI/8)*10),yy=Math.floor(y+Math.sin(a*Math.PI/8)*10);if(map[yy*n+xx].water){dry=false;break;}}if(!dry||map[y*n+x].water)continue;const d=Math.hypot(x-start.x,y-start.y);if(d<score){score=d;best={x,y};}}
+ if(!best){for(let y=12;y<n-12;y+=2)for(let x=12;x<n-12;x+=2){if(placed.some(p=>Math.hypot(x-p.x,y-p.y)<(state.minStartSeparation||20)))continue;const d=Math.hypot(x-start.x,y-start.y);if(d<score){score=d;best={x,y,createIsland:true};}}}
+ if(best){start.x=best.x;start.y=best.y;if(best.createIsland)island(start.x,start.y,13);}else island(start.x,start.y,13);placed.push({...start});disc(state,start.x,start.y,9,0);
  }
  // All islands can contain deposits; distant islands are intentionally reached by ship or air.
  state.maritime=true;state.playableCells=Uint8Array.from(map,t=>t.water?0:1);
@@ -437,9 +438,9 @@ function spires(state){
  finishWorld(state);
 }
 const worldBuilders={'kareth-lochs':lochs,'kareth-canyons':canyons,'kareth-fjords':fjords,'elyndra-wildwood':wildwood,'elyndra-terraces':terraces,'elyndra-lakes':craterLakes,'morvane-rifts':rifts,'morvane-craters':craterField,'morvane-spires':spires};
-function apply({map,n,starts,rng,seed=1,layout='plains'}){
+function apply({map,n,starts,rng,seed=1,layout='plains',minStartSeparation=20}){
  if(!Array.isArray(map)||map.length!==n*n)throw new Error('Map layouts require a complete square tile array.');
- const selected=canonical(layout),state={map,n,starts,rand:rng&&typeof rng.next==='function'?()=>rng.next():random(seed),protectedCells:new Uint8Array(n*n),regions:[],ramps:[]};
+ const selected=canonical(layout),state={map,n,starts,minStartSeparation,rand:rng&&typeof rng.next==='function'?()=>rng.next():random(seed),protectedCells:new Uint8Array(n*n),regions:[],ramps:[]};
  if(worldBuilders[selected])worldBuilders[selected](state);else if(selected==='rivers')rivers(state);else if(selected==='narrows')narrows(state);else if(['mediterranean','continental','coastal','small-islands','large-islands'].includes(selected))maritime(state,selected);else if(selected==='mountain-passes')mountains(state);else if(selected==='steppes')steppes(state);else if(selected==='labyrinth')labyrinth(state);else plains(state);
  if(selected==='steppes')smoothProtectedRamps(state);
  if(selected==='plains'||selected==='steppes')ensurePlateauAccess(state);

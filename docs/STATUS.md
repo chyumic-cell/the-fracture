@@ -1,3 +1,11 @@
+# Random skirmish defaults and broader starting positions - 7 December 2026
+
+New setup screens randomize all four civilization slots, world, environment, layout and size before play. Each world retains its valid environment/layout choices, and the collapsed map heading shows the current selection. Returning from a match rerolls those defaults; navigating Back within setup preserves edits. Difficulties, teams and resource rules are not rerolled. Blank seeds use browser crypto randomness over 32 bits (clock/random fallback only if crypto is unavailable); entered seeds remain reproducible.
+
+Starts now sample the usable map interior with a fixed 12-tile border instead of a proportional exclusion zone. Suitable sets are accepted without optimizing all starts toward similar terrain. Minimum separation is 26 tiles or 22% of map width for two players, 18% for three/four, whichever is larger. Maritime relocation preserves the separation rather than moving starts to nearby shore positions only 20 tiles apart. Scripted/ring placements retain their existing compatibility path. Tiny non-menu fixtures can still use the old fallback if spacing is impossible.
+
+Validation: full browser gameplay (including offline launch), simulation and legacy gameplay checks pass; randomized-default browser checks cover valid varied choices and Back persistence. Distribution tests cover interior and edge regions over 80 samples; final dry-start, separation and same-seed reproducibility checks pass for six land/naval layouts at 100 and 300 tiles. Existing scenario browser tests now explicitly select their fixture settings.
+
 # Custom skirmish teams, AI difficulties and trade - 7 December 2026
 
 Skirmish now exposes individual civilization, team and AI difficulty choices for each of its two to four player slots, including one-versus-three and mixed-difficulty allied teams. At least two teams are required. Spectator mode exposes a difficulty for the first slot too. Settings survive count changes; team/difficulty assignments persist in match saves. Existing campaign and legacy global-difficulty behavior are preserved.

@@ -1,3 +1,9 @@
+# Elimination requires the last unit or building - 7 December 2026
+
+Skirmish defeat and team victory now count every living owned unit and actual building, including workers, housing, walls and construction already begun. An unstarted placement blueprint does not keep an otherwise eliminated player alive. Losing headquarters and production alone no longer disables a player's surviving army or workers. Resignation remains available. Save/load preserves active survivors; already concluded old saves are not reopened.
+
+Campaign general force elimination uses the same surviving-unit/building rule; mission-specific protection and evacuation failure conditions remain in effect. Objective and campaign help text describe the new condition. Simulation, legacy gameplay, match statistics, elimination edge cases, team/trade, campaign runtime and full browser gameplay checks pass.
+
 # Coherent defenses and invasion response - 7 December 2026
 
 Fortifications now connect viable land segments to terrain or existing walls, move gates around obstructions, and give separate same-height land passages their own gates. Mines cannot occupy planned wall cells. Existing paid defensive foundations get builders before further purchases. Known supply routes can identify water/cliff bottlenecks before an enemy town is discovered. Town planning preserves outward friendly routes and uses coastlines as barriers.

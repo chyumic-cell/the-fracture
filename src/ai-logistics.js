@@ -1,5 +1,6 @@
 'use strict';
 (function(root){
+const FAI=()=>root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function defenseBudget(p,d,E){
  if(E.protectedSpend(p,d))return true;
@@ -93,6 +94,12 @@ function step(g,p,ctx){
    if(ctx.config.macroForecast&&op.phase==='cross'&&node){for(const u of party)if(!u.embarkedBy&&g.def(u).worker&&dist(u,op.landing)<20&&!u.order){const edge=g.gatherSpot(u,node);if(edge&&dist(edge,u)>.65)g.order([u.id],{kind:'move',...edge});}}
    if(op.phase==='load'&&!t.returning){if(dist(t,op.pickup)>2){if(!t.order)g.order([t.id],{kind:'move',...op.pickup});}else{for(const u of party)if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],t.id,p.id);if(party.every(u=>u.embarkedBy===t.id)){op.phase='cross';g.order([t.id],{kind:'unload',...op.landing});}}}
    if(op.ferry&&op.phase==='cross'&&!t.returning&&!g.transportLoad(t).length){op.phase='gather';op.phaseAt=g.time;g.order([t.id],{kind:'hold'});for(const u of party)g.order([u.id],{kind:'gather',target:node.id});}
+   // Gathering needs our own finished collector on the deposit: build or finish it first, and once it
+   // stands the landing is a working outpost, so the party stays and the ship goes home.
+   if(op.ferry&&op.phase==='gather'&&node){const name=D.resources[node.resource],site=g.entitiesByKind('building').find(b=>b.owner===p.id&&b.hp>0&&g.def(b).kind==='extractor'&&g.def(b).resource===name&&Math.max(Math.abs(b.x-node.x),Math.abs(b.y-node.y))<1.05),builders=party.filter(u=>g.def(u).worker&&!u.embarkedBy);
+    if(site&&site.progress>=1){for(const u of party){u.aiLogistics=false;g.order([u.id],{kind:'gather',target:node.id});}op.phase='settled';s.lastExpansion={x:op.landing.x,y:op.landing.y,node:op.node,depot:op.depot,at:g.time,naval:!!g.def(t).naval};s.expansion=null;g.order([t.id],{kind:'move',...op.pickup});}
+    else if(site){for(const u of builders)if(u.order?.kind!=='build')g.order([u.id],{kind:'build',target:site.id});op.phaseAt=g.time;}
+    else{const depot=D.factions[p.faction].buildings.find(b=>b.kind==='extractor'&&b.resource===name);if(builders.length&&depot&&canBuy(depot))g.aiBuild(p,depot,builders,node,ctx.config.macroForecast?10:4.2);}}
    if(op.ferry&&op.phase==='gather'&&(party.every(u=>u.carry>=12)||node.amount<=0||g.time-op.phaseAt>90&&party.some(u=>u.carry>0))){op.phase='collect';for(const u of party)g.board([u.id],t.id,p.id);}
    if(op.ferry&&op.phase==='collect'){op.collectAt??=g.time;if(ctx.config.macroForecast&&g.time-op.collectAt>25&&party.some(u=>u.embarkedBy===t.id)){for(const u of party)if(!u.embarkedBy){u.aiLogistics=false;g.order([u.id],{kind:'stop'});}op.ids=party.filter(u=>u.embarkedBy===t.id).map(u=>u.id);op.phase='return';g.order([t.id],{kind:'unload',...op.returnLanding});}for(const u of party)if(op.phase==='collect'&&!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],t.id,p.id);if(op.phase==='collect'&&party.every(u=>u.embarkedBy===t.id)){op.phase='return';g.order([t.id],{kind:'unload',...op.returnLanding});}}
    if(op.ferry&&op.phase==='return'&&!t.returning){if(!g.transportLoad(t).length){op.phase='deliver';for(const u of party)g.order([u.id],{kind:'returnCargo'});}else if(!t.order)g.order([t.id],{kind:'unload',...op.returnLanding});}
@@ -103,11 +110,11 @@ function step(g,p,ctx){
  // Scout from charted water toward the fog frontier. Unknown geography and hidden
  // enemy foundations must never influence which route the AI chooses.
  function seaGoal(ship){
-  s.visited||={};const candidates=[];
+  s.visited||={};const candidates=[],likely=ctx.targets.length?null:FAI().likelyEnemyAreas(g,p)[0];
   for(let y=2;y<g.n-2;y+=3)for(let x=2;x<g.n-2;x+=3){const q={x:x+.5,y:y+.5},i=y*g.n+x;
    if(!p.explored[i]||g.blocked(q.x,q.y,'water',p.id)||unsafe(q)||(s.visited[i]||0)>g.time)continue;
    let gain=0;for(let dy=-8;dy<=8;dy+=4)for(let dx=-8;dx<=8;dx+=4){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<g.n&&yy<g.n&&!p.explored[yy*g.n+xx])gain++;}
-   if(gain)candidates.push({...q,index:i,score:gain*6-dist(ship,q)*.4});
+   if(gain)candidates.push({...q,index:i,score:gain*6-dist(ship,q)*.4-(likely?dist(q,likely)*.6:0)});
   }
   for(const q of candidates.sort((a,b)=>b.score-a.score).slice(0,12)){if(dist(g.path(ship,q).at(-1)||ship,q)>2)continue;s.visited[q.index]=g.time+70;return q;}return null;
  }
@@ -116,16 +123,16 @@ function step(g,p,ctx){
  const carriers=own.filter(e=>e.kind==='unit'&&g.def(e).transport&&e.id!==s.expansion?.carrier);let carrier=carriers.find(e=>e.id===s.sortie?.carrier)||(s.needAirTransport?carriers.find(e=>g.def(e).air):null)||carriers.find(e=>g.def(e).naval)||carriers[0];
  function waterBeside(q){let best=null,value=Infinity;for(let y=Math.floor(q.y)-4;y<=q.y+4;y++)for(let x=Math.floor(q.x)-4;x<=q.x+4;x++){const t={x:x+.5,y:y+.5},i=y*g.n+x;if(x<0||y<0||x>=g.n||y>=g.n||!p.explored[i]||g.blocked(t.x,t.y,'water',p.id))continue;const score=dist(t,q);if(score<value){value=score;best=t;}}return best;}
  function pickup(t){if(!g.def(t).naval)return{x:p.home.x+3,y:p.home.y+3};const dock=ready.find(b=>g.def(b).kind==='dock');return dock?waterBeside(dock):null;}
- if(carrier){carrier.aiLogistics=true;if(!s.sortie&&carrier.order&&(carrier.stuck>2||g.def(carrier).naval&&Number.isFinite(carrier.order.x)&&g.blocked(carrier.order.x,carrier.order.y,'water',p.id)))g.order([carrier.id],{kind:'stop'});if(s.sortie){const op=s.sortie,units=op.ids.map(id=>g.entity(id)).filter(Boolean);units.forEach(u=>u.aiLogistics=op.phase==='load'||!!u.embarkedBy);if(op.phase==='cross'){op.landedIds||=[];for(const u of units)if(!u.embarkedBy&&!op.landedIds.includes(u.id)){op.landedIds.push(u.id);if(op.target.recon)u.aiReconUntil=g.time+150;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}}if(op.phase==='load'){
+ if(carrier){carrier.aiLogistics=true;if(!s.sortie&&carrier.order&&(carrier.stuck>2||g.def(carrier).naval&&Number.isFinite(carrier.order.x)&&g.blocked(carrier.order.x,carrier.order.y,'water',p.id)))g.order([carrier.id],{kind:'stop'});if(s.sortie){const op=s.sortie,units=op.ids.map(id=>g.entity(id)).filter(Boolean);units.forEach(u=>u.aiLogistics=op.phase==='load'||!!u.embarkedBy);const escorts=(op.fleet||[]).slice(1).map(id=>g.entity(id)).filter(t=>t&&t.hp>0),groupOf=t=>op.loads?units.filter(u=>op.loads[t.id]?.includes(u.id)):units,fleetLoad=()=>[carrier,...escorts].flatMap(t=>g.transportLoad(t));for(const t of escorts){t.aiLogistics=true;if(t.returning)continue;if(op.phase==='load'){if(dist(t,op.pickup)>3){if(!t.order)g.order([t.id],{kind:'move',...op.pickup});}else for(const u of groupOf(t))if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],t.id,p.id);}else if(op.phase==='cross'&&g.transportLoad(t).length&&!t.order)g.order([t.id],{kind:'unload',...op.landing});}if(op.phase==='cross'){op.landedIds||=[];for(const u of units)if(!u.embarkedBy&&!op.landedIds.includes(u.id)){op.landedIds.push(u.id);if(op.target.recon)u.aiReconUntil=g.time+150;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}}if(op.phase==='load'){
    // Start the passengers' approach while the ship approaches the beach. The
    // normal boarding controller still checks real reach, capacity and cliffs;
    // waiting for the ship alone can leave both sides blocking the shoreline.
-   if(ctx.config.operationalPriorities&&!carrier.returning&&dist(carrier,op.pickup)<6)for(const u of units)if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],carrier.id,p.id);
+   if(ctx.config.operationalPriorities&&!carrier.returning&&dist(carrier,op.pickup)<6)for(const u of groupOf(carrier))if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],carrier.id,p.id);
    if(carrier.returning&&!ctx.config.recoveryCoordination)return;if(!carrier.returning){if(dist(carrier,op.pickup)>2&&(!ctx.config.operationalPriorities||g.transportLoad(carrier).length<Math.min(6,units.length))){if(!carrier.order)g.order([carrier.id],{kind:'move',...op.pickup});}
-   else{for(const u of units)if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],carrier.id,p.id);const load=g.transportLoad(carrier);if(load.length>=Math.min(6,units.length)||load.length>=3&&g.time-op.started>35){for(const u of units)if(!u.embarkedBy){u.aiLogistics=false;if(u.order?.kind==='board')g.order([u.id],{kind:'stop'});}op.ids=load.map(u=>u.id);op.phase='cross';g.order([carrier.id],{kind:'unload',...op.landing});}}}
-  }else if(op.phase==='cross'&&!g.transportLoad(carrier).length){op.landed=true;for(const u of units){u.aiLogistics=false;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}s.sortie=null;g.order([carrier.id],{kind:'move',...pickup(carrier)});s.nextSortie=g.time+15;}
+   else{for(const u of groupOf(carrier))if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],carrier.id,p.id);const load=fleetLoad(),want=Math.min(units.length,10*(1+escorts.length));if(load.length>=want||load.length>=Math.min(6,want)&&g.time-op.started>(escorts.length?50:20)||load.length>=3&&g.time-op.started>60){for(const u of units)if(!u.embarkedBy){u.aiLogistics=false;if(u.order?.kind==='board')g.order([u.id],{kind:'stop'});}op.ids=load.map(u=>u.id);op.phase='cross';for(const t of [carrier,...escorts])if(g.transportLoad(t).length)g.order([t.id],{kind:'unload',...op.landing});else g.order([t.id],{kind:'move',...pickup(t)});}}}
+  }else if(op.phase==='cross'&&!fleetLoad().length){op.landed=true;for(const t of escorts)g.order([t.id],{kind:'move',...pickup(t)});for(const u of units){u.aiLogistics=false;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}s.sortie=null;g.order([carrier.id],{kind:'move',...pickup(carrier)});s.nextSortie=g.time+15;}
   else if(op.phase==='cross'&&!carrier.returning&&!carrier.order)g.order([carrier.id],{kind:'unload',...op.landing});
-  if(s.sortie&&g.time-op.started>(op.budget||180+g.n*2/(g.def(carrier).speed||1))){s.needAirTransport=true;for(const u of units)if(!u.embarkedBy)u.aiLogistics=false;s.sortie=null;g.order([carrier.id],{kind:'unload',...pickup(carrier)});}
+  if(s.sortie&&g.time-op.started>(op.budget||180+g.n*2/(g.def(carrier).speed||1))){s.needAirTransport=true;for(const u of units)if(!u.embarkedBy)u.aiLogistics=false;s.sortie=null;for(const t of [carrier,...escorts])g.order([t.id],{kind:'unload',...pickup(t)});}
  }}else if(s.sortie){for(const id of s.sortie.ids){const u=g.entity(id);if(u)u.aiLogistics=false;}s.sortie=null;}
  for(const u of own.filter(u=>u.aiReconUntil&&!u.embarkedBy)){
   if(ctx.targets.length||u.aiReconUntil<g.time){delete u.aiReconUntil;u.aiLogistics=false;continue;}
@@ -153,12 +160,15 @@ function step(g,p,ctx){
  // A fleet cannot see a headquarters deep inside an island. Land a paid scouting
  // party on charted foreign shore instead of circling forever waiting to see a base.
  if(!target&&maritime&&carrier&&g.def(carrier).naval&&probe&&!ctx.targets.length){
-  const candidates=[];for(let y=Math.max(2,Math.floor(carrier.y)-48);y<Math.min(g.n-2,carrier.y+48);y+=3)for(let x=Math.max(2,Math.floor(carrier.x)-48);x<Math.min(g.n-2,carrier.x+48);x+=3){
+  const candidates=[],likely=FAI().likelyEnemyAreas(g,p)[0];for(let y=Math.max(2,Math.floor(carrier.y)-48);y<Math.min(g.n-2,carrier.y+48);y+=3)for(let x=Math.max(2,Math.floor(carrier.x)-48);x<Math.min(g.n-2,carrier.x+48);x+=3){
    const q={x:x+.5,y:y+.5},i=y*g.n+x;if(!p.explored[i]||g.blocked(q.x,q.y,false,p.id)||dist(q,p.home)<20||unsafe(q))continue;
    let gain=0;for(let dy=-8;dy<=8;dy+=4)for(let dx=-8;dx<=8;dx+=4)if(x+dx>=0&&y+dy>=0&&x+dx<g.n&&y+dy<g.n&&!p.explored[(y+dy)*g.n+x+dx])gain++;
-   if(!gain)continue;const water=waterBeside(q);if(water&&dist(water,q)<2.8)candidates.push({...q,water,score:gain*5-dist(q,carrier)*.2});
+   if(!gain)continue;const water=waterBeside(q);if(water&&dist(water,q)<2.8)candidates.push({...q,water,score:gain*5-dist(q,carrier)*.2-(likely?dist(q,likely)*.3:0)});
   }
   for(const q of candidates.sort((a,b)=>b.score-a.score).slice(0,8)){if(g.knownRoute(probe,q)||dist(g.path(carrier,q.water).at(-1)||carrier,q.water)>2)continue;target={...q,size:.3,recon:true};break;}
+  // While a likely enemy shore is far away, land scouts only where that brings them clearly closer
+  // to it; otherwise sail on rather than repeatedly charting the home coast.
+  if(target&&likely&&dist(carrier,likely)>60&&dist(target,likely)>dist(carrier,likely)-15)target=null;
  }
  if(target&&probe&&!s.sortie&&!s.expansion){const choice=g.transportChoices(probe,target,ctx.enemy).find(c=>c.carrier);if(choice){carrier=g.entity(choice.carrier);s.needAirTransport=choice.mode==='air';}}
  s.needsTransport=!!target||maritime&&!ctx.targets.length||!!p.aiSustainability?.relocation;
@@ -240,7 +250,9 @@ function step(g,p,ctx){
    if(anchor){if(!g.def(carrier).naval)embark={x:anchor.x,y:anchor.y};else{let best=Infinity;for(let r=2;r<=15;r+=3)for(let k=0;k<12;k++){const a=k*Math.PI/6,q=waterBeside({x:anchor.x+Math.cos(a)*r,y:anchor.y+Math.sin(a)*r});if(!q||unsafe(q)||dist(q,anchor)>best)continue;const land=g.approach(anchor,{...q,size:.4},1),route=g.path(anchor,land);if(dist(route.at(-1)||anchor,q)<2.8&&dist(g.path(carrier,q).at(-1)||carrier,q)<2){embark=q;best=dist(q,anchor);}}}}
    if(embark)group=available.filter(u=>{const q=g.approach(u,{...embark,size:.4},1),route=g.path(u,q);return dist(route.at(-1)||u,embark)<2.8;});
    const reconnaissance=target.recon&&ctx.config.macroForecast;
-   const troops=group.sort((a,b)=>reconnaissance?(g.def(a).role==='scout'?-20:0)-(g.def(b).role==='scout'?-20:0)||g.def(b).speed-g.def(a).speed:(['siege','tank'].includes(g.def(a).role)?-3:0)-(['siege','tank'].includes(g.def(b).role)?-3:0)||dist(a,carrier)-dist(b,carrier)).slice(0,reconnaissance?(group.some(u=>g.def(u).role==='scout')?1:2):10),minimumLanding=reconnaissance?1:3;
+   // Idle ships of the same kind sail together so an assault lands as one force, not a trickle.
+   const fleet=[carrier];if(!target.recon)for(const c of carriers)if(fleet.length<3&&c!==carrier&&!!g.def(c).naval===!!g.def(carrier).naval&&!g.def(c).air&&!c.returning&&!g.transportLoad(c).length)fleet.push(c);
+   const troops=group.sort((a,b)=>reconnaissance?(g.def(a).role==='scout'?-20:0)-(g.def(b).role==='scout'?-20:0)||g.def(b).speed-g.def(a).speed:(['siege','tank'].includes(g.def(a).role)?-3:0)-(['siege','tank'].includes(g.def(b).role)?-3:0)||dist(a,carrier)-dist(b,carrier)).slice(0,reconnaissance?(group.some(u=>g.def(u).role==='scout')?1:2):10*fleet.length),minimumLanding=target.recon?1:g.time-(s.assaultWaitSince??=g.time)>60?3:6;
    let landing=null;const candidates=[];if(target.recon)candidates.push({q:target,water:waterBeside(target),score:-1});
    for(let r=9;r<=31;r+=2)for(let k=0;k<16;k++){const a=k*Math.PI/8,q={x:target.x+Math.cos(a)*r,y:target.y+Math.sin(a)*r},i=Math.floor(q.y)*g.n+Math.floor(q.x);if(!p.explored[i]||g.blocked(q.x,q.y,false,p.id)||unsafe(q))continue;const water=g.def(carrier).naval?waterBeside(q):q;if(!water||g.def(carrier).naval&&dist(water,q)>2.8)continue;
     const ax=q.x-carrier.x,ay=q.y-carrier.y,len=ax*ax+ay*ay||1,risk=ctx.enemy.filter(e=>{if(!g.def(e)?.aa&&!g.def(carrier).naval)return false;const f=Math.max(0,Math.min(1,((e.x-carrier.x)*ax+(e.y-carrier.y)*ay)/len));return dist(e,{x:carrier.x+ax*f,y:carrier.y+ay*f})<g.range(e)+3;}).length;
@@ -248,10 +260,12 @@ function step(g,p,ctx){
    }
    for(const {q,water}of candidates.sort((a,b)=>a.score-b.score).slice(0,12)){if(!probe)break;if(g.def(carrier).naval&&dist(g.path(carrier,water).at(-1)||carrier,water)>2)continue;if(g.def(carrier).air&&((dist(carrier,embark||carrier)+dist(embark||carrier,q))/g.def(carrier).speed+8>(carrier.flight||0)||!g.eligibleAirfields({...carrier,...q}).length))continue;const route=g.path({...probe,...q},g.approach(probe,target,2));if(dist(route.at(-1)||q,target)<(target.size||.4)+4){landing=q;break;}}
    if(troops.length>=minimumLanding&&!landing){s.noLandingSince??=g.time;if(g.time-s.noLandingSince>35)s.needAirTransport=true;}else s.noLandingSince=null;
-   if(troops.length>=minimumLanding&&landing){if(ctx.config.macroForecast&&g.def(carrier).naval)s.needAirTransport=false;s.sortie={carrier:carrier.id,pickup:embark||{x:carrier.x,y:carrier.y},ids:troops.map(u=>u.id),target:{x:target.x,y:target.y,recon:!!target.recon},landing,phase:'load',started:g.time,budget:120+(dist(carrier,embark||carrier)+dist(embark||carrier,landing))*2.5/(g.def(carrier).speed||1)};troops.forEach(u=>u.aiLogistics=true);g.order([carrier.id],{kind:'move',...s.sortie.pickup});p.plan='Preparing a transport landing beyond the enemy defenses';}
+   if(troops.length>=minimumLanding&&landing){if(ctx.config.macroForecast&&g.def(carrier).naval)s.needAirTransport=false;const crew=fleet.slice(0,Math.max(1,Math.ceil(troops.length/10))),loads={};crew.forEach((t,i)=>loads[t.id]=troops.slice(i*10,i*10+10).map(u=>u.id));s.assaultWaitSince=null;s.sortie={carrier:carrier.id,fleet:crew.map(t=>t.id),loads,pickup:embark||{x:carrier.x,y:carrier.y},ids:troops.map(u=>u.id),target:{x:target.x,y:target.y,recon:!!target.recon},landing,phase:'load',started:g.time,budget:120+(dist(carrier,embark||carrier)+dist(embark||carrier,landing))*2.5/(g.def(carrier).speed||1)};troops.forEach(u=>u.aiLogistics=true);for(const t of crew){t.aiLogistics=true;g.order([t.id],{kind:'move',...s.sortie.pickup});}p.plan='Preparing a transport landing beyond the enemy defenses';}
   }if(!s.sortie&&!carrier.order){const goal=g.def(carrier).naval?seaGoal(carrier):(root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null)).explorationGoal(g,p,carrier,ctx);if(goal)g.order([carrier.id],{kind:'move',x:goal.x,y:goal.y});}
  }
  if(carrier&&!g.transportLoad(carrier).length&&!s.sortie&&!s.expansion&&!carrier.order&&!carrier.returning&&g.def(carrier).naval){const q=seaGoal(carrier);if(q)g.order([carrier.id],{kind:'move',x:q.x,y:q.y});}
+ // While no enemy base is known, every other idle empty ship surveys too; shared visit marks spread them out.
+ if(!ctx.targets.length)for(const t of carriers)if(t!==carrier&&g.def(t).naval&&!g.transportLoad(t).length&&!t.order&&!t.returning&&t.id!==s.expansion?.carrier&&!(s.sortie?.fleet||[]).includes(t.id)){const q=seaGoal(t);if(q)g.order([t.id],{kind:'move',x:q.x,y:q.y});}
  // Air wings assemble before flying into defended territory. They keep their
  // attack wind-ups, concentrate on one exposed objective and withdraw together.
  const aircraft=own.filter(e=>e.kind==='unit'&&g.def(e).air&&!g.def(e).transport),wing=aircraft.filter(u=>!u.returning&&u.hp>u.maxHp*.5);

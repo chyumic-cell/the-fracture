@@ -46,32 +46,32 @@ const levels=[
  // progressively less capable; levels above it add collection reach and decision
  // commitment, the two competences the former ladder had saturated.
  const tuning={
-  // Gentle: learning mode — slow, small army, no micro, no aggression for 10 minutes.
-  gentle:{think:18,workerTarget:6,maxMilitary:6,minAttack:2,attackRatio:2.2,techPace:3.6,
-   attackNotBefore:600,expansionLimit:1,expansionAt:400,expansionWorkers:14,
+  // Gentle (Sandbox): learning mode — slow, small army, no micro, no aggression for 10 minutes.
+  gentle:{think:6,workerTarget:16,maxMilitary:20,minAttack:4,attackRatio:1.5,techPace:3.6,
+   attackNotBefore:600,expansionLimit:3,expansionAt:200,expansionWorkers:6,
    focusFire:false,kite:false,abilities:false,flank:false,domainMicro:false,
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
   // Relaxed: basic economy, small army, no micro — attacks but won't outplay anyone.
-  relaxed:{think:10,workerTarget:9,maxMilitary:12,attackRatio:1.6,techPace:2,productionLimit:1,
-   expansionLimit:1,expansionAt:240,expansionWorkers:12,
+  relaxed:{think:4.5,workerTarget:22,maxMilitary:32,minAttack:6,attackRatio:1.3,techPace:2,productionLimit:1,
+   expansionLimit:4,expansionAt:160,expansionWorkers:6,
    focusFire:false,kite:false,abilities:false,flank:false,domainMicro:false,
    splashFocus:false,forecastFire:false,screenArtillery:false},
 
   // Easy: a thin economy and a slow hand — it usually loses the first fight it picks.
-  easy:{think:12,workerTarget:10,maxMilitary:13,attackRatio:1.35,techPace:2,
-   expansionLimit:2,expansionAt:240,expansionWorkers:10,
-   // Weaker by decisions, not by getting stuck: slow tech and a small standing army (13) leave it
+  easy:{think:3,workerTarget:28,maxMilitary:48,minAttack:6,attackRatio:1.15,techPace:2,
+   expansionLimit:5,expansionAt:130,expansionWorkers:7,
+   // Weaker by decisions, not by getting stuck: slow tech and a smaller standing army leave it
    // light for the first fight that decides the game, its choices come infrequently so it reacts
    // late, one production building per kind, late expansion, no focus fire, kiting or abilities,
-   // and a defence that only rouses once the enemy reaches the headquarters. workerTarget stays at
-   // 10 and techPace at Relaxed's 2 so the named ladder stays monotone (see ai-difficulty test).
+   // and a defence that only rouses once the enemy reaches the headquarters. Its collector reach
+   // still lets income grow; techPace stays at Relaxed's 2 so the ladder stays monotone.
    productionLimit:1,focusFire:false,kite:false,abilities:false,lateDefense:true,recoveryCoordination:true},
 
   // Standard: the baseline — solid all-around play. Everything below gates off Standard features.
   standard:{techPace:.7,think:.15,workerTarget:40,maxMilitary:156,investmentBuffer:.55,
    macroForecast:true,battleAssessment:true,pressureProduction:true,recoveryCoordination:true,
-   expansionLimit:3,expansionAt:110,expansionWorkers:9},
+   expansionLimit:6,expansionAt:110,expansionWorkers:9},
 
   // Challenging: Standard + commitment + adaptive garrison + early raids.
   // NEW: starts counterattacking after a successful defense, scouts more aggressively.
@@ -82,7 +82,7 @@ const levels=[
    commitment:true,adaptiveGarrison:true,
    counterattackAfterDefense:true,  // NEW: launches attack right after repelling enemy
    aggressiveScouts:true,           // NEW: scouts push deeper into enemy territory
-   expansionLimit:4,expansionAt:100,expansionWorkers:8,memory:200,scouts:4},
+   expansionLimit:7,expansionAt:100,expansionWorkers:8,memory:200,scouts:4},
 
   // Veteran: Challenging + counter-production + choke point awareness.
   // NEW: picks unit composition to counter what it sees, fortifies choke points with towers.
@@ -93,7 +93,7 @@ const levels=[
    commitment:true,adaptiveGarrison:true,counterattackAfterDefense:true,aggressiveScouts:true,
    counterProduction:true,          // NEW: builds units that counter enemy composition
    chokePointTowers:true,           // NEW: builds towers at choke points
-   expansionLimit:5,expansionAt:92,expansionWorkers:7,memory:220,scouts:4},
+   expansionLimit:7,expansionAt:92,expansionWorkers:7,memory:220,scouts:4},
 
   // Expert: Veteran + economic raids + multi-prong attacks.
   // NEW: sends fast units to kill enemy workers/extractors while main army fights.
@@ -105,7 +105,7 @@ const levels=[
    counterProduction:true,chokePointTowers:true,
    economicRaids:true,             // NEW: raids target extractors & depots, not just workers
    multiProngAttack:true,          // NEW: splits force to attack from two directions
-   expansionLimit:6,expansionAt:84,expansionWorkers:7,memory:240,scouts:4},
+   expansionLimit:7,expansionAt:84,expansionWorkers:7,memory:240,scouts:4},
 
   // Master: Expert + choke point traps + reserve management + emergency production.
   // NEW: plants traps at narrow passes, keeps a reserve force for opportunities.
@@ -193,7 +193,15 @@ function targetList(g,p,ctx){const s=state(p),byId=new Map();for(const e of Obje
   if(targets[0].id!==s.committedTarget){s.committedTarget=targets[0].id;s.commitUntil=g.time+18;}
  }return targets;
 }
-function explorationGoal(g,p,u,ctx){const s=state(p),n=g.n,radius=Math.min(10,D.units[u.type].vision||8),recon=p.aiReconTarget;let best=null,score=-Infinity;const routes=[];
+// Where to look for an opponent, reasoned only from the player's own position: the map centre (on the
+// way to everything), then the mirror point and the two quarter turns nearest first. A spot drops out once its ground
+// is explored or one of the player's land or air units has been near it (a passing ship cannot see
+// inland), so searchers move on after a visit.
+function likelyEnemyAreas(g,p){const n=g.n,h=p.home;if(!h)return[];const c=(n-1)/2,dx=h.x-c,dy=h.y-c,seen=(x,y)=>x<0||y<0||x>=n||y>=n||p.explored[Math.floor(y)*n+Math.floor(x)],visited=p.aiLikelyVisited||(p.aiLikelyVisited={});
+ const turns=[{x:c-dy,y:c+dx},{x:c+dy,y:c-dx}].sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y)),units=(g.entitiesByKind?g.entitiesByKind('unit'):(g.entities||[]).filter(e=>e.kind==='unit')).filter(u=>u.owner===p.id&&u.hp>0&&!u.embarkedBy&&!D.units[u.type]?.naval);
+ return [{x:c,y:c},{x:c-dx,y:c-dy},...turns].filter(q=>{const key=Math.round(q.x)+':'+Math.round(q.y);if(visited[key])return false;if(units.some(u=>Math.hypot(u.x-q.x,u.y-q.y)<14)){visited[key]=true;return false;}
+  return q.x>2&&q.y>2&&q.x<n-2&&q.y<n-2&&Math.hypot(q.x-h.x,q.y-h.y)>n*.2&&[[0,0],[7,0],[-7,0],[0,7],[0,-7]].some(([ox,oy])=>!seen(q.x+ox,q.y+oy));});}
+function explorationGoal(g,p,u,ctx){const s=state(p),n=g.n,radius=Math.min(10,D.units[u.type].vision||8),recon=p.aiReconTarget;let best=null,score=-Infinity;const routes=[];const likely=ctx.targets.length?null:likelyEnemyAreas(g,p)[0];
  // An operation with stale intelligence gets a targeted perimeter check before
  // another random frontier sweep. The destination is an observed location, not
  // hidden state, and normal route/fog checks still apply.
@@ -205,7 +213,7 @@ function explorationGoal(g,p,u,ctx){const s=state(p),n=g.n,radius=Math.min(10,D.
  g.scoutFrontiers??=new Map();const cacheKey=p.id+':'+air+':'+radius;let cached=g.scoutFrontiers.get(cacheKey);
  if(!cached||g.time-cached.at>2||cached.nav!==g.navVersion){const points=[];for(let y=2;y<n-2;y+=3)for(let x=2;x<n-2;x+=3){const i=y*n+x;if(!p.explored[i]||g.blocked(x+.5,y+.5,air,p.id))continue;let gain=0;for(let dy=-6;dy<=6;dy+=3)for(let dx=-6;dx<=6;dx+=3){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<n&&yy<n&&dx*dx+dy*dy<=radius*radius&&!p.explored[yy*n+xx])gain++;}if(gain)points.push({x:x+.5,y:y+.5,key:x+':'+y,gain});}cached={at:g.time,nav:g.navVersion,points};g.scoutFrontiers.set(cacheKey,cached);}
  for(const q of cached.points){if((s.scoutVisited[q.key]||0)>g.time||regions&&!from.has(regions.label(Math.floor(q.y)*n+Math.floor(q.x))))continue;
- const danger=ctx.enemy.reduce((a,e)=>{const d=g.def(e);return a+(d.damage>0||d.kind==='defense'?Math.max(0,12-dist(q,e))*5:0);},0),separation=(ctx.config.recoveryCoordination?[...ctx.military,...ctx.workers]:ctx.military).some(v=>v.id!==u.id&&v.aiScoutUntil>g.time&&v.aiScoutGoal&&dist(v.aiScoutGoal,q)<9)?25:0,value=q.gain*2.5-dist(u,q)*.65-danger-separation;
+ const danger=ctx.enemy.reduce((a,e)=>{const d=g.def(e);return a+(d.damage>0||d.kind==='defense'?Math.max(0,12-dist(q,e))*5:0);},0),separation=(ctx.config.recoveryCoordination?[...ctx.military,...ctx.workers]:ctx.military).some(v=>v.id!==u.id&&v.aiScoutUntil>g.time&&v.aiScoutGoal&&dist(v.aiScoutGoal,q)<9)?25:0,value=q.gain*2.5-dist(u,q)*.65-danger-separation-(likely?dist(q,likely)*.35:0);
  if(value>score){score=value;best={x:q.x,y:q.y,key:q.key};}}
  if(best)return best;
  // Once charted, revisit unseen ground in bounded rotating batches. Hidden enemies
@@ -339,5 +347,5 @@ function oreLifeline(g,p){if(!g.hasMarket||!g.hasMarket(p.id)||p.stock[0]>=160)r
  const base=i=>g.basePrice?g.basePrice(i):[20,30,30,60][i],surplus=[1,2,3].filter(i=>p.stock[i]>=260&&g.marketPrices()[i]>=base(i)*.5).sort((a,b)=>(p.stock[b]-260)*g.sellPrice(b)-(p.stock[a]-260)*g.sellPrice(a))[0];
  if(surplus!==undefined)g.sellResource(p.id,surplus);}
 function step(g,p){const s=state(p),config=timingPlan(g,p,configuration(g,p));if(g.time<(s.nextThink||0))return;s.nextThink=g.time+config.think-.04;s.metrics.decisions++;const ctx=context(g,p);if(config.externalStrategy)root.FractureOpenRouter?.request(g,p,ctx);const planner=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);planner.recover(g,p,ctx);if(g.time>=(s.nextEconomy||0))planner.sustainability(g,p,ctx);const logistics=root.FractureAILogistics||(typeof require!=='undefined'?require('./ai-logistics.js'):null);logistics?.step(g,p,ctx);ctx.military=ctx.military.filter(u=>!u.aiLogistics&&!u.embarkedBy&&!D.units[u.type].transport&&!D.units[u.type].naval&&D.units[u.type].role!=='merchant');ctx.workers=ctx.workers.filter(u=>!u.aiLogistics&&!u.embarkedBy&&u.order?.kind!=='extract');if((ctx.target?.id||null)!==(s.targetId||null)){s.targetId=ctx.target?.id||null;s.metrics.targetChanges++;}const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),combat=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);if(g.time>=(s.nextEconomy||0)){if(config.goalRealism)goalRealism(g,p,s);economy.step(g,p,{...ctx,config,military:ctx.own.filter(u=>u.kind==='unit'&&!D.units[u.type].worker&&!D.units[u.type].naval&&!D.units[u.type].transport&&D.units[u.type].role!=='merchant')});if(config.id!=='gentle')oreLifeline(g,p);if(config.spendDown)spendDown(g,p,ctx,config);if(config.productionGrowth)productionGrowth(g,p,ctx,config);s.nextEconomy=g.time+Math.max(.8,config.think)-.04;}scout(g,p,ctx);if(config.armyAware)armyAware(g,p,ctx,config);if(config.decoyFeint||config.playbook?.feints)decoyFeint(g,p,ctx,config);const held=new Set(p.aiFeint?.ids||[]);combat.step(g,p,held.size?{...ctx,config,military:ctx.military.filter(u=>!held.has(u.id)||p.defenseIds?.includes(u.id))}:{...ctx,config});if(config.fieldControl)fieldControl(g,p,ctx,config);if(config.homeTowers)homeTowers(g,p,ctx,config);huntSweep(g,p,ctx,config);}
-root.FractureAI={step,context,observe,targetList,explorationGoal,scout,configs,levels,playableIds,playable,configFor,configuration,competences:{goalRealism,spendDown,huntSweep,armyAware,productionGrowth,fieldControl,homeTowers,decoyFeint}};if(typeof module!=='undefined')module.exports=root.FractureAI;
+root.FractureAI={step,context,observe,targetList,explorationGoal,likelyEnemyAreas,scout,configs,levels,playableIds,playable,configFor,configuration,competences:{goalRealism,spendDown,huntSweep,armyAware,productionGrowth,fieldControl,homeTowers,decoyFeint}};if(typeof module!=='undefined')module.exports=root.FractureAI;
 })(globalThis);

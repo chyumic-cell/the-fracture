@@ -1,3 +1,13 @@
+# Custom skirmish teams, AI difficulties and trade - 7 December 2026
+
+Skirmish now exposes individual civilization, team and AI difficulty choices for each of its two to four player slots, including one-versus-three and mixed-difficulty allied teams. At least two teams are required. Spectator mode exposes a difficulty for the first slot too. Settings survive count changes; team/difficulty assignments persist in match saves. Existing campaign and legacy global-difficulty behavior are preserved.
+
+Allied trade pays 50% more and indigenous settlement trade pays 75% more than domestic routes at the same distance. Land merchants can now trade repeatedly with discovered indigenous settlements; ships still require docks and connected waterways. AI merchants periodically prefer more profitable reachable partner routes. No new currency or difficulty bonuses.
+
+Non-Sandbox allies protect allied headquarters and resource infrastructure, prefer a reasonably competitive known objective already under allied attack, account for nearby allied combat strength when launching, and briefly synchronize staged attacks on a common target. Waiting ends after at most 15 seconds. Existing team vision supplies intelligence; no unseen enemies are exposed. This is coordination within existing operations, not a new omniscient team commander.
+
+Validation: simulation (41), legacy gameplay (11), advanced tactics (14), market trade (3), naval trade, custom team/trade tests, roster deployment browser, menu browser, and full browser gameplay pass. Custom tests cover settlement payouts, allied defense, target coordination, bounded staging, save/load, allied target rejection and bomb splash protection. No new difficulty win-rate claim. Preserves Claude commit 52fd408 and its AI fixes.
+
 # AI stalls, island crossings and attacks at every playable level - 6 December 2026
 
 Investigated with AI-versus-AI matches (Humans vs Reptilians, seed 42, 20 minutes) at all five playable levels on Tiny, Small, Large, small-islands and large-islands maps, plus Massive for Easy and Hard. Causes found and fixed:

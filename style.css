@@ -314,3 +314,8 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 #setup:not(.choosing-mode) .intro{position:sticky;top:40px}
 @media(max-width:900px){#setup{gap:24px}.intro{max-width:30vw}#modeMenu{width:470px}}
 @media(max-width:650px){#setup{flex-direction:column;justify-content:flex-start;align-items:center;padding:24px 16px}#setup .intro{position:static;max-width:100%;width:100%}#setup .intro h1{font-size:36px}#setup .intro p,#setup .edition,#setup .intro-footer,#setup .intro .rule{display:none}#setup .setup-panel{width:100%;max-width:510px}#modeMenu{width:100%}}
+
+#playerRoster{margin:12px 0}#playerRoster h3{margin:8px 0}#playerRoster p{line-height:1.5}
+.roster-row,.roster-head{display:grid;grid-template-columns:36px minmax(100px,1.4fr) minmax(96px,1fr) 72px;gap:6px;align-items:center;margin:8px 0}
+.roster-head{font-size:10px;color:#c0c9ca}.roster-row b{font-size:11px}.roster-row select{width:100%;min-width:0;font-size:11px;padding:8px 3px}
+@media(max-width:450px){.roster-row,.roster-head{grid-template-columns:28px minmax(70px,1.2fr) minmax(72px,1fr) 63px;gap:3px}}

@@ -18,46 +18,89 @@ function fortify(g,p,ctx){
  if(!wall||!tower)return;
  const plans=s.defensePlans||(s.defensePlans=[]),at=q=>buildings.find(b=>g.def(b).kind==='wall'&&Math.floor(b.x)===Math.floor(q.x)&&Math.floor(b.y)===Math.floor(q.y));
  for(const plan of plans)for(const q of plan.gates){const mid=at(q);if(mid&&!mid.gateId&&g.gatePlan(mid.id,p.id).ok)g.convertWallToGate(mid.id,p.id);}
- if(g.time<(s.defenseAt||180))return;s.defenseAt=g.time+12;
+ if(g.time<(s.defenseAt||180))return;s.defenseAt=g.time+8;
  const unsafe=q=>ctx.enemy.some(e=>g.def(e)?.damage>0&&!g.def(e).worker&&dist(e,q)<(g.def(e).range||1)+5);
  const w=workers.find(u=>!['build','repair','extract'].includes(u.order?.kind)&&!(u.aiScoutUntil>g.time)&&!u.carry&&!unsafe(u));
  if(!w||workers.length<3||p.aiSustainability?.bootstrap||p.aiSustainability?.relocation||p.aiSustainability?.tradeFirst||p.aiState?.recovery?.stalled)return;
  const snap=q=>({x:Math.floor(q.x)+.5,y:Math.floor(q.y)+.5}),known=q=>q.x>1&&q.y>1&&q.x<g.n-2&&q.y<g.n-2&&g.known(p.id,q);
- const hq=buildings.find(b=>g.def(b).kind==='hq'&&b.progress>=1);
+ const viable=q=>known(q)&&!unsafe(q)&&(at(q)||!g.placement(wall.id,p.id,q.x,q.y))&&!Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.amount>0&&Math.max(Math.abs(n.x-q.x),Math.abs(n.y-q.y))<2);
+ // Finish already paid defensive foundations before buying another fragment.
+ const unfinished=buildings.filter(b=>b.progress<1&&!b.pendingSite&&['wall','defense','trap'].includes(g.def(b).kind)&&!unsafe(b)).sort((a,b)=>b.progress-a.progress);
+ for(const b of unfinished)if(!workers.some(u=>u.order?.kind==='build'&&u.order.target===b.id)){
+  const goal=g.approach(w,b,1.3);if(dist(g.path(w,goal).at(-1)||w,goal)<1.5){g.order([w.id],{kind:'build',target:b.id});return;}
+ }
+ const hq=buildings.filter(b=>g.def(b).kind==='hq'&&b.progress>=1).sort((a,b)=>dist(a,p.home)-dist(b,p.home))[0];
  if(hq&&!plans.some(a=>a.kind==='town'&&dist(a,hq)<10)){
-  const c=snap(hq),r=rank===1?7:9,cells=[],gates=[],gateCells=[];
-  for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const mid={x:c.x+dx*r,y:c.y+dy*r};gates.push(mid);for(let k=-1;k<=1;k++)gateCells.push({x:mid.x-dy*k,y:mid.y+dx*k});}
+  const c=snap(hq),base=rank===1?7:9;
+  // Choose a perimeter that can actually close; a resource/building gap is not a defense.
+  // Known water and cliff faces can replace sections of the line.
+  let r=base,best=Infinity;
+  for(const radius of [base,base+2,base+4,base+6]){
+   let gaps=0,unknown=0;const height=p.knownTiles[Math.floor(c.y)*g.n+Math.floor(c.x)]&127;
+   for(let k=-radius;k<=radius;k++)for(const q of [{x:c.x+k,y:c.y-radius},{x:c.x+k,y:c.y+radius},{x:c.x-radius,y:c.y+k},{x:c.x+radius,y:c.y+k}]){
+    if(!known(q)){unknown++;continue;}const tile=p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)];
+    if(!(tile&128)&&Math.abs((tile&127)-height)<2&&!viable(q))gaps++;
+   }
+   const score=gaps*8+unknown*12+radius*.1;if(score<best){best=score;r=radius;}
+  }
+  const cells=[],gates=[],gateCells=[];
+  for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){
+   // A river can split one side into several land crossings: each needs its own gate.
+   const runs=[];let run=[];
+   for(let k=-r;k<=r;k++){
+    const q={x:c.x+dx*r-dy*k,y:c.y+dy*r+dx*k};
+    if(!viable(q)||run.length&&g.height(q.x,q.y)!==g.height(run.at(-1).x,run.at(-1).y)){if(run.length)runs.push(run);run=[];}
+    if(viable(q))run.push(q);
+   }if(run.length)runs.push(run);
+   for(const strip of runs){
+    const candidates=strip.slice(1,-1).sort((a,b)=>dist(a,c)-dist(b,c));
+    for(const q of candidates){if(gates.some(v=>dist(v,q)<3))continue;const goal=g.approach(w,{...q,size:wall.size},1.3);if(dist(g.path(w,goal).at(-1)||w,goal)>1.5)continue;
+     gates.push(q);for(let k=-1;k<=1;k++)gateCells.push({x:q.x-dy*k,y:q.y+dx*k});break;
+    }
+   }
+  }
   for(let k=-r;k<=r;k++)for(const q of [{x:c.x+k,y:c.y-r},{x:c.x+k,y:c.y+r},{x:c.x-r,y:c.y+k},{x:c.x+r,y:c.y+k}])if(!cells.some(v=>dist(v,q)<.1))cells.push(q);
-  plans.push({...c,kind:'town',gates,gateCells,cells,towers:[{x:c.x+r-3,y:c.y},{x:c.x-r+3,y:c.y},{x:c.x,y:c.y+r-3},{x:c.x,y:c.y-r+3}].slice(0,Math.min(4,rank+1)),mines:gates.flatMap(q=>{const dx=Math.sign(q.x-c.x),dy=Math.sign(q.y-c.y);return[-2,0,2].slice(0,rank===1?1:3).map(k=>({x:q.x+dx*3-dy*k,y:q.y+dy*3+dx*k}));})});
+  plans.push({...c,kind:'town',gates,gateCells,cells,towers:[{x:c.x+r-3,y:c.y},{x:c.x-r+3,y:c.y},{x:c.x,y:c.y+r-3},{x:c.x,y:c.y-r+3}].slice(0,Math.min(4,rank+1)),mines:gates.flatMap(q=>{const horizontal=Math.abs(q.x-c.x)>Math.abs(q.y-c.y),dx=horizontal?Math.sign(q.x-c.x):0,dy=horizontal?0:Math.sign(q.y-c.y);return[-2,0,2].slice(0,rank===1?1:3).map(k=>({x:q.x+dx*3-dy*k,y:q.y+dy*3+dx*k}));})});
  }
  if(book.chokepoints&&g.time>=(s.chokeDefenseAt||0)){
   s.chokeDefenseAt=g.time+45;
   for(const cp of E.findChokePoints(g,p,ctx.config)){
    if(plans.filter(a=>a.kind==='choke').length>=(rank===4?3:1)||plans.some(a=>dist(a,cp)<14))continue;
    const angle=(cp.approach||0)+Math.PI/2,dx=Math.round(Math.cos(angle)),dy=Math.round(Math.sin(angle)),cells=[];let sealed=0;
-   for(const sign of [-1,1]){for(let k=1;k<=8;k++){const q=snap({x:cp.x+dx*k*sign,y:cp.y+dy*k*sign});if(!known(q))break;if(g.blocked(q.x,q.y,false,p.id)){sealed++;break;}cells.push(q);}}
+   for(const sign of [-1,1]){for(let k=1;k<=8;k++){const q=snap({x:cp.x+dx*k*sign,y:cp.y+dy*k*sign});if(!known(q))break;if(g.blocked(q.x,q.y,false,p.id)||Math.abs((p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)]&127)-(p.knownTiles[Math.floor(cp.y)*g.n+Math.floor(cp.x)]&127))>=2){sealed++;break;}cells.push(q);}}
    cells.push(snap(cp));cells.sort((a,b)=>(a.x-b.x)*dx+(a.y-b.y)*dy);
    if(sealed!==2||cells.length<5||cells.length>13)continue;
    const mid=cells[Math.floor(cells.length/2)],gateCells=[-1,0,1].map(k=>({x:mid.x+dx*k,y:mid.y+dy*k}));
-   if(gateCells.some(q=>!cells.some(v=>dist(v,q)<.1)))continue;
+   if(gateCells.some(q=>!cells.some(v=>dist(v,q)<.1)||!viable(q)))continue;
    const towardHome={x:-dy,y:dx},sign=(p.home.x-mid.x)*towardHome.x+(p.home.y-mid.y)*towardHome.y>=0?1:-1;
    plans.unshift({...mid,kind:'choke',gates:[mid],gateCells,cells,towers:[{x:mid.x+towardHome.x*sign*4,y:mid.y+towardHome.y*sign*4}],mines:[-1,1].map(k=>({x:mid.x-towardHome.x*sign*4+dx*k,y:mid.y-towardHome.y*sign*4+dy*k}))});
   }
  }
  const goals=[...workers.filter(u=>u.id!==w.id).slice(0,6),...buildings.filter(b=>b.progress>=1&&['hq','extractor','deepMine','market'].includes(g.def(b).kind)).map(b=>g.approach(w,b,1))];
+ // Preserve the discovered approaches outside the perimeter, not only indoor jobs.
+ for(const plan of plans){const radius=Math.max(...plan.cells.map(q=>Math.max(Math.abs(q.x-plan.x),Math.abs(q.y-plan.y))))+8;for(let k=0;k<16;k++){const q=snap({x:plan.x+Math.cos(k*Math.PI/8)*radius,y:plan.y+Math.sin(k*Math.PI/8)*radius});if(known(q)&&!g.blocked(q.x,q.y,false,p.id))goals.push(q);}}
+ const baseRoutes=new Map();
  const buy=(d,q)=>{
   q=snap(q);if(!d||!known(q)||unsafe(q)||!defenseBudget(p,d,E)||!g.affordable(p.id,d.cost)||p.stock[0]-d.cost[0]<100||g.placement(d.id,p.id,q.x,q.y))return false;
-  if(Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.amount>0&&dist(n,q)<3))return false;
+  if(Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.amount>0&&(d.kind==='wall'?Math.max(Math.abs(n.x-q.x),Math.abs(n.y-q.y))<2:dist(n,q)<3)))return false;
+  if(d.kind!=='wall'&&plans.some(plan=>plan.cells.some(c=>Math.max(Math.abs(c.x-q.x),Math.abs(c.y-q.y))<d.size*(22*1.6/48)+.6)))return false;
   const goal=g.approach(w,{...q,size:d.size},1.3);if(dist(g.path(w,goal).at(-1)||w,goal)>1.5)return false;
-  if(d.kind!=='trap'&&!E.keepsRoutes(g,p,d,q,w,goals))return false;
+  const futureGate=d.kind==='wall'&&plans.some(plan=>plan.gateCells.some(v=>dist(v,q)<.1));
+  if(d.kind!=='trap'&&!futureGate&&!E.keepsRoutes(g,p,d,q,w,goals,baseRoutes))return false;
   if(g.build(d.id,p.id,q.x,q.y,[w.id]).ok){s.defenseBuiltAt=g.time;s.defensePurchases=(s.defensePurchases||0)+1;p.plan='Building paid defenses with gates for friendly passage';return true;}return false;
  };
  for(const plan of plans){
   for(const q of plan.towers)if(!buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5))for(const [dx,dy]of [[0,0],[2,0],[-2,0],[0,2],[0,-2]])if(buy(tower,{x:q.x+dx,y:q.y+dy}))return;
   if((s.defensePurchases||0)%3===2)for(const q of plan.mines)if(!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return;
   // A missing/unbuildable gate leaves that sector open instead of trapping workers.
-  for(const q of plan.gateCells)if(!at(q)&&buy(wall,q))return;
-  for(const q of plan.cells){const gate=[...plan.gates].sort((a,b)=>dist(a,q)-dist(b,q))[0];if(at(gate)?.gateId&&!at(q)&&buy(wall,q))return;}
+  for(const gate of plan.gates){
+   const parts=plan.gateCells.filter(q=>dist(q,gate)<1.5);
+   if(!parts.every(viable))continue;
+   for(const q of parts)if(!at(q)&&buy(wall,q))return;
+  }
+  const anchored=q=>buildings.some(b=>g.def(b).kind==='wall'&&Math.max(Math.abs(b.x-q.x),Math.abs(b.y-q.y))<=1.05)||[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const v={x:q.x+dx,y:q.y+dy};if(!known(v))return false;const a=p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)],b=p.knownTiles[Math.floor(v.y)*g.n+Math.floor(v.x)];return(b&128)||Math.abs((a&127)-(b&127))>=2;});
+  const connected=plan.cells.filter(q=>!at(q)&&anchored(q)).sort((a,b)=>dist(a,w)-dist(b,w));
+  for(const q of connected){const gate=plan.gates.filter(v=>at(v)?.gateId).sort((a,b)=>dist(a,q)-dist(b,q))[0];if(gate&&!at(q)&&buy(wall,q))return;}
   for(const q of plan.mines)if(!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return;
  }
 }

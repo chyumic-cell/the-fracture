@@ -1,0 +1,820 @@
+{
+  "notes": [
+    "Baseline reports use pre-change code. final reports use an intermediate revision; access-final includes defense-access and invasion fixes except the final raid-order exclusion.",
+    "Protected headquarters distort casualties and allow otherwise defeated economies to remain in the match. These are endurance diagnostics, not win-rate measurements.",
+    "Runs overlapped and competed for CPU. Tick timing is not browser FPS. The intermediate 200-tile run was stopped early."
+  ],
+  "runs": [
+    {
+      "name": "soak-baseline-100-natural.json",
+      "fixture": "130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules",
+      "size": 100,
+      "layout": "natural",
+      "seed": 42,
+      "completed": true,
+      "peakTickMs": 233,
+      "first": {
+        "time": 300,
+        "wallSeconds": 4,
+        "maxTickMs": 72,
+        "slowTicks": 1,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              321,
+              227,
+              60,
+              58
+            ],
+            "ore": 1861,
+            "workers": 13,
+            "army": 8,
+            "idle": 3,
+            "kills": 8,
+            "lost": 3,
+            "operationAge": null,
+            "attackAt": 199.35000000000468,
+            "plan": "Sweeping reachable approaches for resources and enemy positions",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "ore-drop:13",
+            "decisions": 1000
+          },
+          {
+            "id": 1,
+            "stock": [
+              54,
+              92,
+              95,
+              99
+            ],
+            "ore": 1799,
+            "workers": 14,
+            "army": 7,
+            "idle": 4,
+            "kills": 3,
+            "lost": 8,
+            "operationAge": null,
+            "attackAt": 283.80000000000445,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": null,
+            "decisions": 1000
+          }
+        ]
+      },
+      "atTwoHours": {
+        "time": 7200,
+        "wallSeconds": 347,
+        "maxTickMs": 233,
+        "slowTicks": 14,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              119,
+              2199,
+              478,
+              425
+            ],
+            "ore": 11399,
+            "workers": 42,
+            "army": 53,
+            "idle": 0,
+            "kills": 30,
+            "lost": 25,
+            "operation": "advance",
+            "operationAge": 19,
+            "attackAt": 7190.649999994272,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 13,
+            "finishedWalls": 13,
+            "gates": 1,
+            "goals": null,
+            "decisions": 24001
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              99,
+              99,
+              90
+            ],
+            "ore": 1799,
+            "workers": 1,
+            "army": 0,
+            "idle": 0,
+            "kills": 25,
+            "lost": 30,
+            "operationAge": null,
+            "attackAt": 432.79999999998034,
+            "plan": "Massing until the field army outweighs the observed enemy army",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": null,
+            "decisions": 24000
+          }
+        ]
+      },
+      "last": {
+        "time": 7800,
+        "wallSeconds": 371,
+        "maxTickMs": 121,
+        "slowTicks": 10,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              119,
+              2199,
+              478,
+              425
+            ],
+            "ore": 11399,
+            "workers": 42,
+            "army": 53,
+            "idle": 0,
+            "kills": 30,
+            "lost": 25,
+            "operation": "advance",
+            "operationAge": 70,
+            "attackAt": 7739.64999999294,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 13,
+            "finishedWalls": 13,
+            "gates": 1,
+            "goals": null,
+            "decisions": 26001
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              99,
+              99,
+              90
+            ],
+            "ore": 1799,
+            "workers": 1,
+            "army": 0,
+            "idle": 0,
+            "kills": 25,
+            "lost": 30,
+            "operationAge": null,
+            "attackAt": 432.79999999998034,
+            "plan": "Massing until the field army outweighs the observed enemy army",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": null,
+            "decisions": 26000
+          }
+        ]
+      }
+    },
+    {
+      "name": "soak-baseline-200-rivers.json",
+      "fixture": "130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules",
+      "size": 200,
+      "layout": "rivers",
+      "seed": 77,
+      "completed": true,
+      "peakTickMs": 8648,
+      "first": {
+        "time": 300,
+        "wallSeconds": 8,
+        "maxTickMs": 422,
+        "slowTicks": 3,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              146,
+              255,
+              224,
+              71
+            ],
+            "ore": 2036,
+            "workers": 14,
+            "army": 8,
+            "idle": 4,
+            "kills": 0,
+            "lost": 0,
+            "operationAge": null,
+            "attackAt": 90,
+            "plan": "Sweeping reachable approaches for resources and enemy positions",
+            "walls": 1,
+            "finishedWalls": 1,
+            "gates": 0,
+            "goals": "research:humans_advanced",
+            "decisions": 1000
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              207,
+              181,
+              58
+            ],
+            "ore": 2015,
+            "workers": 14,
+            "army": 13,
+            "idle": 7,
+            "kills": 0,
+            "lost": 0,
+            "operationAge": null,
+            "attackAt": 90,
+            "plan": "Scouting for resources and enemy positions while developing the economy",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": null,
+            "decisions": 1000
+          }
+        ]
+      },
+      "atTwoHours": {
+        "time": 7200,
+        "wallSeconds": 2447,
+        "maxTickMs": 1113,
+        "slowTicks": 519,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              17,
+              4,
+              77,
+              92
+            ],
+            "ore": 30683,
+            "workers": 0,
+            "army": 1,
+            "idle": 0,
+            "kills": 467,
+            "lost": 322,
+            "operationAge": null,
+            "attackAt": 3039.4500000011053,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 7,
+            "finishedWalls": 7,
+            "gates": 0,
+            "goals": "build:humans_b2",
+            "decisions": 24001
+          },
+          {
+            "id": 1,
+            "stock": [
+              59248,
+              1756,
+              1753,
+              1749
+            ],
+            "ore": 115766,
+            "workers": 46,
+            "army": 105,
+            "idle": 6,
+            "kills": 322,
+            "lost": 467,
+            "operation": "advance",
+            "operationAge": 14,
+            "attackAt": 7183.2999999942895,
+            "plan": "Applying pressure on a secondary objective while the main force engages",
+            "walls": 28,
+            "finishedWalls": 28,
+            "gates": 2,
+            "goals": null,
+            "decisions": 24000
+          }
+        ]
+      },
+      "last": {
+        "time": 7800,
+        "wallSeconds": 2614,
+        "maxTickMs": 1429,
+        "slowTicks": 414,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              17,
+              4,
+              77,
+              92
+            ],
+            "ore": 30683,
+            "workers": 0,
+            "army": 1,
+            "idle": 0,
+            "kills": 467,
+            "lost": 322,
+            "operationAge": null,
+            "attackAt": 3039.4500000011053,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 7,
+            "finishedWalls": 7,
+            "gates": 0,
+            "goals": "build:humans_b2",
+            "decisions": 26001
+          },
+          {
+            "id": 1,
+            "stock": [
+              68050,
+              1986,
+              1983,
+              1979
+            ],
+            "ore": 124568,
+            "workers": 46,
+            "army": 105,
+            "idle": 8,
+            "kills": 322,
+            "lost": 467,
+            "operation": "advance",
+            "operationAge": 4,
+            "attackAt": 7793.799999992809,
+            "plan": "Coordinated assault with a separate flank",
+            "walls": 28,
+            "finishedWalls": 28,
+            "gates": 2,
+            "goals": null,
+            "decisions": 26000
+          }
+        ]
+      }
+    },
+    {
+      "name": "soak-final-100-natural.json",
+      "fixture": "130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules",
+      "size": 100,
+      "layout": "natural",
+      "seed": 42,
+      "completed": true,
+      "peakTickMs": 803,
+      "first": {
+        "time": 300,
+        "wallSeconds": 10,
+        "maxTickMs": 197,
+        "slowTicks": 14,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              321,
+              227,
+              60,
+              58
+            ],
+            "ore": 1861,
+            "workers": 13,
+            "army": 8,
+            "idle": 3,
+            "kills": 8,
+            "lost": 3,
+            "operationAge": null,
+            "attackAt": 199.35000000000468,
+            "plan": "Sweeping reachable approaches for resources and enemy positions",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "ore-drop:13",
+            "decisions": 1000
+          },
+          {
+            "id": 1,
+            "stock": [
+              54,
+              92,
+              95,
+              99
+            ],
+            "ore": 1799,
+            "workers": 14,
+            "army": 7,
+            "idle": 4,
+            "kills": 3,
+            "lost": 8,
+            "operationAge": null,
+            "attackAt": 283.80000000000445,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": null,
+            "decisions": 1000
+          }
+        ]
+      },
+      "atTwoHours": {
+        "time": 7200,
+        "wallSeconds": 739,
+        "maxTickMs": 270,
+        "slowTicks": 79,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              97,
+              799,
+              423,
+              165
+            ],
+            "ore": 30347,
+            "workers": 44,
+            "army": 72,
+            "idle": 3,
+            "kills": 31,
+            "lost": 303,
+            "operation": "advance",
+            "operationAge": 64,
+            "attackAt": 7133.949999994409,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 35,
+            "finishedWalls": 35,
+            "gates": 4,
+            "goals": "ore-drop:14",
+            "decisions": 24001
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              99,
+              99,
+              90
+            ],
+            "ore": 1799,
+            "workers": 0,
+            "army": 0,
+            "idle": 0,
+            "kills": 303,
+            "lost": 31,
+            "operationAge": null,
+            "attackAt": 432.79999999998034,
+            "plan": "Massing until the field army outweighs the observed enemy army",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "build:machines_b3",
+            "decisions": 24000
+          }
+        ]
+      },
+      "last": {
+        "time": 7800,
+        "wallSeconds": 817,
+        "maxTickMs": 353,
+        "slowTicks": 232,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              115,
+              799,
+              423,
+              165
+            ],
+            "ore": 32465,
+            "workers": 44,
+            "army": 72,
+            "idle": 1,
+            "kills": 31,
+            "lost": 338,
+            "operation": "advance",
+            "operationAge": 55,
+            "attackAt": 7742.949999992932,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 35,
+            "finishedWalls": 35,
+            "gates": 4,
+            "goals": null,
+            "decisions": 26001
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              99,
+              99,
+              90
+            ],
+            "ore": 1799,
+            "workers": 0,
+            "army": 0,
+            "idle": 0,
+            "kills": 338,
+            "lost": 31,
+            "operationAge": null,
+            "attackAt": 432.79999999998034,
+            "plan": "Massing until the field army outweighs the observed enemy army",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "build:machines_b3",
+            "decisions": 26000
+          }
+        ]
+      }
+    },
+    {
+      "name": "soak-final-200-rivers.json",
+      "fixture": "130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules",
+      "size": 200,
+      "layout": "rivers",
+      "seed": 77,
+      "completed": false,
+      "peakTickMs": 6831,
+      "first": {
+        "time": 300,
+        "wallSeconds": 16,
+        "maxTickMs": 839,
+        "slowTicks": 37,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              25,
+              238,
+              197,
+              58
+            ],
+            "ore": 2010,
+            "workers": 14,
+            "army": 8,
+            "idle": 3,
+            "kills": 0,
+            "lost": 0,
+            "operationAge": null,
+            "attackAt": 90,
+            "plan": "Preparing a transport landing beyond the enemy defenses",
+            "walls": 1,
+            "finishedWalls": 1,
+            "gates": 0,
+            "goals": "ore-drop:49",
+            "decisions": 1000
+          },
+          {
+            "id": 1,
+            "stock": [
+              62,
+              255,
+              181,
+              58
+            ],
+            "ore": 2072,
+            "workers": 14,
+            "army": 13,
+            "idle": 7,
+            "kills": 0,
+            "lost": 0,
+            "operationAge": null,
+            "attackAt": 90,
+            "plan": "Scouting for resources and enemy positions while developing the economy",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "ore-drop:11",
+            "decisions": 1000
+          }
+        ]
+      },
+      "atTwoHours": null,
+      "last": {
+        "time": 4800,
+        "wallSeconds": 1860,
+        "maxTickMs": 6342,
+        "slowTicks": 428,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              15,
+              14,
+              84,
+              171
+            ],
+            "ore": 18791,
+            "workers": 0,
+            "army": 1,
+            "idle": 0,
+            "kills": 222,
+            "lost": 186,
+            "operationAge": null,
+            "attackAt": 2184.450000000594,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 14,
+            "finishedWalls": 12,
+            "gates": 2,
+            "goals": "build:humans_b2",
+            "decisions": 16000
+          },
+          {
+            "id": 1,
+            "stock": [
+              11266,
+              1139,
+              1138,
+              1139
+            ],
+            "ore": 50909,
+            "workers": 46,
+            "army": 99,
+            "idle": 8,
+            "kills": 186,
+            "lost": 222,
+            "operation": "advance",
+            "operationAge": 86,
+            "attackAt": 4711.000000000286,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 27,
+            "finishedWalls": 27,
+            "gates": 2,
+            "goals": null,
+            "decisions": 16000
+          }
+        ]
+      }
+    },
+    {
+      "name": "soak-access-final-100-rivers.json",
+      "fixture": "130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules",
+      "size": 100,
+      "layout": "rivers",
+      "seed": 91,
+      "completed": true,
+      "peakTickMs": 377,
+      "first": {
+        "time": 300,
+        "wallSeconds": 9,
+        "maxTickMs": 332,
+        "slowTicks": 9,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              39,
+              303,
+              40,
+              42
+            ],
+            "ore": 1584,
+            "workers": 12,
+            "army": 4,
+            "idle": 4,
+            "kills": 6,
+            "lost": 7,
+            "operationAge": null,
+            "attackAt": 90,
+            "plan": "Raiding exposed workers and trade routes while preserving the main army",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "research:humans_advanced",
+            "decisions": 1000
+          },
+          {
+            "id": 1,
+            "stock": [
+              90,
+              93,
+              92,
+              95
+            ],
+            "ore": 1799,
+            "workers": 14,
+            "army": 7,
+            "idle": 4,
+            "kills": 7,
+            "lost": 6,
+            "operationAge": null,
+            "attackAt": 272.1000000000062,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "build:machines_dock",
+            "decisions": 1000
+          }
+        ]
+      },
+      "atTwoHours": {
+        "time": 7200,
+        "wallSeconds": 430,
+        "maxTickMs": 103,
+        "slowTicks": 27,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              7340,
+              1003,
+              1004,
+              1001
+            ],
+            "ore": 28860,
+            "workers": 44,
+            "army": 75,
+            "idle": 2,
+            "kills": 26,
+            "lost": 141,
+            "operation": "advance",
+            "operationAge": 99,
+            "attackAt": 7110.549999994466,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 7,
+            "finishedWalls": 7,
+            "gates": 0,
+            "goals": "expansion:18",
+            "decisions": 24001
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              99,
+              99,
+              90
+            ],
+            "ore": 1799,
+            "workers": 7,
+            "army": 1,
+            "idle": 1,
+            "kills": 141,
+            "lost": 26,
+            "operationAge": null,
+            "attackAt": 478.19999999997316,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "build:machines_b3",
+            "decisions": 24000
+          }
+        ]
+      },
+      "last": {
+        "time": 7800,
+        "wallSeconds": 487,
+        "maxTickMs": 153,
+        "slowTicks": 58,
+        "players": [
+          {
+            "id": 0,
+            "stock": [
+              9464,
+              1253,
+              1254,
+              1261
+            ],
+            "ore": 30984,
+            "workers": 44,
+            "army": 75,
+            "idle": 2,
+            "kills": 26,
+            "lost": 141,
+            "operation": "advance",
+            "operationAge": 40,
+            "attackAt": 7769.349999992868,
+            "plan": "Reinforcing the assault in a protected group",
+            "walls": 7,
+            "finishedWalls": 7,
+            "gates": 0,
+            "goals": "expansion:18",
+            "decisions": 26001
+          },
+          {
+            "id": 1,
+            "stock": [
+              0,
+              99,
+              99,
+              90
+            ],
+            "ore": 1799,
+            "workers": 7,
+            "army": 1,
+            "idle": 1,
+            "kills": 141,
+            "lost": 26,
+            "operationAge": null,
+            "attackAt": 478.19999999997316,
+            "plan": "Intercepting threats with a local defense group",
+            "walls": 0,
+            "finishedWalls": 0,
+            "gates": 0,
+            "goals": "build:machines_b3",
+            "decisions": 26000
+          }
+        ]
+      }
+    }
+  ]
+}

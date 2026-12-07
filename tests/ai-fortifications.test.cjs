@@ -20,3 +20,60 @@ for(const id of ['gentle','relaxed','easy','standard']){const g=arena('humans',i
 console.log('PASS all non-Sandbox playbooks fortify towns and retain construction plans across save/load');
 for(const liquid of [0,5000]){const g=arena(),p=g.players[0];p.stock=[500,500,500,500];p.aiSustainability={cost:[2000,0,0,0],ids:[],liquidRemaining:[liquid,0,0,0],resourceWise:true};const before=g.entities.length,stock=[...p.stock];L.fortify(g,p,A.context(g,p));if(liquid){assert(g.entities.length>before,'Served deposits can fund the research reserve while a tower is paid now');assert(p.stock[0]<stock[0]&&p.stock[0]>=100);assert(p.stock.every((v,r)=>v<=stock[r]));}else{assert.equal(g.entities.length,before,'Unfunded reserves prohibit discretionary defenses');assert.deepEqual(p.stock,stock);}}
 console.log('PASS defenses use affordable known income while preserving unfunded recovery reserves');
+// Known supply corridors must be fortified without omniscient enemy targets.
+for(const terrain of ['water','cliff']){
+ const g=arena(),p=g.players[0];g.entities=[];p.home={x:10.5,y:32.5};g.spawnBuilding('humans_b0',0,10.5,32.5,true);
+ for(let i=0;i<3;i++)g.spawnUnit('humans_u0',0,15+i,32);
+ for(let x=24;x<=42;x++)for(let y=0;y<g.n;y++)if(y<30||y>34){if(terrain==='water')g.tile(x,y).water=true;else g.tile(x,y).height=4;}
+ chart(g);p.knowledge={supply:{id:'supply',kind:'resource',resource:0,hp:1,amount:5000,x:54.5,y:32.5}};
+ // Resource memory rather than a hidden enemy is the objective.
+ p.visible[Math.floor(32.5)*g.n+54]=0;
+ for(let i=0;i<40;i++){L.fortify(g,p,A.context(g,p));complete(g);}
+ const plan=p.aiLogistics.defensePlans.find(a=>a.kind==='choke');assert(plan,terrain+' supply corridor identified');
+ assert(plan.cells.every(q=>g.blocked(q.x,q.y,false,1,true)),terrain+' coherent barrier');
+ const invader=g.spawnUnit('humans_u2',1,48.5,32.5),destination={x:18.5,y:32.5};chart(g);const invasion=g.path(invader,destination);
+ assert(Math.hypot((invasion.at(-1)||invader).x-destination.x,(invasion.at(-1)||invader).y-destination.y)>2,terrain+' enemy cannot walk around either end');
+ const friend=g.entities.find(e=>e.owner===0&&g.def(e)?.worker),exit={x:48.5,y:32.5},passage=g.path(friend,exit);
+ assert(Math.hypot((passage.at(-1)||friend).x-exit.x,(passage.at(-1)||friend).y-exit.y)<2,terrain+' friendly gate permits passage');
+ assert(g.entities.some(e=>e.gateId===e.id&&Math.hypot(e.x-plan.x,e.y-plan.y)<2),terrain+' friendly gate');
+ assert(g.entities.some(e=>g.def(e)?.kind==='defense'&&Math.hypot(e.x-plan.x,e.y-plan.y)<7),terrain+' tower');
+ assert(g.entities.some(e=>g.def(e)?.kind==='trap'&&Math.hypot(e.x-plan.x,e.y-plan.y)<7),terrain+' mines');
+}
+console.log('PASS discovered supply routes through water and cliffs receive complete gated defenses before enemy discovery');
+{
+ const g=arena(),p=g.players[0];g.spawnBuilding('humans_b7',0,29.5,20.5,true);chart(g);
+ for(let i=0;i<45;i++){L.fortify(g,p,A.context(g,p));complete(g);}
+ const plan=p.aiLogistics.defensePlans.find(a=>a.kind==='town');
+ assert(!plan.gates.some(q=>q.x===29.5&&q.y===20.5),'entrance avoids obstructed side');
+ assert(plan.gates.every(q=>g.entities.some(e=>e.gateId===e.id&&e.x===q.x&&e.y===q.y)),'all planned town gates complete');
+}
+console.log('PASS town entrances slide around existing buildings instead of creating impossible gate fragments');
+{
+ const g=arena(),p=g.players[0];g.spawnBuilding('humans_b0',1,55,55,true);chart(g);
+ for(let i=0;i<4000;i++){if(i%54===0)L.fortify(g,p,A.context(g,p));g.tick(.15);}
+ const walls=g.entities.filter(e=>e.owner===0&&g.def(e)?.kind==='wall');
+ assert(walls.some(e=>e.gateId===e.id),'ordinary workers finish and convert a gate');
+ assert(walls.filter(e=>e.progress>=1).length>=12,'workers complete a connected perimeter over time');
+}
+console.log('PASS real worker movement and paid construction produce completed walls and gates');
+{
+ const g=arena(),p=g.players[0];
+ for(let i=0;i<140;i++){L.fortify(g,p,A.context(g,p));complete(g);}
+ const town=p.aiLogistics.defensePlans.find(a=>a.kind==='town');
+ for(const outside of [{x:4.5,y:20.5},{x:38.5,y:20.5},{x:20.5,y:4.5},{x:20.5,y:38.5}]){
+  const enemy=g.spawnUnit('humans_u2',1,outside.x,outside.y),inside={x:24.5,y:24.5};chart(g);
+  assert(Math.hypot((g.path(enemy,inside).at(-1)||enemy).x-inside.x,(g.path(enemy,inside).at(-1)||enemy).y-inside.y)>2,'enemy cannot bypass town perimeter from '+JSON.stringify(outside));
+  const worker=g.entities.find(e=>e.owner===0&&g.def(e)?.worker),route=g.path(worker,outside);
+  assert(Math.hypot((route.at(-1)||worker).x-outside.x,(route.at(-1)||worker).y-outside.y)<2,'friendly worker can leave town');
+ }
+ console.log('PASS town perimeter blocks enemy access from every side while friendly workers can exit');
+}
+{
+ const g=arena(),p=g.players[0];for(let y=0;y<g.n;y++)for(let x=0;x<15;x++)g.tile(x,y).water=true;chart(g);
+ for(let i=0;i<130;i++){L.fortify(g,p,A.context(g,p));complete(g);}
+ const invader=g.spawnUnit('humans_u2',1,40,20),inside={x:24,y:24};chart(g);const route=g.path(invader,inside);
+ assert(Math.hypot((route.at(-1)||invader).x-inside.x,(route.at(-1)||invader).y-inside.y)>2,'shore and wall jointly prevent town entry');
+ const walls=g.entities.filter(e=>e.owner===0&&g.def(e)?.kind==='wall');assert(walls.length<72,'impassable shore replaces wall sections');
+ const worker=g.entities.find(e=>e.owner===0&&g.def(e)?.worker),exit={x:40,y:20},out=g.path(worker,exit);assert(Math.hypot((out.at(-1)||worker).x-exit.x,(out.at(-1)||worker).y-exit.y)<2,'coastal town retains a usable exit');
+ console.log('PASS coastline replaces part of the wall while the town remains closed to enemies and open to allies');
+}

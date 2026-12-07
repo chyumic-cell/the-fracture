@@ -26,10 +26,13 @@ function findChokePoints(g,p,config){
  const probe=g.entities.find(e=>e.owner===p.id&&e.hp>0&&e.kind==='unit'&&D.units[e.type]?.worker&&!e.embarkedBy);
  if(!probe)return state.chokePoints=[];
  const targets=Object.values(p.knowledge||{}).filter(e=>e.kind==='building'&&g.hostile(p.id,e.owner)&&['hq','inf','armor'].includes(D.buildings[e.type]?.kind));
+ // Fortify supply and expansion routes even before an enemy town is discovered.
+ const economic=knownResources(g,p).filter(e=>distance(e,p.home)>24).sort((a,b)=>distance(a,p.home)-distance(b,p.home));
+ for(const t of economic)if(targets.length<4&&!targets.some(v=>distance(v,t)<12))targets.push(t);
  const results=[],n=g.n;
  // Follow actual discovered walking routes, including bends and ramps. A straight
  // line across a cliff or sea is not a usable defensive approach.
- for(const t of targets.slice(0,2)){
+ for(const t of targets.slice(0,4)){
   const goal=g.approach(probe,t,1),route=g.path(probe,goal);
   if(distance(route.at(-1)||probe,goal)>3)continue;
   for(let k=3;k<route.length;k+=3){const q=route[k],cx=Math.floor(q.x),cy=Math.floor(q.y);
@@ -40,7 +43,7 @@ function findChokePoints(g,p,config){
     const x=cx+ox,y=cy+oy;total++;
     if(x<0||y<0||x>=n||y>=n)continue;
     if(!p.explored[y*n+x]){unknown=true;continue;}
-    if(!g.blocked(x+.5,y+.5,false,p.id))walkable++;
+    if(!g.blocked(x+.5,y+.5,false,p.id)&&Math.abs((p.knownTiles[y*n+x]&127)-(p.knownTiles[cy*n+cx]&127))<2)walkable++;
    }
    const ratio=walkable/Math.max(1,total);
    if(!unknown&&ratio>.08&&ratio<.68)results.push({x:cx+.5,y:cy+.5,narrow:ratio,approach:Math.atan2((route[k+1]||q).y-route[k-1].y,(route[k+1]||q).x-route[k-1].x)});
@@ -131,7 +134,7 @@ function protectedSpend(p,d){const plan=p.aiSustainability;if(!plan)return true;
 function keepsRoutes(g,p,d,point,probe,goals,baseRoutes){
  const cells=new Set(),radius=d.size*(22*1.6/48)+.10;
  for(let y=Math.max(0,Math.floor(point.y-d.size));y<=Math.min(g.n-1,Math.floor(point.y+d.size));y++)for(let x=Math.max(0,Math.floor(point.x-d.size));x<=Math.min(g.n-1,Math.floor(point.x+d.size));x++)if(Math.abs(x+.5-point.x)<radius&&Math.abs(y+.5-point.y)<radius)cells.add(y*g.n+x);
- const affected=[];for(const q of goals){const route=baseRoutes?.get(q)||g.path(probe,q,true),end=route.at(-1);if(end&&!cells.has(Math.floor(end.y)*g.n+Math.floor(end.x))&&distance(end,q)<2&&route.some(v=>cells.has(Math.floor(v.y)*g.n+Math.floor(v.x))))affected.push(end);}
+ const affected=[];for(const q of goals){const route=baseRoutes?.get(q)||g.path(probe,q,true),end=route.at(-1);baseRoutes?.set(q,route);if(end&&!cells.has(Math.floor(end.y)*g.n+Math.floor(end.x))&&distance(end,q)<2&&route.some(v=>cells.has(Math.floor(v.y)*g.n+Math.floor(v.x))))affected.push(end);}
  if(!affected.length)return true;const original=p.knownNav,cache=g.pathCache;p.knownNav=original.slice();for(const i of cells)p.knownNav[i]=1;g.pathCache=new Map();
  try{return affected.every(q=>distance(g.path(probe,q,true).at(-1)||probe,q)<1.5);}finally{p.knownNav=original;g.pathCache=cache;}
 }
@@ -156,6 +159,35 @@ function recover(g,p,ctx){
   r.retryAt=g.time+30;r.retries=(r.retries||0)+1;p.aiSupplyRoutes={};
   if(state.economy){state.economy.routes={};state.economy.failedSites={};state.economy.goal=null;}
   state.scoutVisited={};if(p.aiLogistics&&!p.aiLogistics.expansion&&!p.aiLogistics.sortie)p.aiLogistics.nextExpansion=0;
+ }
+}
+// Move a small construction party to a charted, reachable refuge before a town falls.
+// The remote headquarters and collector use ordinary construction and prices.
+function evacuate(g,p,ctx){
+ if(ctx.config?.playbook?.rank===0)return;
+ const state=p.aiState||(p.aiState={}),own=(ctx.own||[]).filter(alive),threats=(ctx.enemy||[]).filter(e=>definition(e)?.damage>0&&!definition(e)?.worker),safe=q=>!threats.some(e=>distance(e,q)<(definition(e).range||1)+12);
+ const op=state.evacuation;
+ if(op){
+  const b=g.entity(op.building),crew=op.ids.map(id=>g.entity(id)).filter(alive);
+  if(!b||!crew.length||!safe(b)||g.time-op.started>300){for(const u of crew){u.aiLogistics=false;if(u.order?.target===op.building)g.order([u.id],{kind:'stop'});}if(b?.pendingSite)g.cancelConstruction(b.id);state.evacuation=null;state.evacuationAt=g.time+60;return;}
+  if(b.progress>=1){p.home={x:b.x,y:b.y};for(const u of crew)u.aiLogistics=false;state.evacuation=null;state.evacuationAt=g.time+180;state.economy&&(state.economy.routes={});return;}
+  for(const u of crew){u.aiLogistics=true;if(u.order?.kind!=='build'||u.order.target!==b.id)g.order([u.id],{kind:'build',target:b.id});}return;
+ }
+ if(g.time<(state.evacuationAt||0))return;state.evacuationAt=g.time+15;
+ const home=own.find(e=>e.kind==='building'&&definition(e)?.kind==='hq'&&distance(e,p.home)<12),attack=threats.filter(e=>distance(e,p.home)<18);
+ if(!attack.length||home&&home.hp>home.maxHp*.6)return;
+ const crew=own.filter(e=>e.kind==='unit'&&definition(e)?.worker&&!e.embarkedBy&&!e.insideMine&&!e.aiLogistics).sort((a,b)=>Number(safe(b))-Number(safe(a))).slice(0,3);
+ const f=D.factions[p.faction],hq=f.buildings.find(d=>d.kind==='hq'),collector=f.buildings.find(d=>d.kind==='extractor'&&d.resource==='ore');
+ if(!crew.length||!hq||!collector||!hq.cost.every((v,i)=>p.stock[i]>=v+collector.cost[i]))return;
+ const sites=knownResources(g,p).filter(n=>n.resource===0&&n.amount>500&&distance(n,p.home)>25&&safe(n)).sort((a,b)=>distance(a,crew[0])-distance(b,crew[0])).slice(0,8);
+ for(const n of sites)for(let k=0;k<8;k++){
+  const q={x:Math.floor(n.x+Math.cos(k*Math.PI/4)*7)+.5,y:Math.floor(n.y+Math.sin(k*Math.PI/4)*7)+.5};
+  if(!g.known(p.id,q)||!safe(q)||g.placement(hq.id,p.id,q.x,q.y))continue;
+  const goal=g.approach(crew[0],{...q,size:hq.size},1.3),route=g.path(crew[0],goal);
+  if(distance(route.at(-1)||crew[0],goal)>2||route.some(v=>!safe(v)&&distance(v,p.home)>18))continue;
+  const result=g.build(hq.id,p.id,q.x,q.y,crew.map(u=>u.id));if(!result.ok)continue;
+  const b=result.building;
+  if(!b)return;state.evacuation={building:b.id,ids:crew.map(u=>u.id),started:g.time};for(const u of crew)u.aiLogistics=true;p.plan='Evacuating builders to establish a new resource town';return;
  }
 }
 // Rank normal paid upgrades by their benefit to the field army.
@@ -187,7 +219,7 @@ function step(g,p,ctx={}){
  const threats=[...seen,...memories.filter(e=>time-(e.seenAt??-999)<18)].filter(e=>{const d=definition(e);return d&&(d.damage>0&&!d.worker||d.kind==='defense');});
  const dangerous=(point,margin=4)=>threats.some(e=>distance(e,point)<(definition(e)?.range||5)+margin);
  const safeRoute=(a,b)=>!threats.some(e=>segmentDistance(e,a,b)<(definition(e)?.range||5)+2.8);
- const home=ready.find(b=>definition(b)?.kind==='hq')||p.home||workers[0]||buildings[0];if(!home)return;
+ const home=ready.filter(b=>definition(b)?.kind==='hq').sort((a,b)=>distance(a,p.home)-distance(b,p.home))[0]||p.home||workers[0]||buildings[0];if(!home)return;
  const localThreats=threats.filter(e=>distance(e,home)<14),incomeThreatened=config.macroForecast&&threats.some(e=>workers.some(w=>!(w.aiScoutUntil>time)&&['gather','returnCargo','extract'].includes(w.order?.kind)&&distance(w,e)<(definition(e)?.range||1)+5)||ready.some(b=>definition(b)?.kind==='extractor'&&distance(b,e)<12)),threatened=incomeThreatened||localThreats.length>=3||localThreats.reduce((n,e)=>n+(definition(e)?.damage||23),0)>=40;
  // Cache routes against private map knowledge; distant deposits on another island
  // cannot receive builders or gatherers until a transport establishes a foothold.
@@ -287,7 +319,7 @@ function step(g,p,ctx={}){
  // only means of reaching an enemy or replacing a destroyed barracks under attack.
  const defensePower=e=>Math.sqrt(Math.max(0,e.hp||0))*(definition(e)?.damage||0)/(definition(e)?.cooldown||1.25);
  const localArmy=military.filter(e=>distance(e,home)<24&&!definition(e)?.worker);
- const emergencyDefense=config.operationalPriorities&&localThreats.some(e=>e.kind==='unit')&&localArmy.length<12&&(armySize<4||localArmy.reduce((n,e)=>n+defensePower(e),0)<localThreats.reduce((n,e)=>n+defensePower(e),0)*1.3);
+ const emergencyDefense=config.operationalPriorities&&localThreats.some(e=>e.kind==='unit')&&(armySize<4||localArmy.reduce((n,e)=>n+defensePower(e),0)<localThreats.reduce((n,e)=>n+defensePower(e),0)*1.3);
  const crossingNeeded=config.operationalPriorities&&p.aiLogistics?.needsTransport&&armySize>=6&&!own.some(e=>definition(e)?.transport);
  const missionCritical=a=>!!(a&&(firstIncomeDefense&&a.key?.startsWith('income-guard:')||crossingNeeded&&a.transportPreparation||emergencyDefense&&['inf','hq'].includes(a.def.kind)));
  const priorities=[];function plan(a){if(a&&!priorities.some(b=>b.key===a.key))priorities.push(a);}
@@ -482,7 +514,7 @@ function step(g,p,ctx={}){
    if(s.project!==a.key){s.project=a.key;s.projectUntil=time+25+distance(w,near)/1.2;}if(w.order?.kind!=='move')g.order([w.id],{kind:'move',x:near.x,y:near.y});a.looking=true;return false;
   }
   const anchors=a.near?[a.near]:[near,...drops.filter(b=>distance(b,near)>10&&safeRoute(near,b))];
-  const routeGoals=[],baseRoutes=new Map();if(config.recoveryCoordination){for(const radius of [8,14,22])for(let k=0;k<8;k++){const q={x:Math.floor(home.x+Math.cos(k*Math.PI/4)*radius)+.5,y:Math.floor(home.y+Math.sin(k*Math.PI/4)*radius)+.5};if(g.known(p.id,q)&&!g.blocked(q.x,q.y,false,p.id))routeGoals.push(q);}routeGoals.push(...workers.filter(v=>v.id!==w.id).slice(0,6),...nodes.slice(0,8).map(n=>g.approach(w,n,.7)));for(const q of routeGoals)baseRoutes.set(q,g.path(w,q,true));}
+  const routeGoals=[],baseRoutes=new Map();if(config.recoveryCoordination){for(const radius of [8,14,22])for(let k=0;k<8;k++){const q={x:Math.floor(home.x+Math.cos(k*Math.PI/4)*radius)+.5,y:Math.floor(home.y+Math.sin(k*Math.PI/4)*radius)+.5};if(g.known(p.id,q)&&!g.blocked(q.x,q.y,false,p.id))routeGoals.push(q);}routeGoals.push(...workers.filter(v=>v.id!==w.id).slice(0,6),...nodes.slice(0,8).map(n=>g.approach(w,n,.7)));}
   for(const center of anchors){
    const seed=(p.id*.63+(a.def.id.length%5)*.37),radii=a.exact||a.near&&a.def.kind==='extractor'?[0]:a.near?(config.macroForecast?[3.3,4.1,6,8,10]:[3.3,4.1]):[5,7.5,10,12.5,15,18,21,25,30];
    for(const r of radii)for(let i=0;i<18;i++){
@@ -658,5 +690,5 @@ function step(g,p,ctx={}){
  state.activeWorkers=assigned;state.lastStep=time;
  return{workers:workers.length,army:armySize,threatened,goal:state.goal,nodes:nodeById.size};
 }
-const api={counterDemand,findChokePoints,recover,keepsRoutes,step,knownResources,sustainability,protectedSpend,upgradePriority};root.FractureAIEconomy=api;if(typeof module!=='undefined')module.exports=api;
+const api={counterDemand,findChokePoints,recover,evacuate,keepsRoutes,step,knownResources,sustainability,protectedSpend,upgradePriority};root.FractureAIEconomy=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

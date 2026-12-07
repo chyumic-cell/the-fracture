@@ -46,7 +46,7 @@ function siegeScreen(g,p,op,us,cfig,enemies){
 }
 function operationStep(g,p,enemies){const cfig=config(g,p),op=p.operation;if(!op)return false;let us=(op.ids||[]).map(id=>g.entity(id)).filter(u=>u&&!u.aiLogistics&&!u.embarkedBy&&!(u.aiWithdrawUntil>g.time));if(!us.length){p.operation=null;p.attackAt=g.time+15;return false;}const c=center(us,p.home),near=enemies.filter(e=>dist(e,c)<11&&(!def(e).worker)),health=us.reduce((n,u)=>n+u.hp/u.maxHp,0)/us.length,ratio=cfig.retreatRatio;
  if(op.phase!=='retreat'&&((cfig.adaptiveEconomy?health<.28||us.length<(op.initial||us.length)*.5&&near.length&&power(g,near,us)>power(g,us,near)*.9:health<.4||us.length<(op.initial||us.length)*.5)||near.length&&power(g,near,us)>power(g,us,near)*ratio&&dist(c,p.home)>12)){op.phase='retreat';op.changed=g.time;op.withdrawTo=fallbackPoint(g,p,us);p.plan='Withdrawing survivors behind support';g.order(us.map(u=>u.id),{kind:'move',...op.withdrawTo,formation:'column'});}
- if(op.phase==='advance'&&!near.length){if(!op.lastProgress||dist(c,op.lastProgress)>2){op.lastProgress={...c};op.progressAt=g.time;}else if(g.time-op.progressAt>22&&us.filter(u=>u.stuck>4).length>us.length*.3){if(op.target.id)(p.aiState.routePenalty||={})[op.target.id]=90;g.order(us.map(u=>u.id),{kind:'stop'});p.operation=null;p.attackAt=g.time+8;return false;}}
+ if(op.phase==='advance'&&!near.length){const remaining=dist(c,op.target);if(op.bestDistance===undefined||remaining<op.bestDistance-2){op.bestDistance=remaining;op.lastProgress={...c};op.progressAt=g.time;}else if(g.time-op.progressAt>Math.max(60,dist(op.rally||p.home,op.target)/Math.max(.6,Math.min(...us.map(u=>def(u).speed||1)))*2+30)){if(op.target.id)(p.aiState.routePenalty||={})[op.target.id]=90;g.order(us.map(u=>u.id),{kind:'stop'});p.operation=null;p.attackAt=g.time+8;return false;}}
  if(op.phase==='retreat'){if(dist(c,op.withdrawTo||p.home)<5||g.time-op.changed>40){g.order(us.map(u=>u.id),{kind:'hold'});
   // Learn from the failed attack
   if(cfig.grade>=5){const h=p.aiState||{};h.attackHistory||(h.attackHistory=[]);
@@ -105,19 +105,31 @@ function reassess(g,p,ctx){
  for(const t of ctx.targets){if(t.id===old.id||t.score<old.score-5||dist(c,t)>dist(c,old)+8)continue;
   const opposition=guard(t);if(power(g,opposition,us)>power(g,us,opposition)*.55)continue;
   const q=g.approach(probe,t,1);if(dist(g.path(probe,q).at(-1)||probe,q)>3)continue;
-  op.target={id:t.id,type:t.type,kind:t.kind,x:t.x,y:t.y};op.changed=g.time;op.lastProgress={...c};op.progressAt=g.time;op.flank=[];op.flankPending=false;op.flankCommitted=true;op.siegeCoverIds=[];
+  op.target={id:t.id,type:t.type,kind:t.kind,x:t.x,y:t.y};op.changed=g.time;op.lastProgress={...c};op.bestDistance=dist(c,t);op.progressAt=g.time;op.flank=[];op.flankPending=false;op.flankCommitted=true;op.siegeCoverIds=[];
   g.order(us.map(u=>u.id),{kind:'attackMove',x:t.x,y:t.y,formation:'line'});p.plan='Redirecting the assault toward a vulnerable strategic target';return;
  }
 }
-function defend(g,p,ctx){const late=ctx.config.lateDefense,anchors=late?[p.home,...(ctx.alliedAnchors||[])]:[p.home,...(ctx.alliedAnchors||[]),...ctx.ready.filter(b=>['hq','depot','extractor',...(ctx.config.resourceDefense?['deepMine']:[])].includes(def(b).kind)),...ctx.workers],threats=ctx.enemy.filter(e=>{const d=def(e);return(d.damage>0||d.kind==='defense')&&anchors.some(a=>dist(a,e)<(a===p.home?(late?8:15):a.kind==='unit'?6:10));});if(!threats.length){
+function defend(g,p,ctx){const late=ctx.config.lateDefense,anchors=late?[p.home,...(ctx.alliedAnchors||[])]:[p.home,...(ctx.alliedAnchors||[]),...ctx.ready.filter(b=>['hq','depot','extractor',...(ctx.config.resourceDefense?['deepMine','inf','armor','air','market','defense']:[])].includes(def(b).kind)),...ctx.workers],threats=ctx.enemy.filter(e=>{const d=def(e);return(d.damage>0||d.kind==='defense')&&anchors.some(a=>dist(a,e)<(a===p.home?(late?8:15):a.kind==='unit'?6:ctx.config.resourceDefense?16:10));});if(!threats.length){
   if(ctx.config.counterattackAfterDefense&&p.defenseIds?.length&&ctx.military.filter(u=>u.hp>u.maxHp*.65).length>=ctx.config.minAttack){p.attackAt=g.time;p.aiCounterattackUntil=g.time+18;}
   p.defenseIds=[];return;}
  const focus=threats.map(e=>({e,score:threats.filter(v=>dist(v,e)<7).reduce((n,v)=>n+(def(v).worker?2:def(v).damage||15),0)-dist(e,p.home)*.6+(ctx.config.grade>=7?anchors.reduce((n,a)=>n+(dist(a,e)<(a.kind==='unit'?6:10)?a===p.home?0:a.kind==='unit'?12:def(a).kind==='hq'?90:def(a).kind==='extractor'?55:30:0),0):0)})).sort((a,b)=>b.score-a.score)[0].e,cluster=threats.filter(e=>dist(e,focus)<9),required=power(g,cluster)*1.3,available=ctx.military.filter(u=>u.hp>u.maxHp*.3&&!u.returning&&!(u.aiWithdrawUntil>g.time)&&!(u.aiScoutUntil>g.time)).sort((a,b)=>{if(ctx.config.grade<7)return dist(a,focus)-dist(b,focus);const cost=u=>dist(u,focus)/Math.max(.5,def(u).speed)+(p.operation?.ids.includes(u.id)?5:0)-(p.defenseIds?.includes(u.id)?2:0);return cost(a)-cost(b)||a.id-b.id;}),chosen=[];let strength=0;
+ const townFront=ctx.config.resourceDefense&&dist(focus,p.home)<26;
  const economicFront=ctx.config.resourceDefense&&(ctx.ready.some(b=>['extractor','deepMine'].includes(def(b).kind)&&dist(b,focus)<12)||ctx.workers.some(w=>!(w.aiScoutUntil>g.time)&&dist(w,focus)<6));
- for(const u of available){if(def(u).airOnly&&!cluster.some(e=>def(e).air))continue;if(def(u).damage<=0&&chosen.length<3)continue;if(ctx.config.recoveryCoordination&&def(u).damage>0&&!cluster.some(e=>g.canTarget(u,e)))continue;chosen.push(u);strength+=power(g,[u],cluster);if(chosen.length>=2&&strength>=required||!economicFront&&dist(focus,p.home)>18&&chosen.length>=Math.max(2,Math.ceil(available.length*.25)))break;}
+ for(const u of available){if(def(u).airOnly&&!cluster.some(e=>def(e).air))continue;if(def(u).damage<=0&&chosen.length<3)continue;if(ctx.config.recoveryCoordination&&def(u).damage>0&&!cluster.some(e=>g.canTarget(u,e)))continue;if(ctx.config.grade>=7&&!def(u).air&&!g.knownRoute(u,g.approach(u,focus,1)))continue;chosen.push(u);strength+=power(g,[u],cluster);if(chosen.length>=2&&strength>=required||!economicFront&&!townFront&&dist(focus,p.home)>18&&chosen.length>=Math.max(2,Math.ceil(available.length*.25)))break;}
  p.defenseIds=chosen.map(u=>u.id);if(!chosen.length)return;
  let cover=null;if(ctx.config.grade>=5&&power(g,cluster,chosen)>power(g,chosen,cluster)*.7){const towers=ctx.ready.filter(b=>def(b).kind==='defense'&&dist(b,focus)<17&&!cluster.some(e=>def(e).role==='siege'&&g.range(e)>g.range(b)));for(const b of towers.sort((a,b)=>dist(a,focus)-dist(b,focus))){const angle=Math.atan2(b.y-focus.y,b.x-focus.x),q={x:b.x+Math.cos(angle)*2.5,y:b.y+Math.sin(angle)*2.5},probe=chosen.find(u=>!def(u).air)||chosen[0];if(g.known(p.id,q)&&!g.blocked(q.x,q.y,!!def(probe).air,p.id)&&dist(g.path(probe,q,true).at(-1)||probe,q)<1.5){cover=q;break;}}}
- p.plan=cover?'Drawing the attack into supporting tower fire':'Intercepting threats with a local defense group';for(const u of chosen)if(dist(u,focus)>g.range(u)+(focus.size||.3)&&!u.windup)order(g,u,{kind:'attackMove',x:(cover||focus).x,y:(cover||focus).y,formation:'line'},3);
+ // Reinforcements count only after they arrive: do not feed a larger invasion
+ // one squad at a time while the rest of the defense is still crossing the map.
+ let regroup=false;
+ if(ctx.config.grade>=7){const local=chosen.filter(u=>dist(u,focus)<12),support=ctx.ready.filter(b=>def(b).kind==='defense'&&dist(b,focus)<g.range(b)+4);
+  const rallyCenter=center(chosen,p.home),cohesive=power(g,chosen.filter(u=>dist(u,rallyCenter)<8),cluster);
+  const assembled=cohesive>=strength*.7&&(dist(rallyCenter,p.home)<14||ctx.ready.some(b=>dist(b,rallyCenter)<10&&dist(b,focus)<24));
+  if(!assembled&&power(g,[...local,...support],cluster)<power(g,cluster,local)*.8&&strength>power(g,local,cluster)*1.3){
+   if(!cover){const base=ctx.ready.filter(b=>['hq','defense'].includes(def(b).kind)).sort((a,b)=>dist(a,focus)-dist(b,focus))[0];if(base){const angle=Math.atan2(base.y-focus.y,base.x-focus.x),q={x:base.x+Math.cos(angle)*5,y:base.y+Math.sin(angle)*5},probe=chosen.find(u=>!def(u).air)||chosen[0];if(g.known(p.id,q)&&!g.blocked(q.x,q.y,!!def(probe).air,p.id)&&dist(g.path(probe,q).at(-1)||probe,q)<2)cover=q;}}
+   regroup=!!cover;
+  }
+ }
+ p.plan=regroup?'Concentrating defenders before counterattacking the invasion':cover?'Drawing the attack into supporting tower fire':'Intercepting threats with a local defense group';for(const u of chosen)if((regroup||dist(u,focus)>g.range(u)+(focus.size||.3))&&!u.windup)order(g,u,{kind:regroup?'move':'attackMove',x:(cover||focus).x,y:(cover||focus).y,formation:'line'},3);
  if(p.operation&&p.operation.phase!=='retreat'){const removed=ctx.config.grade>=7?p.operation.ids.filter(id=>p.defenseIds.includes(id)).length:chosen.length;p.operation.ids=p.operation.ids.filter(id=>!p.defenseIds.includes(id));p.operation.initial=Math.max(p.operation.ids.length,p.operation.initial-removed);if(!p.operation.ids.length)p.operation=null;}
 }
 // Standing home garrison. Previously the controller committed everything but a hard cap of
@@ -224,7 +236,7 @@ function reinforce(g,p,ctx){const op=p.operation;if(!op||op.phase!=='advance'||g
 function raid(g,p,ctx){
  if(ctx.config.grade<9&&!ctx.config.playbook?.raids)return;
  const danger=ctx.enemy.filter(e=>def(e).damage>0&&!def(e).worker&&dist(e,p.home)<13),active=p.aiRaid;
- if(active){const units=active.ids.map(id=>g.entity(id)).filter(Boolean),target=ctx.enemy.find(e=>e.id===active.target),guards=target?ctx.enemy.filter(e=>e.id!==target.id&&def(e).damage>0&&dist(e,target)<8):[];
+ if(active){active.ids=active.ids.filter(id=>!p.defenseIds?.includes(id));const units=active.ids.map(id=>g.entity(id)).filter(Boolean),target=ctx.enemy.find(e=>e.id===active.target),guards=target?ctx.enemy.filter(e=>e.id!==target.id&&def(e).damage>0&&dist(e,target)<8):[];
   if(danger.length>=2||units.length<2||units.some(u=>u.hp<u.maxHp*.45)||g.time-active.started>35||!target||power(g,guards,units)>power(g,units,guards)*.8){for(const u of units)if(!u.windup)g.order([u.id],{kind:'attackMove',...fallbackPoint(g,p,units)});p.aiRaid=null;p.nextRaid=g.time+25;return;}
   for(const u of units)if(!u.windup&&u.order?.target!==target.id)order(g,u,{kind:'attack',target:target.id},2);return;
  }

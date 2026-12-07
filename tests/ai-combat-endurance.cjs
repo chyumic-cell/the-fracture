@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('fs'),{performance}=require('perf_hooks'),{Game}=require('../src/simulation');
+const size=Number(process.argv[2]||100),layout=process.argv[3]||'natural',seed=Number(process.argv[4]||42),tag=process.argv[5]||'baseline',g=new Game({size,layout,seed,difficulty:'challenging',factions:['humans','machines'],resourceAmount:1});g.players.forEach(p=>p.ai=true);
+// Endurance fixture only: headquarters cannot be destroyed, so the real AI and economy
+// remain under combat pressure for 130 minutes instead of ending on the first victory.
+// No extra units, resources, vision, production or gathering rates are granted.
+const damage=g.damage;g.damage=function(e,value,source){if(this.def(e)?.kind==='hq')return;return damage.call(this,e,value,source);};
+fs.mkdirSync('.test-tmp',{recursive:true});
+let mark=300,maxTick=0,slow=0,steps=0;const samples=[],started=performance.now();
+while(g.time<7800){const t=performance.now();g.tick(.15);const ms=performance.now()-t;maxTick=Math.max(maxTick,ms);if(ms>50)slow++;steps++;if(g.winner!==null)throw Error('Unexpected endurance victory '+g.winner);if(g.time>=mark){const sample={time:Math.round(g.time),wallSeconds:Math.round((performance.now()-started)/1000),maxTickMs:Math.round(maxTick),slowTicks:slow,players:g.players.map(p=>{const own=g.entities.filter(e=>e.hp>0&&e.owner===p.id),army=own.filter(e=>e.kind==='unit'&&!g.def(e).worker&&!g.def(e).naval&&!g.def(e).transport),walls=own.filter(e=>g.def(e).kind==='wall');return{id:p.id,stock:p.stock.map(Math.floor),ore:Math.floor(p.gathered[0]),workers:own.filter(e=>g.def(e).worker).length,army:army.length,idle:army.filter(u=>!u.order).length,kills:p.kills,lost:p.lost,operation:p.operation?.phase,operationAge:p.operation?Math.round(g.time-p.operation.changed):null,attackAt:p.attackAt,plan:p.plan,walls:walls.length,finishedWalls:walls.filter(b=>b.progress>=1).length,gates:walls.filter(b=>b.gateId===b.id).length,goals:p.aiState?.economy?.goal,decisions:p.aiState?.metrics?.decisions};})};samples.push(sample);console.log(JSON.stringify(sample));fs.writeFileSync('.test-tmp/soak-'+tag+'-'+size+'-'+layout+'.json',JSON.stringify({fixture:'130-minute combat endurance; HQ destruction disabled, ordinary resources and all other combat rules',size,layout,seed,samples},null,2));mark+=300;maxTick=0;slow=0;}}
+fs.writeFileSync('.test-tmp/soak-'+tag+'-'+size+'-'+layout+'-save.json',JSON.stringify(g.serialize()));
+console.log('COMPLETE '+size+' '+layout+' '+Math.round((performance.now()-started)/1000)+' wall seconds');

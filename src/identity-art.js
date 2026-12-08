@@ -262,7 +262,11 @@ function render(ctx,d,f,angle,action,frame){
 
  const h=huge?43:bull?37:wolf?34:ape?apeForm[0]:small?25:short?29:40,width=huge?9:ape?apeForm[1]:bull?7:wolf?6:short?6:small?3.5:d.role==='heavy'?5.8:d.role==='scout'?3.9:4.5,zz=centaur?13:kind==='broom'?11:0,robe=['wizard','vampire'].includes(kind)||/Mage|Sage|Seer|Healer|Flamecaster/.test(d.name),armor=d.role==='heavy'||d.role==='elite'||/Shieldbearer|Knight|Legionnaire|Guard/.test(d.name)||kind==='human'&&!d.worker&&d.role!=='support',swing=(action==='heal'?[2,4,6,4][phase]:action==='gatherOil'&&d.worker?[2,10,16,8][phase]:action==='gather'&&d.worker?[6,28,-4,2][phase]:work?[3,16,1,4][phase]:att?[10,24,-2,6][phase]:ready?8:0),bent=wolf||ape||huge?4:0;
  mesh.ownership([{x:[-width*1.8,width*1.8],y:[-width*1.5,width*1.5],z:[zz+h*.48,zz+h*.57]},{x:[-width,width],y:[-width*1.5,width*1.5],z:[zz+h*.79,zz+h*.84]}],kind==='reptilian'&&!d.worker?null:armor?['cloth','paint']:null);
- if(centaur){legs4(9,5.4,16,'#9c8262',true,false,-6);spine([[-23,0,16,2.5,3.8],[-18,0,17,6.6,7],[-10,0,16,6.4,6.5],[-3,0,17,6.1,7.3],[2,0,19,5.5,8],[5,0,21,3.4,5]],'#9c8262','fur');tendon([[-22,0,19],[-26,0,13],[-28,1+walk,5]],[2.3,2,1],'#665747','fur');for(const side of [-1,1]){limb([-17,side*5,20],[-12,side*6,14],'#9c8262',7);limb([1,side*4,23],[3,side*5,15],'#9c8262',6);
+ if(centaur){
+ // Continuous withers and abdomen overlap both the equine chest and human waist.
+ // The human torso starts at z=30.2; the horse shoulder ends below it.
+ loft([[1,0,22,4.8,5.2],[1,0,26,4.3,4.8],[.5,0,30.5,width*.78,width*.9],[0,0,35,width*.67,width*.78]],skin,'skin');
+ legs4(9,5.4,16,'#9c8262',true,false,-6);spine([[-23,0,16,2.5,3.8],[-18,0,17,6.6,7],[-10,0,16,6.4,6.5],[-3,0,17,6.1,7.3],[2,0,19,5.5,8],[5,0,21,3.4,5]],'#9c8262','fur');tendon([[-22,0,19],[-26,0,13],[-28,1+walk,5]],[2.3,2,1],'#665747','fur');for(const side of [-1,1]){limb([-17,side*5,20],[-12,side*6,14],'#9c8262',7);limb([1,side*4,23],[3,side*5,15],'#9c8262',6);
  // Shoulder and haunch masses stand proud of the barrel, with flank seams at the same density as the beasts.
  orb(2,side*5.5,18.5,3.3,2.1,5,'#a98d6b');orb(-17,side*5.3,18,3.7,2.3,5.4,'#a48866');
  for(let j=0;j<5;j++)seg([-2-j*3.3,side*5.3,21],[-3.4-j*3.3,side*6.4,14.2],'#7e6950',.4);}

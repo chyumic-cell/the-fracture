@@ -6,7 +6,7 @@
 const assert=require('node:assert/strict'),{Game}=require('../src/simulation.js');
 function world(build){const g=new Game({size:64,seed:5,factions:['humans','machines']});g.entities=[];g.map.forEach(t=>{t.water=false;t.height=0;});g.players.forEach(p=>{p.ai=false;p.explored.fill(1);});g.spawnBuilding('humans_b0',0,6,6,true);g.spawnBuilding('machines_b0',1,58,58,true);build(g);g.rebuildNav();g.updateVision();return g;}
 const water=(g,x0,x1,y0,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g.map[y*64+x].water=true;};
-function run(build,groups){const g=world(build),all=[];for(const gr of groups){gr.us=[];for(let i=0;i<gr.n;i++)gr.us.push(g.spawnUnit('humans_u2',0,gr.from[0]+(i%4)*.9-1.35,gr.from[1]+Math.floor(i/4)*.9-1.35));all.push(...gr.us);}g.rebuildNav();
+function run(build,groups){const g=world(build),all=[];for(const gr of groups){gr.us=[];for(let i=0;i<gr.n;i++)gr.us.push(g.spawnUnit('humans_u2',0,gr.from[0]+(i%4)*.9-1.35,gr.from[1]+Math.floor(i/4)*.9-1.35));all.push(...gr.us);}g.rebuildNav();g.players.forEach(p=>{p.knownNav.set(g.nav);p.knownTiles.set(g.map.map(t=>(t.water?128:0)|t.height));});
  for(const gr of groups)g.order(gr.us.map(u=>u.id),{kind:'move',x:gr.to[0]+.5,y:gr.to[1]+.5,formation:'line'});
  const track=new Map(all.map(u=>[u.id,{last:{x:u.x,y:u.y},dir:null}]));let uturns=0,arrived=null;
  for(let k=0;k<60*20;k++){g.tick(.05);if(k%10===9)for(const u of all){const t=track.get(u.id),dx=u.x-t.last.x,dy=u.y-t.last.y;if(Math.hypot(dx,dy)>.15){const d=Math.atan2(dy,dx);if(t.dir!==null){let a=Math.abs(d-t.dir)%(2*Math.PI);if(a>Math.PI)a=2*Math.PI-a;if(a>2.35)uturns++;}t.dir=d;}t.last={x:u.x,y:u.y};}

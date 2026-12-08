@@ -1,3 +1,23 @@
+# Buildable economic institutions and labelled requirements - 8 December 2026
+
+The civilization progression makes depot buildings (Ember Well, Reclamation Station, Gathering Yard, Resource Hall, Sacred Resource Extractor, Soul Furnace, Digestive Pit, Nutrient Extractor) prerequisites and research hosts, but the game still refused to build any depot and the build menu hid them, so eight civilizations could never reach those buildings or anything behind them (244 unreachable buildings, technologies, upgrades and units). Depots are buildable again and appear under Economy; they still take no deliveries, so each resource continues to go only to its own collector. Their description now says this.
+
+Requirement tooltips and refusal messages name each requirement by type and where to get it, for example 'Building: Ember Well (Economy build menu)', 'Technology: Draconian Scale Harness (research at Furnace Forge)' and 'Extension: Medical Wing attached to this Barracks'. Units paid in Captives or Biomass say how those are earned.
+
+New tests/tech-tree-reachability.test.cjs plays every civilization through real orders (placement, research, extensions, training) and fails if anything is refused for a reason other than battle-earned Captives or Biomass; all twelve pass. ai-challenging-calibration and ai-recovery currently fail with or without this change, against the uncommitted civilization work. The Playwright browser suites could not run because the runtime they load from no longer exists; the build menu, tooltips and an Ember Well build were checked by hand in the browser.
+
+# Civilization institutions, economies and production - 8 December 2026
+
+All twelve civilizations now have distinct building prerequisite graphs, independent scoped military specialties and civilian renewable-extraction paths. Economic research unlocks faction-specific hauling, infrastructure, cooperative labor, discipline or upkeep mechanics; all sides pay ordinary costs. Elder Races and Night Kingdom retain racial institutions, and Wizards use magical disciplines. Existing models and IDs are reused. See CIVILIZATION-PROGRESSION.md for every current producer and exact economic rules.
+
+Production was audited across the entire roster. Twelve misplaced unit definitions now use fitting producers, with local doctrine and extension migration. Night airships and dragon whelps can service at their new institutions. Grand Academy is intentionally advanced-only. AI planning resolves the changed prerequisite graphs, prioritizes upgrades affecting its army and can buy economic support infrastructure.
+
+Simulation (41), legacy gameplay (11), technology panels (144 buildings), and civilization checks (35, including all-unit paid queue validation and all-faction deep extraction) pass. The full browser gameplay suite and the discipline research UI regression also pass. Older saves keep stable entities/research IDs but inherit the revised effects and future production locations. This is a functional faction differentiation pass, not completed cross-faction balance calibration or a two-hour endurance certification.
+
+# Centaur torso attachment - 8 December 2026
+
+Both centaur models now have a continuous tapered abdomen overlapping the horse shoulder and human waist, closing the model-space gap between those surfaces. The connector uses the same pose transform as the rest of the body. Visually inspected both units in idle and attack from all eight directions; the Mythological Peoples roster render check passed 84 renders across four poses. Civilization progression differences are under discussion only; no technology requirements, costs or balance changed in this fix.
+
 # Hidden mines no longer prevent victory - 8 December 2026
 
 Reproduced a match with no enemy units or real buildings remaining, only one concealed mine: winner stayed null and the enemy stayed Active. Mines are stored as building entities but are invisible to opponents and immune to ordinary attacks. They now do not count as surviving forces. One shared predicate drives skirmish victory, individual defeat/score status and general campaign force elimination. Workers, scouts, ships, walls and actual construction still count; specific campaign objective failures remain unchanged.

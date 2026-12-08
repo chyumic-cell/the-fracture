@@ -203,6 +203,9 @@ function labyrinth(state){
   const edges=connections(grid,rand,0);
   for(const node of grid.nodes){const chamber=node.id%9===4;disc(state,node.x,node.y,chamber?Math.min(5.3,grid.size*.43):2.7,0);}
   for(const [a,b]of edges)corridor(state,grid.nodes[a],grid.nodes[b],5);
+  // Dead-end chambers need collector-sized space outside the protected walking lane.
+  // Extend away from their sole entrance, retaining the labyrinth's winding connections.
+  for(const node of grid.nodes)if(node.degree===1){const edge=edges.find(e=>e.includes(node.id)),other=grid.nodes[edge[0]===node.id?edge[1]:edge[0]],len=Math.hypot(node.x-other.x,node.y-other.y);disc(state,node.x+(node.x-other.x)/len*4.5,node.y+(node.y-other.y)/len*4.5,3.8,0);}
   attachBases(state,grid);baseClearings(state);state.regions=grid.nodes;
   const score=labyrinthScore(state);if(score>=1.4)return;
   if(score>bestScore){bestScore=score;best={tiles:Uint8Array.from(map,t=>t.height|(t.road?64:0)),protectedCells:state.protectedCells.slice(),regions:grid.nodes};}

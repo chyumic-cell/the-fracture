@@ -247,17 +247,17 @@ function goalRealism(g,p,s){const e=p.aiState?.economy;if(!e)return;const h=s.st
  if(starved){e.failedSites=e.failedSites||{};e.failedSites[e.goal]=g.time+75;e.goal=null;e.goalAt=g.time;}}
 // Spend-down: idle production with a large bank is lost tempo. Queue the most
 // cost-effective available combat unit in each idle production building.
-function spendDown(g,p,ctx,config){const e=p.aiState?.economy||{},hold=e.goalCost||[0,0,0,0],threshold=config.spendDownFloat||260;if(p.stock[0]<hold[0]+threshold)return;
+function spendDown(g,p,ctx,config){const e=p.aiState?.economy||{},hold=[0,1,2,3].map(i=>Math.max(e.goalCost?.[i]||0,p.aiReserve?.[i]||0)),threshold=config.spendDownFloat||260;if(p.stock[0]<hold[0]+threshold)return;
  const crossing=p.aiLogistics?.needsTransport&&p.aiLogistics?.transportWanted;if(crossing&&ctx.military.length>=8&&!g.entities.some(u=>u.owner===p.id&&u.hp>0&&u.type===crossing))return;
  const f=D.factions[p.faction];
  // Workforce first: an idle headquarters below the paid worker target is lost income.
  if(config.workforceSpend){const worker=f.units.find(u=>u.worker),hq=ctx.ready.find(b=>D.buildings[b.type]?.kind==='hq'&&!(b.queue||[]).length),count=g.entities.filter(u=>u.owner===p.id&&u.hp>0&&u.kind==='unit'&&D.units[u.type].worker).length;
   // Never grow the workforce faster than the army that has to protect it.
   const covered=ctx.military.length>=Math.max(4,count*.6)||!ctx.knownEnemies.some(e=>e.kind==='unit'&&D.units[e.type]?.damage>0&&g.time-(e.seenAt??0)<120);
-  if(worker&&hq&&covered&&count<config.workerTarget&&g.population(p.id)+(worker.pop||1)<=g.capacity(p.id)&&g.affordable(p.id,worker.cost))g.queue(hq.id,worker.id);}
+  if(worker&&hq&&covered&&count<config.workerTarget&&g.population(p.id)+(worker.pop||1)<=g.capacity(p.id)&&worker.cost.every((v,i)=>!v||p.stock[i]-v>=hold[i]))g.queue(hq.id,worker.id);}
  const armed=ctx.military.length;if(armed>=config.maxMilitary)return;
  for(const b of ctx.ready){const bd=D.buildings[b.type];if(!bd||!['inf','counter','armor','air','elite'].includes(bd.kind)||(b.queue||[]).length)continue;
-  const choices=f.units.filter(u=>(!config.operationalPriorities||!p.aiSustainability?.tradeFirst||u.cost.every((v,i)=>p.stock[i]-v>=(p.aiSustainability.cost[i]||0)))&&u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>p.stock[i]-v>=(i===0?hold[0]:hold[i])*.5)&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
+  const choices=f.units.filter(u=>(!config.operationalPriorities||!p.aiSustainability?.tradeFirst||u.cost.every((v,i)=>p.stock[i]-v>=(p.aiSustainability.cost[i]||0)))&&u.building===b.type&&!u.worker&&u.damage>0&&!u.transport&&!u.naval&&u.role!=='merchant'&&!g.missing(p.id,u,b).length&&u.cost.every((v,i)=>(!v||p.stock[i]-v>=hold[i]))&&g.population(p.id)+(u.pop||1)<=g.capacity(p.id));
   if(!choices.length)continue;const value=u=>(u.damage/(u.cooldown||1.25))*Math.sqrt(u.hp)*(1+(u.range||1)*.08)/Math.max(20,u.cost.reduce((a,c)=>a+c,0));
   // Spare-capacity recruitment must respect the same observed counters as the
  // main economy planner; otherwise spending a surplus undoes its composition.
@@ -290,12 +290,12 @@ function huntSweep(g,p,ctx,config){const s=state(p);if(ctx.targets.length||p.ope
 // Production growth: a bank that stays high while every production building is
 // busy means production capacity, not money, is the limit. Pay for one more
 // building of the most used production kind, placed on open known ground near home.
-function productionGrowth(g,p,ctx,config){const s=state(p),e=p.aiState?.economy||{},hold=e.goalCost||[0,0,0,0];if(g.time<(s.growthAt||0)||g.time<200)return;s.growthAt=g.time+12;
+function productionGrowth(g,p,ctx,config){const s=state(p),e=p.aiState?.economy||{},hold=[0,1,2,3].map(i=>Math.max(e.goalCost?.[i]||0,p.aiReserve?.[i]||0));if(g.time<(s.growthAt||0)||g.time<200)return;s.growthAt=g.time+12;
  const production=ctx.buildings.filter(b=>['inf','counter','armor','air','elite'].includes(D.buildings[b.type]?.kind));if(production.some(b=>b.progress<1))return;
  const busy=production.every(b=>(b.queue||[]).length);if(!busy||p.stock[0]<hold[0]+(config.spendDownFloat||260)+120){s.floatSince=null;return;}
  if(s.floatSince==null){s.floatSince=g.time;return;}if(g.time-s.floatSince<20||production.length>=(config.productionCap||10))return;
  const count={};for(const b of production)count[b.type]=(count[b.type]||0)+1;const type=Object.keys(count).sort((a,b)=>count[a]-count[b])[0],d=D.buildings[type];
- if(!d||!g.affordable(p.id,d.cost.map((v,i)=>v+hold[i]*.5)))return;
+ if(!d||!g.affordable(p.id,d.cost.map((v,i)=>v+(v?hold[i]:0))))return;
  const worker=ctx.workers.filter(w=>['gather','returnCargo'].includes(w.order?.kind)||!w.order).sort((a,b)=>Math.hypot(a.x-p.home.x,a.y-p.home.y)-Math.hypot(b.x-p.home.x,b.y-p.home.y))[0];if(!worker)return;
  for(const r of [8,10,12,14])for(let k=0;k<12;k++){const a=k*Math.PI/6+(g.time%7)*.1,q={x:Math.floor(p.home.x+Math.cos(a)*r)+.5,y:Math.floor(p.home.y+Math.sin(a)*r)+.5};
   if(q.x<3||q.y<3||q.x>g.n-3||q.y>g.n-3||!g.known(p.id,q)||g.placement(type,p.id,q.x,q.y))continue;const end=g.path(worker,q).at(-1)||worker;if(Math.hypot(end.x-q.x,end.y-q.y)>d.size+2)continue;

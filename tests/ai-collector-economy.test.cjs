@@ -20,4 +20,10 @@ test('A savings goal short of Aetherite plans the Aetherite collector at its nor
  assert(collector||heading,'an Aetherite collector is placed or a builder is on its way');
  if(collector)assert(Math.hypot(collector.x-n.x,collector.y-n.y)<3,'collector sits on its deposit');
 });
+test('Nearby unserved deposits cannot inflate liquid income or suppress collector recovery',()=>{
+ const g=arena(),p=g.players[0];g.time=500;p.gathered=[1800,0,0,0];p.stock=[100,100,100,100];
+ g.spawnUnit('humans_u0',0,7,6);g.spawnUnit('humans_u0',0,7,7);g.spawnBuilding('humans_orewell',0,8,8,true);
+ g.add({kind:'resource',resource:0,x:8,y:8,hp:1,amount:0,size:.85});const fresh=g.add({kind:'resource',resource:0,x:12,y:8,hp:1,amount:1200,size:.85});g.time++;g.rebuildNav();g.updateVision();
+ const plan=Economy.sustainability(g,p,AI.context(g,p));assert(plan.remaining[0]>=1200,'charted reachable supply is known');assert.equal(plan.liquidRemaining[0],0,'nearby Ore needs its own collector');assert(plan.collectionRecovery,'fund the missing collection point');assert(plan.ids.includes('humans_orewell'));
+});
 console.log('TOTAL '+count+' collector-economy groups passed');

@@ -9,7 +9,7 @@ for(const f of Object.values(D.factions)){
  for(const b of f.buildings){if(skip.has(b.kind))continue;
   const units=f.units.filter(u=>u.building===b.id),research=f.research.filter(r=>r.building===b.id);
   assert(research.length>0,`${f.id}: ${b.name} has nothing to research`);
-  if(units.length)assert(units.some(u=>!u.requires.some(r=>D.research[r])),`${f.id}: ${b.name} cannot train anything without research`);
+  if(units.length&&!b.advancedProduction)assert(units.some(u=>!u.requires.some(r=>D.research[r])),`${f.id}: ${b.name} cannot train anything without research`);
   for(const u of units)for(const r of u.requires){assert(D.research[r]||D.buildings[r],`${u.id} has an unknown requirement ${r}`);if(D.research[r])assert.equal(D.research[r].building,b.id,`${u.name} needs ${D.research[r].name} from another building`);}
   for(const r of research.filter(r=>r.kind==='doctrine'))for(const q of r.requires)assert.equal(D.research[q].building,b.id,`${r.name} needs research from another building`);
   checks++;

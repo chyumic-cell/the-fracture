@@ -153,6 +153,7 @@ const expansion=root.FractureExpansionData||(typeof require!=='undefined'?requir
   for(const b of f.buildings){if(f.research.some(r=>r.building===b.id))continue;const trains=f.units.some(u=>u.building===b.id&&!u.worker),e=extra[b.kind]||(b.kind==='lab'&&!trains?[lookName[b.id]||b.name+' Survey','vision',[120,30,40,0],35]:trains?[b.name+' Drills','training',[100,35,40,0],32]:null);if(!e)continue;const r={id:b.id+'_specialization',name:e[0],building:b.id,cost:e[2],time:e[3],kind:e[1],requires:[]};f.research.push(r);FD.research[r.id]=r;}
  }
 })();
+const civilizations=root.FractureCivilizations||(typeof require!=='undefined'?require('./civilizations.js'):null);if(civilizations)civilizations.apply(root.FD);
 const combat=root.FractureCombat||(typeof require!=='undefined'?require('./combat.js'):null);if(combat)combat.apply(root.FD);
 if(typeof module!=='undefined')module.exports=root.FD;
 })(globalThis);

@@ -4,7 +4,7 @@ const D=root.FD||(typeof require!=='undefined'?require('./data.js'):null),C=root
 const teams=root.FractureAITeams||(typeof require!=='undefined'?require('./ai-teams.js'):null);
 const config=(g,p)=>(root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null)).configuration(g,p);
 const def=e=>e.kind==='unit'?D.units[e.type]:D.buildings[e.type];
-function expectedHit(g,u,t){const d=def(u),td=def(t),weapons=g.players[u.owner].tech.filter(id=>D.research[id]?.kind==='weapons').length,damage=d.damage*(1+weapons*.12)*(u.focusUntil>g.time?1.18:1)*C.multiplier(d,td,t.kind==='building')*(g.height(u.x,u.y)>g.height(t.x,t.y)?1.1:1);return Math.max(1,damage-(td.armor||0)-(t.bracedUntil>g.time?5:0));}
+function expectedHit(g,u,t){const d=def(u),td=def(t),weapons=g.researchLevels(u.owner,'weapons',d),damage=d.damage*(1+weapons*.12)*(u.focusUntil>g.time?1.18:1)*C.multiplier(d,td,t.kind==='building')*(g.height(u.x,u.y)>g.height(t.x,t.y)?1.1:1);return Math.max(1,damage-(td.armor||0)-g.researchLevels(t.owner,'armor',td)*2-(g.branchUpgrade(t.owner,td,'protection')?2:0)-(t.bracedUntil>g.time?5:0));}
 function detachedIds(p){return new Set([...(p.aiRaid?.ids||[]),...(p.aiRaidExtra?.ids||[]),...(p.aiSecondary?.ids||[])]);}
 function exploitBreach(g,p,ctx){
  const op=p.operation;if(!op||op.phase!=='advance'||g.time<(op.breachReviewAt||0))return;op.breachReviewAt=g.time+5;

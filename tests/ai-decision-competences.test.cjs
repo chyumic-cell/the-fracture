@@ -52,7 +52,7 @@ test('Field control stations a guard at an exposed own Ore collector',()=>{
  AI.competences.fieldControl(g,p,AI.context(g,p),AI.configFor('expert'));const sent=us.filter(u=>u.order?.kind==='attackMove');assert(sent.length>=2&&sent.length<8,'part of the army guards the field');
 });
 test('Home towers are paid for at normal cost only against a stronger observed army',()=>{
- const g=arena(),p=g.players[0];g.spawnUnit('humans_u0',0,7,7);g.spawnUnit('humans_u2',0,8,8);for(let i=0;i<6;i++)g.spawnUnit('humans_u2',1,11+i*.4,11);g.rebuildNav();g.updateVision();g.time=300;p.stock=[500,0,0,0];
+ const g=arena(),p=g.players[0];g.spawnBuilding('humans_b2',0,3,16,true);g.spawnUnit('humans_u0',0,7,7);g.spawnUnit('humans_u2',0,8,8);for(let i=0;i<6;i++)g.spawnUnit('humans_u2',1,11+i*.4,11);g.rebuildNav();g.updateVision();g.time=300;p.stock=[500,0,0,0];
  const ctx=AI.context(g,p);assert(ctx.knownEnemies.length>=6);AI.competences.homeTowers(g,p,ctx,AI.configFor('master'));
  const tower=g.entities.find(e=>e.owner===0&&e.kind==='building'&&D.buildings[e.type].kind==='defense');assert(tower,'tower foundation placed');assert.equal(p.stock[0],500-D.buildings[tower.type].cost[0]);
  const h=arena(),q=h.players[0];h.spawnUnit('humans_u0',0,7,7);for(let i=0;i<8;i++)h.spawnUnit('humans_u2',0,8+i*.4,8);for(let i=0;i<3;i++)h.spawnUnit('humans_u2',1,11+i*.4,11);h.rebuildNav();h.updateVision();h.time=300;q.stock=[500,0,0,0];

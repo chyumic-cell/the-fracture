@@ -4,12 +4,13 @@ for(const [difficulty,stock,expected]of [['relaxed',1500,false],['easy',1500,tru
 console.log('PASS funded island armies launch real transports; recovery reserves and Relaxed behavior are preserved');
 
 {
- const g=island('challenging',400),p=g.players[0];L.step(g,p,A.context(g,p));
+ const g=island('challenging',400),p=g.players[0],originalIds=new Set(g.entities.map(e=>e.id));L.step(g,p,A.context(g,p));
  assert(!p.aiLogistics.sortie,'Give the resource-expansion search priority initially');
  g.time+=61;p.aiLogistics.next=0;L.step(g,p,A.context(g,p));
  assert(p.aiLogistics.sortie,'A stranded field army can establish a foothold after the expansion search stalls');
  assert.equal(p.aiLogistics.sortie.phase,'load','It must physically board the transport');
- assert.deepEqual(p.stock,[400,500,500,50],'Reprioritizing a voyage grants no resources');
+ const paid=g.entities.filter(e=>e.owner===0&&e.kind==='building'&&!originalIds.has(e.id)).reduce((sum,e)=>sum.map((v,i)=>v+D.buildings[e.type].cost[i]),[0,0,0,0]);
+ assert.deepEqual(p.stock,[400,500,500,50].map((v,i)=>v-paid[i]),'Voyage reprioritization must neither grant resources nor waive concurrent construction costs');
 }
 console.log('PASS Challenging releases an idle army from an unsuccessful expansion search without bypassing boarding');
 

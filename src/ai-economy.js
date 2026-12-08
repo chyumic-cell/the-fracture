@@ -119,7 +119,7 @@ function sustainability(g,p,ctx={}){
   const serves=(b,r)=>{const d=definition(b);return b?.kind==='building'&&!!d&&((d.kind==='extractor'||d.kind==='deepMine')&&d.resource===D.resources[r]);},drops=own.filter(e=>e.kind==='building'&&e.progress>=1&&serves(e,0));
   const localOre=accessible.filter(n=>n.resource===0&&g.collectorOn(n,p.id)).reduce((sum,n)=>sum+n.amount,0);
   const depot=f.buildings.find(d=>d.kind==='extractor'&&d.resource==='ore');
-  if(localOre<350&&depot&&accessible.some(n=>n.resource===0&&n.amount>180&&!own.some(b=>serves(b,0)&&distance(b,n)<13))){need.set(depot.id,depot);collectionRecovery=true;if(tradeFirst&&!tradeFirst.includes(depot.id))tradeFirst.push(depot.id);}
+  if(localOre<350&&depot&&accessible.some(n=>n.resource===0&&n.amount>180&&!own.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05))){need.set(depot.id,depot);collectionRecovery=true;if(tradeFirst&&!tradeFirst.includes(depot.id))tradeFirst.push(depot.id);}
  }
  // When the full drilling chain cannot be funded, trade is the chosen bridge
  // to it, not an additional simultaneous savings goal. Finish that income
@@ -127,7 +127,7 @@ function sustainability(g,p,ctx={}){
  if(config.operationalPriorities&&tradeFirst)for(const [id,d] of need)if(!tradeFirst.includes(id)&&!tradeFirst.includes(d.id))need.delete(id);
  const cost=[0,0,0,0];for(const d of need.values())d.cost.forEach((v,i)=>cost[i]+=v);if(extraMarket)extraMarket.cost.forEach((v,i)=>cost[i]+=v);
  if(needsDepot){if(!config.macroForecast||!need.has(depot.id))depot.cost.forEach((v,i)=>cost[i]+=v);need.set(depot.id,depot);}
- const plan={cost,ids:[...need.keys(),...(config.renewableUpgradeBudget?[...need.values()].filter(d=>d.upgradeTo).map(d=>d.id):[])],remaining,resources:mineResources,relocation,critical:need.size>0&&remaining[0]<cost[0]+600,at:g.time};if(config.recoveryCoordination){plan.resourceWise=true;const serving=(b,r)=>{const d=definition(b);return b?.kind==='building'&&!!d&&((d.kind==='extractor'||d.kind==='deepMine')&&d.resource===D.resources[r]);},drops=own.filter(e=>e.kind==='building'&&e.progress>=1);plan.liquidRemaining=D.resources.map((_,r)=>accessible.filter(n=>n.resource===r&&drops.some(b=>serving(b,r)&&distance(b,n)<18)).reduce((sum,n)=>sum+n.amount,0));}if(collectionRecovery)plan.collectionRecovery=true;if(tradeRecovery)plan.tradeRecovery=true;if(tradeFirst)plan.tradeFirst=tradeFirst;if(firstIncome||g.options.startingResources===false&&(p.gathered?.[0]||0)<1&&remaining[0]===0)plan.bootstrap=true;p.aiSustainability=plan;p.aiReserve=cost.map((v,i)=>Math.max(v,p.aiReserve?.[i]||0));return plan;
+ const plan={cost,ids:[...need.keys(),...(config.renewableUpgradeBudget?[...need.values()].filter(d=>d.upgradeTo).map(d=>d.id):[])],remaining,resources:mineResources,relocation,critical:need.size>0&&remaining[0]<cost[0]+600,at:g.time};if(config.recoveryCoordination){plan.resourceWise=true;const serving=(b,r)=>{const d=definition(b);return b?.kind==='building'&&!!d&&((d.kind==='extractor'||d.kind==='deepMine')&&d.resource===D.resources[r]);},drops=own.filter(e=>e.kind==='building'&&e.progress>=1);plan.liquidRemaining=D.resources.map((_,r)=>accessible.filter(n=>n.resource===r&&drops.some(b=>serving(b,r)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((sum,n)=>sum+n.amount,0));}if(collectionRecovery)plan.collectionRecovery=true;if(tradeRecovery)plan.tradeRecovery=true;if(tradeFirst)plan.tradeFirst=tradeFirst;if(firstIncome||g.options.startingResources===false&&(p.gathered?.[0]||0)<1&&remaining[0]===0)plan.bootstrap=true;p.aiSustainability=plan;p.aiReserve=cost.map((v,i)=>Math.max(v,p.aiReserve?.[i]||0));return plan;
 }
 function protectedSpend(p,d){const plan=p.aiSustainability;if(!plan)return true;if(plan.tradeFirst&&!plan.tradeFirst.includes(d.id)&&!d.cost.every((v,i)=>v===0||p.stock[i]-v>=(plan.cost[i]||0)))return false;if(plan.bootstrap&&!plan.ids.includes(d.id))return false;return plan.ids.includes(d.id)||d.cost.every((v,i)=>plan.resourceWise&&v===0||p.stock[i]-v>=(plan.cost[i]||0));}
 // Preserve private, already explored routes when planning a new foundation.
@@ -194,7 +194,7 @@ function evacuate(g,p,ctx){
 function upgradePriority(config,research,army,enemies,fallback){
  if(!config.macroForecast||!research||army.length<7)return fallback;
  const cost=d=>(d.cost||[]).reduce((sum,v,i)=>sum+v*[1,1.2,1.5,2][i],0);
- const force=army.filter(d=>d.damage>0),investment=force.reduce((n,d)=>n+cost(d),0);
+ const force=army.filter(d=>d.damage>0&&(!research.affectedBuildings||research.affectedBuildings.includes(d.building))),investment=force.reduce((n,d)=>n+cost(d),0);
  const incoming=enemies.filter(d=>d.damage>0),average=incoming.length?incoming.reduce((n,d)=>n+d.damage,0)/incoming.length:20;
  const benefit=research.kind==='weapons'?.12:research.kind==='armor'?Math.min(.25,2/Math.max(8,average)):0;
  const threshold=Math.max(.75,1.5-(config.grade-4)*.12);
@@ -301,7 +301,7 @@ function step(g,p,ctx={}){
  function researchAction(id,priority){
   if(tech.includes(id)||queuedType(id))return null;const r=D.research[id];if(!r)return null;
   if(!hasReady(r.building))return buildingAction(r.building,priority,r.name);
-  for(const req of r.requires||[])if(!tech.includes(req))return D.research[req]?researchAction(req,priority):buildingAction(req,priority,r.name);
+  for(const req of r.requires||[])if(D.buildings[req]?!hasReady(req):!tech.includes(req))return D.research[req]?researchAction(req,priority):buildingAction(req,priority,r.name);
   return{kind:'research',def:r,priority,key:'research:'+id};
  }
  function unlockAction(u,priority){
@@ -342,7 +342,7 @@ function step(g,p,ctx={}){
  if(needOil){const oil=oilNodes.filter(n=>!buildings.some(b=>definition(b)?.resource==='oil'&&distance(b,n)<6)).sort((a,b)=>distance(a,home)-distance(b,home))[0];if(oil)plan({kind:'build',def:f.buildings.find(b=>b.resource==='oil'),near:oil,priority:sustainable.ids.includes(f.buildings.find(b=>b.resource==='oil')?.id)?132:stock[1]<60?119:70,key:'oil:'+oil.id});}
  // Insurance: once the charted Ore near the drops runs low, renewable extraction must be paid for while
  // Ore is still in the bank; afterwards the research can never be afforded again.
- {const deep=f.id+'_deep_extraction',left=nodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&distance(b,n)<13)).reduce((n,e)=>n+e.amount,0);
+ {const deep=f.id+'_deep_extraction',left=nodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((n,e)=>n+e.amount,0);
   if(D.research[deep]&&!tech.includes(deep)&&left<1500&&strategyTime>150&&(p.gathered?.[0]||0)>1000)plan(researchAction(deep,left<700?129:112));}
  // Every deposit, Ore included, is mined and delivered only at its own collector. The first Ore collector is the first income investment; more follow while the Ore
  // deposits already covered cannot seat the workforce.
@@ -367,8 +367,10 @@ function step(g,p,ctx={}){
    else if(hasReady(u.building)&&!g.missing(p.id,u,ready.find(b=>b.type===u.building)).length)plan({kind:'unit',def:u,priority:ships?transportPriority-6:transportPriority,key:'transport:'+u.id,transportPreparation:true});
   }
  }else if(p.aiLogistics?.needAirTransport)plan(unlockAction(D.units[f.id+'_air_transport'],109));
- if(strategyTime>65&&armySize>=(config.grade>=8?6:4))plan(buildingAction(f.buildings.find(b=>b.kind==='lab').id,68));
+ if(strategyTime>65&&armySize>=(config.grade>=8?6:4))plan(buildingAction(D.research[f.id+'_economy'].building,68));
  for(const {u,value}of unitOrder)if(canPlan(u)){const urgentAir=config.forecastFire&&airCount>0&&u.role==='aa'&&countRole('aa')<Math.max(1,Math.ceil(airCount*.75)),urgentArmor=config.forecastFire&&armorCount>=2&&u.bonus==='armor'&&armyDefs.filter(d=>d.bonus==='armor').length<Math.ceil(armorCount*.6);plan(unlockAction(u,urgentAir?108:urgentArmor?99:u.detector&&!detectors?88:47+value*.6));}
+ if(strategyTime>150&&armySize>=7&&!threatened)for(const r of f.research.filter(r=>['weapons','armor'].includes(r.kind)&&r.affectedBuildings&&armyDefs.some(u=>r.affectedBuildings.includes(u.building))))plan(researchAction(r.id,upgradePriority(config,r,military.map(definition),foeUnits,58)));
+ if(!threatened&&stock[0]>300&&workers.length>=6&&tech.includes(f.id+'_economy')){const job=g.civilEconomyProject(p.id,ready,workers);if(job&&!buildings.some(b=>b.type===job.type&&b.progress<1)){if(job.prerequisites)plan(buildingAction(job.type,65));else plan({kind:'build',def:D.buildings[job.type],...job,priority:65,key:'civil-economy:'+job.type+':'+Math.round(job.near.x)+','+Math.round(job.near.y)});}}
  const strategistResearch=p.aiStrategistDecision?.expires>g.time?new Set(p.aiStrategistDecision.researchPriorities||[]):new Set();
  for(const id of strategistResearch)plan(researchAction(id,106));
  if(strategyTime>115&&workers.length>=9&&!threatened)plan(researchAction(f.id+'_economy',config.grade>=7&&workers.length>=12&&armySize>=3?92:69));
@@ -446,7 +448,7 @@ function step(g,p,ctx={}){
 
  // Ore pays for collectors, workers and soldiers. With no working Ore collector, convert idle surplus
  // at a market or dock (the same prices a player gets) so the economy can restart.
- if(p.stock[0]<200&&g.hasMarket?.(p.id)&&!buildings.some(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&distance(x,b)<7)))for(let k=0;k<6;k++){
+ if(p.stock[0]<200&&g.hasMarket?.(p.id)&&!buildings.some(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)))for(let k=0;k<6;k++){
   if((p.tradeCredits||0)>=g.buyPrice(0)){if(!g.exchange(p.id,0).ok)break;continue;}
   const spare=[1,2,3].filter(i=>p.stock[i]>=100).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;
  }
@@ -458,8 +460,8 @@ function step(g,p,ctx={}){
   for(let r=1;r<4;r++){if(buildings.some(b=>serves(b,r)))continue;const n=safeNodes.filter(n=>n.resource===r&&n.amount>0).sort((a,b)=>distance(a,home)-distance(b,home))[0],d=n&&f.buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[r]);if(d)plan({kind:'build',def:d,near:n,priority:r===1?103:r===2?102:101,key:'collector:'+r,income:true});}
   const siteCap=config.expansionLimit??3,inFlight=config.expansionSites??1;
   // Ore collectors on live deposits; with fewer than one per four workers, a new one restores income.
-  const liveOre=buildings.filter(b=>serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&distance(x,b)<7)).length,oreShort=liveOre<Math.ceil((workers.length+1)/4);
-  const candidates=safeNodes.filter(n=>n.amount>180&&(n.resource===0||stock[n.resource]<60)&&buildings.filter(b=>definition(b)?.resource===D.resources[n.resource]&&definition(b)?.kind==='extractor'&&nodes.some(deposit=>deposit.resource===n.resource&&deposit.amount>0&&distance(deposit,b)<7)).length<siteCap&&!buildings.some(b=>serves(b,n.resource)&&distance(b,n)<7)).map(n=>({n,score:(n.resource===0?12:3)+(oreLeft<500&&n.resource===0?15:0)-distance(n,home)*.25})).sort((a,b)=>b.score-a.score);
+  const liveOre=buildings.filter(b=>serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)).length,oreShort=liveOre<Math.ceil((workers.length+1)/4);
+  const candidates=safeNodes.filter(n=>n.amount>180&&(n.resource===0||stock[n.resource]<60)&&buildings.filter(b=>definition(b)?.resource===D.resources[n.resource]&&definition(b)?.kind==='extractor'&&nodes.some(deposit=>deposit.resource===n.resource&&deposit.amount>0&&Math.max(Math.abs(deposit.x-b.x),Math.abs(deposit.y-b.y))<1.05)).length<siteCap&&!buildings.some(b=>serves(b,n.resource)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).map(n=>({n,score:(n.resource===0?12:3)+(oreLeft<500&&n.resource===0?15:0)-distance(n,home)*.25})).sort((a,b)=>b.score-a.score);
   const picks=[];for(const c of candidates){if(picks.length>=inFlight)break;if(picks.some(q=>distance(q.n,c.n)<7))continue;picks.push(c);}
   for(const expansion of picks)if(oreLeft<650||stock[0]>260||expansion.n.resource===0&&drops.filter(b=>serves(b,0)).every(b=>distance(b,expansion.n)>13)){const n=expansion.n,d=f.buildings.find(b=>b.resource===D.resources[n.resource]);plan({kind:'build',def:d,near:n,priority:n.resource===0&&!liveOre?120:config.recoveryCoordination&&sustainable.ids.includes(d.id)?133:oreLeft<350?82:45,key:'expansion:'+n.id,income:n.resource===0&&oreShort});}
  }
@@ -494,9 +496,9 @@ function step(g,p,ctx={}){
  // Repel an observed superior attack before buying a future research branch.
  if(emergencyDefense&&action?.kind==='research'&&!improvesArmy)action=null;
  // Keep enough Ore for the next Ore collector while the charted Ore near every drop is nearly gone.
- {const oreNear=nodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&distance(b,n)<13)).reduce((n,e)=>n+e.amount,0),collector=f.buildings.find(b=>b.resource==='ore'&&b.kind==='extractor'),deep=D.research[f.id+'_deep_extraction'];
-  if(action&&!missionCritical(action)&&deep&&!tech.includes(deep.id)&&oreNear<700&&strategyTime>150&&(p.gathered?.[0]||0)>1000&&action.def.id!==deep.id&&action.def.kind!=='house'&&action.def.kind!=='extractor'&&deep.cost.some((v,i)=>v&&stock[i]-action.def.cost[i]<v))action=null;
-  if(action&&!missionCritical(action)&&collector&&oreNear<300&&nodes.some(n=>n.resource===0&&n.amount>150&&!drops.some(b=>serves(b,0)&&distance(b,n)<13))&&!action.def.transport&&action.def.id!==collector.id&&action.def.kind!=='house'&&stock[0]-action.def.cost[0]<collector.cost[0]+20)action=null;}
+ {const oreNear=nodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((n,e)=>n+e.amount,0),collector=f.buildings.find(b=>b.resource==='ore'&&b.kind==='extractor'),deep=D.research[f.id+'_deep_extraction'];
+  if(action&&!missionCritical(action)&&deep&&!tech.includes(deep.id)&&oreNear<700&&strategyTime>150&&(p.gathered?.[0]||0)>1000&&action.def.id!==deep.id&&!sustainable.ids.includes(action.def.id)&&action.def.kind!=='house'&&action.def.kind!=='extractor'&&deep.cost.some((v,i)=>v&&stock[i]-action.def.cost[i]<v))action=null;
+  if(action&&!missionCritical(action)&&collector&&oreNear<300&&nodes.some(n=>n.resource===0&&n.amount>150&&!drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05))&&!action.def.transport&&action.def.id!==collector.id&&!sustainable.ids.includes(action.def.id)&&action.def.kind!=='house'&&stock[0]-action.def.cost[0]<collector.cost[0]+20)action=null;}
  if(action?.key!==state.goal){state.goal=action?.key||null;state.goalAt=time;}
  state.goalCost=action?.def?.cost||[0,0,0,0];
  function freeWorker(w){if(w.aiLogistics||w.embarkedBy||w.order?.kind==='extract')return false;const s=state.workers[w.id]||{};return w.aiScoutUntil<=time||!w.aiScoutUntil?!dangerous(w,2)&&!(s.fleeUntil>time)&&!['build','repair'].includes(w.order?.kind):false;}
@@ -559,7 +561,7 @@ function step(g,p,ctx={}){
  // This buys ordinary workers with banked resources; it never credits forecast income.
  if(config.recoveryCoordination&&!threatened&&!sustainable.bootstrap&&!sustainable.tradeFirst&&armySize>=3){
   const worker=f.units.find(u=>u.worker),base=ready.find(b=>definition(b)?.kind==='hq'&&!queueOf(b).length),headcount=workers.length+deepWorkers+queued.filter(d=>d.worker).length;
-  const productiveOre=safeNodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&distance(b,n)<13)).reduce((n,r)=>n+r.amount,0),growth=Math.min(workerLimit,Math.floor(7+armySize*(.35+config.grade*.06)));
+  const productiveOre=safeNodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((n,r)=>n+r.amount,0),growth=Math.min(workerLimit,Math.floor(7+armySize*(.35+config.grade*.06)));
   const protection=readyChoices.filter(({u})=>u.damage>0&&!u.airOnly).reduce((n,{u})=>Math.min(n,u.cost[0]),60);
   if(base&&headcount<growth&&productiveOre>headcount*100&&g.capacity(p.id)-g.population(p.id)>3&&worker.cost.every((v,i)=>!v||stock[i]-v>=(sustainable.cost[i]||0)+(i===0?protection:0))){if(g.queue(base.id,worker.id).ok)queued.push(worker);}
  }
@@ -573,7 +575,7 @@ function step(g,p,ctx={}){
  const firstCrossing=action?.key?.startsWith('transport:')&&!own.some(e=>e.type===action.def.id)&&!queuedType(action.def.id);
  // With at most one working Ore collector and no attack under way, keep the price of the next one:
  // spending the last Ore on anything else can leave no way to restart income on a map without a market.
- const oreCollector=f.buildings.find(b=>b.kind==='extractor'&&b.resource==='ore'),oreFloor=oreCollector&&!threatened&&buildings.filter(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&distance(x,b)<7)).length<=1?oreCollector.cost[0]+20:0,
+ const oreCollector=f.buildings.find(b=>b.kind==='extractor'&&b.resource==='ore'),oreFloor=oreCollector&&!threatened&&buildings.filter(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)).length<=1?oreCollector.cost[0]+20:0,
   keepsFloor=a=>!oreFloor||a.income||['extractor','deepMine'].includes(a.def.kind)||a.def.upgradeTo||sustainable.ids.includes(a.def.id)||stock[0]-(a.def.cost[0]||0)>=oreFloor;
  const mayBuy=action&&keepsFloor(action)&&(missionCritical(action)||!config.macroForecast||firstCrossing||protectedSpend(p,action.def)||fundedHousing||!sustainable.bootstrap&&['hq','inf'].includes(action.def.kind));
  function attempt(a){

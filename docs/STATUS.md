@@ -1,3 +1,9 @@
+# Hidden mines no longer prevent victory - 8 December 2026
+
+Reproduced a match with no enemy units or real buildings remaining, only one concealed mine: winner stayed null and the enemy stayed Active. Mines are stored as building entities but are invisible to opponents and immune to ordinary attacks. They now do not count as surviving forces. One shared predicate drives skirmish victory, individual defeat/score status and general campaign force elimination. Workers, scouts, ships, walls and actual construction still count; specific campaign objective failures remain unchanged.
+
+Regression coverage includes all twelve factions' traps, mine-only allied teams, a surviving scout alongside mines, and save/restore of an unfinished mine-only match. Simulation (41), legacy gameplay (11), match statistics and campaign runtime (18) pass. A browser regression confirms the Victory dialog opens when only enemy mines remain. This reproduces one concrete cause of the reported symptom; the user's specific save was not supplied for confirmation.
+
 # Scout auto-explore and endgame recovery - 7 December 2026
 
 Scouts now have an Auto-explore / Stop exploring toggle in Orders, including naval scout units. They physically reveal fog by moving to reachable charted frontier positions, spread destinations between exploring scouts and reject destinations close to visible threats. No hidden enemies or terrain are exposed. Progress stalls defer that destination; no available frontier leaves exploration waiting for new reachable opportunities. Manual movement, Hold, Stop and transport orders cancel the mode. The mode and progress survive saves. Mixed selections apply the button only to scouts.

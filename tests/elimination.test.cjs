@@ -18,3 +18,16 @@ function audit(g){g.time+=2;g.tick(.1);}
  const g=arena();for(const e of g.entities)e.hp=0;audit(g);assert.equal(g.winner,-1,'no surviving sides is a draw');
 }
 console.log('PASS last wall, construction versus blueprint, allied survivor and simultaneous elimination');
+// Minefields alone cannot keep an eliminated faction or team alive.
+for(const faction of Object.keys(require('../src/data').factions)){
+ const g=arena();g.players[1].faction=faction;const mine=g.spawnBuilding(faction+'_trap',1,30,30,true);
+ assert.equal(g.visible(0,mine),false);const restored=Game.restore(g.serialize());audit(g);audit(restored);
+ for(const match of [g,restored]){assert.equal(match.winner,0,faction+' mine must not prevent victory');assert(match.players[1].defeatedAt!=null);assert.equal(match.scoreRows()[0].status,'Winner');assert.equal(match.scoreRows()[1].status,'Defeated');}
+}
+{
+ const g=arena([0,1,1]);g.spawnBuilding('humans_trap',1,25,25,true);g.spawnBuilding('humans_trap',2,35,35,true);audit(g);assert.equal(g.winner,0,'mine-only allied opponents are eliminated together');
+}
+{
+ const g=arena();g.spawnBuilding('humans_trap',1,30,30,true);const scout=g.spawnUnit('humans_u1',1,32,32);audit(g);assert.equal(g.winner,null,'a real surviving scout still prevents victory');g.damage(scout,1e6,{owner:0});audit(g);assert.equal(g.winner,0);
+}
+console.log('PASS mines of all twelve factions do not block victory, including restored saves and teams; living units still count');

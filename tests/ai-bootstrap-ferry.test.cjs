@@ -9,7 +9,7 @@ let landed=false;for(let i=0;i<12000&&p.gathered[0]<30;i++){if(i%10===0){L.step(
 assert(landed,'workers are ferried to the resource island');assert(g.collectorOn(node,0),'the Ore collector is built on the island deposit');assert(p.gathered[0]>=30,'Ore is mined and delivered at the island collector');assert(node.amount<2500);assert(p.stock[0]<=90+p.gathered[0]);
 console.log('PASS actual workers are ferried to an island deposit and open it with its own collector');
 for(const faction of Object.keys(require('../src/data').factions)){
- const h=new Game({size:100,seed:1,layout:'small-islands',startingResources:false,difficulty:'apocalypse',factions:[faction,faction]}),q=h.players[0];h.entities=h.entities.filter(e=>e.kind!=='resource');q.knowledge={};q.explored.fill(0);h.updateVision();h.time=61;const plan=E.sustainability(h,q,A.context(h,q));assert(plan.bootstrap);assert.equal(plan.cost[0],300);assert(!E.protectedSpend(q,require('../src/data').factions[faction].buildings.find(b=>b.kind==='inf')));
+ const h=new Game({size:100,seed:1,layout:'small-islands',startingResources:false,difficulty:'apocalypse',factions:[faction,faction]}),q=h.players[0];h.entities=h.entities.filter(e=>e.kind!=='resource');q.knowledge={};q.explored.fill(0);h.updateVision();h.time=61;const plan=E.sustainability(h,q,A.context(h,q));assert(plan.bootstrap);assert.equal(plan.cost[0],plan.ids.reduce((n,i)=>n+(require('../src/data').buildings[i]||require('../src/data').units[i]).cost[0],0));assert(plan.cost[0]>=250&&plan.cost[0]<=300);assert(!E.protectedSpend(q,require('../src/data').factions[faction].buildings.find(b=>b.kind==='inf')));
 }
 console.log('PASS all twelve civilizations preserve a normal-priced dock and transport opening on resource-free islands');
 

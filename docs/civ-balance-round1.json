@@ -1,0 +1,5127 @@
+{
+ "settings": {
+  "civs": [
+   "humans",
+   "reptilians",
+   "machines",
+   "insects",
+   "primates",
+   "wizards",
+   "elders",
+   "myth",
+   "dragons",
+   "night",
+   "infernal",
+   "symbiotes"
+  ],
+  "layouts": [
+   "natural"
+  ],
+  "seeds": 1,
+  "seconds": 1500,
+  "size": 100,
+  "difficulty": "standard"
+ },
+ "summary": {
+  "civ": {
+   "humans": {
+    "games": 22,
+    "wins": 4,
+    "losses": 7,
+    "limits": 11,
+    "limitLead": 4,
+    "valueShare": 0.42822092301820275,
+    "errors": 0,
+    "winRate": 0.18181818181818182,
+    "decisiveWinRate": 0.36363636363636365,
+    "score": 0.3977272727272727
+   },
+   "reptilians": {
+    "games": 22,
+    "wins": 7,
+    "losses": 6,
+    "limits": 9,
+    "limitLead": 5,
+    "valueShare": 0.5439210727715034,
+    "errors": 0,
+    "winRate": 0.3181818181818182,
+    "decisiveWinRate": 0.5384615384615384,
+    "score": 0.5340909090909091
+   },
+   "machines": {
+    "games": 22,
+    "wins": 10,
+    "losses": 5,
+    "limits": 7,
+    "limitLead": 4,
+    "valueShare": 0.6077072581343722,
+    "errors": 0,
+    "winRate": 0.45454545454545453,
+    "decisiveWinRate": 0.6666666666666666,
+    "score": 0.625
+   },
+   "insects": {
+    "games": 22,
+    "wins": 11,
+    "losses": 6,
+    "limits": 5,
+    "limitLead": 2,
+    "valueShare": 0.5856696248497082,
+    "errors": 0,
+    "winRate": 0.5,
+    "decisiveWinRate": 0.6470588235294118,
+    "score": 0.6022727272727273
+   },
+   "primates": {
+    "games": 22,
+    "wins": 5,
+    "losses": 6,
+    "limits": 11,
+    "limitLead": 3,
+    "valueShare": 0.43752281261570314,
+    "errors": 0,
+    "winRate": 0.22727272727272727,
+    "decisiveWinRate": 0.45454545454545453,
+    "score": 0.42045454545454547
+   },
+   "wizards": {
+    "games": 22,
+    "wins": 2,
+    "losses": 11,
+    "limits": 9,
+    "limitLead": 2,
+    "valueShare": 0.2752150888205041,
+    "errors": 0,
+    "winRate": 0.09090909090909091,
+    "decisiveWinRate": 0.15384615384615385,
+    "score": 0.23863636363636365
+   },
+   "elders": {
+    "games": 22,
+    "wins": 6,
+    "losses": 7,
+    "limits": 9,
+    "limitLead": 6,
+    "valueShare": 0.5216508892100878,
+    "errors": 0,
+    "winRate": 0.2727272727272727,
+    "decisiveWinRate": 0.46153846153846156,
+    "score": 0.5113636363636364
+   },
+   "myth": {
+    "games": 22,
+    "wins": 11,
+    "losses": 3,
+    "limits": 8,
+    "limitLead": 4,
+    "valueShare": 0.6383439184004256,
+    "errors": 0,
+    "winRate": 0.5,
+    "decisiveWinRate": 0.7857142857142857,
+    "score": 0.6818181818181818
+   },
+   "dragons": {
+    "games": 22,
+    "wins": 4,
+    "losses": 7,
+    "limits": 11,
+    "limitLead": 6,
+    "valueShare": 0.47945896744466254,
+    "errors": 0,
+    "winRate": 0.18181818181818182,
+    "decisiveWinRate": 0.36363636363636365,
+    "score": 0.4431818181818182
+   },
+   "night": {
+    "games": 22,
+    "wins": 5,
+    "losses": 7,
+    "limits": 10,
+    "limitLead": 4,
+    "valueShare": 0.4830564330183938,
+    "errors": 0,
+    "winRate": 0.22727272727272727,
+    "decisiveWinRate": 0.4166666666666667,
+    "score": 0.4318181818181818
+   },
+   "infernal": {
+    "games": 22,
+    "wins": 4,
+    "losses": 6,
+    "limits": 12,
+    "limitLead": 7,
+    "valueShare": 0.4776261913007592,
+    "errors": 0,
+    "winRate": 0.18181818181818182,
+    "decisiveWinRate": 0.4,
+    "score": 0.4772727272727273
+   },
+   "symbiotes": {
+    "games": 22,
+    "wins": 8,
+    "losses": 6,
+    "limits": 8,
+    "limitLead": 3,
+    "valueShare": 0.5216068204156773,
+    "errors": 0,
+    "winRate": 0.36363636363636365,
+    "decisiveWinRate": 0.5714285714285714,
+    "score": 0.5227272727272727
+   }
+  },
+  "pair": {
+   "humans|reptilians": {
+    "humans": 0,
+    "reptilians": 1,
+    "limits": 1
+   },
+   "humans|machines": {
+    "machines": 1,
+    "humans": 1,
+    "limits": 0
+   },
+   "humans|insects": {
+    "humans": 1,
+    "insects": 1,
+    "limits": 0
+   },
+   "humans|primates": {
+    "humans": 1,
+    "primates": 1,
+    "limits": 0
+   },
+   "humans|wizards": {
+    "humans": 0,
+    "wizards": 0,
+    "limits": 2
+   },
+   "elders|humans": {
+    "humans": 0,
+    "elders": 2,
+    "limits": 0
+   },
+   "dragons|humans": {
+    "humans": 0,
+    "dragons": 0,
+    "limits": 2
+   },
+   "humans|myth": {
+    "humans": 0,
+    "myth": 1,
+    "limits": 1
+   },
+   "humans|night": {
+    "humans": 0,
+    "night": 0,
+    "limits": 2
+   },
+   "humans|symbiotes": {
+    "humans": 1,
+    "symbiotes": 0,
+    "limits": 1
+   },
+   "humans|infernal": {
+    "humans": 0,
+    "infernal": 0,
+    "limits": 2
+   },
+   "machines|reptilians": {
+    "reptilians": 0,
+    "machines": 2,
+    "limits": 0
+   },
+   "insects|reptilians": {
+    "insects": 1,
+    "reptilians": 0,
+    "limits": 1
+   },
+   "primates|reptilians": {
+    "reptilians": 1,
+    "primates": 1,
+    "limits": 0
+   },
+   "reptilians|wizards": {
+    "reptilians": 0,
+    "wizards": 0,
+    "limits": 2
+   },
+   "myth|reptilians": {
+    "reptilians": 1,
+    "myth": 1,
+    "limits": 0
+   },
+   "elders|reptilians": {
+    "reptilians": 0,
+    "elders": 0,
+    "limits": 2
+   },
+   "dragons|reptilians": {
+    "dragons": 0,
+    "reptilians": 1,
+    "limits": 1
+   },
+   "night|reptilians": {
+    "reptilians": 2,
+    "night": 0,
+    "limits": 0
+   },
+   "infernal|reptilians": {
+    "reptilians": 1,
+    "infernal": 0,
+    "limits": 1
+   },
+   "reptilians|symbiotes": {
+    "reptilians": 0,
+    "symbiotes": 1,
+    "limits": 1
+   },
+   "insects|machines": {
+    "insects": 1,
+    "machines": 1,
+    "limits": 0
+   },
+   "machines|primates": {
+    "machines": 1,
+    "primates": 0,
+    "limits": 1
+   },
+   "machines|wizards": {
+    "machines": 1,
+    "wizards": 0,
+    "limits": 1
+   },
+   "elders|machines": {
+    "machines": 0,
+    "elders": 1,
+    "limits": 1
+   },
+   "machines|myth": {
+    "machines": 0,
+    "myth": 1,
+    "limits": 1
+   },
+   "dragons|machines": {
+    "machines": 1,
+    "dragons": 0,
+    "limits": 1
+   },
+   "machines|night": {
+    "night": 0,
+    "machines": 1,
+    "limits": 1
+   },
+   "infernal|machines": {
+    "machines": 1,
+    "infernal": 0,
+    "limits": 1
+   },
+   "machines|symbiotes": {
+    "machines": 1,
+    "symbiotes": 1,
+    "limits": 0
+   },
+   "insects|wizards": {
+    "insects": 1,
+    "wizards": 0,
+    "limits": 1
+   },
+   "insects|primates": {
+    "primates": 0,
+    "insects": 0,
+    "limits": 2
+   },
+   "elders|insects": {
+    "elders": 0,
+    "insects": 1,
+    "limits": 1
+   },
+   "dragons|insects": {
+    "insects": 2,
+    "dragons": 0,
+    "limits": 0
+   },
+   "insects|myth": {
+    "myth": 2,
+    "insects": 0,
+    "limits": 0
+   },
+   "insects|night": {
+    "insects": 1,
+    "night": 1,
+    "limits": 0
+   },
+   "infernal|insects": {
+    "insects": 1,
+    "infernal": 1,
+    "limits": 0
+   },
+   "insects|symbiotes": {
+    "insects": 2,
+    "symbiotes": 0,
+    "limits": 0
+   },
+   "primates|wizards": {
+    "wizards": 0,
+    "primates": 2,
+    "limits": 0
+   },
+   "myth|primates": {
+    "primates": 0,
+    "myth": 0,
+    "limits": 2
+   },
+   "elders|primates": {
+    "primates": 0,
+    "elders": 0,
+    "limits": 2
+   },
+   "dragons|primates": {
+    "primates": 0,
+    "dragons": 1,
+    "limits": 1
+   },
+   "night|primates": {
+    "primates": 1,
+    "night": 1,
+    "limits": 0
+   },
+   "primates|symbiotes": {
+    "primates": 0,
+    "symbiotes": 1,
+    "limits": 1
+   },
+   "infernal|primates": {
+    "infernal": 0,
+    "primates": 0,
+    "limits": 2
+   },
+   "elders|wizards": {
+    "wizards": 1,
+    "elders": 1,
+    "limits": 0
+   },
+   "myth|wizards": {
+    "wizards": 0,
+    "myth": 2,
+    "limits": 0
+   },
+   "dragons|wizards": {
+    "wizards": 0,
+    "dragons": 1,
+    "limits": 1
+   },
+   "night|wizards": {
+    "night": 0,
+    "wizards": 0,
+    "limits": 2
+   },
+   "infernal|wizards": {
+    "wizards": 0,
+    "infernal": 2,
+    "limits": 0
+   },
+   "symbiotes|wizards": {
+    "wizards": 1,
+    "symbiotes": 1,
+    "limits": 0
+   },
+   "elders|myth": {
+    "myth": 1,
+    "elders": 1,
+    "limits": 0
+   },
+   "elders|night": {
+    "night": 1,
+    "elders": 0,
+    "limits": 1
+   },
+   "dragons|elders": {
+    "elders": 1,
+    "dragons": 0,
+    "limits": 1
+   },
+   "elders|infernal": {
+    "elders": 0,
+    "infernal": 1,
+    "limits": 1
+   },
+   "elders|symbiotes": {
+    "symbiotes": 2,
+    "elders": 0,
+    "limits": 0
+   },
+   "dragons|myth": {
+    "myth": 1,
+    "dragons": 0,
+    "limits": 1
+   },
+   "myth|night": {
+    "myth": 1,
+    "night": 1,
+    "limits": 0
+   },
+   "myth|symbiotes": {
+    "myth": 0,
+    "symbiotes": 0,
+    "limits": 2
+   },
+   "infernal|myth": {
+    "myth": 1,
+    "infernal": 0,
+    "limits": 1
+   },
+   "dragons|night": {
+    "night": 1,
+    "dragons": 0,
+    "limits": 1
+   },
+   "dragons|infernal": {
+    "infernal": 0,
+    "dragons": 1,
+    "limits": 1
+   },
+   "dragons|symbiotes": {
+    "symbiotes": 0,
+    "dragons": 1,
+    "limits": 1
+   },
+   "infernal|night": {
+    "night": 0,
+    "infernal": 0,
+    "limits": 2
+   },
+   "night|symbiotes": {
+    "symbiotes": 1,
+    "night": 0,
+    "limits": 1
+   },
+   "infernal|symbiotes": {
+    "infernal": 0,
+    "symbiotes": 1,
+    "limits": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": 0,
+   "factions": [
+    "humans",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1001,
+   "size": 100,
+   "seconds": 1195,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    889,
+    8178
+   ],
+   "techs": [
+    6,
+    5
+   ],
+   "army": [
+    0,
+    22
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 66182,
+   "error": null
+  },
+  {
+   "id": 3,
+   "factions": [
+    "machines",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1002,
+   "size": 100,
+   "seconds": 1089,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    15282,
+    1362
+   ],
+   "techs": [
+    10,
+    3
+   ],
+   "army": [
+    92,
+    0
+   ],
+   "civTech": [
+    5,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 88091,
+   "error": null
+  },
+  {
+   "id": 2,
+   "factions": [
+    "humans",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1002,
+   "size": 100,
+   "seconds": 1372,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    12799,
+    1007
+   ],
+   "techs": [
+    11,
+    6
+   ],
+   "army": [
+    46,
+    0
+   ],
+   "civTech": [
+    6,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 112480,
+   "error": null
+  },
+  {
+   "id": 4,
+   "factions": [
+    "humans",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1003,
+   "size": 100,
+   "seconds": 1004,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1007,
+    9752
+   ],
+   "techs": [
+    5,
+    5
+   ],
+   "army": [
+    0,
+    38
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 65367,
+   "error": null
+  },
+  {
+   "id": 1,
+   "factions": [
+    "reptilians",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1001,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    18433,
+    1425
+   ],
+   "techs": [
+    11,
+    7
+   ],
+   "army": [
+    90,
+    0
+   ],
+   "civTech": [
+    6,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 145633,
+   "error": null
+  },
+  {
+   "id": 6,
+   "factions": [
+    "humans",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1004,
+   "size": 100,
+   "seconds": 868,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    9652,
+    1541
+   ],
+   "techs": [
+    7,
+    2
+   ],
+   "army": [
+    22,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 68179,
+   "error": null
+  },
+  {
+   "id": 5,
+   "factions": [
+    "insects",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1003,
+   "size": 100,
+   "seconds": 1226,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1048,
+    12305
+   ],
+   "techs": [
+    5,
+    7
+   ],
+   "army": [
+    0,
+    65
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 111885,
+   "error": null
+  },
+  {
+   "id": 7,
+   "factions": [
+    "primates",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1004,
+   "size": 100,
+   "seconds": 1203,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    13422,
+    1314
+   ],
+   "techs": [
+    10,
+    7
+   ],
+   "army": [
+    40,
+    0
+   ],
+   "civTech": [
+    6,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 104772,
+   "error": null
+  },
+  {
+   "id": 8,
+   "factions": [
+    "humans",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1005,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2347,
+    12225
+   ],
+   "techs": [
+    4,
+    10
+   ],
+   "army": [
+    0,
+    23
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 107991,
+   "error": null
+  },
+  {
+   "id": 10,
+   "factions": [
+    "humans",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1006,
+   "size": 100,
+   "seconds": 949,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1048,
+    13723
+   ],
+   "techs": [
+    4,
+    10
+   ],
+   "army": [
+    0,
+    89
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 58493,
+   "error": null
+  },
+  {
+   "id": 9,
+   "factions": [
+    "wizards",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1005,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    6136,
+    7437
+   ],
+   "techs": [
+    6,
+    8
+   ],
+   "army": [
+    8,
+    5
+   ],
+   "civTech": [
+    3,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 93037,
+   "error": null
+  },
+  {
+   "id": 11,
+   "factions": [
+    "elders",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1006,
+   "size": 100,
+   "seconds": 1053,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    15072,
+    1666
+   ],
+   "techs": [
+    11,
+    2
+   ],
+   "army": [
+    85,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 58769,
+   "error": null
+  },
+  {
+   "id": 14,
+   "factions": [
+    "humans",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1008,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2564,
+    7939
+   ],
+   "techs": [
+    4,
+    7
+   ],
+   "army": [
+    0,
+    11
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 73248,
+   "error": null
+  },
+  {
+   "id": 12,
+   "factions": [
+    "humans",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1007,
+   "size": 100,
+   "seconds": 1312,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1012,
+    14550
+   ],
+   "techs": [
+    6,
+    13
+   ],
+   "army": [
+    0,
+    43
+   ],
+   "civTech": [
+    3,
+    8
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 103374,
+   "error": null
+  },
+  {
+   "id": 15,
+   "factions": [
+    "dragons",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1008,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    3075,
+    8396
+   ],
+   "techs": [
+    4,
+    7
+   ],
+   "army": [
+    0,
+    15
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 75272,
+   "error": null
+  },
+  {
+   "id": 13,
+   "factions": [
+    "myth",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1007,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    16202,
+    2390
+   ],
+   "techs": [
+    10,
+    6
+   ],
+   "army": [
+    72,
+    0
+   ],
+   "civTech": [
+    7,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 138080,
+   "error": null
+  },
+  {
+   "id": 16,
+   "factions": [
+    "humans",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1009,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    6262,
+    6726
+   ],
+   "techs": [
+    7,
+    7
+   ],
+   "army": [
+    3,
+    7
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 82412,
+   "error": null
+  },
+  {
+   "id": 17,
+   "factions": [
+    "night",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1009,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1760,
+    12056
+   ],
+   "techs": [
+    3,
+    12
+   ],
+   "army": [
+    0,
+    38
+   ],
+   "civTech": [
+    0,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 95333,
+   "error": null
+  },
+  {
+   "id": 20,
+   "factions": [
+    "humans",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1011,
+   "size": 100,
+   "seconds": 1195,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    11111,
+    401
+   ],
+   "techs": [
+    11,
+    5
+   ],
+   "army": [
+    36,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 57481,
+   "error": null
+  },
+  {
+   "id": 18,
+   "factions": [
+    "humans",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1010,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    17940,
+    2092
+   ],
+   "techs": [
+    12,
+    5
+   ],
+   "army": [
+    66,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 125309,
+   "error": null
+  },
+  {
+   "id": 19,
+   "factions": [
+    "infernal",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1010,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    14095,
+    1432
+   ],
+   "techs": [
+    11,
+    7
+   ],
+   "army": [
+    85,
+    0
+   ],
+   "civTech": [
+    6,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 125063,
+   "error": null
+  },
+  {
+   "id": 22,
+   "factions": [
+    "reptilians",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1009,
+   "size": 100,
+   "seconds": 1080,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    332,
+    8848
+   ],
+   "techs": [
+    2,
+    8
+   ],
+   "army": [
+    0,
+    21
+   ],
+   "civTech": [
+    0,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 44985,
+   "error": null
+  },
+  {
+   "id": 23,
+   "factions": [
+    "machines",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1009,
+   "size": 100,
+   "seconds": 946,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8136,
+    281
+   ],
+   "techs": [
+    4,
+    2
+   ],
+   "army": [
+    19,
+    0
+   ],
+   "civTech": [
+    1,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 38651,
+   "error": null
+  },
+  {
+   "id": 21,
+   "factions": [
+    "symbiotes",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 1011,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1352,
+    15286
+   ],
+   "techs": [
+    5,
+    10
+   ],
+   "army": [
+    0,
+    70
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 120007,
+   "error": null
+  },
+  {
+   "id": 25,
+   "factions": [
+    "insects",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1010,
+   "size": 100,
+   "seconds": 893,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8699,
+    389
+   ],
+   "techs": [
+    6,
+    4
+   ],
+   "army": [
+    27,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 50413,
+   "error": null
+  },
+  {
+   "id": 26,
+   "factions": [
+    "reptilians",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1011,
+   "size": 100,
+   "seconds": 1314,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    357,
+    13524
+   ],
+   "techs": [
+    5,
+    8
+   ],
+   "army": [
+    0,
+    66
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 76466,
+   "error": null
+  },
+  {
+   "id": 24,
+   "factions": [
+    "reptilians",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1010,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    11252,
+    1663
+   ],
+   "techs": [
+    7,
+    5
+   ],
+   "army": [
+    31,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 100364,
+   "error": null
+  },
+  {
+   "id": 27,
+   "factions": [
+    "primates",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1011,
+   "size": 100,
+   "seconds": 1362,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1096,
+    14495
+   ],
+   "techs": [
+    5,
+    6
+   ],
+   "army": [
+    0,
+    94
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 88297,
+   "error": null
+  },
+  {
+   "id": 28,
+   "factions": [
+    "reptilians",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1012,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    11229,
+    2905
+   ],
+   "techs": [
+    7,
+    6
+   ],
+   "army": [
+    23,
+    7
+   ],
+   "civTech": [
+    3,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 102265,
+   "error": null
+  },
+  {
+   "id": 29,
+   "factions": [
+    "wizards",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1012,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1046,
+    11758
+   ],
+   "techs": [
+    6,
+    9
+   ],
+   "army": [
+    0,
+    44
+   ],
+   "civTech": [
+    4,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 95223,
+   "error": null
+  },
+  {
+   "id": 32,
+   "factions": [
+    "reptilians",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1014,
+   "size": 100,
+   "seconds": 844,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    645,
+    8881
+   ],
+   "techs": [
+    5,
+    7
+   ],
+   "army": [
+    0,
+    20
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 39304,
+   "error": null
+  },
+  {
+   "id": 30,
+   "factions": [
+    "reptilians",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1013,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1299,
+    12944
+   ],
+   "techs": [
+    5,
+    10
+   ],
+   "army": [
+    0,
+    60
+   ],
+   "civTech": [
+    2,
+    7
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 102745,
+   "error": null
+  },
+  {
+   "id": 35,
+   "factions": [
+    "dragons",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1015,
+   "size": 100,
+   "seconds": 813,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1535,
+    8944
+   ],
+   "techs": [
+    2,
+    5
+   ],
+   "army": [
+    0,
+    41
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 32709,
+   "error": null
+  },
+  {
+   "id": 33,
+   "factions": [
+    "myth",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1014,
+   "size": 100,
+   "seconds": 1135,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1425,
+    13321
+   ],
+   "techs": [
+    4,
+    8
+   ],
+   "army": [
+    0,
+    65
+   ],
+   "civTech": [
+    1,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 64470,
+   "error": null
+  },
+  {
+   "id": 31,
+   "factions": [
+    "elders",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1013,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1639,
+    14426
+   ],
+   "techs": [
+    7,
+    11
+   ],
+   "army": [
+    0,
+    59
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 134047,
+   "error": null
+  },
+  {
+   "id": 36,
+   "factions": [
+    "reptilians",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1016,
+   "size": 100,
+   "seconds": 1089,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    10700,
+    1245
+   ],
+   "techs": [
+    5,
+    2
+   ],
+   "army": [
+    42,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 49351,
+   "error": null
+  },
+  {
+   "id": 37,
+   "factions": [
+    "night",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1016,
+   "size": 100,
+   "seconds": 1395,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1496,
+    11259
+   ],
+   "techs": [
+    2,
+    8
+   ],
+   "army": [
+    0,
+    30
+   ],
+   "civTech": [
+    0,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 62073,
+   "error": null
+  },
+  {
+   "id": 34,
+   "factions": [
+    "reptilians",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1015,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    4544,
+    10684
+   ],
+   "techs": [
+    5,
+    8
+   ],
+   "army": [
+    1,
+    23
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 118051,
+   "error": null
+  },
+  {
+   "id": 38,
+   "factions": [
+    "reptilians",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1017,
+   "size": 100,
+   "seconds": 1005,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    14316,
+    1051
+   ],
+   "techs": [
+    7,
+    3
+   ],
+   "army": [
+    86,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 63276,
+   "error": null
+  },
+  {
+   "id": 40,
+   "factions": [
+    "reptilians",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1018,
+   "size": 100,
+   "seconds": 1096,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    277,
+    8759
+   ],
+   "techs": [
+    3,
+    5
+   ],
+   "army": [
+    0,
+    33
+   ],
+   "civTech": [
+    1,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 45459,
+   "error": null
+  },
+  {
+   "id": 39,
+   "factions": [
+    "infernal",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1017,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    6852,
+    5386
+   ],
+   "techs": [
+    5,
+    5
+   ],
+   "army": [
+    6,
+    3
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 102074,
+   "error": null
+  },
+  {
+   "id": 41,
+   "factions": [
+    "symbiotes",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1018,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    10021,
+    2370
+   ],
+   "techs": [
+    6,
+    5
+   ],
+   "army": [
+    32,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 83876,
+   "error": null
+  },
+  {
+   "id": 43,
+   "factions": [
+    "insects",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1017,
+   "size": 100,
+   "seconds": 945,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    9944,
+    882
+   ],
+   "techs": [
+    7,
+    4
+   ],
+   "army": [
+    45,
+    0
+   ],
+   "civTech": [
+    3,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 48353,
+   "error": null
+  },
+  {
+   "id": 44,
+   "factions": [
+    "machines",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1018,
+   "size": 100,
+   "seconds": 860,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8451,
+    1518
+   ],
+   "techs": [
+    10,
+    3
+   ],
+   "army": [
+    29,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 28375,
+   "error": null
+  },
+  {
+   "id": 42,
+   "factions": [
+    "machines",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1017,
+   "size": 100,
+   "seconds": 1359,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    15525,
+    1762
+   ],
+   "techs": [
+    11,
+    2
+   ],
+   "army": [
+    72,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 83824,
+   "error": null
+  },
+  {
+   "id": 46,
+   "factions": [
+    "machines",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1019,
+   "size": 100,
+   "seconds": 1478,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    13253,
+    1379
+   ],
+   "techs": [
+    8,
+    2
+   ],
+   "army": [
+    50,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 85295,
+   "error": null
+  },
+  {
+   "id": 45,
+   "factions": [
+    "primates",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1018,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1546,
+    12915
+   ],
+   "techs": [
+    3,
+    9
+   ],
+   "army": [
+    0,
+    60
+   ],
+   "civTech": [
+    0,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 89883,
+   "error": null
+  },
+  {
+   "id": 47,
+   "factions": [
+    "wizards",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1019,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2819,
+    12079
+   ],
+   "techs": [
+    7,
+    8
+   ],
+   "army": [
+    0,
+    30
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 105844,
+   "error": null
+  },
+  {
+   "id": 48,
+   "factions": [
+    "machines",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1020,
+   "size": 100,
+   "seconds": 1282,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    935,
+    15220
+   ],
+   "techs": [
+    5,
+    15
+   ],
+   "army": [
+    0,
+    50
+   ],
+   "civTech": [
+    2,
+    7
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 110354,
+   "error": null
+  },
+  {
+   "id": 50,
+   "factions": [
+    "machines",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1021,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    5004,
+    6299
+   ],
+   "techs": [
+    5,
+    9
+   ],
+   "army": [
+    1,
+    16
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 94169,
+   "error": null
+  },
+  {
+   "id": 52,
+   "factions": [
+    "machines",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1022,
+   "size": 100,
+   "seconds": 1194,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    11868,
+    1422
+   ],
+   "techs": [
+    11,
+    4
+   ],
+   "army": [
+    53,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 64531,
+   "error": null
+  },
+  {
+   "id": 49,
+   "factions": [
+    "elders",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1020,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    3620,
+    7278
+   ],
+   "techs": [
+    7,
+    7
+   ],
+   "army": [
+    4,
+    7
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 112732,
+   "error": null
+  },
+  {
+   "id": 51,
+   "factions": [
+    "myth",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1021,
+   "size": 100,
+   "seconds": 1471,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    17256,
+    848
+   ],
+   "techs": [
+    13,
+    7
+   ],
+   "army": [
+    75,
+    0
+   ],
+   "civTech": [
+    8,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 117181,
+   "error": null
+  },
+  {
+   "id": 53,
+   "factions": [
+    "dragons",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1022,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    3420,
+    5911
+   ],
+   "techs": [
+    5,
+    6
+   ],
+   "army": [
+    3,
+    8
+   ],
+   "civTech": [
+    2,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 76742,
+   "error": null
+  },
+  {
+   "id": 55,
+   "factions": [
+    "night",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1023,
+   "size": 100,
+   "seconds": 1468,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1343,
+    14576
+   ],
+   "techs": [
+    3,
+    9
+   ],
+   "army": [
+    0,
+    70
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 100213,
+   "error": null
+  },
+  {
+   "id": 56,
+   "factions": [
+    "machines",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1024,
+   "size": 100,
+   "seconds": 1209,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    12264,
+    390
+   ],
+   "techs": [
+    9,
+    3
+   ],
+   "army": [
+    52,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 76171,
+   "error": null
+  },
+  {
+   "id": 54,
+   "factions": [
+    "machines",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1023,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2431,
+    15716
+   ],
+   "techs": [
+    9,
+    8
+   ],
+   "army": [
+    1,
+    63
+   ],
+   "civTech": [
+    6,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 128717,
+   "error": null
+  },
+  {
+   "id": 58,
+   "factions": [
+    "machines",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1025,
+   "size": 100,
+   "seconds": 1208,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1356,
+    11211
+   ],
+   "techs": [
+    4,
+    5
+   ],
+   "army": [
+    0,
+    40
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 61155,
+   "error": null
+  },
+  {
+   "id": 59,
+   "factions": [
+    "symbiotes",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1025,
+   "size": 100,
+   "seconds": 1024,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    398,
+    12617
+   ],
+   "techs": [
+    4,
+    6
+   ],
+   "army": [
+    0,
+    64
+   ],
+   "civTech": [
+    1,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 51988,
+   "error": null
+  },
+  {
+   "id": 57,
+   "factions": [
+    "infernal",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1024,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    12659,
+    2653
+   ],
+   "techs": [
+    12,
+    5
+   ],
+   "army": [
+    33,
+    2
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 125552,
+   "error": null
+  },
+  {
+   "id": 62,
+   "factions": [
+    "insects",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1026,
+   "size": 100,
+   "seconds": 970,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    9189,
+    781
+   ],
+   "techs": [
+    7,
+    1
+   ],
+   "army": [
+    29,
+    0
+   ],
+   "civTech": [
+    3,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 41025,
+   "error": null
+  },
+  {
+   "id": 61,
+   "factions": [
+    "primates",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1025,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    13397,
+    2406
+   ],
+   "techs": [
+    10,
+    5
+   ],
+   "army": [
+    53,
+    0
+   ],
+   "civTech": [
+    5,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 85738,
+   "error": null
+  },
+  {
+   "id": 65,
+   "factions": [
+    "elders",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1027,
+   "size": 100,
+   "seconds": 647,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    523,
+    5336
+   ],
+   "techs": [
+    1,
+    5
+   ],
+   "army": [
+    0,
+    19
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 20890,
+   "error": null
+  },
+  {
+   "id": 60,
+   "factions": [
+    "insects",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1025,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    18976,
+    993
+   ],
+   "techs": [
+    13,
+    8
+   ],
+   "army": [
+    103,
+    0
+   ],
+   "civTech": [
+    6,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 148271,
+   "error": null
+  },
+  {
+   "id": 63,
+   "factions": [
+    "wizards",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1026,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    15553,
+    1564
+   ],
+   "techs": [
+    17,
+    6
+   ],
+   "army": [
+    68,
+    0
+   ],
+   "civTech": [
+    6,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 102511,
+   "error": null
+  },
+  {
+   "id": 64,
+   "factions": [
+    "insects",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1027,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    20412,
+    1116
+   ],
+   "techs": [
+    10,
+    2
+   ],
+   "army": [
+    148,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 125386,
+   "error": null
+  },
+  {
+   "id": 68,
+   "factions": [
+    "insects",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1029,
+   "size": 100,
+   "seconds": 1194,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8422,
+    1069
+   ],
+   "techs": [
+    5,
+    4
+   ],
+   "army": [
+    54,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59544,
+   "error": null
+  },
+  {
+   "id": 67,
+   "factions": [
+    "myth",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1028,
+   "size": 100,
+   "seconds": 1359,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    12831,
+    1355
+   ],
+   "techs": [
+    13,
+    5
+   ],
+   "army": [
+    41,
+    0
+   ],
+   "civTech": [
+    8,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 89352,
+   "error": null
+  },
+  {
+   "id": 66,
+   "factions": [
+    "insects",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1028,
+   "size": 100,
+   "seconds": 1254,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1357,
+    17048
+   ],
+   "techs": [
+    5,
+    8
+   ],
+   "army": [
+    0,
+    106
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 97640,
+   "error": null
+  },
+  {
+   "id": 69,
+   "factions": [
+    "dragons",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1029,
+   "size": 100,
+   "seconds": 858,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1299,
+    9801
+   ],
+   "techs": [
+    3,
+    7
+   ],
+   "army": [
+    0,
+    37
+   ],
+   "civTech": [
+    1,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 36225,
+   "error": null
+  },
+  {
+   "id": 70,
+   "factions": [
+    "insects",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1030,
+   "size": 100,
+   "seconds": 699,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    6660,
+    483
+   ],
+   "techs": [
+    5,
+    1
+   ],
+   "army": [
+    19,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 23180,
+   "error": null
+  },
+  {
+   "id": 71,
+   "factions": [
+    "night",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1030,
+   "size": 100,
+   "seconds": 766,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    6939,
+    565
+   ],
+   "techs": [
+    7,
+    3
+   ],
+   "army": [
+    13,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 25507,
+   "error": null
+  },
+  {
+   "id": 72,
+   "factions": [
+    "insects",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1031,
+   "size": 100,
+   "seconds": 615,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8528,
+    759
+   ],
+   "techs": [
+    5,
+    2
+   ],
+   "army": [
+    37,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 29779,
+   "error": null
+  },
+  {
+   "id": 73,
+   "factions": [
+    "infernal",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1031,
+   "size": 100,
+   "seconds": 1017,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8789,
+    1600
+   ],
+   "techs": [
+    5,
+    2
+   ],
+   "army": [
+    27,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 53739,
+   "error": null
+  },
+  {
+   "id": 74,
+   "factions": [
+    "insects",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1032,
+   "size": 100,
+   "seconds": 1129,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    12723,
+    1412
+   ],
+   "techs": [
+    7,
+    5
+   ],
+   "army": [
+    68,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 70813,
+   "error": null
+  },
+  {
+   "id": 77,
+   "factions": [
+    "wizards",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1033,
+   "size": 100,
+   "seconds": 795,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    724,
+    9391
+   ],
+   "techs": [
+    1,
+    8
+   ],
+   "army": [
+    0,
+    20
+   ],
+   "civTech": [
+    0,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 29165,
+   "error": null
+  },
+  {
+   "id": 76,
+   "factions": [
+    "primates",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1033,
+   "size": 100,
+   "seconds": 1133,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    15785,
+    1077
+   ],
+   "techs": [
+    8,
+    2
+   ],
+   "army": [
+    64,
+    0
+   ],
+   "civTech": [
+    3,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59151,
+   "error": null
+  },
+  {
+   "id": 75,
+   "factions": [
+    "symbiotes",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 1032,
+   "size": 100,
+   "seconds": 1274,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1813,
+    16195
+   ],
+   "techs": [
+    5,
+    17
+   ],
+   "army": [
+    0,
+    68
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 97303,
+   "error": null
+  },
+  {
+   "id": 80,
+   "factions": [
+    "primates",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1035,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    14977,
+    1135
+   ],
+   "techs": [
+    11,
+    9
+   ],
+   "army": [
+    66,
+    0
+   ],
+   "civTech": [
+    6,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 101966,
+   "error": null
+  },
+  {
+   "id": 78,
+   "factions": [
+    "primates",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1034,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    958,
+    16987
+   ],
+   "techs": [
+    5,
+    12
+   ],
+   "army": [
+    0,
+    107
+   ],
+   "civTech": [
+    2,
+    7
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 133337,
+   "error": null
+  },
+  {
+   "id": 81,
+   "factions": [
+    "myth",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1035,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    7523,
+    9204
+   ],
+   "techs": [
+    10,
+    10
+   ],
+   "army": [
+    18,
+    12
+   ],
+   "civTech": [
+    7,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 105510,
+   "error": null
+  },
+  {
+   "id": 79,
+   "factions": [
+    "elders",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1034,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    10616,
+    7543
+   ],
+   "techs": [
+    9,
+    10
+   ],
+   "army": [
+    33,
+    3
+   ],
+   "civTech": [
+    6,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 140897,
+   "error": null
+  },
+  {
+   "id": 82,
+   "factions": [
+    "primates",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1036,
+   "size": 100,
+   "seconds": 1132,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1055,
+    9786
+   ],
+   "techs": [
+    3,
+    8
+   ],
+   "army": [
+    0,
+    28
+   ],
+   "civTech": [
+    0,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 48019,
+   "error": null
+  },
+  {
+   "id": 83,
+   "factions": [
+    "dragons",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1036,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2667,
+    1008
+   ],
+   "techs": [
+    3,
+    1
+   ],
+   "army": [
+    4,
+    0
+   ],
+   "civTech": [
+    1,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 30813,
+   "error": null
+  },
+  {
+   "id": 84,
+   "factions": [
+    "primates",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1037,
+   "size": 100,
+   "seconds": 1029,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    10057,
+    1559
+   ],
+   "techs": [
+    8,
+    3
+   ],
+   "army": [
+    29,
+    0
+   ],
+   "civTech": [
+    4,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 43494,
+   "error": null
+  },
+  {
+   "id": 85,
+   "factions": [
+    "night",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1037,
+   "size": 100,
+   "seconds": 1394,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    10195,
+    1350
+   ],
+   "techs": [
+    9,
+    5
+   ],
+   "army": [
+    31,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 62808,
+   "error": null
+  },
+  {
+   "id": 88,
+   "factions": [
+    "primates",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1039,
+   "size": 100,
+   "seconds": 1187,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    310,
+    11265
+   ],
+   "techs": [
+    2,
+    5
+   ],
+   "army": [
+    0,
+    43
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 60819,
+   "error": null
+  },
+  {
+   "id": 87,
+   "factions": [
+    "infernal",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1038,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    8245,
+    3998
+   ],
+   "techs": [
+    6,
+    6
+   ],
+   "army": [
+    36,
+    2
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 104911,
+   "error": null
+  },
+  {
+   "id": 90,
+   "factions": [
+    "wizards",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1041,
+   "size": 100,
+   "seconds": 814,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    7079,
+    1598
+   ],
+   "techs": [
+    7,
+    2
+   ],
+   "army": [
+    16,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 28267,
+   "error": null
+  },
+  {
+   "id": 86,
+   "factions": [
+    "primates",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1038,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1618,
+    19066
+   ],
+   "techs": [
+    3,
+    6
+   ],
+   "army": [
+    0,
+    157
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 123813,
+   "error": null
+  },
+  {
+   "id": 89,
+   "factions": [
+    "symbiotes",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 1039,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2940,
+    10229
+   ],
+   "techs": [
+    5,
+    10
+   ],
+   "army": [
+    0,
+    29
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 84235,
+   "error": null
+  },
+  {
+   "id": 91,
+   "factions": [
+    "elders",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1041,
+   "size": 100,
+   "seconds": 1035,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    12714,
+    242
+   ],
+   "techs": [
+    7,
+    4
+   ],
+   "army": [
+    61,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 54509,
+   "error": null
+  },
+  {
+   "id": 92,
+   "factions": [
+    "wizards",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1042,
+   "size": 100,
+   "seconds": 1357,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1359,
+    11190
+   ],
+   "techs": [
+    2,
+    9
+   ],
+   "army": [
+    0,
+    43
+   ],
+   "civTech": [
+    0,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 56922,
+   "error": null
+  },
+  {
+   "id": 93,
+   "factions": [
+    "myth",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1042,
+   "size": 100,
+   "seconds": 1402,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    8111,
+    982
+   ],
+   "techs": [
+    11,
+    3
+   ],
+   "army": [
+    23,
+    0
+   ],
+   "civTech": [
+    8,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 56854,
+   "error": null
+  },
+  {
+   "id": 94,
+   "factions": [
+    "wizards",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1043,
+   "size": 100,
+   "seconds": 1112,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    237,
+    11939
+   ],
+   "techs": [
+    1,
+    7
+   ],
+   "army": [
+    0,
+    42
+   ],
+   "civTech": [
+    0,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 61165,
+   "error": null
+  },
+  {
+   "id": 97,
+   "factions": [
+    "night",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1044,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    3207,
+    3987
+   ],
+   "techs": [
+    2,
+    3
+   ],
+   "army": [
+    1,
+    4
+   ],
+   "civTech": [
+    0,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 37843,
+   "error": null
+  },
+  {
+   "id": 98,
+   "factions": [
+    "wizards",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1045,
+   "size": 100,
+   "seconds": 952,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    801,
+    7404
+   ],
+   "techs": [
+    2,
+    5
+   ],
+   "army": [
+    0,
+    31
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 37870,
+   "error": null
+  },
+  {
+   "id": 95,
+   "factions": [
+    "dragons",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1043,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    10626,
+    4940
+   ],
+   "techs": [
+    10,
+    7
+   ],
+   "army": [
+    44,
+    3
+   ],
+   "civTech": [
+    5,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 81980,
+   "error": null
+  },
+  {
+   "id": 96,
+   "factions": [
+    "wizards",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1044,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1020,
+    14458
+   ],
+   "techs": [
+    7,
+    9
+   ],
+   "army": [
+    0,
+    78
+   ],
+   "civTech": [
+    4,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 105979,
+   "error": null
+  },
+  {
+   "id": 99,
+   "factions": [
+    "infernal",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1045,
+   "size": 100,
+   "seconds": 1391,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    10233,
+    494
+   ],
+   "techs": [
+    10,
+    5
+   ],
+   "army": [
+    24,
+    0
+   ],
+   "civTech": [
+    6,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 62952,
+   "error": null
+  },
+  {
+   "id": 100,
+   "factions": [
+    "wizards",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1046,
+   "size": 100,
+   "seconds": 1405,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    13139,
+    1865
+   ],
+   "techs": [
+    8,
+    3
+   ],
+   "army": [
+    53,
+    0
+   ],
+   "civTech": [
+    4,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 62866,
+   "error": null
+  },
+  {
+   "id": 101,
+   "factions": [
+    "symbiotes",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1046,
+   "size": 100,
+   "seconds": 1242,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    12005,
+    546
+   ],
+   "techs": [
+    6,
+    2
+   ],
+   "army": [
+    32,
+    0
+   ],
+   "civTech": [
+    3,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59776,
+   "error": null
+  },
+  {
+   "id": 103,
+   "factions": [
+    "myth",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1049,
+   "size": 100,
+   "seconds": 1064,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1697,
+    10810
+   ],
+   "techs": [
+    2,
+    8
+   ],
+   "army": [
+    0,
+    37
+   ],
+   "civTech": [
+    0,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 40393,
+   "error": null
+  },
+  {
+   "id": 102,
+   "factions": [
+    "elders",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1049,
+   "size": 100,
+   "seconds": 1186,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1656,
+    12452
+   ],
+   "techs": [
+    2,
+    11
+   ],
+   "army": [
+    0,
+    53
+   ],
+   "civTech": [
+    0,
+    8
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 57173,
+   "error": null
+  },
+  {
+   "id": 107,
+   "factions": [
+    "night",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1051,
+   "size": 100,
+   "seconds": 1200,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    10299,
+    1405
+   ],
+   "techs": [
+    9,
+    2
+   ],
+   "army": [
+    39,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 50256,
+   "error": null
+  },
+  {
+   "id": 104,
+   "factions": [
+    "elders",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1050,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    10551,
+    4821
+   ],
+   "techs": [
+    13,
+    5
+   ],
+   "army": [
+    22,
+    0
+   ],
+   "civTech": [
+    7,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 106585,
+   "error": null
+  },
+  {
+   "id": 106,
+   "factions": [
+    "elders",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1051,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    12789,
+    1062
+   ],
+   "techs": [
+    11,
+    2
+   ],
+   "army": [
+    47,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 83161,
+   "error": null
+  },
+  {
+   "id": 105,
+   "factions": [
+    "dragons",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1050,
+   "size": 100,
+   "seconds": 1282,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1536,
+    21521
+   ],
+   "techs": [
+    3,
+    9
+   ],
+   "army": [
+    0,
+    133
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 122932,
+   "error": null
+  },
+  {
+   "id": 108,
+   "factions": [
+    "elders",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1052,
+   "size": 100,
+   "seconds": 1075,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1714,
+    9789
+   ],
+   "techs": [
+    2,
+    7
+   ],
+   "army": [
+    0,
+    36
+   ],
+   "civTech": [
+    0,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 51369,
+   "error": null
+  },
+  {
+   "id": 111,
+   "factions": [
+    "symbiotes",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1053,
+   "size": 100,
+   "seconds": 1183,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    13532,
+    298
+   ],
+   "techs": [
+    11,
+    3
+   ],
+   "army": [
+    47,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 55366,
+   "error": null
+  },
+  {
+   "id": 110,
+   "factions": [
+    "elders",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1053,
+   "size": 100,
+   "seconds": 1262,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    796,
+    12822
+   ],
+   "techs": [
+    7,
+    9
+   ],
+   "army": [
+    0,
+    53
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 97384,
+   "error": null
+  },
+  {
+   "id": 112,
+   "factions": [
+    "myth",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1057,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1732,
+    9459
+   ],
+   "techs": [
+    2,
+    8
+   ],
+   "army": [
+    0,
+    22
+   ],
+   "civTech": [
+    0,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 67437,
+   "error": null
+  },
+  {
+   "id": 109,
+   "factions": [
+    "infernal",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 1052,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    5465,
+    10151
+   ],
+   "techs": [
+    7,
+    12
+   ],
+   "army": [
+    2,
+    29
+   ],
+   "civTech": [
+    4,
+    7
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 129395,
+   "error": null
+  },
+  {
+   "id": 114,
+   "factions": [
+    "myth",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1058,
+   "size": 100,
+   "seconds": 865,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1040,
+    11524
+   ],
+   "techs": [
+    3,
+    10
+   ],
+   "army": [
+    0,
+    37
+   ],
+   "civTech": [
+    0,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 39361,
+   "error": null
+  },
+  {
+   "id": 115,
+   "factions": [
+    "night",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1058,
+   "size": 100,
+   "seconds": 1013,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1042,
+    11177
+   ],
+   "techs": [
+    1,
+    10
+   ],
+   "army": [
+    0,
+    40
+   ],
+   "civTech": [
+    0,
+    7
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 46265,
+   "error": null
+  },
+  {
+   "id": 113,
+   "factions": [
+    "dragons",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1057,
+   "size": 100,
+   "seconds": 1435,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1205,
+    16599
+   ],
+   "techs": [
+    5,
+    14
+   ],
+   "army": [
+    0,
+    86
+   ],
+   "civTech": [
+    2,
+    8
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 105560,
+   "error": null
+  },
+  {
+   "id": 118,
+   "factions": [
+    "myth",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1060,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1385,
+    10364
+   ],
+   "techs": [
+    4,
+    9
+   ],
+   "army": [
+    0,
+    27
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 68820,
+   "error": null
+  },
+  {
+   "id": 116,
+   "factions": [
+    "myth",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1059,
+   "size": 100,
+   "seconds": 1352,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    11986,
+    272
+   ],
+   "techs": [
+    10,
+    2
+   ],
+   "army": [
+    40,
+    0
+   ],
+   "civTech": [
+    7,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 89618,
+   "error": null
+  },
+  {
+   "id": 119,
+   "factions": [
+    "symbiotes",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1060,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    3026,
+    7717
+   ],
+   "techs": [
+    2,
+    9
+   ],
+   "army": [
+    0,
+    16
+   ],
+   "civTech": [
+    0,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 58827,
+   "error": null
+  },
+  {
+   "id": 117,
+   "factions": [
+    "infernal",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 1059,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    5170,
+    9443
+   ],
+   "techs": [
+    6,
+    13
+   ],
+   "army": [
+    6,
+    16
+   ],
+   "civTech": [
+    2,
+    8
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 109710,
+   "error": null
+  },
+  {
+   "id": 121,
+   "factions": [
+    "night",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1065,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    10329,
+    3788
+   ],
+   "techs": [
+    7,
+    5
+   ],
+   "army": [
+    14,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 94192,
+   "error": null
+  },
+  {
+   "id": 120,
+   "factions": [
+    "dragons",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1065,
+   "size": 100,
+   "seconds": 1319,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1148,
+    18250
+   ],
+   "techs": [
+    5,
+    8
+   ],
+   "army": [
+    0,
+    112
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 101225,
+   "error": null
+  },
+  {
+   "id": 123,
+   "factions": [
+    "infernal",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1066,
+   "size": 100,
+   "seconds": 1269,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1325,
+    11846
+   ],
+   "techs": [
+    4,
+    8
+   ],
+   "army": [
+    0,
+    49
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 69553,
+   "error": null
+  },
+  {
+   "id": 122,
+   "factions": [
+    "dragons",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1066,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    6245,
+    8537
+   ],
+   "techs": [
+    5,
+    5
+   ],
+   "army": [
+    10,
+    16
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 112709,
+   "error": null
+  },
+  {
+   "id": 125,
+   "factions": [
+    "symbiotes",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 1067,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    1863,
+    8624
+   ],
+   "techs": [
+    4,
+    8
+   ],
+   "army": [
+    0,
+    17
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59731,
+   "error": null
+  },
+  {
+   "id": 124,
+   "factions": [
+    "dragons",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1067,
+   "size": 100,
+   "seconds": 1470,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    16864,
+    1538
+   ],
+   "techs": [
+    9,
+    3
+   ],
+   "army": [
+    119,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 117691,
+   "error": null
+  },
+  {
+   "id": 126,
+   "factions": [
+    "night",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1073,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    16593,
+    431
+   ],
+   "techs": [
+    15,
+    5
+   ],
+   "army": [
+    65,
+    2
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 124779,
+   "error": null
+  },
+  {
+   "id": 129,
+   "factions": [
+    "symbiotes",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1074,
+   "size": 100,
+   "seconds": 591,
+   "difficulty": "standard",
+   "winner": 0,
+   "values": [
+    6675,
+    1303
+   ],
+   "techs": [
+    5,
+    2
+   ],
+   "army": [
+    20,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 17631,
+   "error": null
+  },
+  {
+   "id": 128,
+   "factions": [
+    "night",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1074,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    2069,
+    8929
+   ],
+   "techs": [
+    6,
+    5
+   ],
+   "army": [
+    0,
+    32
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 78401,
+   "error": null
+  },
+  {
+   "id": 130,
+   "factions": [
+    "infernal",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 1081,
+   "size": 100,
+   "seconds": 927,
+   "difficulty": "standard",
+   "winner": 1,
+   "values": [
+    1283,
+    9313
+   ],
+   "techs": [
+    3,
+    7
+   ],
+   "army": [
+    0,
+    35
+   ],
+   "civTech": [
+    1,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 35217,
+   "error": null
+  },
+  {
+   "id": 127,
+   "factions": [
+    "infernal",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 1073,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    9249,
+    7969
+   ],
+   "techs": [
+    8,
+    8
+   ],
+   "army": [
+    22,
+    14
+   ],
+   "civTech": [
+    4,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 125697,
+   "error": null
+  },
+  {
+   "id": 131,
+   "factions": [
+    "symbiotes",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1081,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "standard",
+   "winner": null,
+   "values": [
+    4431,
+    9947
+   ],
+   "techs": [
+    5,
+    8
+   ],
+   "army": [
+    0,
+    24
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 60372,
+   "error": null
+  }
+ ]
+}

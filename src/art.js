@@ -5,7 +5,8 @@ const palettes={Kareth:['#606753','#68755b','#777565','#42777b'],Elyndra:['#5f70
 function rgb(hex){return hex.match(/\w\w/g).map(x=>parseInt(x,16));}function tint(hex,n){return '#'+rgb(hex).map(v=>Math.max(0,Math.min(255,Math.round(v+n))).toString(16).padStart(2,'0')).join('');}
 // World presentation scales distinguish a multi-ton chassis from a standing soldier.
 const vehicleScales={'Infantry Fighting Vehicle':1.5,'Main Battle Tank':1.65,'Self-Propelled Artillery':1.6,'Fighter Aircraft':1.35,'Gunship':1.35,'Imperial Tank':1.6,'Siege Walker':1.35,'Winged Hunter':1.25,'Heavy Walker':1.35,'Siege Crawler':1.4,'Juggernaut':1.4,'Hunter-Killer':1.3,'Interceptor Drone':1.15,'Sentinel':1.2,'Battering Ram':1.3,'Heavy Catapult':1.35,'Runic Siege Engine':1.35,'Advanced Dwarven Artillery':1.45,'Nightbreaker Combat Vehicle':1.55};
-function unitScale(d){return vehicleScales[d?.name]||1;}
+// Brood bodies are drawn smaller so a hatched brood reads as a swarm, not three full soldiers.
+function unitScale(d){return (vehicleScales[d?.name]||1)*(d?.brood?.72:1);}
 function mixColor(a,b,t=.5){const aa=rgb(a),bb=rgb(b);return '#'+aa.map((x,i)=>Math.round(x+(bb[i]-x)*t).toString(16).padStart(2,'0')).join('');}
 function unitLivery(d,f){const rows=f.units.filter(u=>u.role===d.role),i=Math.max(0,rows.findIndex(u=>u.id===d.id)),base={worker:'#9b865d',scout:'#60785e',melee:'#8a5c50',rifle:'#5a7b8b',heavy:'#687184',aa:'#92704e',support:'#a8ad92',stealth:'#475f64',fighter:'#657c99',gunship:'#88666e',siege:'#928159',elite:'#857292',tank:'#6e7a68',giant:'#73685a'}[d.role]||'#7e8170';return {primary:tint(base,i%2?17:-i*6),trim:tint(base,45-i*4),variant:i};}
 function buildingLivery(d,f){const i=Math.max(0,f.buildings.filter(b=>b.kind===d.kind).findIndex(b=>b.id===d.id)),colors=['#5c7884','#956d52','#788257','#866b8e','#69938d'],base={hq:'#717b8b',house:'#988262',inf:'#816b55',armor:'#8a6251',air:'#647f87',lab:colors[i%5],elite:'#8d7692',defense:'#717764',depot:'#9a895b',counter:'#736477',support:'#93a38a',extractor:{ore:'#958361',oil:'#53716d',aether:'#7ba6a1',rift:'#9578ae'}[d.resource]||'#898b78'}[d.kind]||colors[i%5];return {primary:i&&d.kind!=='lab'?mixColor(base,colors[i%5],.6):base,variant:i};}
@@ -263,7 +264,7 @@ class Art{
  ctx.globalCompositeOperation='source-atop';for(let i=0;i<900;i++){const x=Math.floor(hash(i,2,19)*240),y=Math.floor(hash(i,5,23)*220);ctx.fillStyle=i%3?'#0d171a14':'#eee4b71c';ctx.fillRect(x,y,1,1);}ctx.globalCompositeOperation='source-over';
  this.cache.set(key,c);return c;}
 
- releaseUnit(d,f,angle){const deferred=this.liveRendering;this.liveRendering=false;try{return this.unit(d,f,angle,'attack',2);}finally{this.liveRendering=deferred;}}
+ releaseUnit(d,f,angle){if(d?.modelOf&&D.units[d.modelOf])d=D.units[d.modelOf];const deferred=this.liveRendering;this.liveRendering=false;try{return this.unit(d,f,angle,'attack',2);}finally{this.liveRendering=deferred;}}
  archiveUnit(key,c){
  if(!c?.getContext)return;this.unitArchive??=new Map();if(this.unitArchive.has(key))return;
  const ctx=c.getContext('2d'),full=ctx.getImageData(0,0,c.width,c.height);let x0=c.width,y0=c.height,x1=-1,y1=-1;
@@ -275,7 +276,7 @@ class Art{
  restoreUnit(key){const a=this.unitArchive?.get(key);if(!a)return null;this.unitArchive.delete(key);this.unitArchive.set(key,a);const c=canvas(336,336),ctx=c.getContext('2d');ctx.putImageData(a.pixels,a.x,a.y);if(a.owner){const p=a.owner;c.ownerPaint={x:p.x,y:p.y,data:ctx.getImageData(p.x,p.y,p.w,p.h),indices:p.indices,light:p.light,color:p.color};}if(a.weaponMuzzle)c.weaponMuzzle=a.weaponMuzzle;return this.keepUnit(key,c);}
  keepUnit(key,c){while(this.unitArchiveBytes>64*1024*1024){const k=this.unitArchive.keys().next().value;this.unitArchiveBytes-=this.unitArchive.get(k).pixels.data.byteLength;this.unitArchive.delete(k);}this.unitKeys??=new Set();if(!this.cache.has(key))this.archiveUnit(key,c);this.unitKeys.delete(key);this.unitKeys.add(key);this.cache.set(key,c);while(this.unitKeys.size>160){const oldest=this.unitKeys.values().next().value;this.unitKeys.delete(oldest);this.cache.delete(oldest);}return c;}
 
- unit(d,f,angle,action,frame,occupancy=0){
+ unit(d,f,angle,action,frame,occupancy=0){if(d?.modelOf&&D.units[d.modelOf])d=D.units[d.modelOf];
  if(['attack','gather','gatherOil','build','heal','scratch','yawn'].includes(action))frame%=4;
  if(action==='dead'||action==='ready'||action==='idle'&&!d.air&&d.faction!=='symbiotes')frame=0;
  // Legacy fallback drawing below is retained for offline compatibility. Actual

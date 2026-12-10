@@ -1,0 +1,1989 @@
+{
+ "results": [
+  {
+   "civ": "insects",
+   "opponent": "wizards",
+   "layout": "natural",
+   "seconds": 930,
+   "winner": "insects",
+   "identity": {
+    "damageShare": 25.3,
+    "survivalShare": 33.2,
+    "economyShare": 0,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 21.2,
+    "favorPerMinute": 11,
+    "favorSpent": 30,
+    "activeUses": 43,
+    "traits": 5,
+    "raw": {
+     "dealt": 10704.029550000008,
+     "mechDealt": 1132,
+     "bonusDealt": 1576.9221972653625,
+     "taken": 4599.800000000003,
+     "healed": 1529.4000000000299,
+     "shielded": 0,
+     "negated": 0,
+     "mechIncome": 0,
+     "mechUnits": 0,
+     "floats": 329,
+     "favorEarned": 170.50741199999973,
+     "favorSpent": 29.888111999999992,
+     "gathered": 14218
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "speedMul": 21183,
+    "afterHit": 1675,
+    "outgoing": 1273,
+    "ability:frenzy": 43
+   },
+   "traits": [
+    "Armor-Cracking Mandibles",
+    "Molting",
+    "Acid Glands",
+    "Resin Bulwark",
+    "Paralytic Sting"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Soldier Ant",
+     "ability": "frenzy",
+     "alive": 18
+    },
+    {
+     "unit": "Sapper Termite",
+     "ability": "burrow",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Queen Chamber",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Queen Chamber",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Queen Chamber",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 5,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 0,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 12,
+      "traits": 2
+     },
+     {
+      "t": 600,
+      "army": 1,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 21,
+      "traits": 5
+     },
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 0
+     }
+    ]
+   ],
+   "wallMs": 54232,
+   "error": null
+  },
+  {
+   "civ": "machines",
+   "opponent": "insects",
+   "layout": "natural",
+   "seconds": 1105,
+   "winner": "insects",
+   "identity": {
+    "damageShare": 33.9,
+    "survivalShare": 9.9,
+    "economyShare": 3.3,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 9.9,
+    "favorPerMinute": 4.1,
+    "favorSpent": 60,
+    "activeUses": 23,
+    "traits": 1,
+    "raw": {
+     "dealt": 6925.852550000004,
+     "mechDealt": 2000,
+     "bonusDealt": 344.65254999999945,
+     "taken": 21986.79579999997,
+     "healed": 0,
+     "shielded": 2423.1188999999995,
+     "negated": 0,
+     "mechIncome": 142,
+     "mechUnits": 0,
+     "floats": 183,
+     "favorEarned": 75.43800000000205,
+     "favorSpent": 59.946,
+     "gathered": 4123
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "ability:overcharge": 20,
+    "afterHit": 69,
+    "anyDeath": 98,
+    "ability:recall": 3,
+    "outgoing": 12
+   },
+   "traits": [
+    "Target Sharing"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Blade Drone",
+     "ability": "overcharge",
+     "alive": 0
+    },
+    {
+     "unit": "Pulse Sentry",
+     "ability": "overcharge",
+     "alive": 0
+    },
+    {
+     "unit": "Hunter-Killer",
+     "ability": "overclock",
+     "alive": 0
+    },
+    {
+     "unit": "Command Relay",
+     "ability": "recall",
+     "alive": 0
+    },
+    {
+     "unit": "Juggernaut",
+     "ability": "fortress",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Central Kernel",
+     "power": "patron_1",
+     "built": false
+    },
+    {
+     "building": "Central Kernel",
+     "power": "patron_2",
+     "built": false
+    },
+    {
+     "building": "Central Kernel",
+     "power": "patron_3",
+     "built": false
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 5,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 1,
+      "traits": 1
+     },
+     {
+      "t": 600,
+      "army": 10,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 1
+     },
+     {
+      "t": 900,
+      "army": 15,
+      "traits": 2
+     }
+    ]
+   ],
+   "wallMs": 70510,
+   "error": null
+  },
+  {
+   "civ": "humans",
+   "opponent": "primates",
+   "layout": "natural",
+   "seconds": 1200,
+   "winner": null,
+   "identity": {
+    "damageShare": 5.8,
+    "survivalShare": 89,
+    "economyShare": 0,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 15.2,
+    "favorPerMinute": 5.7,
+    "favorSpent": 0,
+    "activeUses": 258,
+    "traits": 4,
+    "raw": {
+     "dealt": 19847.5680000009,
+     "mechDealt": 0,
+     "bonusDealt": 1155.933333333357,
+     "taken": 3449.1923749999964,
+     "healed": 3059.7241249997105,
+     "shielded": 0,
+     "negated": 84,
+     "mechIncome": 0,
+     "mechUnits": 0,
+     "floats": 304,
+     "favorEarned": 113.97600000000395,
+     "gathered": 10823
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "power:sweep": 2,
+    "ability:stimpack": 256,
+    "afterHit": 4638,
+    "onDeath": 22,
+    "incoming": 6
+   },
+   "traits": [
+    "Suppressive Fire",
+    "Trench Doctrine",
+    "Reactive Armor",
+    "Field Workshops"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Rifleman",
+     "ability": "stimpack",
+     "alive": 16
+    },
+    {
+     "unit": "Medic",
+     "ability": "stim",
+     "alive": 0
+    },
+    {
+     "unit": "Self-Propelled Artillery",
+     "ability": "siege",
+     "alive": 0
+    },
+    {
+     "unit": "Commando",
+     "ability": "cloak",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Command Center",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Command Center",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Command Center",
+     "power": "patron_3",
+     "built": true
+    },
+    {
+     "building": "Command Center",
+     "power": "sweep",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 6,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 6,
+      "traits": 3
+     },
+     {
+      "t": 600,
+      "army": 1,
+      "traits": 1
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 14,
+      "traits": 4
+     },
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 1
+     }
+    ],
+    [
+     {
+      "t": 1200,
+      "army": 21,
+      "traits": 4
+     },
+     {
+      "t": 1200,
+      "army": 0,
+      "traits": 1
+     }
+    ]
+   ],
+   "wallMs": 82147,
+   "error": null
+  },
+  {
+   "civ": "reptilians",
+   "opponent": "wizards",
+   "layout": "natural",
+   "seconds": 1200,
+   "winner": null,
+   "identity": {
+    "damageShare": 34,
+    "survivalShare": 5.2,
+    "economyShare": 9.4,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 7.2,
+    "favorPerMinute": 2.4,
+    "favorSpent": 46,
+    "activeUses": 15,
+    "traits": 2,
+    "raw": {
+     "dealt": 7089.225554999957,
+     "mechDealt": 2081.3532600000012,
+     "bonusDealt": 328.8803576086963,
+     "taken": 10926.147000000059,
+     "healed": 0,
+     "shielded": 0,
+     "negated": 593.9000000000012,
+     "mechIncome": 1137.0000000000002,
+     "mechUnits": 0,
+     "floats": 145,
+     "favorEarned": 49,
+     "favorSpent": 46,
+     "gathered": 10900
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "afterHit": 619,
+    "ability:capture": 15,
+    "incoming": 158
+   },
+   "traits": [
+    "Legion Venomcraft",
+    "Legion Scale Shields"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Legionnaire",
+     "ability": "capture",
+     "alive": 4
+    },
+    {
+     "unit": "Subjugator",
+     "ability": "dominate",
+     "alive": 0
+    },
+    {
+     "unit": "War-Beast",
+     "ability": "devour",
+     "alive": 0
+    },
+    {
+     "unit": "Imperial Guard",
+     "ability": "shieldwall",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Imperial Seat",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Imperial Seat",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Imperial Seat",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 2
+     },
+     {
+      "t": 300,
+      "army": 2,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 9,
+      "traits": 2
+     },
+     {
+      "t": 600,
+      "army": 4,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 6,
+      "traits": 2
+     },
+     {
+      "t": 900,
+      "army": 3,
+      "traits": 3
+     }
+    ],
+    [
+     {
+      "t": 1200,
+      "army": 11,
+      "traits": 2
+     },
+     {
+      "t": 1200,
+      "army": 11,
+      "traits": 4
+     }
+    ]
+   ],
+   "wallMs": 101470,
+   "error": null
+  },
+  {
+   "civ": "wizards",
+   "opponent": "myth",
+   "layout": "natural",
+   "seconds": 1049,
+   "winner": "myth",
+   "identity": {
+    "damageShare": 48.7,
+    "survivalShare": 4.2,
+    "economyShare": 0,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 46.4,
+    "favorPerMinute": 18.9,
+    "favorSpent": 180,
+    "activeUses": 25,
+    "traits": 2,
+    "raw": {
+     "dealt": 2677.9541799999934,
+     "mechDealt": 1305.5,
+     "bonusDealt": 0,
+     "taken": 22202.784799999987,
+     "healed": 0,
+     "shielded": 979.2312,
+     "negated": 0,
+     "mechIncome": 0,
+     "mechUnits": 0,
+     "floats": 811,
+     "favorEarned": 330.0000000000035,
+     "favorSpent": 180,
+     "gathered": 6169
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "afterHit": 86,
+    "ability:arcanebolt": 17,
+    "power:fireball": 3,
+    "power:quagmire": 5
+   },
+   "traits": [
+    "Chain Lightning",
+    "Stone Skin"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Spellguard",
+     "ability": "arcanebolt",
+     "alive": 0
+    },
+    {
+     "unit": "Transfigurer",
+     "ability": "polymorph",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Wizarding Hall",
+     "power": "patron_1",
+     "built": false
+    },
+    {
+     "building": "Wizarding Hall",
+     "power": "patron_2",
+     "built": false
+    },
+    {
+     "building": "Wizarding Hall",
+     "power": "patron_3",
+     "built": false
+    },
+    {
+     "building": "Evocation Academy",
+     "power": "fireball",
+     "built": false
+    },
+    {
+     "building": "Enchantment Academy",
+     "power": "blink",
+     "built": false
+    },
+    {
+     "building": "Alchemy Academy",
+     "power": "mend",
+     "built": false
+    },
+    {
+     "building": "Transfiguration Academy",
+     "power": "quagmire",
+     "built": false
+    },
+    {
+     "building": "Grand Academy",
+     "power": "meteor",
+     "built": false
+    },
+    {
+     "building": "Warding Sanctum",
+     "power": "aegis",
+     "built": false
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 2,
+      "traits": 1
+     },
+     {
+      "t": 600,
+      "army": 6,
+      "traits": 5
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 2
+     },
+     {
+      "t": 900,
+      "army": 22,
+      "traits": 6
+     }
+    ]
+   ],
+   "wallMs": 55985,
+   "error": null
+  },
+  {
+   "civ": "primates",
+   "opponent": "elders",
+   "layout": "natural",
+   "seconds": 1181,
+   "winner": "primates",
+   "identity": {
+    "damageShare": 28.5,
+    "survivalShare": 3.6,
+    "economyShare": 1.6,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 12.2,
+    "favorPerMinute": 5.8,
+    "favorSpent": 90,
+    "activeUses": 100,
+    "traits": 6,
+    "raw": {
+     "dealt": 25251.159659999368,
+     "mechDealt": 2757,
+     "bonusDealt": 4428.034035494096,
+     "taken": 7572.072000000008,
+     "healed": 275.3999999999962,
+     "shielded": 0,
+     "negated": 0,
+     "mechIncome": 299,
+     "mechUnits": 0,
+     "floats": 241,
+     "favorEarned": 114,
+     "favorSpent": 90,
+     "gathered": 17883
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "productionMul": 2541,
+    "ability:warcry": 100,
+    "outgoing": 1052,
+    "afterHit": 2874,
+    "onKill": 60,
+    "onDeath": 47,
+    "attackSpeed": 5493
+   },
+   "traits": [
+    "Bone-Breaker Blows",
+    "Battle Rage",
+    "Hunter's Evasion",
+    "Barbed Javelins",
+    "Boulder Shatter",
+    "Crew Repair"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Club Warrior",
+     "ability": "warcry",
+     "alive": 14
+    },
+    {
+     "unit": "Shieldback",
+     "ability": "taunt",
+     "alive": 5
+    },
+    {
+     "unit": "Silverback Champion",
+     "ability": "roar",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Great Lodge",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Great Lodge",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Great Lodge",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 2
+     },
+     {
+      "t": 300,
+      "army": 3,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 11,
+      "traits": 2
+     },
+     {
+      "t": 600,
+      "army": 2,
+      "traits": 1
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 14,
+      "traits": 3
+     },
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 2
+     }
+    ]
+   ],
+   "wallMs": 75159,
+   "error": null
+  },
+  {
+   "civ": "myth",
+   "opponent": "night",
+   "layout": "natural",
+   "seconds": 899,
+   "winner": "myth",
+   "identity": {
+    "damageShare": 9.9,
+    "survivalShare": 19.3,
+    "economyShare": 0,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 41.2,
+    "favorPerMinute": 10,
+    "favorSpent": 0,
+    "activeUses": 339,
+    "traits": 6,
+    "raw": {
+     "dealt": 13424.399999999921,
+     "mechDealt": 0,
+     "bonusDealt": 1330.6580000000013,
+     "taken": 298.908,
+     "healed": 31.050000000000182,
+     "shielded": 0,
+     "negated": 33.21200000000002,
+     "mechIncome": 0,
+     "mechUnits": 0,
+     "floats": 618,
+     "favorEarned": 150,
+     "gathered": 10877
+    },
+    "verdict": "noticeable"
+   },
+   "counts": {
+    "ability:fleet": 339,
+    "rangeAdd": 330456,
+    "outgoing": 248
+   },
+   "traits": [
+    "War Charge",
+    "Bronze Aegis",
+    "Oracle's Eye",
+    "Feather Wards",
+    "Cyclopean Crushing",
+    "Titanic Hide"
+   ],
+   "traitTotal": 10,
+   "abilityUnits": [
+    {
+     "unit": "Centaur Archer",
+     "ability": "fleet",
+     "alive": 30
+    },
+    {
+     "unit": "Minotaur Champion",
+     "ability": "gore",
+     "alive": 0
+    },
+    {
+     "unit": "Gorgon Seer",
+     "ability": "petrify",
+     "alive": 9
+    }
+   ],
+   "powers": [
+    {
+     "building": "Great Agora",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Great Agora",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Great Agora",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 0,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 6,
+      "traits": 5
+     },
+     {
+      "t": 600,
+      "army": 0,
+      "traits": 0
+     }
+    ]
+   ],
+   "wallMs": 40130,
+   "error": null
+  },
+  {
+   "civ": "elders",
+   "opponent": "dragons",
+   "layout": "natural",
+   "seconds": 1200,
+   "winner": null,
+   "identity": {
+    "damageShare": 17.3,
+    "survivalShare": 6.8,
+    "economyShare": 2.9,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 33.4,
+    "favorPerMinute": 4.1,
+    "favorSpent": 0,
+    "activeUses": 23,
+    "traits": 4,
+    "raw": {
+     "dealt": 4994.282430000006,
+     "mechDealt": 94,
+     "bonusDealt": 771.5080874649175,
+     "taken": 34743.185450000485,
+     "healed": 121.69999999999997,
+     "shielded": 0,
+     "negated": 2404.114349999999,
+     "mechIncome": 205.00000000000023,
+     "mechUnits": 0,
+     "floats": 668,
+     "favorEarned": 81.09359999999971,
+     "gathered": 6940
+    },
+    "verdict": "noticeable"
+   },
+   "counts": {
+    "incoming": 2389,
+    "afterHit": 281,
+    "productionMul": 4219,
+    "onKill": 33,
+    "outgoing": 100,
+    "ability:battlefury": 23
+   },
+   "traits": [
+    "Runic Bolts",
+    "Mithril Plates",
+    "Orc Assault Craft",
+    "Trollhide War Harness"
+   ],
+   "traitTotal": 9,
+   "abilityUnits": [
+    {
+     "unit": "Elf Archer",
+     "ability": "volley",
+     "alive": 0
+    },
+    {
+     "unit": "Orc Warrior",
+     "ability": "battlefury",
+     "alive": 0
+    },
+    {
+     "unit": "Goblin Sapper",
+     "ability": "charge",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "High Council",
+     "power": "patron_1",
+     "built": false
+    },
+    {
+     "building": "High Council",
+     "power": "patron_2",
+     "built": false
+    },
+    {
+     "building": "High Council",
+     "power": "patron_3",
+     "built": false
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 4,
+      "traits": 1
+     },
+     {
+      "t": 300,
+      "army": 3,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 5,
+      "traits": 4
+     },
+     {
+      "t": 600,
+      "army": 6,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 4
+     },
+     {
+      "t": 900,
+      "army": 31,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 1200,
+      "army": 0,
+      "traits": 4
+     },
+     {
+      "t": 1200,
+      "army": 89,
+      "traits": 3
+     }
+    ]
+   ],
+   "wallMs": 81929,
+   "error": null
+  },
+  {
+   "civ": "night",
+   "opponent": "symbiotes",
+   "layout": "natural",
+   "seconds": 979,
+   "winner": "night",
+   "identity": {
+    "damageShare": 8.1,
+    "survivalShare": 39.5,
+    "economyShare": 0,
+    "unitsCreated": 15,
+    "feedbackPerMinute": 7.8,
+    "favorPerMinute": 10.9,
+    "favorSpent": 90,
+    "activeUses": 41,
+    "traits": 4,
+    "raw": {
+     "dealt": 19890.118000000402,
+     "mechDealt": 864.2117999999992,
+     "bonusDealt": 756.0985000000019,
+     "taken": 2955.926750000003,
+     "healed": 1166.647525000002,
+     "shielded": 0,
+     "negated": 0,
+     "mechIncome": 0,
+     "mechUnits": 15,
+     "floats": 128,
+     "favorEarned": 177.79610400000013,
+     "favorSpent": 90,
+     "gathered": 11360
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "onDeath": 13,
+    "afterHit": 2439,
+    "ability:bloodfrenzy": 32,
+    "ability:mesmerize": 9,
+    "outgoing": 29
+   },
+   "traits": [
+    "Vampire Anatomical Marksmanship",
+    "Vampire Ballistic Weave",
+    "Revenant Ordnance Binding",
+    "Revenant Reinforced Bodies"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Vampire Operative",
+     "ability": "mesmerize",
+     "alive": 2
+    },
+    {
+     "unit": "Vampire Duelist",
+     "ability": "bloodfrenzy",
+     "alive": 5
+    },
+    {
+     "unit": "Lycan Tracker",
+     "ability": "howl",
+     "alive": 0
+    },
+    {
+     "unit": "Blood Mage",
+     "ability": "rite",
+     "alive": 0
+    },
+    {
+     "unit": "Wraith",
+     "ability": "phase",
+     "alive": 0
+    },
+    {
+     "unit": "Ancient Vampire",
+     "ability": "drain",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Night Citadel",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Night Citadel",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Night Citadel",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 6,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 1,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 11,
+      "traits": 2
+     },
+     {
+      "t": 600,
+      "army": 3,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 22,
+      "traits": 4
+     },
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 0
+     }
+    ]
+   ],
+   "wallMs": 49181,
+   "error": null
+  },
+  {
+   "civ": "dragons",
+   "opponent": "infernal",
+   "layout": "natural",
+   "seconds": 1200,
+   "winner": null,
+   "identity": {
+    "damageShare": 51.9,
+    "survivalShare": 0.4,
+    "economyShare": 0,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 6,
+    "favorPerMinute": 0,
+    "favorSpent": 0,
+    "activeUses": 109,
+    "traits": 2,
+    "raw": {
+     "dealt": 12865.043999999896,
+     "mechDealt": 6671.599999999959,
+     "bonusDealt": 0,
+     "taken": 3531.7947799999993,
+     "healed": 0,
+     "shielded": 0,
+     "negated": 14,
+     "mechIncome": 0,
+     "mechUnits": 0,
+     "floats": 121,
+     "gathered": 10379
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "ability:firepot": 109,
+    "afterHit": 1857,
+    "incoming": 4
+   },
+   "traits": [
+    "Kobold Firecraft",
+    "Draconian Scale Harness"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Kobold Slinger",
+     "ability": "firepot",
+     "alive": 6
+    },
+    {
+     "unit": "Dragon Sage",
+     "ability": "rekindle",
+     "alive": 0
+    },
+    {
+     "unit": "Ancient Dragon",
+     "ability": "inferno",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Hoard Throne",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Hoard Throne",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Hoard Throne",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 6,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 5,
+      "traits": 1
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 11,
+      "traits": 2
+     },
+     {
+      "t": 600,
+      "army": 1,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 6,
+      "traits": 2
+     },
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 1200,
+      "army": 14,
+      "traits": 2
+     },
+     {
+      "t": 1200,
+      "army": 0,
+      "traits": 2
+     }
+    ]
+   ],
+   "wallMs": 53024,
+   "error": null
+  },
+  {
+   "civ": "symbiotes",
+   "opponent": "reptilians",
+   "layout": "natural",
+   "seconds": 1200,
+   "winner": null,
+   "identity": {
+    "damageShare": 16.3,
+    "survivalShare": 15.2,
+    "economyShare": 0,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 2.6,
+    "favorPerMinute": 3.1,
+    "favorSpent": 52,
+    "activeUses": 6,
+    "traits": 0,
+    "raw": {
+     "dealt": 9388.662249999958,
+     "mechDealt": 1438,
+     "bonusDealt": 92.06924999999995,
+     "taken": 5438.414399999981,
+     "healed": 645.9635249999768,
+     "shielded": 0,
+     "negated": 212.91360000000006,
+     "mechIncome": 0,
+     "mechUnits": 0,
+     "floats": 53,
+     "favorEarned": 63,
+     "favorSpent": 52,
+     "gathered": 4099
+    },
+    "verdict": "noticeable"
+   },
+   "counts": {
+    "afterHit": 43,
+    "incoming": 29,
+    "ability:mend": 6,
+    "anyDeath": 82
+   },
+   "traits": [],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Talon",
+     "ability": "mend",
+     "alive": 0
+    },
+    {
+     "unit": "Carapace Beast",
+     "ability": "absorb",
+     "alive": 0
+    },
+    {
+     "unit": "Neural Binder",
+     "ability": "spike",
+     "alive": 0
+    },
+    {
+     "unit": "Root Colossus",
+     "ability": "root",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Prime Heart",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Prime Heart",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Prime Heart",
+     "power": "patron_3",
+     "built": true
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 3,
+      "traits": 0
+     },
+     {
+      "t": 300,
+      "army": 5,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 1,
+      "traits": 0
+     },
+     {
+      "t": 600,
+      "army": 4,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 0,
+      "traits": 0
+     },
+     {
+      "t": 900,
+      "army": 5,
+      "traits": 2
+     }
+    ],
+    [
+     {
+      "t": 1200,
+      "army": 0,
+      "traits": 0
+     },
+     {
+      "t": 1200,
+      "army": 5,
+      "traits": 2
+     }
+    ]
+   ],
+   "wallMs": 37052,
+   "error": null
+  },
+  {
+   "civ": "infernal",
+   "opponent": "humans",
+   "layout": "natural",
+   "seconds": 1200,
+   "winner": null,
+   "identity": {
+    "damageShare": 30,
+    "survivalShare": 6,
+    "economyShare": 0.2,
+    "unitsCreated": 0,
+    "feedbackPerMinute": 20.1,
+    "favorPerMinute": 4.1,
+    "favorSpent": 58,
+    "activeUses": 63,
+    "traits": 2,
+    "raw": {
+     "dealt": 14751.377039999941,
+     "mechDealt": 2868,
+     "bonusDealt": 1563.6979127272728,
+     "taken": 11845.684000000021,
+     "healed": 0,
+     "shielded": 0,
+     "negated": 753.6159999999999,
+     "mechIncome": 20,
+     "mechUnits": 0,
+     "floats": 402,
+     "favorEarned": 82.5,
+     "favorSpent": 58,
+     "gathered": 12439
+    },
+    "verdict": "defining"
+   },
+   "counts": {
+    "ability:bloodpact": 63,
+    "outgoing": 159,
+    "afterHit": 477,
+    "anyDeath": 206,
+    "incoming": 50
+   },
+   "traits": [
+    "Legion Hellfire Tempering",
+    "Legion Basalt Harness"
+   ],
+   "traitTotal": 6,
+   "abilityUnits": [
+    {
+     "unit": "Imp Skirmisher",
+     "ability": "bloodpact",
+     "alive": 2
+    },
+    {
+     "unit": "Gargoyle",
+     "ability": "stone",
+     "alive": 0
+    },
+    {
+     "unit": "Archdemon",
+     "ability": "rain",
+     "alive": 0
+    }
+   ],
+   "powers": [
+    {
+     "building": "Infernal Throne",
+     "power": "patron_1",
+     "built": true
+    },
+    {
+     "building": "Infernal Throne",
+     "power": "patron_2",
+     "built": true
+    },
+    {
+     "building": "Infernal Throne",
+     "power": "patron_3",
+     "built": true
+    },
+    {
+     "building": "Sacrificial Altar",
+     "power": "sacrifice",
+     "built": true
+    },
+    {
+     "building": "Summoning Circle",
+     "power": "summon_greater",
+     "built": false
+    },
+    {
+     "building": "Summoning Circle",
+     "power": "summon_arch",
+     "built": false
+    },
+    {
+     "building": "Abyssal Gate",
+     "power": "hellgate",
+     "built": false
+    }
+   ],
+   "timeline": [
+    [
+     {
+      "t": 300,
+      "army": 3,
+      "traits": 1
+     },
+     {
+      "t": 300,
+      "army": 5,
+      "traits": 0
+     }
+    ],
+    [
+     {
+      "t": 600,
+      "army": 5,
+      "traits": 2
+     },
+     {
+      "t": 600,
+      "army": 8,
+      "traits": 4
+     }
+    ],
+    [
+     {
+      "t": 900,
+      "army": 6,
+      "traits": 2
+     },
+     {
+      "t": 900,
+      "army": 14,
+      "traits": 4
+     }
+    ],
+    [
+     {
+      "t": 1200,
+      "army": 4,
+      "traits": 2
+     },
+     {
+      "t": 1200,
+      "army": 14,
+      "traits": 4
+     }
+    ]
+   ],
+   "wallMs": 64899,
+   "error": null
+  }
+ ],
+ "fingerprints": [
+  {
+   "a": "machines",
+   "b": "infernal",
+   "profileDistance": 0.28,
+   "sharedRules": 0.43
+  },
+  {
+   "a": "reptilians",
+   "b": "symbiotes",
+   "profileDistance": 0.26,
+   "sharedRules": 0.4
+  },
+  {
+   "a": "elders",
+   "b": "infernal",
+   "profileDistance": 0.3,
+   "sharedRules": 0.38
+  },
+  {
+   "a": "elders",
+   "b": "symbiotes",
+   "profileDistance": 0.18,
+   "sharedRules": 0.25
+  },
+  {
+   "a": "symbiotes",
+   "b": "infernal",
+   "profileDistance": 0.43,
+   "sharedRules": 0.5
+  },
+  {
+   "a": "machines",
+   "b": "symbiotes",
+   "profileDistance": 0.24,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "machines",
+   "b": "elders",
+   "profileDistance": 0.17,
+   "sharedRules": 0.22
+  },
+  {
+   "a": "reptilians",
+   "b": "elders",
+   "profileDistance": 0.26,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "reptilians",
+   "b": "infernal",
+   "profileDistance": 0.39,
+   "sharedRules": 0.33
+  },
+  {
+   "a": "machines",
+   "b": "reptilians",
+   "profileDistance": 0.21,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "primates",
+   "b": "infernal",
+   "profileDistance": 0.3,
+   "sharedRules": 0.2
+  },
+  {
+   "a": "primates",
+   "b": "elders",
+   "profileDistance": 0.55,
+   "sharedRules": 0.44
+  },
+  {
+   "a": "reptilians",
+   "b": "dragons",
+   "profileDistance": 0.71,
+   "sharedRules": 0.5
+  },
+  {
+   "a": "dragons",
+   "b": "infernal",
+   "profileDistance": 0.56,
+   "sharedRules": 0.33
+  },
+  {
+   "a": "insects",
+   "b": "wizards",
+   "profileDistance": 0.39,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "machines",
+   "b": "primates",
+   "profileDistance": 0.55,
+   "sharedRules": 0.2
+  },
+  {
+   "a": "insects",
+   "b": "machines",
+   "profileDistance": 0.66,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "insects",
+   "b": "infernal",
+   "profileDistance": 0.66,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "insects",
+   "b": "primates",
+   "profileDistance": 0.64,
+   "sharedRules": 0.22
+  },
+  {
+   "a": "insects",
+   "b": "elders",
+   "profileDistance": 0.67,
+   "sharedRules": 0.25
+  },
+  {
+   "a": "dragons",
+   "b": "symbiotes",
+   "profileDistance": 0.85,
+   "sharedRules": 0.4
+  },
+  {
+   "a": "machines",
+   "b": "wizards",
+   "profileDistance": 0.61,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "primates",
+   "b": "myth",
+   "profileDistance": 0.59,
+   "sharedRules": 0.11
+  },
+  {
+   "a": "elders",
+   "b": "dragons",
+   "profileDistance": 0.79,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "primates",
+   "b": "dragons",
+   "profileDistance": 0.63,
+   "sharedRules": 0.11
+  },
+  {
+   "a": "wizards",
+   "b": "infernal",
+   "profileDistance": 0.67,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "reptilians",
+   "b": "primates",
+   "profileDistance": 0.67,
+   "sharedRules": 0.11
+  },
+  {
+   "a": "wizards",
+   "b": "elders",
+   "profileDistance": 0.67,
+   "sharedRules": 0.11
+  },
+  {
+   "a": "insects",
+   "b": "myth",
+   "profileDistance": 0.74,
+   "sharedRules": 0.17
+  },
+  {
+   "a": "wizards",
+   "b": "primates",
+   "profileDistance": 0.68,
+   "sharedRules": 0.1
+  },
+  {
+   "a": "machines",
+   "b": "dragons",
+   "profileDistance": 0.74,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "primates",
+   "b": "symbiotes",
+   "profileDistance": 0.7,
+   "sharedRules": 0.1
+  },
+  {
+   "a": "insects",
+   "b": "symbiotes",
+   "profileDistance": 0.76,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "reptilians",
+   "b": "wizards",
+   "profileDistance": 0.79,
+   "sharedRules": 0.17
+  },
+  {
+   "a": "wizards",
+   "b": "symbiotes",
+   "profileDistance": 0.78,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "insects",
+   "b": "reptilians",
+   "profileDistance": 0.85,
+   "sharedRules": 0.17
+  },
+  {
+   "a": "myth",
+   "b": "infernal",
+   "profileDistance": 0.86,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "insects",
+   "b": "night",
+   "profileDistance": 1.02,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "humans",
+   "b": "primates",
+   "profileDistance": 0.94,
+   "sharedRules": 0.2
+  },
+  {
+   "a": "humans",
+   "b": "infernal",
+   "profileDistance": 1.05,
+   "sharedRules": 0.25
+  },
+  {
+   "a": "humans",
+   "b": "myth",
+   "profileDistance": 0.82,
+   "sharedRules": 0
+  },
+  {
+   "a": "humans",
+   "b": "dragons",
+   "profileDistance": 1.18,
+   "sharedRules": 0.33
+  },
+  {
+   "a": "insects",
+   "b": "humans",
+   "profileDistance": 1.02,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "primates",
+   "b": "night",
+   "profileDistance": 1.23,
+   "sharedRules": 0.33
+  },
+  {
+   "a": "myth",
+   "b": "elders",
+   "profileDistance": 1.04,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "machines",
+   "b": "myth",
+   "profileDistance": 1.06,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "wizards",
+   "b": "myth",
+   "profileDistance": 0.93,
+   "sharedRules": 0
+  },
+  {
+   "a": "humans",
+   "b": "symbiotes",
+   "profileDistance": 1.24,
+   "sharedRules": 0.29
+  },
+  {
+   "a": "machines",
+   "b": "night",
+   "profileDistance": 1.23,
+   "sharedRules": 0.25
+  },
+  {
+   "a": "humans",
+   "b": "reptilians",
+   "profileDistance": 1.31,
+   "sharedRules": 0.33
+  },
+  {
+   "a": "humans",
+   "b": "elders",
+   "profileDistance": 1.2,
+   "sharedRules": 0.22
+  },
+  {
+   "a": "wizards",
+   "b": "dragons",
+   "profileDistance": 1.15,
+   "sharedRules": 0.17
+  },
+  {
+   "a": "night",
+   "b": "infernal",
+   "profileDistance": 1.24,
+   "sharedRules": 0.25
+  },
+  {
+   "a": "insects",
+   "b": "dragons",
+   "profileDistance": 1.17,
+   "sharedRules": 0.17
+  },
+  {
+   "a": "elders",
+   "b": "night",
+   "profileDistance": 1.22,
+   "sharedRules": 0.22
+  },
+  {
+   "a": "wizards",
+   "b": "night",
+   "profileDistance": 1.14,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "machines",
+   "b": "humans",
+   "profileDistance": 1.2,
+   "sharedRules": 0.11
+  },
+  {
+   "a": "myth",
+   "b": "night",
+   "profileDistance": 1.25,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "myth",
+   "b": "dragons",
+   "profileDistance": 1.13,
+   "sharedRules": 0
+  },
+  {
+   "a": "night",
+   "b": "symbiotes",
+   "profileDistance": 1.26,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "humans",
+   "b": "night",
+   "profileDistance": 1.4,
+   "sharedRules": 0.25
+  },
+  {
+   "a": "myth",
+   "b": "symbiotes",
+   "profileDistance": 1.18,
+   "sharedRules": 0
+  },
+  {
+   "a": "humans",
+   "b": "wizards",
+   "profileDistance": 1.34,
+   "sharedRules": 0.13
+  },
+  {
+   "a": "reptilians",
+   "b": "night",
+   "profileDistance": 1.35,
+   "sharedRules": 0.14
+  },
+  {
+   "a": "reptilians",
+   "b": "myth",
+   "profileDistance": 1.22,
+   "sharedRules": 0
+  },
+  {
+   "a": "night",
+   "b": "dragons",
+   "profileDistance": 1.6,
+   "sharedRules": 0.14
+  }
+ ]
+}

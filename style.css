@@ -319,3 +319,13 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 .roster-row,.roster-head{display:grid;grid-template-columns:36px minmax(100px,1.4fr) minmax(96px,1fr) 72px;gap:6px;align-items:center;margin:8px 0}
 .roster-head{font-size:10px;color:#c0c9ca}.roster-row b{font-size:11px}.roster-row select{width:100%;min-width:0;font-size:11px;padding:8px 3px}
 @media(max-width:450px){.roster-row,.roster-head{grid-template-columns:28px minmax(70px,1.2fr) minmax(72px,1fr) 63px;gap:3px}}
+/* Clear difference between what you can do now and what you cannot: available actions glow warm and bright,
+   unavailable ones (cannot afford, missing a requirement, busy) are grey and dimmed. */
+.action:not(:disabled){border-color:#9c8346;background:linear-gradient(#2c271b,#1a1710);color:#f3e6c4;box-shadow:inset 0 1px 0 #ffffff14,0 0 0 1px #00000060}
+.action:not(:disabled):hover{border-color:#e0c070;background:linear-gradient(#3a3322,#211d13)}
+.action:not(:disabled) small{color:#e7cf8f}
+.action:disabled{opacity:.42;filter:grayscale(1);border-color:#26282b;background:#111316}
+.action:disabled canvas{opacity:.3}
+
+/* Defeated or resigned civilizations stand out on the scoreboard. */
+.score-row.out{opacity:.75}.score-row.out small:last-of-type{color:#ff7a6a;font-weight:600}.score-row.out span{text-decoration:line-through;text-decoration-color:#ff7a6a80}

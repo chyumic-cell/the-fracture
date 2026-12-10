@@ -196,7 +196,7 @@ function upgradePriority(config,research,army,enemies,fallback){
  const cost=d=>(d.cost||[]).reduce((sum,v,i)=>sum+v*[1,1.2,1.5,2][i],0);
  const force=army.filter(d=>d.damage>0&&(!research.affectedBuildings||research.affectedBuildings.includes(d.building))),investment=force.reduce((n,d)=>n+cost(d),0);
  const incoming=enemies.filter(d=>d.damage>0),average=incoming.length?incoming.reduce((n,d)=>n+d.damage,0)/incoming.length:20;
- const benefit=research.kind==='weapons'?.12:research.kind==='armor'?Math.min(.25,2/Math.max(8,average)):0;
+ const benefit=research.kind==='weapons'?.12:research.kind==='armor'?Math.min(.25,2/Math.max(8,average)):research.kind==='trait'?.1:0;
  const threshold=Math.max(.75,1.5-(config.grade-4)*.12);
  return investment*benefit>=cost(research)*threshold?96:fallback;
 }
@@ -235,7 +235,7 @@ function step(g,p,ctx={}){
  const serves=(b,r)=>{const d=definition(b);return b?.kind==='building'&&!!d&&((d.kind==='extractor'||d.kind==='deepMine')&&d.resource===D.resources[r]);},drops=ready.filter(b=>['extractor','deepMine'].includes(definition(b)?.kind));
  const queued=buildings.flatMap(b=>queueOf(b).filter(q=>q.kind==='unit').map(q=>D.units[q.type]).filter(Boolean));
  const armyDefs=[...military.map(definition),...queued.filter(d=>!d.worker&&!d.naval&&!d.transport&&d.role!=='merchant')].filter(Boolean),countRole=role=>armyDefs.filter(d=>d.role===role).length;
- const armySize=armyDefs.length,detectors=armyDefs.filter(d=>d.detector).length;
+ const armySize=armyDefs.reduce((n,d)=>n+1/(d.brood||1),0),detectors=armyDefs.filter(d=>d.detector).length;
  const foes=[...observed.values()],foeUnits=foes.filter(e=>e.kind==='unit').map(definition).filter(d=>d&&!d.worker);
  const airCount=foeUnits.filter(d=>d.air).length,armorCount=foeUnits.filter(d=>d.armored||d.armor>=3).length,meleeCount=foeUnits.filter(d=>d.range<1.6).length;
  const fortCount=foes.filter(e=>e.kind==='building'&&definition(e)?.kind==='defense').length,stealthSeen=foeUnits.some(d=>d.stealth);
@@ -254,6 +254,8 @@ function step(g,p,ctx={}){
   if(u.bonus==='armor'&&armorCount)value+=Math.min(12,armorCount*2)/(1+count*.3);
   if((u.splash||u.role==='heavy')&&meleeCount)value+=Math.min(9,meleeCount*1.5)/(1+count*.25);
   if(u.airOnly&&!airCount)value-=20;
+  // Signature units carry their civilization's abilities: keep a few in every army.
+  if(u.ability&&!u.summonOnly){const have=armyDefs.filter(d=>d.id===u.id).length,kinds=armyDefs.filter(d=>d.ability).length;value+=have===0?(armySize>=4?48:30):have<3?24:12/(1+have*.4);if(kinds===0&&armySize>=6)value+=15;}
   if(config.adaptiveEconomy&&C.category(u)==='breacher'){if(armySize<12)value-=35;else if(armyDefs.filter(d=>C.category(d)==='breacher').length>=Math.max(1,fortCount))value-=25;}
   // Match the real unit schema and combat multipliers, and discount counters
   // already recruited/queued. No invented antiAir/antiArmor role names.
@@ -375,6 +377,13 @@ function step(g,p,ctx={}){
  for(const id of strategistResearch)plan(researchAction(id,106));
  if(strategyTime>115&&workers.length>=9&&!threatened)plan(researchAction(f.id+'_economy',config.grade>=7&&workers.length>=12&&armySize>=3?92:69));
  if((strategyTime>130||config.techRush&&strategyTime>95)&&armySize>=7){plan(researchAction(f.id+'_weapons1',upgradePriority(config,D.research[f.id+'_weapons1'],military.map(definition),foeUnits,62)+(config.techRush?12:0)));if(strategyTime>175)plan(researchAction(f.id+'_armor1',upgradePriority(config,D.research[f.id+'_armor1'],military.map(definition),foeUnits,54)));}
+ // Civilization technologies and exclusive choices: every one the army can use, valued by benefit.
+ let civTechDue=false;if(strategyTime>150&&armySize>=4&&!threatened){
+  // Civilization technologies define how each side fights: pace them so one is always being pursued once the army exists.
+  const known=f.research.filter(r=>r.kind==='trait'&&tech.includes(r.id)).length,due=known<Math.floor((strategyTime-150)/150)+1;civTechDue=due;
+  // A technology at a building not yet raised is still pursued (the building comes first), a little lower.
+  const open=f.research.filter(r=>r.kind==='trait'&&!tech.includes(r.id)&&!(r.excludes||[]).some(x=>tech.includes(x))).map(r=>({r,v:upgradePriority(config,r,military.map(definition),foeUnits,64)-(own.some(b=>b.type===r.building&&b.progress>=1)?0:12)})).sort((a,b)=>b.v-a.v);
+  open.forEach(({r,v},i)=>plan(researchAction(r.id,i===0&&due?Math.max(v,97):v)));}
  if(strategyTime>270&&armySize>=18&&!threatened){plan(researchAction(f.id+'_weapons2',upgradePriority(config,D.research[f.id+'_weapons2'],military.map(definition),foeUnits,43)));plan(researchAction(f.id+'_armor2',upgradePriority(config,D.research[f.id+'_armor2'],military.map(definition),foeUnits,40)));}
  // Branch upgrades are only purchased for branches that are actually fielding units.
  if(strategyTime>230&&armySize>=15&&!threatened)for(const b of ready)if(armyDefs.filter(u=>u.building===b.type).length>=5)plan(researchAction(b.type+'_specialization',config.macroForecast&&ready.filter(v=>v.type===b.type&&queueOf(v).length).length>=2?95:39));
@@ -490,7 +499,7 @@ function step(g,p,ctx={}){
  const rebuildingArmy=armySize<Math.max(10,Math.min(28,workers.length*1.15),Math.min(32,foeUnits.length*1.2));
  // A weapon/armor upgrade benefits the army already on the field. Do not postpone
  // it forever while replacing casualties; reserve just one affordable reinforcement.
- const improvesArmy=config.forecastFire&&action?.kind==='research'&&['weapons','armor'].includes(action.def.kind)&&armySize>=8;
+ const improvesArmy=config.forecastFire&&action?.kind==='research'&&['weapons','armor','trait'].includes(action.def.kind)&&armySize>=8;
  const investmentFloor=improvesArmy||config.adaptiveEconomy&&action?.key.startsWith('capacity:')?Math.min(...readyChoices.filter(({u})=>u.damage>0&&!u.airOnly).map(({u})=>u.cost[0]),combatBudget):combatBudget;
  if(config.adaptiveEconomy&&action&&action.priority<100&&rebuildingArmy&&stock[0]-action.def.cost[0]<investmentFloor&&!(config.macroForecast&&!threatened&&armySize>=12&&fundable(action.def)))action=null;
  // Repel an observed superior attack before buying a future research branch.
@@ -589,9 +598,13 @@ function step(g,p,ctx={}){
  // A top choice that cannot be carried out right now (its site is being inspected, or it failed)
  // must not freeze the essential plans below it, such as housing, collectors and barracks.
  if(!bought&&mayBuy&&!action.deferred&&(action.looking||g.affordable(p.id,action.def.cost)))for(const alt of priorities.filter(a=>a!==action&&a.priority>=100&&!((state.failedSites[a.key]||0)>time)).slice(0,4))if(keepsFloor(alt)&&g.affordable(p.id,alt.def.cost)&&attempt(alt)){bought=true;state.lastInvestment=time;break;}
+ // Civilization technologies cost mostly Oil and Aetherite. While the top plan waits for other resources,
+ // buy a due one if that leaves enough of every resource for the plan it is waiting on.
+ if(!bought&&civTechDue){const t=priorities.find(a=>a.kind==='research'&&a.def.kind==='trait'&&!((state.failedSites[a.key]||0)>time));
+  if(t&&keepsFloor(t)&&t.def.cost.every((v,i)=>!v||stock[i]-v>=(action&&action!==t?action.def.cost[i]||0:0))&&attempt(t)){bought=true;state.lastInvestment=time;}}
  // Do not reserve an impossible resource forever. Stock accumulation still funds tech,
  // while a paced Ore-only replacement can keep the player alive during a shortage.
- const reserve=[...(!bought&&action&&action.priority>=45?state.goalCost:[0,0,0,0])];for(let i=0;i<4;i++){const survival=sustainable.cost[i]-(bought&&sustainable.ids.includes(action.def.id)?action.def.cost[i]:0);reserve[i]=config.macroForecast&&!bought&&action&&action.priority>=45&&!sustainable.ids.includes(action.def.id)?reserve[i]+survival:Math.max(reserve[i],survival);}reserve[0]=Math.max(reserve[0]||0,oreFloor);p.aiReserve=reserve;
+ const reserve=[...(!bought&&action&&action.priority>=45?state.goalCost:[0,0,0,0])];for(let i=0;i<4;i++){const survival=sustainable.cost[i]-(bought&&action&&sustainable.ids.includes(action.def.id)?action.def.cost[i]:0);reserve[i]=config.macroForecast&&!bought&&action&&action.priority>=45&&!sustainable.ids.includes(action.def.id)?reserve[i]+survival:Math.max(reserve[i],survival);}reserve[0]=Math.max(reserve[0]||0,oreFloor);p.aiReserve=reserve;
  function spendable(cost,emergency=false){return cost.every((v,i)=>config.recoveryCoordination&&v===0||stock[i]>=v&&((emergency&&(!v||stock[i]-v+(sustainable.liquidRemaining||sustainable.remaining)[i]>=sustainable.cost[i]+(i===0?120:30)))||stock[i]-v>=(reserve[i]||0)));}
  const queuedWorkers=queued.filter(d=>d.worker).length;
  const paidProduction=ready.filter(b=>['inf','counter','armor','air','elite','dock'].includes(definition(b)?.kind)).length;

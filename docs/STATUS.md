@@ -1,3 +1,85 @@
+# Structural civilization rules and unit power pacing - 9 December 2026 (night)
+
+Built the remaining structural differences: Infernal summoned buildings, Dragon hoard population, Primate tribe size
+from war halls and Renown, Night buildings hidden in mist, armed Reptilian structures, Human garrisons, Myth Offerings
+creatures, Elder race workers and crawling Symbiote buildings (see CIVILIZATION-IDENTITIES.md). Unit powers recharge
+once every 90 s. New effect, projectile and cocoon art is drawn with the game's own sprite-mesh renderer. Balance
+campaign rounds 1-3 and their changes are logged in docs/balance-campaign/LOG.md; each round is read on its own.
+All 21 gameplay suites and the browser test pass. Known failing older tests (build-placement and AI suites listed in
+earlier entries) are unchanged.
+
+# Playability and visuals pass - 9 December 2026 (evening)
+
+- Units ignoring orders (4-player colossal save): path finding had one shared budget per moment, so large AI
+  armies starved the player's orders. Each player now has its own budget, the human player the largest.
+  (tests/path-budget.test.cjs)
+- Powers are easy to find: a POWERS button in the top bar (key P) lists the patron choice and every power with
+  where it is researched, a Research button and a Cast/Target button.
+- Civilization tree (TREE button or key T in game, and a button beside the civilization picker in skirmish
+  setup): every building left to right in unlock order with lines to what it needs, its units, technologies by
+  tier, extensions, patrons and powers; hover for details; any civilization.
+- Tech tab: tiers in rows, extensions and building upgrades (deep mining) in their own section, the miner list
+  only on the Orders tab. Single clicks always register (buttons are no longer rebuilt on every refresh).
+  Rival patrons cannot be queued together.
+- Every combat unit has its own special attack chosen for that unit (16 kinds: volley, charge, pierce, poison,
+  snare, cleave, stun shot, burn, ram, chain lightning, shell, bombs, stomp, dive, guard, sprint), recharging
+  every 25-36 s; the Chimera breathes fire. No ability costs a unit its own health (Stim Pack, Stim Field,
+  Blood Pact and Blood Rite changed; Blood Rite spends Blood). Pop-up text is half size, not bold. Effects no
+  longer use canvas blur, and unit area queries use a spatial grid (big battles were slowing down).
+- Fields lie on the ground as true circles that follow the terrain; domes and wards reach less far onto higher
+  or lower ground and fliers sit higher (Machine force field, Wizard ward). Machines look robotic (double ring,
+  emitter nodes, scan beam), Wizards magical (counter-turning rings, chasing runes), Insect pheromone ground is a
+  honeycomb carpet that spreads slowly and affects only ground units. (fields.test)
+- Insect morphing: the Worker Ant spins a cocoon (same sprite renderer and lighting as the buildings, four
+  growth stages, cracks before hatching) and hatches as the building; insect buildings breathe. No scaffolding.
+- Workers who build a collector start mining it; after other buildings they walk to the next unfinished site.
+  (builder-followup.test) A gate falls as a whole when any of its cells is destroyed. (gate-collapse.test)
+  Available and unavailable buttons are clearly different. Every elimination is announced ("X has been
+  defeated by Y") and defeated civilizations are struck through on the scoreboard.
+- Balance campaign: round 1 (Natural) and its lever changes are in docs/balance-campaign/LOG.md; round 2
+  (Steppes) is running. No claim of even balance yet.
+
+# Civilization depth and balance campaign - 9 December 2026
+
+What changed, all tested (tests/*.test.cjs named below) and documented in CIVILIZATION-IDENTITIES.md:
+- Favor: every civilization has its own power currency, created by its own play and never mined (Command,
+  Captives, Charge, Royal Jelly, Renown, Mana, Accord, Offerings, Dread, Blood, Souls, Biomass). The top bar
+  shows its name. (patrons.test)
+- Patrons: three per civilization, figures rather than gods; one is chosen. Each has one power, and the three
+  cover attack, defense and economy, so the choice decides the kind of power. (patrons.test)
+- Powers: nothing is usable at the start; every power is researched. Each civilization also has a signature
+  power (Humans Ballistic Missile with a warning marker, Wizards Call Lightning, and ten others). (powers.test)
+- Broods: Insects and Symbiotes hatch some soldiers 2, 3 or 5 at a time, each body a fraction of the health,
+  damage and population; population is pooled and rounded up. (brood.test)
+- Fields instead of walls: Machine force-field domes slow enemies, Wizard wards burn them, Insect pheromone
+  ground slows them; each building inside adds half as much as the one before; all are drawn. Machine,
+  Wizard and Insect walls are gone; every Machine structure and Wizard academy is armed. (fields.test)
+- Every combat unit has a special attack (ability, fire breath, or an automatic one named in its civilization's
+  style), explained on the unit panel, with exaggerated effects. (breath.test, auto-specials.test)
+- Every building has at least five technologies in tiered themed lines; the Tech tab shows tiers in rows.
+  (upgrades.test)
+- Gentle slopes can be built on; only cliffs refuse a site. (placement-slope.test)
+
+Balance: the earlier opening-match rounds (docs/civ-balance-round1..7.json) were run before most of these
+changes and no longer describe the game. A 20-round campaign on rotating maps with 50-minute games
+(docs/balance-campaign/, tests/civ-campaign-report.cjs) is being restarted on the current rules; until it
+finishes, no claim is made that the civilizations are even.
+
+Known failing tests, unchanged by this work: build-placement (prerequisite check) and the older AI suites
+listed in earlier entries.
+
+# Civilization identities - 8 December 2026
+
+Each of the twelve civilizations now plays by its own rules, in the spirit of StarCraft's races and Age of Mythology's peoples. A shared engine (src/civ-mechanics.js) provides status effects, unit abilities, building powers, exclusive choices and summon-only units; each civilization's rules live in src/civs/<id>.js. Existing buildings and models are reused; some are renamed or repurposed, and a few units moved to the economic building that now trains them. Every civilization keeps markets and merchants, air, ground and sea units, and deep-mining upgrades.
+
+Examples: Humans siege mode, cloak and recon sweep; Machine shields and power network; Insect morphing, pheromone ground and swarm bonus; Primate veterancy and spoils; Reptilian captive labor and domination; Wizard spellbook powers; Elder racial synergy, guild perks and exclusive decrees; Mythological rites and hero bonuses; Draconic hoard power and whelp growth; Night Kingdom corpse raising and lifesteal; Infernal summoning, sacrifice and hellgates; Symbiote shared tissue and infestation. The six shared weapons and armor technologies were replaced by six civilization-specific technologies each. Every economic building has a real purpose. See CIVILIZATION-IDENTITIES.md.
+
+Night Kingdom follow-up: all its mechanics were checked in real combat. They worked, but were hard to notice, so now: Vampire Operatives have Mesmerize and Lycan Trackers have Howl, so early units have buttons; corpses also rise near Blood Mages, so raising works on the attack, not only at home; vampire feeding shows a heal pulse; and the Blood and Feral rules appear on the units that use them. The faction setup card now shows each civilization's 'How it plays' summary.
+
+UI: each unit's ability button shows its name and hotkey Q. Targeted abilities walk into range and cast on the clicked enemy, following it if it moves; a new order cancels the cast. Building powers appear at the top of the Orders tab with cost and recharge, and point powers use a targeting cursor. Tooltips list abilities, traits and powers. The AI uses abilities and powers. Civilization technologies cost mostly Oil and Aetherite. The AI paces them, one every 150 seconds once it has an army, and buys a due one when the plan it is waiting on keeps enough of every resource. In a 15-minute AI-vs-AI smoke match per civilization, 9 of 12 researched them; Primates, Elders and Mythological Peoples did not get there in that window.
+
+Tests: new tests/civ-identities.test.cjs checks that every ability and power changes the game, plus exclusive choices and core rules. tests/tech-tree-reachability.test.cjs now accepts exclusive alternatives and summoned units. The ai-bootstrap-ferry cost check now uses actual prices, because Insect docks are cheaper. civilizations.test.cjs and simulation.test.cjs now expect summoned demons, exclusive choices and the Machine power network, and check branch-specific technologies instead of the removed generic levels. In the full run, 78 of 94 suites pass. The 16 that fail also fail on the previous commit: ai-advanced-tactics, ai-challenging-calibration, ai-defense-access, ai-fortifications, ai-ladder-behavior, ai-opening-delivery, ai-operational-recovery, ai-recovery, ai-trade-reserve, aviation-corridor, build-placement, collectors, group-movement, map-layouts, maps and motion-detail. This is a first implementation: cross-civilization balance has not been calibrated, and the Playwright browser suites could not run (their runtime is missing). The Fireball and Polymorph buttons and targeting were checked by hand in the browser.
+
 # Buildable economic institutions and labelled requirements - 8 December 2026
 
 The civilization progression makes depot buildings (Ember Well, Reclamation Station, Gathering Yard, Resource Hall, Sacred Resource Extractor, Soul Furnace, Digestive Pit, Nutrient Extractor) prerequisites and research hosts, but the game still refused to build any depot and the build menu hid them, so eight civilizations could never reach those buildings or anything behind them (244 unreachable buildings, technologies, upgrades and units). Depots are buildable again and appear under Economy; they still take no deliveries, so each resource continues to go only to its own collector. Their description now says this.

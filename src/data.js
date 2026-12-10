@@ -154,6 +154,7 @@ const expansion=root.FractureExpansionData||(typeof require!=='undefined'?requir
  }
 })();
 const civilizations=root.FractureCivilizations||(typeof require!=='undefined'?require('./civilizations.js'):null);if(civilizations)civilizations.apply(root.FD);
+const civMechanics=root.FractureCivMechanics||(typeof require!=='undefined'?require('./civ-mechanics.js'):null);if(civMechanics)civMechanics.apply(root.FD);
 const combat=root.FractureCombat||(typeof require!=='undefined'?require('./combat.js'):null);if(combat)combat.apply(root.FD);
 if(typeof module!=='undefined')module.exports=root.FD;
 })(globalThis);

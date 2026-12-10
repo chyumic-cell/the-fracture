@@ -7,7 +7,7 @@
         "name": "Engineer",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Industrial loading: 18-resource loads. Extraction is 45% faster within 10 tiles of an Engineering Depot or Vehicle Factory; otherwise 15% faster.\nField repair: restores vehicles, aircraft and ships within 2 tiles by 4 health per second, as well as buildings."
       },
       {
         "id": "humans_u1",
@@ -107,7 +107,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Stim Pack. +50% attack speed and +25% movement for 7 seconds, at the cost of 12% of its health. 20 s recharge."
       },
       {
         "id": "humans_u3",
@@ -167,7 +167,7 @@
         "name": "Medic",
         "minRange": 0,
         "matchups": [],
-        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal."
+        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal.\nAbility: Stim Field. Infantry within 4 tiles gain +40% attack speed and +20% movement for 6 seconds, at the cost of 10% of their health. 30 s recharge.\nTreats infantry within 3 tiles continuously (2 health per second each)."
       },
       {
         "id": "humans_u5",
@@ -363,7 +363,7 @@
             "multiplier": 2.8
           }
         ],
-        "help": "Long-range bombardment against buildings and grouped infantry. Splash rewards clustered targets; fast infantry and scouts are dangerous once they close the distance.\nEffective against: infantry, battering rams, buildings & walls.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Fast melee troops, scouts and air attacks.\nMinimum firing distance: 2.5 tiles. Protect it from enemies inside that distance.\nCannot attack flying targets."
+        "help": "Long-range bombardment against buildings and grouped infantry. Splash rewards clustered targets; fast infantry and scouts are dangerous once they close the distance.\nEffective against: infantry, battering rams, buildings & walls.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Fast melee troops, scouts and air attacks.\nMinimum firing distance: 2.5 tiles. Protect it from enemies inside that distance.\nCannot attack flying targets.\nAbility: Siege Mode. Toggle. Deployed artillery fires at 1.6x range and cannot move; deploying or packing up takes 3 seconds. A move order packs it up."
       },
       {
         "id": "humans_u9",
@@ -472,7 +472,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Concealed raider that detects other concealed units. Enemy detectors and defensive towers can reveal it.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets."
+        "help": "Concealed raider that detects other concealed units. Enemy detectors and defensive towers can reveal it.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets.\nAbility: Cloak. Invisible to enemies without a nearby detector for 15 seconds; the first shot from cloak deals triple damage. 40 s recharge."
       },
       {
         "id": "humans_merchant_ship",
@@ -748,7 +748,7 @@
         "name": "Merchant",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -760,7 +760,7 @@
         "name": "Laborer",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Guarded labor: extraction is 50% faster within 10 tiles of a completed Watch Spire; otherwise 15% faster. Loads hold 14 resources."
       },
       {
         "id": "reptilians_u1",
@@ -857,7 +857,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Take Captive. Drags down a biological enemy unit below 35% health within 1.6 tiles: it is removed from battle and becomes a Captive. 18 s recharge."
       },
       {
         "id": "reptilians_u3",
@@ -1010,7 +1010,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nAbility: Dominate. Takes permanent control of an enemy biological, non-elite unit within 6 tiles. 45 s recharge."
       },
       {
         "id": "reptilians_u6",
@@ -1059,7 +1059,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets. Also consumes 1 Captives."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets. Also consumes 1 Captives (earned when your forces kill eligible living enemies)."
       },
       {
         "id": "reptilians_u7",
@@ -1108,7 +1108,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets. Also consumes 2 Captives."
+        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets. Also consumes 2 Captives (earned when your forces kill eligible living enemies)."
       },
       {
         "id": "reptilians_u8",
@@ -1157,7 +1157,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nAbility: Devour. Kills a biological enemy below 25% health outright, heals 40% and yields a Captive. 20 s recharge."
       },
       {
         "id": "reptilians_u9",
@@ -1320,7 +1320,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nAbility: Shield Wall. Toggle. Takes 60% less ranged damage but moves 40% slower."
       },
       {
         "id": "reptilians_merchant_ship",
@@ -1596,7 +1596,7 @@
         "name": "Caravan Trader",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -1608,7 +1608,7 @@
         "name": "Construction Drone",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Relay extraction: 50% faster when the collector connects to the Central Kernel through Charge Nodes or Reclamation Stations, with links of at most 10 tiles. Isolated sites still extract 10% faster.\nEvery machine carries an energy shield worth 30% of its health that recharges after 6 seconds without damage."
       },
       {
         "id": "machines_u1",
@@ -1705,7 +1705,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Shield Overcharge. Instantly refills its energy shield and doubles it for 5 seconds. 25 s recharge."
       },
       {
         "id": "machines_u3",
@@ -1757,7 +1757,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Shield Overcharge. Instantly refills its energy shield and doubles it for 5 seconds. 25 s recharge."
       },
       {
         "id": "machines_u4",
@@ -1975,7 +1975,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nAbility: Overclock. +60% attack speed for 6 seconds, then shuts down for 3 seconds. 25 s recharge."
       },
       {
         "id": "machines_u10",
@@ -2023,7 +2023,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Fast reconnaissance unit with long vision. Detects concealed enemies; its field ability reveals a wider area temporarily.\nEffective against: artillery.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets."
+        "help": "Fast reconnaissance unit with long vision. Detects concealed enemies; its field ability reveals a wider area temporarily.\nEffective against: artillery.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets.\nAbility: Recall. Teleports up to 10 of your units within 6 tiles back to the Central Kernel. 90 s recharge."
       },
       {
         "id": "machines_u11",
@@ -2071,7 +2071,7 @@
             "multiplier": 1.45
           }
         ],
-        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, artillery, large armored creatures, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, artillery, large armored creatures, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nAbility: Fortress Mode. Toggle. Cannot move; +50% range and shields recharge twice as fast. Switching takes 3 seconds."
       },
       {
         "id": "machines_merchant_ship",
@@ -2347,7 +2347,7 @@
         "name": "Freight Automaton",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -2359,7 +2359,7 @@
         "name": "Worker Ant",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Cooperative digging: 16%, 32% or 48% faster with one, two or three workers actually working within 3 tiles of the same deposit. Small 9-resource loads favor short trips.\nMorphing: a Worker Ant becomes the production, research or defence structure it builds and is consumed; those structures cost 20% less, and Worker Ants are 30% cheaper and quicker to hatch. Collectors, housing and the Queen Chamber are built normally.\nPheromone ground: within 12 tiles of the Queen Chamber, a Nutrient Extractor or a Pheromone Relay, insects move 25% faster and regenerate 1 health per second.\nSwarm: insects deal 5% more damage for each insect within 4 tiles, up to +25%."
       },
       {
         "id": "insects_u1",
@@ -2456,7 +2456,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Frenzy. +40% attack speed for 5 seconds; every insect within 4 tiles adds 5% more. 18 s recharge."
       },
       {
         "id": "insects_u3",
@@ -2658,7 +2658,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Concealed raider that detects other concealed units. Enemy detectors and defensive towers can reveal it.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets."
+        "help": "Concealed raider that detects other concealed units. Enemy detectors and defensive towers can reveal it.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets.\nAbility: Burrow. Toggle. Hidden while burrowed and still. Unburrowing beside an enemy building detonates the sapper for 150 damage."
       },
       {
         "id": "insects_u7",
@@ -2820,7 +2820,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nBrood Guard: insects within 4 tiles take 20% less damage."
       },
       {
         "id": "insects_u11",
@@ -2869,7 +2869,7 @@
             "multiplier": 2.8
           }
         ],
-        "help": "Long-range bombardment against buildings and grouped infantry. Splash rewards clustered targets; fast infantry and scouts are dangerous once they close the distance.\nEffective against: infantry, battering rams, buildings & walls.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Fast melee troops, scouts and air attacks.\nMinimum firing distance: 2.5 tiles. Protect it from enemies inside that distance.\nCannot attack flying targets."
+        "help": "Long-range bombardment against buildings and grouped infantry. Splash rewards clustered targets; fast infantry and scouts are dangerous once they close the distance.\nEffective against: infantry, battering rams, buildings & walls.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Fast melee troops, scouts and air attacks.\nMinimum firing distance: 2.5 tiles. Protect it from enemies inside that distance.\nCannot attack flying targets.\nAcid shells leave a corrosive pool: enemies within 1.5 tiles of the impact burn for 4 damage per second for 4 seconds."
       },
       {
         "id": "insects_merchant_ship",
@@ -3145,7 +3145,7 @@
         "name": "Cargo Caste",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -3157,7 +3157,7 @@
         "name": "Gatherer",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Communal hauling: workers carry 24 resources per trip and extract 20% faster. Larger loads reduce delivery interruptions but expose more cargo if a worker is lost.\nVeterancy: warriors gain a rank at 2, 5 and 9 kills; each rank adds 10% damage and 10% health.\nSpoils of the hunt: every kill by a primate pays 3 Ore, or 10 Ore for a building."
       },
       {
         "id": "primates_u1",
@@ -3254,7 +3254,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: War Cry. The Club Warrior and primates within 4 tiles deal 25% more damage for 6 seconds. 25 s recharge.\nWarband builders: can construct and repair buildings like a worker, though they cannot gather."
       },
       {
         "id": "primates_u3",
@@ -3307,7 +3307,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Specialist against aircraft and armored ground units.\nEffective against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, aircraft & flying creatures.\nReduced damage against: light melee infantry, ranged infantry, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Close-range infantry and concentrated artillery."
+        "help": "Specialist against aircraft and armored ground units.\nEffective against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, aircraft & flying creatures.\nReduced damage against: light melee infantry, ranged infantry, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Close-range infantry and concentrated artillery.\nWarband builders: can construct and repair buildings like a worker, though they cannot gather."
       },
       {
         "id": "primates_u4",
@@ -3461,7 +3461,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets."
+        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets.\nAbility: Taunt. Enemies within 5 tiles are forced to attack the Shieldback for 4 seconds. 20 s recharge."
       },
       {
         "id": "primates_u7",
@@ -3708,7 +3708,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets.\nAbility: War Roar. Primates within 6 tiles deal 25% more damage for 8 seconds. 35 s recharge."
       },
       {
         "id": "primates_u12",
@@ -3756,7 +3756,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nBoulders stun what they hit for 1 second."
       },
       {
         "id": "primates_merchant_ship",
@@ -4084,7 +4084,7 @@
         "name": "Pack Trader",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -4096,7 +4096,7 @@
         "name": "Apprentice Worker",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Discipline-led extraction: 50% faster when your corresponding academy is complete: Transfiguration for Ore, Alchemy for Oil, Enchantment for Aetherite, Warding for Rift Crystals. Otherwise 10% faster.\nMana wards: every wizard unit carries a ward worth 20% of its health that absorbs damage and recharges after 5 seconds."
       },
       {
         "id": "wizards_u1",
@@ -4196,7 +4196,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Arcane Bolt. Hurls a bolt at an enemy within 7 tiles for 35 damage. 14 s recharge."
       },
       {
         "id": "wizards_u3",
@@ -4252,7 +4252,7 @@
         "name": "Healer",
         "minRange": 0,
         "matchups": [],
-        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal."
+        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal.\nMends units within 3 tiles continuously (3 health per second each)."
       },
       {
         "id": "wizards_u5",
@@ -4406,7 +4406,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nAbility: Polymorph. Turns an enemy unit within 6 tiles into a harmless familiar for 8 seconds. 30 s recharge."
       },
       {
         "id": "wizards_u8",
@@ -4618,7 +4618,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nSpells aimed within 8 tiles of a Grand Wizard recharge twice as fast."
       },
       {
         "id": "wizards_merchant_ship",
@@ -4894,7 +4894,7 @@
         "name": "Caravan Mage",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -4906,7 +4906,7 @@
         "name": "Goblin Worker",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Guild logistics: 20-resource loads. Ore extracts 50% faster with a Dwarven Runeforge; other resources extract 35% faster with a Goblin Artifice Workshop. Otherwise 10% faster.\nRacial synergy: units deal 6% more damage for each different race fighting within 6 tiles (elf, dwarf, orc, troll, goblin), up to +30%.\nGuild perks: Elven Grove, units move 8% faster; Dwarven Runeforge, buildings take 20% less damage; Orc War Hall, training 15% faster; Troll Hall, units regenerate 0.5 health per second; Goblin Artifice Workshop, siege +1 range."
       },
       {
         "id": "elders_u1",
@@ -5107,7 +5107,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Volley. Arrows rain on a point within 9 tiles: 25 damage to enemies within 2 tiles. 25 s recharge."
       },
       {
         "id": "elders_u5",
@@ -5209,7 +5209,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Battle Fury. +35% attack speed for 6 seconds, longer (9 seconds) when another Alliance race fights within 6 tiles. 22 s recharge."
       },
       {
         "id": "elders_u7",
@@ -5258,7 +5258,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets."
+        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets.\nBloodlust: each kill heals 30 health and grants 30% attack speed for 4 seconds."
       },
       {
         "id": "elders_u8",
@@ -5307,7 +5307,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Concealed firepot skirmisher against grouped infantry. Fragile and ineffective against armored enemies.\nEffective against: unarmored workers, light melee infantry, ranged infantry.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets."
+        "help": "Concealed firepot skirmisher against grouped infantry. Fragile and ineffective against armored enemies.\nEffective against: unarmored workers, light melee infantry, ranged infantry.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets.\nAbility: Demolition Charge. Plants a charge on an adjacent enemy building for 120 damage. 40 s recharge."
       },
       {
         "id": "elders_u9",
@@ -5356,7 +5356,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nRegenerates 3 health per second."
       },
       {
         "id": "elders_u10",
@@ -5779,7 +5779,7 @@
         "name": "Guild Merchant",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -5791,7 +5791,7 @@
         "name": "Satyr Worker",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Consecrated labor: 18-resource loads. Extraction begins 10% faster, rising to 65% faster after four seconds of uninterrupted work at a deposit. Moving or delivering resets the rhythm.\nSacred ground: units within 10 tiles of a Sentinel Statue, the Oracle Temple or the Great Pantheon take 4 less damage per hit.\nHeroes: Centaur Archers and the Minotaur Champion deal triple damage to giants and elite creatures."
       },
       {
         "id": "myth_u1",
@@ -5944,7 +5944,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Fleet Hooves. Gallops 40% faster for 4 seconds and its next shot strikes for 50% more. 15 s recharge."
       },
       {
         "id": "myth_u4",
@@ -6041,7 +6041,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets.\nAbility: Charge. Charges an enemy within 7 tiles, striking for double damage and stunning it for 1 second. 20 s recharge."
       },
       {
         "id": "myth_u6",
@@ -6094,7 +6094,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Specialist against aircraft and armored ground units.\nEffective against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, aircraft & flying creatures.\nReduced damage against: light melee infantry, ranged infantry, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Close-range infantry and concentrated artillery."
+        "help": "Specialist against aircraft and armored ground units.\nEffective against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, aircraft & flying creatures.\nReduced damage against: light melee infantry, ranged infantry, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Close-range infantry and concentrated artillery.\nAbility: Petrify. Turns an enemy unit within 6 tiles to stone for 3 seconds. 30 s recharge."
       },
       {
         "id": "myth_u7",
@@ -6301,7 +6301,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nGrows a head with each kill: +10% damage per kill, up to +50%. Regenerates 2 health per second."
       },
       {
         "id": "myth_merchant_ship",
@@ -6577,7 +6577,7 @@
         "name": "Satyr Merchant",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -6589,7 +6589,7 @@
         "name": "Kobold Worker",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Hoard stewardship: 16-resource loads. Extraction is 50% faster while at least 300 Ore remains in the treasury; otherwise 15% faster. Spending the reserve removes the extra rate.\nHoard power: dragons deal 1% more damage per 100 Ore in your treasury, up to +25%.\nGrowth: once Elder Bloodline is researched, a Dragon Whelp matures into a Mature Dragon after 3 kills or 3 minutes alive."
       },
       {
         "id": "dragons_u1",
@@ -6689,7 +6689,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Firepot. Lobs a firepot at a point within 6 tiles: enemies within 1.5 tiles burn for 4 damage per second for 4 seconds. 16 s recharge.\nFirepots ignite targets for 2 damage per second for 3 seconds."
       },
       {
         "id": "dragons_u3",
@@ -6958,7 +6958,7 @@
         "name": "Dragon Sage",
         "minRange": 0,
         "matchups": [],
-        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal."
+        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal.\nAbility: Rekindle. Restores 80 health to dragons and drakes within 6 tiles. 25 s recharge."
       },
       {
         "id": "dragons_u10",
@@ -7063,7 +7063,7 @@
             "multiplier": 0.9099999999999999
           }
         ],
-        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive. Flies and must return to refuel.\nEffective against: warships, artillery, battering rams.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Anti-air units and interceptors."
+        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive. Flies and must return to refuel.\nEffective against: warships, artillery, battering rams.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Anti-air units and interceptors.\nAbility: Inferno. Sets a point within 6 tiles ablaze: enemies within 2.5 tiles burn for 8 damage per second for 5 seconds. 30 s recharge."
       },
       {
         "id": "dragons_merchant_ship",
@@ -7339,7 +7339,7 @@
         "name": "Kobold Trader",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -7351,7 +7351,7 @@
         "name": "Ghoul Laborer",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Tireless labor: 18-resource loads and 25% faster extraction. Ghouls recover 0.5 health per second while gathering, but only after ten seconds without being hit.\nBlood: vampires heal 20% of the damage they deal.\nFeral: lycans deal 40% more damage below half health."
       },
       {
         "id": "night_u1",
@@ -7399,7 +7399,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Fast reconnaissance unit with long vision. Detects concealed enemies; its field ability reveals a wider area temporarily. Clear mines: inspect nearby ground and spend 12 uninterrupted seconds dismantling each hidden mine.\nEffective against: artillery.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets."
+        "help": "Fast reconnaissance unit with long vision. Detects concealed enemies; its field ability reveals a wider area temporarily. Clear mines: inspect nearby ground and spend 12 uninterrupted seconds dismantling each hidden mine.\nEffective against: artillery.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nCannot attack flying targets.\nAbility: Mesmerize. Stuns an enemy unit within 5 tiles for 2.5 seconds. 20 s recharge.\nBlood: heals 20% of the damage it deals (35% with Vampire Ballistic Weave)."
       },
       {
         "id": "night_u2",
@@ -7448,7 +7448,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Blood Frenzy. Feeds on the fight: heals 30 health and attacks 30% faster for 5 seconds. 22 s recharge.\nBlood: heals 20% of the damage it deals (35% with Vampire Ballistic Weave)."
       },
       {
         "id": "night_u3",
@@ -7500,7 +7500,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nBlood: heals 20% of the damage it deals (35% with Vampire Ballistic Weave)."
       },
       {
         "id": "night_u4",
@@ -7548,7 +7548,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Fast reconnaissance unit with long vision. Detects concealed enemies; its field ability reveals a wider area temporarily.\nEffective against: ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Fast reconnaissance unit with long vision. Detects concealed enemies; its field ability reveals a wider area temporarily.\nEffective against: ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Howl. Lycans within 6 tiles attack 30% faster and move 20% faster for 6 seconds. 30 s recharge.\nFeral: deals 40% more damage below half health."
       },
       {
         "id": "night_u5",
@@ -7597,7 +7597,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nFeral: deals 40% more damage below half health."
       },
       {
         "id": "night_u6",
@@ -7646,14 +7646,14 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets."
+        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets.\nFeral: deals 40% more damage below half health."
       },
       {
         "id": "night_u7",
         "name": "Blood Mage",
         "minRange": 0,
         "matchups": [],
-        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal."
+        "help": "Support unit that automatically heals nearby friendly troops. Its field ability gives nearby allies an immediate heal.\nAbility: Blood Rite. Spends 25% of its own health to heal units within 5 tiles by 40. 20 s recharge.\nNecromancy: while you have a Revenant Laboratory, corpses within 6 tiles of a Blood Mage rise as Revenant Soldiers."
       },
       {
         "id": "night_u8",
@@ -7755,7 +7755,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nBursts on death, poisoning enemies within 2.5 tiles for 6 damage per second for 5 seconds."
       },
       {
         "id": "night_u10",
@@ -7816,7 +7816,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Flying attacker. Returns to a functioning aviation facility within its geographic corridor when endurance expires.\nEffective against: warships, artillery, battering rams.\nReduced damage against: buildings & walls.\nThreats: Anti-air units and interceptors.\nCannot attack flying targets."
+        "help": "Flying attacker. Returns to a functioning aviation facility within its geographic corridor when endurance expires.\nEffective against: warships, artillery, battering rams.\nReduced damage against: buildings & walls.\nThreats: Anti-air units and interceptors.\nCannot attack flying targets.\nAbility: Phase. Cannot be targeted or harmed for 3 seconds. 20 s recharge."
       },
       {
         "id": "night_u12",
@@ -7917,7 +7917,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nAbility: Blood Drain. Deals 30 damage to every enemy within 4 tiles and heals by the total. 25 s recharge.\nBlood: heals 20% of the damage it deals (35% with Vampire Ballistic Weave)."
       },
       {
         "id": "night_u14",
@@ -8242,7 +8242,7 @@
         "name": "Night Merchant",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -8254,7 +8254,7 @@
         "name": "Imp Worker",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Fueled extraction: 60% faster while consuming 0.1 Oil per working second. Without fuel, workers still extract 10% faster. Oil extraction itself is not fuel-boosted."
       },
       {
         "id": "infernal_u1",
@@ -8354,7 +8354,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles."
+        "help": "Ranged line fighter supporting front-line troops.\nReduced damage against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nThreats: Melee attackers, artillery and armored vehicles.\nAbility: Blood Pact. Sacrifices 25% of its health to deal 60% more damage for 6 seconds. 18 s recharge."
       },
       {
         "id": "infernal_u3",
@@ -8567,7 +8567,7 @@
             "multiplier": 1.8225000000000002
           }
         ],
-        "help": "Air-to-air interceptor. Cannot attack ground targets. Returns to a functioning aviation facility within its geographic corridor when endurance expires.\nEffective against: aircraft & flying creatures.\nWeapon bonus: +35% damage against aircraft and flying creatures.\nThreats: Anti-air units and interceptors.\nAttacks flying targets only."
+        "help": "Air-to-air interceptor. Cannot attack ground targets. Returns to a functioning aviation facility within its geographic corridor when endurance expires.\nEffective against: aircraft & flying creatures.\nWeapon bonus: +35% damage against aircraft and flying creatures.\nThreats: Anti-air units and interceptors.\nAttacks flying targets only.\nAbility: Stone Form. Turns to stone for 6 seconds: cannot move or attack, and cannot be harmed. 25 s recharge."
       },
       {
         "id": "infernal_u8",
@@ -8665,7 +8665,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nTorment: enemies within 4 tiles are slowed by 25%."
       },
       {
         "id": "infernal_u10",
@@ -8765,7 +8765,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nAbility: Rain of Fire. Burns enemies within 3 tiles of a point within 7 tiles for 6 damage per second for 5 seconds. 35 s recharge."
       },
       {
         "id": "infernal_merchant_ship",
@@ -9041,7 +9041,7 @@
         "name": "Imp Trader",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   },
@@ -9053,7 +9053,7 @@
         "name": "Harvester",
         "minRange": 0,
         "matchups": [],
-        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures."
+        "help": "Collects resources, carries them to a drop-off building, constructs buildings and repairs friendly structures.\nAfter economic research: Mycelial transport: 20% faster extraction. A collector linked to the Prime Heart through Vein Colonies or Digestive Pits, with links of at most 10 tiles, transfers each full load directly to the treasury. Isolated workers deliver normally.\nShared tissue: 30% of the damage an organism takes is spread across organisms within 4 tiles.\nLiving tissue: every organism regenerates 0.5 health per second."
       },
       {
         "id": "symbiotes_u1",
@@ -9150,7 +9150,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets.\nAbility: Mend Tissue. Pulses living tissue: the Talon and organisms within 3 tiles heal 25 health. 20 s recharge."
       },
       {
         "id": "symbiotes_u3",
@@ -9304,7 +9304,7 @@
             "multiplier": 0.55
           }
         ],
-        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets. Also consumes 1 Biomass."
+        "help": "Close-combat fighter. Strong against light units; must reach an enemy to deal damage.\nEffective against: unarmored workers, light melee infantry, ranged infantry, artillery, battering rams.\nReduced damage against: armored vehicles & constructs, warships, large armored creatures, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Heavy infantry and armored vehicles.\nCannot attack flying targets. Also consumes 1 Biomass (earned from biological kills)."
       },
       {
         "id": "symbiotes_u6",
@@ -9353,7 +9353,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets. Also consumes 2 Biomass."
+        "help": "Durable front-line fighter with armor and a bonus against light units.\nEffective against: unarmored workers, light melee infantry, ranged infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nWeapon bonus: +30% damage against lightly armored infantry and workers.\nThreats: Armored vehicles and massed artillery.\nCannot attack flying targets. Also consumes 2 Biomass (earned from biological kills)."
       },
       {
         "id": "symbiotes_u7",
@@ -9406,7 +9406,7 @@
             "multiplier": 0.3
           }
         ],
-        "help": "Specialist against aircraft and armored ground units.\nEffective against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, aircraft & flying creatures.\nReduced damage against: light melee infantry, ranged infantry, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Close-range infantry and concentrated artillery. Also consumes 1 Biomass."
+        "help": "Specialist against aircraft and armored ground units.\nEffective against: heavy infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, aircraft & flying creatures.\nReduced damage against: light melee infantry, ranged infantry, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Close-range infantry and concentrated artillery. Also consumes 1 Biomass (earned from biological kills)."
       },
       {
         "id": "symbiotes_u8",
@@ -9455,7 +9455,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets. Also consumes 4 Biomass."
+        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets. Also consumes 4 Biomass (earned from biological kills)."
       },
       {
         "id": "symbiotes_u9",
@@ -9504,7 +9504,7 @@
             "multiplier": 1.8
           }
         ],
-        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Armored assault unit requiring several population slots.\nEffective against: infantry, armored vehicles & constructs, warships, large armored creatures, battering rams, buildings & walls.\nWeapon bonus: +35% damage against armored ground units.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nAbility: Absorb. For 5 seconds, takes half of the damage aimed at organisms within 4 tiles. 25 s recharge."
       },
       {
         "id": "symbiotes_u10",
@@ -9605,7 +9605,7 @@
             "multiplier": 0.65
           }
         ],
-        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery."
+        "help": "Advanced combat unit with high damage and durability. Requires advanced research.\nEffective against: light melee infantry, battering rams.\nReduced damage against: armored vehicles & constructs, warships, buildings & walls.\nThreats: Armored vehicles and massed artillery.\nAbility: Neural Spike. Stuns an enemy unit within 6 tiles for 3 seconds; it takes 30% more damage for 5 seconds. 25 s recharge."
       },
       {
         "id": "symbiotes_u12",
@@ -9654,7 +9654,7 @@
             "multiplier": 2.52
           }
         ],
-        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets."
+        "help": "Large, heavily armored combat unit with splash damage. Powerful, expensive and population intensive.\nEffective against: infantry, battering rams, buildings & walls.\nWeapon bonus: +40% damage against buildings and walls.\nThreats: Armor-piercing specialists.\nCannot attack flying targets.\nAbility: Take Root. Toggle. Rooted: cannot move, +60% range, and heals organisms within 5 tiles by 3 health per second. Switching takes 3 seconds."
       },
       {
         "id": "symbiotes_merchant_ship",
@@ -9930,7 +9930,7 @@
         "name": "Trade Organism",
         "minRange": 0,
         "matchups": [],
-        "help": "Travels between two friendly markets to earn Trade Credits. Right-click a destination market; a second market at least eight tiles away is required."
+        "help": "Travels between friendly markets or an indigenous settlement to earn Trade Credits. Allied routes pay 50% more; settlement routes pay 75% more. Right-click a destination market; a second market at least eight tiles away is required."
       }
     ]
   }

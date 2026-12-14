@@ -14,10 +14,11 @@ M.register('wizards',{
   h.purpose('Warding Sanctum','Raises a visible arcane ward 7 tiles across. Enemies inside burn: 5 damage per second from the first wizard structure in the ward, and each further structure adds half as much as the one before (up to 10 per second). Destroy the sanctums to break the ward. The sanctum itself also fires.');
   h.f.buildings=h.f.buildings.filter(b=>b.kind!=='wall');
   for(const b of h.f.buildings)if(['inf','lab','support','armor','air','elite'].includes(b.kind)&&!b.armed){b.armed=true;b.damage=8;b.range=6;b.cooldown=1.8;}
+  {const u=h.unit('Hexer');u.damage=Math.round(u.damage*.88*10)/10;}
   h.ability('Spellguard','arcanebolt','Arcane Bolt','Hurls a bolt at an enemy within 7 tiles for 28 damage. 14 s recharge.');
   {const u=h.unit('Spellguard');u.range=(u.range||5)+.5;}
   h.traits('Apprentice Worker','Mana wards: every wizard unit carries a ward worth 15% of its health that absorbs damage and recharges after 5 seconds.');
-  h.power('Evocation Academy','fireball','Fireball','Deals 60 damage to enemies within 2.5 tiles of a visible point. 40 Aetherite; 45 s recharge.');
+  h.power('Evocation Academy','fireball','Fireball','Deals 45 damage to enemies within 2.5 tiles of a visible point. 40 Aetherite; 45 s recharge.');
   h.power('Alchemy Academy','mend','Mass Mend','Restores 80 health to your units within 4 tiles. 30 Aetherite; 50 s recharge.');
   h.power('Enchantment Academy','blink','Blink','Teleports your units within 6 tiles of the Enchantment Academy to a visible point. 35 Aetherite; 70 s recharge.');
   h.power('Transfiguration Academy','quagmire','Quagmire','Turns the ground within 3 tiles to mire: enemies there are slowed by 60% for 8 seconds. 25 Aetherite; 40 s recharge.');
@@ -40,7 +41,8 @@ M.register('wizards',{
    if(H.has(g,e.owner,'wizards_armor3')&&!e.charmUsed&&H.wouldKill(g,e,v)){e.charmUsed=true;H.float(g,e,'Lucky charm: survives!','#c8a8ff',{force:true});return Math.max(0,e.hp-1+H.armorOf(g,e));}}
   return v;},
  tick(g,p,dt,H){// One notch down after rounds 10-11 (Wizards won field fights 3.6 to 1 in value on full cost): wards hold 15% of
- // health (30% with Protective Weaving), and the Arcane Bolt hits for 28.
+ // health (30% with Protective Weaving), and the Arcane Bolt hits for 28. Round 12 (102 spells cast, Hexers trading
+ // 5.6 to 1): Fireball 60 -> 45 and Hexer damage -12%.
  const cap=H.has(g,p.id,'wizards_armor1')?.3:.15;
   for(const u of g.entitiesByKind('unit')){if(u.owner!==p.id||u.hp<=0)continue;const f=H.fx(u),max=u.maxHp*cap;if(f.shieldMax!==max){if(f.shieldMax===undefined)f.shield=max;f.shieldMax=max;f.shieldDelay=5;f.shieldName='Mana ward';}
    const d=g.def(u);if(d.heal)for(const t of H.allies(g,u,3,v=>v.hp<v.maxHp))H.heal(g,t,3*dt);
@@ -51,7 +53,7 @@ M.register('wizards',{
    ai(g,u,H){return H.enemies(g,u,6,t=>t.kind==='unit'&&!(t.fx?.polyUntil>g.time)).sort((a,b)=>(g.def(b).cost?.[0]||0)-(g.def(a).cost?.[0]||0))[0]||false;}}
  },
  powers:{
-  fireball:{target:'point',cost:[0,0,40,0],cooldown:45,cooldownFor:(g,b,pt,H)=>grandNear(g,b,pt,H)?22:45,use(g,b,pt,ids,H){const hit=H.near(g,pt,2.5,e=>e.owner!==undefined&&g.hostile(e.owner,b.owner),'all').filter(e=>e.kind==='unit'||e.kind==='building');H.boom(g,{...pt,owner:b.owner},2.5);for(const e of hit)g.damage(e,60,{owner:b.owner});},
+  fireball:{target:'point',cost:[0,0,40,0],cooldown:45,cooldownFor:(g,b,pt,H)=>grandNear(g,b,pt,H)?22:45,use(g,b,pt,ids,H){const hit=H.near(g,pt,2.5,e=>e.owner!==undefined&&g.hostile(e.owner,b.owner),'all').filter(e=>e.kind==='unit'||e.kind==='building');H.boom(g,{...pt,owner:b.owner},2.5);for(const e of hit)g.damage(e,45,{owner:b.owner});},
    ai:(g,b,H)=>cluster(g,b,H,e=>g.hostile(e.owner,b.owner),3)},
   mend:{target:'point',cost:[0,0,30,0],cooldown:50,cooldownFor:(g,b,pt,H)=>grandNear(g,b,pt,H)?25:50,use(g,b,pt,ids,H){const own=H.near(g,pt,4,e=>e.owner===b.owner&&e.hp<e.maxHp);if(!own.length)return false;for(const e of own)H.heal(g,e,80);},
    ai:(g,b,H)=>cluster(g,b,H,e=>e.owner===b.owner&&e.hp<e.maxHp*.6,3,4)},

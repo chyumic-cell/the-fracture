@@ -139,7 +139,7 @@ function sustainability(g,p,ctx={}){
  // Ore-starved with a surplus elsewhere: every unit is paid mostly in Ore, so Oil, Aetherite or Rift Crystals
  // pile up while the army stalls. The market (the Ore lifeline sells surplus there) used to wait for 300 banked
  // Ore, which an Ore-starved economy never holds. Reserve the market's own price instead so it is bought next.
- const oreTrade=!!(tradeMarket&&g.time>360&&p.stock[0]<300&&[1,2,3].some(r=>p.stock[r]>=600)&&!own.some(e=>e.type===tradeMarket.id)&&!pending(tradeMarket.id));if(oreTrade)add(tradeMarket.id);
+ const oreTrade=!!(tradeMarket&&g.time>240&&p.stock[0]<300&&[1,2,3].some(r=>p.stock[r]>=400)&&!own.some(e=>e.type===tradeMarket.id)&&!pending(tradeMarket.id));if(oreTrade)add(tradeMarket.id);
  // Reptilian slaves are trained only at Capture Pens, not at the seat of power. Without pens the workforce can never
  // grow or be replaced, so the pens (and the barracks they need) are part of the survival plan and are paid for
  // before soldiers and towers, once an Ore collector stands (the first Ore always goes to income). A round-10 Reptilian AI never built them and kept its 8 starting slaves for 50 minutes.
@@ -560,14 +560,15 @@ function step(g,p,ctx={}){
     return {n,d,value:yieldNow*weight-cost*1.5,cost:d.cost};}).filter(x=>x&&x.value>0&&x.cost.every((v,r)=>stock[r]>=v+(r===0?150:0))).sort((a,b)=>b.value-a.value||distance(a.n,home)-distance(b.n,home));
    const pick=remote.find(x=>reachable(x.n));if(pick){state.remoteSite={x:pick.n.x,y:pick.n.y};state.remoteAt=time+20;}if(pick)plan({kind:'build',def:pick.d,near:pick.n,exact:true,priority:pick.n.resource===0?70:55,key:'remote:'+pick.n.id,income:true});}
  }
- // Add capacity only when a useful branch is actually saturated and income supports it.
+ // Add capacity only when a useful branch is actually saturated and income supports it. Over 400 banked Ore it
+ // outranks walls and towers: a round-12 Reptilian AI built 16 rampart segments with one busy barracks and 470 Ore.
  // If repeated attacks have failed, urgently expand production
   if(config.emergencyProduction&&p.aiState?.attackHistory){
    const rH=p.aiState.attackHistory.filter(a=>g.time-a.time<300);
    if(rH.filter(a=>a.result==='retreat').length>=2&&!rH.some(a=>a.result==='success')&&armySize<armyLimit&&stock[0]>180){
     const b2=ready.find(b=>queueOf(b).some(q=>q.kind==='unit'&&!D.units[q.type]?.worker)&&existingType(b.type).length<(config.productionLimit||2)&&f.units.some(u=>u.building===b.type&&unitValue(u)>5));
     if(b2)plan({kind:'build',def:D.buildings[b2.type],priority:98,key:'recovery-capacity:'+b2.type,duplicate:true});}}
-  if(strategyTime>150&&armySize<armyLimit&&stock[0]>(config.adaptiveEconomy?220:350)&&!threatened){const b=ready.find(b=>queueOf(b).some(q=>q.kind==='unit'&&!D.units[q.type]?.worker)&&existingType(b.type).length<(config.productionLimit||2)&&(config.grade<9||existingType(b.type).every(other=>other.progress>=1&&queueOf(other).some(q=>q.kind==='unit'&&!D.units[q.type]?.worker)))&&f.units.some(u=>u.building===b.type&&unitValue(u)>5));if(b)plan({kind:'build',def:D.buildings[b.type],priority:config.adaptiveEconomy?94:32,key:'capacity:'+b.type,duplicate:true});}
+  if(strategyTime>150&&armySize<armyLimit&&stock[0]>(config.adaptiveEconomy?220:350)&&!threatened){const b=ready.find(b=>queueOf(b).some(q=>q.kind==='unit'&&!D.units[q.type]?.worker)&&existingType(b.type).length<(config.productionLimit||2)&&(config.grade<9||existingType(b.type).every(other=>other.progress>=1&&queueOf(other).some(q=>q.kind==='unit'&&!D.units[q.type]?.worker)))&&f.units.some(u=>u.building===b.type&&unitValue(u)>5));if(b)plan({kind:'build',def:D.buildings[b.type],priority:config.adaptiveEconomy||stock[0]>400?94:32,key:'capacity:'+b.type,duplicate:true});}
  // A population-blocked transport must not hold housing and drilling hostage.
  for(let i=priorities.length-1;i>=0;i--)if(priorities[i].kind==='unit'&&g.population(p.id)+(priorities[i].def.pop||1)>g.capacity(p.id))priorities.splice(i,1);
  priorities.sort((a,b)=>b.priority-a.priority);

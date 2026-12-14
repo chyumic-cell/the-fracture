@@ -414,12 +414,12 @@ function install(Game,D){
  // Infernal Empire: buildings are summoned, not built. Any site within reach of a demon or an Infernal building can
  // be chosen with no worker selected; a portal opens and the building forms over its build time. With every
  // building lost, a surviving demon can still summon a new one.
- // Population without houses. Dragons: the hoard is the population, each 30 points of stored treasure (Ore 1,
+ // Population without houses. Dragons: the hoard is the population, each 18 points of stored treasure (30 until round 12, which left the Dragon AI over its cap for eight minutes) (Ore 1,
  // Oil 1, Aetherite 1.5, Rift 3) houses one more. Primates: each war hall adds 8, and every point of Renown the
  // tribe has ever earned adds one.
  {const c0=P.capacity;P.capacity=function(owner){const p=this.players[owner];const f=p?.faction;if(f!=='dragons'&&f!=='primates')return c0.call(this,owner);
   const own=this.entitiesByKind('building').filter(e=>e.owner===owner&&e.hp>0&&e.progress>=1);let cap=own.filter(e=>def(e)?.kind==='hq').length*20;
-  if(f==='dragons')cap+=Math.floor((p.stock[0]+p.stock[1]+p.stock[2]*1.5+p.stock[3]*3)/30);
+  if(f==='dragons')cap+=Math.floor((p.stock[0]+p.stock[1]+p.stock[2]*1.5+p.stock[3]*3)/18);
   else cap+=own.filter(e=>['inf','armor','air','elite','counter','support'].includes(def(e)?.kind)).length*8+Math.floor(p.renownEarned||0);
   return Math.min(200,cap);};}
  // Night Kingdom: its buildings stand in mist. An enemy sees (and can target) one only with a unit or building of

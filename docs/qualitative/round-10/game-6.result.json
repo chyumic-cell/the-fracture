@@ -1,0 +1,330 @@
+{
+ "id": 5,
+ "factions": [
+  "infernal",
+  "night"
+ ],
+ "layout": "morvane-spires",
+ "theme": "Morvane",
+ "size": 500,
+ "seed": 10196,
+ "seconds": 1860,
+ "difficulty": "challenging",
+ "earlyStop": true,
+ "resourceAmount": 0.5,
+ "startingResources": false,
+ "settlements": true,
+ "resourcePlacement": "random",
+ "analysisOut": "D:\\TheFracture\\docs\\qualitative\\round-10\\game-6.analysis.json",
+ "winner": 1,
+ "values": [
+  825,
+  19007
+ ],
+ "techs": [
+  6,
+  18
+ ],
+ "army": [
+  1,
+  118
+ ],
+ "civTech": [
+  2,
+  6
+ ],
+ "abilities": [
+  null,
+  null
+ ],
+ "wallMs": 750612,
+ "error": null,
+ "early": true,
+ "play": [
+  {
+   "casts": {
+    "patron": 1
+   },
+   "powers": 1,
+   "upgrades": 1,
+   "powerTech": 1,
+   "patron": 1,
+   "civTech": 2,
+   "research": 6,
+   "trained": 66,
+   "peakArmy": 20,
+   "stall": 120,
+   "stalls": 0,
+   "stallTime": 270,
+   "lived": 1860,
+   "workerIdlePct": 32,
+   "armyIdlePct": 42,
+   "armyStuckPct": 0,
+   "deepMineAt": null,
+   "ore3At": null,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 60,
+     "length": 300,
+     "cause": "no collector built",
+     "causes": {
+      "no collector built": 180,
+      "cannot afford a collector": 120
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 630,
+     "length": 540,
+     "cause": "no collector built",
+     "causes": {
+      "only enemy-held deposits known": 60,
+      "cannot afford a collector": 60,
+      "no collector built": 420
+     }
+    },
+    {
+     "resource": "ore",
+     "start": 1620,
+     "length": 150,
+     "cause": "deposits spent, new collector not built",
+     "causes": {
+      "deposits spent, new collector not built": 150
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 780,
+     "started": 1140,
+     "sealedAt": null,
+     "holesEnd": 53,
+     "cellsEnd": 79,
+     "lines": 2,
+     "maxHoles": 63,
+     "townChecks": 12,
+     "breached": 12,
+     "trapped": 0,
+     "breachEnd": true,
+     "trappedEnd": false
+    },
+    "walls": 17,
+    "traps": 0,
+    "towers": 1,
+    "markets": 0,
+    "houses": 0,
+    "deepSecondary": [],
+    "secondaryGathered": [
+     1200,
+     1200,
+     300
+    ],
+    "milestones": {
+     "oreCollector1": 95,
+     "firstSoldier": 200,
+     "factory2": 290,
+     "firstAttack": 405,
+     "oreCollector3": 680,
+     "economyTech": 680,
+     "allFour": 1350
+    },
+    "workersPeak": 27,
+    "workersLow": 0,
+    "workersEnd": 0,
+    "rebuilt": false,
+    "rebuildTime": null,
+    "cappedTime": 0,
+    "idleFactoryTime": 925,
+    "bankAvg": 645,
+    "bankHighTime": 170,
+    "deaths": {
+     "home": 1,
+     "enemyBase": 4,
+     "field": 35
+    },
+    "kills": 34,
+    "attacks": [
+     {
+      "at": 558,
+      "sent": 9,
+      "survived": 8,
+      "result": "success"
+     },
+     {
+      "at": 575,
+      "sent": 8,
+      "survived": 7,
+      "result": "success"
+     },
+     {
+      "at": 732,
+      "sent": 7,
+      "survived": 2,
+      "result": "retreat"
+     },
+     {
+      "at": 1339,
+      "sent": 3,
+      "survived": 3,
+      "result": "success"
+     },
+     {
+      "at": 1457,
+      "sent": 14,
+      "survived": 14,
+      "result": "success"
+     },
+     {
+      "at": 1551,
+      "sent": 6,
+      "survived": 2,
+      "result": "retreat"
+     }
+    ],
+    "advancedShare": 0
+   }
+  },
+  {
+   "casts": {
+    "patron": 5,
+    "signature": 1
+   },
+   "powers": 6,
+   "upgrades": 2,
+   "powerTech": 2,
+   "patron": 1,
+   "civTech": 6,
+   "research": 18,
+   "trained": 194,
+   "peakArmy": 120,
+   "stall": 150,
+   "stalls": 0,
+   "stallTime": 150,
+   "lived": 1860,
+   "workerIdlePct": 2,
+   "armyIdlePct": 15,
+   "armyStuckPct": 2,
+   "deepMineAt": 1110,
+   "ore3At": 670,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 60,
+     "length": 390,
+     "cause": "no known deposit",
+     "causes": {
+      "no known deposit": 330,
+      "cannot afford a collector": 30,
+      "no collector built": 30
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 1080,
+     "started": 840,
+     "sealedAt": null,
+     "holesEnd": 45,
+     "cellsEnd": 90,
+     "lines": 3,
+     "maxHoles": 62,
+     "townChecks": 18,
+     "breached": 18,
+     "trapped": 0,
+     "breachEnd": true,
+     "trappedEnd": false
+    },
+    "walls": 20,
+    "traps": 13,
+    "towers": 8,
+    "markets": 2,
+    "houses": 15,
+    "deepSecondary": [
+     "rift"
+    ],
+    "secondaryGathered": [
+     2018,
+     1541,
+     354
+    ],
+    "milestones": {
+     "oreCollector1": 145,
+     "firstSoldier": 415,
+     "factory2": 415,
+     "allFour": 480,
+     "oreCollector3": 660,
+     "economyTech": 950,
+     "deepTech": 1050,
+     "firstAttack": 1240
+    },
+    "workersPeak": 44,
+    "workersLow": null,
+    "workersEnd": 44,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 35,
+    "idleFactoryTime": 1700,
+    "bankAvg": 613,
+    "bankHighTime": 0,
+    "deaths": {
+     "home": 3,
+     "enemyBase": 8,
+     "field": 23
+    },
+    "kills": 40,
+    "attacks": [
+     {
+      "at": 1282,
+      "sent": 35,
+      "survived": 35,
+      "result": "success"
+     },
+     {
+      "at": 1551,
+      "sent": 67,
+      "survived": 58,
+      "result": "success"
+     },
+     {
+      "at": 1573,
+      "sent": 62,
+      "survived": 62,
+      "result": "success"
+     },
+     {
+      "at": 1604,
+      "sent": 65,
+      "survived": 65,
+      "result": "success"
+     },
+     {
+      "at": 1641,
+      "sent": 77,
+      "survived": 77,
+      "result": "success"
+     },
+     {
+      "at": 1685,
+      "sent": 90,
+      "survived": 90,
+      "result": "success"
+     },
+     {
+      "at": 1829,
+      "sent": 95,
+      "survived": 86,
+      "result": "success"
+     },
+     {
+      "at": 1845,
+      "sent": 103,
+      "survived": 102,
+      "result": "success"
+     }
+    ],
+    "advancedShare": 20
+   }
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "id": 4,
+ "factions": [
+  "dragons",
+  "humans"
+ ],
+ "layout": "mountain-passes",
+ "theme": "Kareth",
+ "size": 700,
+ "seed": 10159,
+ "seconds": 3000,
+ "difficulty": "challenging",
+ "earlyStop": true,
+ "resourceAmount": 2,
+ "startingResources": true,
+ "settlements": true,
+ "resourcePlacement": "contested",
+ "analysisOut": "D:\\TheFracture\\docs\\qualitative\\round-10\\game-5.analysis.json",
+ "winner": null,
+ "values": [
+  17216,
+  15809
+ ],
+ "techs": [
+  8,
+  13
+ ],
+ "army": [
+  138,
+  87
+ ],
+ "civTech": [
+  3,
+  4
+ ],
+ "abilities": [
+  null,
+  null
+ ],
+ "wallMs": 5185236,
+ "error": null,
+ "early": false,
+ "play": [
+  {
+   "casts": {
+    "patron": 12
+   },
+   "powers": 12,
+   "upgrades": 1,
+   "powerTech": 1,
+   "patron": 1,
+   "civTech": 3,
+   "research": 8,
+   "trained": 244,
+   "peakArmy": 138,
+   "stall": 0,
+   "stalls": 0,
+   "stallTime": 0,
+   "lived": 3000,
+   "workerIdlePct": 0,
+   "armyIdlePct": 4,
+   "armyStuckPct": 53,
+   "deepMineAt": 375,
+   "ore3At": 745,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 210,
+     "length": 210,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 210
+     }
+    },
+    {
+     "resource": "ore",
+     "start": 330,
+     "length": 120,
+     "cause": "deep mine without miners",
+     "causes": {
+      "cannot afford a collector": 30,
+      "deep mine without miners": 90
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 780,
+     "length": 180,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 180
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 1290,
+     "length": 390,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 390
+     }
+    },
+    {
+     "resource": "oil",
+     "start": 1230,
+     "length": 660,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 660
+     }
+    },
+    {
+     "resource": "oil",
+     "start": 2010,
+     "length": 480,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 480
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 1710,
+     "length": 930,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 930
+     }
+    },
+    {
+     "resource": "oil",
+     "start": 2730,
+     "length": 210,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 210
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 2820,
+     "started": 240,
+     "sealedAt": null,
+     "holesEnd": 33,
+     "cellsEnd": 95,
+     "lines": 5,
+     "maxHoles": 68,
+     "townChecks": 47,
+     "breached": 10,
+     "trapped": 0,
+     "breachEnd": false,
+     "trappedEnd": false
+    },
+    "walls": 73,
+    "traps": 24,
+    "towers": 8,
+    "markets": 0,
+    "houses": 0,
+    "deepSecondary": [],
+    "secondaryGathered": [
+     552,
+     730,
+     236
+    ],
+    "milestones": {
+     "oreCollector1": 25,
+     "firstSoldier": 115,
+     "allFour": 155,
+     "economyTech": 240,
+     "deepTech": 335,
+     "firstAttack": 610,
+     "oreCollector3": 695,
+     "factory2": 845
+    },
+    "workersPeak": 44,
+    "workersLow": null,
+    "workersEnd": 44,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 1960,
+    "idleFactoryTime": 7565,
+    "bankAvg": 1495,
+    "bankHighTime": 1010,
+    "deaths": {
+     "home": 0,
+     "enemyBase": 2,
+     "field": 78
+    },
+    "kills": 21,
+    "attacks": [],
+    "advancedShare": 1
+   }
+  },
+  {
+   "casts": {
+    "building": 2,
+    "patron": 14
+   },
+   "powers": 16,
+   "upgrades": 0,
+   "powerTech": 2,
+   "patron": 1,
+   "civTech": 4,
+   "research": 13,
+   "trained": 165,
+   "peakArmy": 87,
+   "stall": 0,
+   "stalls": 0,
+   "stallTime": 0,
+   "lived": 3000,
+   "workerIdlePct": 0,
+   "armyIdlePct": 11,
+   "armyStuckPct": 66,
+   "deepMineAt": 570,
+   "ore3At": 440,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 150,
+     "length": 210,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 210
+     }
+    },
+    {
+     "resource": "oil",
+     "start": 2100,
+     "length": 510,
+     "cause": "deep mine without miners",
+     "causes": {
+      "deep mine without miners": 510
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 1260,
+     "length": 1740,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 1740
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 2760,
+     "started": 300,
+     "sealedAt": null,
+     "holesEnd": 41,
+     "cellsEnd": 72,
+     "lines": 2,
+     "maxHoles": 62,
+     "townChecks": 46,
+     "breached": 46,
+     "trapped": 0,
+     "breachEnd": true,
+     "trappedEnd": false
+    },
+    "walls": 41,
+    "traps": 2,
+    "towers": 8,
+    "markets": 2,
+    "houses": 12,
+    "deepSecondary": [
+     "oil",
+     "rift"
+    ],
+    "secondaryGathered": [
+     1903,
+     842,
+     407
+    ],
+    "milestones": {
+     "oreCollector1": 25,
+     "allFour": 115,
+     "firstSoldier": 125,
+     "economyTech": 200,
+     "factory2": 260,
+     "deepTech": 335,
+     "oreCollector3": 420,
+     "firstAttack": 2030
+    },
+    "workersPeak": 37,
+    "workersLow": null,
+    "workersEnd": 34,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 1665,
+    "idleFactoryTime": 5350,
+    "bankAvg": 809,
+    "bankHighTime": 410,
+    "deaths": {
+     "home": 0,
+     "enemyBase": 0,
+     "field": 21
+    },
+    "kills": 80,
+    "attacks": [],
+    "advancedShare": 23
+   }
+  }
+ ]
+}

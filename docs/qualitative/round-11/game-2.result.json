@@ -1,0 +1,229 @@
+{
+ "id": 1,
+ "factions": [
+  "infernal",
+  "reptilians"
+ ],
+ "layout": "labyrinth",
+ "theme": "Kareth",
+ "size": 400,
+ "seed": 11048,
+ "seconds": 3000,
+ "difficulty": "challenging",
+ "earlyStop": true,
+ "resourceAmount": 2,
+ "startingResources": false,
+ "settlements": false,
+ "resourcePlacement": "random",
+ "analysisOut": "D:\\TheFracture\\docs\\qualitative\\round-11\\game-2.analysis.json",
+ "winner": null,
+ "values": [
+  778,
+  1003
+ ],
+ "techs": [
+  1,
+  2
+ ],
+ "army": [
+  0,
+  0
+ ],
+ "civTech": [
+  0,
+  0
+ ],
+ "abilities": [
+  null,
+  null
+ ],
+ "wallMs": 50107,
+ "error": null,
+ "early": false,
+ "play": [
+  {
+   "casts": {},
+   "powers": 0,
+   "upgrades": 0,
+   "powerTech": 0,
+   "patron": 1,
+   "civTech": 0,
+   "research": 1,
+   "trained": 0,
+   "peakArmy": 0,
+   "stall": 3000,
+   "stalls": 1,
+   "stallTime": 3000,
+   "lived": 3000,
+   "workerIdlePct": 60,
+   "armyIdlePct": null,
+   "armyStuckPct": null,
+   "deepMineAt": null,
+   "ore3At": null,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 60,
+     "length": 2940,
+     "cause": "no known deposit",
+     "causes": {
+      "no known deposit": 2940
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 0,
+     "started": null,
+     "sealedAt": null,
+     "holesEnd": null,
+     "cellsEnd": 0,
+     "lines": 0,
+     "maxHoles": 0,
+     "townChecks": 0,
+     "breached": 0,
+     "trapped": 0,
+     "breachEnd": null,
+     "trappedEnd": null
+    },
+    "walls": 0,
+    "traps": 0,
+    "towers": 0,
+    "markets": 0,
+    "houses": 0,
+    "deepSecondary": [],
+    "secondaryGathered": [
+     0,
+     0,
+     0
+    ],
+    "milestones": {},
+    "workersPeak": 5,
+    "workersLow": null,
+    "workersEnd": 5,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 0,
+    "idleFactoryTime": 0,
+    "bankAvg": 456,
+    "bankHighTime": 0,
+    "deaths": {
+     "home": 0,
+     "enemyBase": 0,
+     "field": 0
+    },
+    "kills": 0,
+    "attacks": [],
+    "advancedShare": null
+   }
+  },
+  {
+   "casts": {
+    "patron": 1
+   },
+   "powers": 1,
+   "upgrades": 0,
+   "powerTech": 1,
+   "patron": 1,
+   "civTech": 0,
+   "research": 2,
+   "trained": 0,
+   "peakArmy": 0,
+   "stall": 3000,
+   "stalls": 1,
+   "stallTime": 3000,
+   "lived": 3000,
+   "workerIdlePct": 75,
+   "armyIdlePct": null,
+   "armyStuckPct": null,
+   "deepMineAt": null,
+   "ore3At": null,
+   "starvation": [
+    {
+     "resource": "ore",
+     "start": 120,
+     "length": 780,
+     "cause": "no known deposit",
+     "causes": {
+      "no known deposit": 780
+     }
+    },
+    {
+     "resource": "oil",
+     "start": 120,
+     "length": 780,
+     "cause": "no known deposit",
+     "causes": {
+      "no known deposit": 780
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 120,
+     "length": 780,
+     "cause": "no collector built",
+     "causes": {
+      "no collector built": 780
+     }
+    },
+    {
+     "resource": "rift",
+     "start": 60,
+     "length": 2940,
+     "cause": "no collector built",
+     "causes": {
+      "no known deposit": 90,
+      "no collector built": 2850
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 0,
+     "started": null,
+     "sealedAt": null,
+     "holesEnd": null,
+     "cellsEnd": 0,
+     "lines": 0,
+     "maxHoles": 0,
+     "townChecks": 0,
+     "breached": 0,
+     "trapped": 0,
+     "breachEnd": null,
+     "trappedEnd": null
+    },
+    "walls": 0,
+    "traps": 0,
+    "towers": 0,
+    "markets": 0,
+    "houses": 0,
+    "deepSecondary": [],
+    "secondaryGathered": [
+     0,
+     0,
+     0
+    ],
+    "milestones": {
+     "factory2": 940
+    },
+    "workersPeak": 8,
+    "workersLow": null,
+    "workersEnd": 8,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 0,
+    "idleFactoryTime": 4165,
+    "bankAvg": 331,
+    "bankHighTime": 0,
+    "deaths": {
+     "home": 0,
+     "enemyBase": 0,
+     "field": 0
+    },
+    "kills": 0,
+    "attacks": [],
+    "advancedShare": null
+   }
+  }
+ ]
+}

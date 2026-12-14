@@ -14,9 +14,9 @@ M.register('wizards',{
   h.purpose('Warding Sanctum','Raises a visible arcane ward 7 tiles across. Enemies inside burn: 5 damage per second from the first wizard structure in the ward, and each further structure adds half as much as the one before (up to 10 per second). Destroy the sanctums to break the ward. The sanctum itself also fires.');
   h.f.buildings=h.f.buildings.filter(b=>b.kind!=='wall');
   for(const b of h.f.buildings)if(['inf','lab','support','armor','air','elite'].includes(b.kind)&&!b.armed){b.armed=true;b.damage=8;b.range=6;b.cooldown=1.8;}
-  h.ability('Spellguard','arcanebolt','Arcane Bolt','Hurls a bolt at an enemy within 7 tiles for 35 damage. 14 s recharge.');
+  h.ability('Spellguard','arcanebolt','Arcane Bolt','Hurls a bolt at an enemy within 7 tiles for 28 damage. 14 s recharge.');
   {const u=h.unit('Spellguard');u.range=(u.range||5)+.5;}
-  h.traits('Apprentice Worker','Mana wards: every wizard unit carries a ward worth 20% of its health that absorbs damage and recharges after 5 seconds.');
+  h.traits('Apprentice Worker','Mana wards: every wizard unit carries a ward worth 15% of its health that absorbs damage and recharges after 5 seconds.');
   h.power('Evocation Academy','fireball','Fireball','Deals 60 damage to enemies within 2.5 tiles of a visible point. 40 Aetherite; 45 s recharge.');
   h.power('Alchemy Academy','mend','Mass Mend','Restores 80 health to your units within 4 tiles. 30 Aetherite; 50 s recharge.');
   h.power('Enchantment Academy','blink','Blink','Teleports your units within 6 tiles of the Enchantment Academy to a visible point. 35 Aetherite; 70 s recharge.');
@@ -27,7 +27,7 @@ M.register('wizards',{
   h.traits('Grand Wizard','Spells aimed within 8 tiles of a Grand Wizard recharge twice as fast.');
   h.traits('Healer','Mends units within 3 tiles continuously (3 health per second each).');
   h.trait('wizards_weapons1','Chain Lightning','Spell projectiles leap to a second enemy within 3 tiles for half damage.');
-  h.trait('wizards_armor1','Protective Weaving','Mana wards hold 40% of health instead of 20%.');
+  h.trait('wizards_armor1','Protective Weaving','Mana wards hold 30% of health instead of 15%.');
   h.trait('wizards_weapons2','Stone Skin','Golems reflect 20% of melee damage back at the attacker.');
   h.trait('wizards_armor2','Living Stone','Golems regenerate 3 health per second while not moving.');
   h.trait('wizards_weapons3','Familiar Bonds','Magical creatures dodge 25% of attacks.');
@@ -39,12 +39,14 @@ M.register('wizards',{
   if(CREATURE.includes(b)){if(H.has(g,e.owner,'wizards_weapons3')&&Math.random()<.25){H.float(g,e,'Blinked aside','#c8a8ff',{gap:2});return 0;}
    if(H.has(g,e.owner,'wizards_armor3')&&!e.charmUsed&&H.wouldKill(g,e,v)){e.charmUsed=true;H.float(g,e,'Lucky charm: survives!','#c8a8ff',{force:true});return Math.max(0,e.hp-1+H.armorOf(g,e));}}
   return v;},
- tick(g,p,dt,H){const cap=H.has(g,p.id,'wizards_armor1')?.4:.2;
+ tick(g,p,dt,H){// One notch down after rounds 10-11 (Wizards won field fights 3.6 to 1 in value on full cost): wards hold 15% of
+ // health (30% with Protective Weaving), and the Arcane Bolt hits for 28.
+ const cap=H.has(g,p.id,'wizards_armor1')?.3:.15;
   for(const u of g.entitiesByKind('unit')){if(u.owner!==p.id||u.hp<=0)continue;const f=H.fx(u),max=u.maxHp*cap;if(f.shieldMax!==max){if(f.shieldMax===undefined)f.shield=max;f.shieldMax=max;f.shieldDelay=5;f.shieldName='Mana ward';}
    const d=g.def(u);if(d.heal)for(const t of H.allies(g,u,3,v=>v.hp<v.maxHp))H.heal(g,t,3*dt);
    if(GOLEM.includes(d.building)&&H.has(g,p.id,'wizards_armor2')&&(!u.order||u.order.kind==='hold')&&u.hp<u.maxHp)H.heal(g,u,3*dt);}},
  abilities:{
-  arcanebolt:{target:'enemy',range:7,cooldown:14,valid:(g,u,t)=>t.kind==='unit'||t.kind==='building',use(g,u,t,H){g.damage(t,35,u);g.effects.push({kind:'impact',x:t.x,y:t.y,owner:u.owner,time:.4,max:.4});},ai(g,u,H){return H.enemies(g,u,7,e=>e.kind==='unit').sort((a,b)=>a.hp-b.hp)[0]||false;}},
+  arcanebolt:{target:'enemy',range:7,cooldown:14,valid:(g,u,t)=>t.kind==='unit'||t.kind==='building',use(g,u,t,H){g.damage(t,28,u);g.effects.push({kind:'impact',x:t.x,y:t.y,owner:u.owner,time:.4,max:.4});},ai(g,u,H){return H.enemies(g,u,7,e=>e.kind==='unit').sort((a,b)=>a.hp-b.hp)[0]||false;}},
   polymorph:{target:'enemy',range:6,cooldown:30,valid:(g,u,t)=>t.kind==='unit',use(g,u,t,H){H.fx(t).polyUntil=g.time+8;g.effects.push({kind:'heal',x:t.x,y:t.y,owner:u.owner,time:1,max:1});},
    ai(g,u,H){return H.enemies(g,u,6,t=>t.kind==='unit'&&!(t.fx?.polyUntil>g.time)).sort((a,b)=>(g.def(b).cost?.[0]||0)-(g.def(a).cost?.[0]||0))[0]||false;}}
  },

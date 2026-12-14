@@ -13,6 +13,8 @@ M.register('machines',{
 
   for(const n of ['Blade Drone','Pulse Sentry'])h.ability(n,'overcharge','Shield Overcharge','Instantly refills its energy shield and doubles it for 5 seconds. 25 s recharge.');
   {const u=h.unit('Pulse Sentry');u.armor=(u.armor||0)+1;u.cost[1]+=10;}
+  // One notch up after rounds 10-11 (Machines lost field fights 0.4 to 1 in value; the line units traded about 0.5).
+  for(const n of ['Blade Drone','Pulse Sentry']){const u=h.unit(n);u.hp=Math.round(u.hp*1.1);u.damage=Math.round(u.damage*1.1*10)/10;}
   h.purpose('Reclamation Station','Network node and salvage yard: any unit destroyed within 10 tiles, yours or the enemy\'s, returns 20% of its Ore cost. Powers production within 10 tiles and builds Repair Drones.');
   h.move('Repair Drone','Reclamation Station');
   h.traits('Blade Drone','Builder and mechanical repair unit. Every machine carries an energy shield worth 30% of its health that recharges after 6 seconds without damage.');

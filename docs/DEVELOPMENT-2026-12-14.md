@@ -124,3 +124,34 @@ first (score 0.78) and Dragons (0.25), Elders (0.32) and Night (0.34) last. Roun
 code, was started and stopped after 6 games: it was launched with every layout (198 games, about 9 hours) and its
 three workers made the game stutter for the user playing on the same machine. No numerical balance change was
 made in this pass; Trade Credit prices were not changed either, since no round has measured them yet.
+
+## Qualitative rounds 10-11 and fixes (14 December 2026)
+
+Rounds are six random two-civilization matches (random maps, sizes, resources, 50-minute cap) run with
+`node tests/qualitative-round.cjs --round N`; results land in docs/qualitative/round-N (the large
+`*.analysis.json` files are git-ignored). Two new tools judge balance on full cost (resources, build time,
+population and the tech chain behind a unit): `tests/unit-efficiency.cjs <round dirs>` (field-fight exchange
+per civilization and unit, losses near a home excluded) and `tests/unit-tiers.cjs` (advanced units against the
+basic line).
+
+AI fixes:
+- Armies no longer idle when no enemy base is known: pickets hold the likeliest approaches (choke plans, then
+  danger routes) while sweep teams fan out, sized by army; scouts aim at the likely enemy areas, with far spokes on
+  large maps, until every opponent's base is found.
+- Labyrinth / no-starting-resources freeze (round 11 game 2): a worker searching for Ore walks straight to Ore it
+  has seen; frontiers that reveal nothing are dropped for 15 minutes; when exploration stops revealing ground,
+  scouts probe the dark ground around home. Capture Pens wait for an Ore collector.
+- Huge idle surpluses (over 1,500) are sold to the market down to a fifth of base price to buy Ore.
+- Settlement recruits are bought at 75% (was 90%) of the AI's own infantry value per cost.
+
+Balance:
+- Shared templates: elite 240/35 armor 2 -> 560/74 armor 3 (build 30 s), heavy 200/24 -> 245/28, stealth 95/24 ->
+  125/30. Per full cost elites now sit about 1.2-1.3x the basic line (was about 0.5x), heavies about 1.1x.
+- Wizards (field exchange 3.6): Mana ward 20% -> 15% of health (Protective Weaving 40% -> 30%); Arcane Bolt 35 -> 28.
+- Machines (0.40): Blade Drone and Pulse Sentry +10% health and damage.
+- Draconic Civilization (0.29): Kobold Slinger gets back full health, keeps its 15% discount. Dragons (only dragons)
+  hatch at 60% size and 65% health and attack and grow over 20 minutes.
+- Settlement auxiliaries cost 80% (was 60%) of the unit they copy; the siege copies lose their 1.8 splash.
+
+Not verified: these changes are measured on two rounds of twelve games; no all-matchup balance is claimed.
+Known failing tests unchanged: combat-orders, motion-detail.

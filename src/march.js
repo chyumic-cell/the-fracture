@@ -5,7 +5,11 @@ function install(Game,D){
  const P=Game.prototype,base={order:P.order,tick:P.tick,tickUnit:P.tickUnit,go:P.go};
  P.order=function(ids,order){if(root.fracture?.game===this)root.FractureAudio?.order(ids,order);for(const id of ids){const u=this.entity(id);if(u){delete u.march;if(order.kind!=='explore')delete u.autoExplore;}}const result=base.order.call(this,ids,order);
   if(!['move','attackMove'].includes(order.kind)||ids.length<3)return result;
-  const units=ids.map(id=>this.entity(id)).filter(u=>u?.kind==='unit'&&!this.movementMode(u)&&!u.embarkedBy&&u.order?.kind===order.kind);
+  let units=ids.map(id=>this.entity(id)).filter(u=>u?.kind==='unit'&&!this.movementMode(u)&&!u.embarkedBy&&u.order?.kind===order.kind);
+  // A few markedly slow units (siege, heavy walkers) no longer set the pace for everyone: they follow on their
+  // own route at full speed, and the rest march at their own pace. The march used to crawl at 90% of the
+  // slowest member, half again slower than the same units on patrol.
+  {const sp=units.map(u=>this.def(u).speed||1).sort((x,y)=>x-y),median=sp[Math.floor(sp.length/2)],slow=units.filter(u=>(this.def(u).speed||1)<median*.85);if(slow.length&&slow.length<=units.length*.34)units=units.filter(u=>!slow.includes(u));}
   if(units.length<3)return result;
   const center={x:units.reduce((s,u)=>s+u.x,0)/units.length,y:units.reduce((s,u)=>s+u.y,0)/units.length};
   // Dispersed selection keeps individual routes until it can assemble at the order.
@@ -31,7 +35,9 @@ function install(Game,D){
    const previousAnchor={...g.anchor};if(!contact&&lag<6){let travel=g.speed*dt*.9;while(travel>0&&g.cursor<g.route.length-1){const q=g.route[g.cursor+1],len=distance(g.anchor,q);if(len<=travel){g.anchor={...q};travel-=len;g.cursor++;}else{g.anchor.x+=(q.x-g.anchor.x)*travel/len;g.anchor.y+=(q.y-g.anchor.y)*travel/len;travel=0;}}}
    g.travelled=(g.travelled||0)+distance(previousAnchor,g.anchor);
    if(distance(g.history.at(-1),g.anchor)>.35){g.history.push({...g.anchor});if(g.history.length>us.length*6+40)g.history.shift();}
-   if(g.cursor>=g.route.length-1){settle(us);for(const u of us){u.order=u.march.final;delete u.march;u.destination=null;u.path=[];}continue;}
+   // On arrival the group is already in formation around the destination: each unit keeps the place it
+   // marched into instead of walking across to a freshly assigned slot (an 8-second shuffle on every order).
+   if(g.cursor>=g.route.length-1){settle(us);for(const u of us){const here={x:u.x,y:u.y},fin=u.march.final,keep=Number.isFinite(fin?.x)&&distance(here,fin)<4&&!this.blocked(here.x,here.y,false,u.owner);u.order=keep?{...fin,x:here.x,y:here.y}:fin;delete u.march;u.destination=null;u.path=[];}continue;}
    const next=g.route[Math.min(g.cursor+5,g.route.length-1)],desired=Math.atan2(next.y-g.anchor.y,next.x-g.anchor.x);g.heading??=Math.atan2(g.destination.y-g.start.y,g.destination.x-g.start.x);const turn=Math.atan2(Math.sin(desired-g.heading),Math.cos(desired-g.heading));g.heading+=Math.max(-dt*1.5,Math.min(dt*1.5,turn));const face=g.heading,slots=g.offsets?us.map(u=>{const o=g.offsets[u.id];return {unit:u,x:g.anchor.x+o.x*Math.cos(face)-o.y*Math.sin(face),y:g.anchor.y+o.x*Math.sin(face)+o.y*Math.cos(face)};}):this.formationLayout(us,g.kind,g.anchor,face),owner=us[0].owner;
    const clear=(a,b)=>{const n=Math.max(1,Math.ceil(distance(a,b)*3));for(let j=1;j<=n;j++){const q={x:a.x+(b.x-a.x)*j/n,y:a.y+(b.y-a.y)*j/n},prev={x:a.x+(b.x-a.x)*(j-1)/n,y:a.y+(b.y-a.y)*(j-1)/n};if(!this.canTraverse(prev.x,prev.y,q.x,q.y,false,owner))return false;}return true;};
    const blocked=slots.some(s=>!clear(g.anchor,s)||!clear(s,{x:s.x+Math.cos(face)*2,y:s.y+Math.sin(face)*2}));

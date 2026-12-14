@@ -19,3 +19,4 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 *.log
+docs/qualitative/**/*.analysis.json

@@ -27,9 +27,10 @@ P.settlementStrategy=function(p){if((p.aiDifficulty||this.options.difficulty)===
  const own=this.entities.filter(e=>e.owner===p.id&&e.hp>0),units=own.filter(e=>e.kind==='unit'),merchants=units.filter(u=>this.isMerchant(D.units[u.type])),army=units.filter(u=>D.units[u.type].damage>0&&!D.units[u.type].worker&&!D.units[u.type].builder&&!u.embarkedBy),markets=own.filter(b=>b.kind==='building'&&b.progress>=1&&['market','dock'].includes(D.buildings[b.type]?.kind));
  const sites=this.entitiesByKind('building').filter(b=>isSettlement(b)&&b.hp>0&&(this.visible(p.id,b)||p.knowledge?.[b.id]));const threats=this.combatEntities().filter(e=>e.hp>0&&this.hostile(p.id,e.owner)&&this.visible(p.id,e)&&(this.def(e)?.damage||0)>0);const unsafe=b=>threats.some(e=>Math.hypot(e.x-b.x,e.y-b.y)<10);
  for(const b of sites){if(unsafe(b))continue;const info=this.settlementInfo(b),distance=Math.hypot(b.x-p.home.x,b.y-p.home.y),price=this.settlementBidPrice(b),specializedNeed=p.stock[info.resource]<150,hasLand=merchants.some(u=>!D.units[u.type].naval),hasPort=markets.some(m=>Math.hypot(m.x-b.x,m.y-b.y)>=8),unitValue=d=>(d.damage||0)/(d.cooldown||1)*(d.hp||1)*(1+Math.min(6,d.range||1)*.08)/Math.max(1,d.cost[0]+d.cost[1]*1.5+d.cost[2]*1.5+d.cost[3]*2),
- // Compared with our own line infantry (the units a settlement recruit replaces), not with tanks or elites.
+ // Compared with our own line infantry (the units a settlement recruit replaces), not with tanks or elites. Recruits
+ // need no tech and no production building, so three-quarters of our own value per cost is still a good buy.
  ownInf=D.factions[p.faction].units.filter(d=>d.damage>0&&!d.worker&&!d.air&&!d.naval&&d.role!=='scout'&&D.buildings[d.building]?.kind==='inf'),ownBest=ownInf.length?ownInf.reduce((a,d)=>a+unitValue(d),0)/ownInf.length:0,
- roster=this.settlementRoster(b).map(id=>D.units[id]).filter(Boolean),goodRoster=roster.filter(d=>unitValue(d)>=ownBest*.9),
+ roster=this.settlementRoster(b).map(id=>D.units[id]).filter(Boolean),goodRoster=roster.filter(d=>unitValue(d)>=ownBest*.75),
  enemyHomes=this.players.filter(o=>o.id!==p.id&&this.hostile(p.id,o.id)&&o.defeatedAt==null).map(o=>Object.values(p.knowledge||{}).find(e=>e.owner===o.id&&e.kind==='building')).filter(Boolean),
  forward=enemyHomes.some(e=>Math.hypot(e.x-b.x,e.y-b.y)<Math.hypot(e.x-p.home.x,e.y-p.home.y)-15),
  auxNeed=goodRoster.length>0&&((p.tradeCredits||0)>=20||p.stock[0]>60+(p.aiReserve?.[0]||0)*.5);

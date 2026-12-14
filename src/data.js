@@ -1,6 +1,9 @@
 'use strict';
 (function(root){
 const resources=['ore','oil','aether','rift'];
+// Advanced units must pay off: per full cost (resources, build time, population and the tech behind them) heavy
+// infantry is worth about 1.1x the basic line, tanks 1.2x, elites and giants about 1.3x (tests/unit-tiers.cjs).
+// The elite template used to give half the basic line's value, worse than a cheaper tank in every respect.
 const roles={
  worker:{hp:65,damage:4,range:.75,speed:1.7,pop:1,time:10,cost:[50,0,0,0],worker:true},
  scout:{hp:70,damage:5,range:2.8,speed:2.7,pop:1,time:9,cost:[45,0,0,0],vision:11,detector:true},
@@ -8,13 +11,13 @@ const roles={
  rifle:{hp:85,damage:13,range:5,speed:1.65,pop:1,time:12,cost:[60,0,0,0],aa:true},
  aa:{hp:100,damage:27,range:6.4,speed:1.55,pop:2,time:17,cost:[80,20,0,0],aa:true,bonus:'armor'},
  support:{hp:90,damage:0,range:4.5,speed:1.7,pop:1,time:16,cost:[50,0,35,0],heal:9},
- heavy:{hp:200,damage:24,range:3.8,speed:1.3,pop:2,time:20,cost:[100,25,0,0],armor:3,bonus:'light'},
+ heavy:{hp:245,damage:28,range:3.8,speed:1.3,pop:2,time:20,cost:[100,25,0,0],armor:3,bonus:'light'},
  tank:{hp:410,damage:48,range:5.8,speed:1.3,pop:4,time:30,cost:[170,70,0,0],armor:6,armored:true,bonus:'armor'},
  siege:{hp:180,damage:76,range:10,speed:1,pop:3,time:28,cost:[140,55,15,0],splash:1.1,bonus:'building',cooldown:3.2},
  fighter:{hp:160,damage:32,range:6,speed:3.1,pop:3,time:27,cost:[110,55,20,0],air:true,aa:true,airOnly:true,bonus:'air'},
  gunship:{hp:220,damage:30,range:5,speed:2.3,pop:3,time:30,cost:[135,60,30,0],air:true,splash:.6},
- elite:{hp:240,damage:35,range:5.2,speed:1.8,pop:3,time:32,cost:[120,30,65,20],aa:true,armor:2},
- stealth:{hp:95,damage:24,range:4.4,speed:2,pop:2,time:25,cost:[80,25,35,10],stealth:true,detector:true},
+ elite:{hp:560,damage:74,range:5.2,speed:1.8,pop:3,time:30,cost:[120,30,65,20],aa:true,armor:3},
+ stealth:{hp:125,damage:30,range:4.4,speed:2,pop:2,time:25,cost:[80,25,35,10],stealth:true,detector:true},
  giant:{hp:820,damage:85,range:4.5,speed:.9,pop:8,time:60,cost:[320,100,150,70],armor:7,armored:true,splash:1.3},
 };
 const raw=[
@@ -164,10 +167,10 @@ for(const [world,key,name,reference,extra] of [
  ['Kareth','siegeback','Siegeback Rocketeer','humans_u8',{faction:'primates',nativeShape:'rocketGorilla',biological:true,projectileKind:'rocket'}],
  ['Elyndra','wingbound','Wingbound Arcanist','wizards_u2',{nativeShape:'wingMage',projectileKind:'spell'}],
  ['Elyndra','cinderwing','Cinderwing Dragon','dragons_u8',{nativeShape:'nativeDragon',projectileKind:'flame'}],
- ['Elyndra','starcaller','Starfall Invoker','wizards_u11',{faction:'elders',nativeShape:'spellElf',projectileKind:'spell',splash:1.8}],
+ ['Elyndra','starcaller','Starfall Invoker','wizards_u11',{faction:'elders',nativeShape:'spellElf',projectileKind:'spell'}],
  ['Morvane','ashhorn','Ashhorn Marauder','infernal_u3',{nativeShape:'scrapDemon'}],
  ['Morvane','moonshot','Moonshot Riflewolf','humans_u2',{faction:'night',nativeShape:'rifleWolf',projectileKind:'bullet'}],
- ['Morvane','gravehauler','Gravehauler Gun Truck','humans_u8',{faction:'night',nativeShape:'gunTruck',projectileKind:'shell',splash:1.8}]
-]){const source=root.FD.units[reference],id='indigenous_'+key,d={...source,...extra,id,name,reference,indigenous:true,world,building:'neutral_'+(world==='Elyndra'?'wizards':world==='Morvane'?'primates':'humans'),requires:[],research:null,extension:null,special:0,summonOnly:false,reconstructed:false,worker:false,builder:false,ability:null,autoPower:null,brood:1,cost:source.cost.map(v=>Math.ceil(v*.6)),hp:Math.round(source.hp*.8),damage:Math.round(source.damage*.8),time:Math.max(8,Math.round(source.time*.8))};root.FD.units[id]=d;root.FD.indigenous[world].push(id);}
+ ['Morvane','gravehauler','Gravehauler Gun Truck','humans_u8',{faction:'night',nativeShape:'gunTruck',projectileKind:'shell'}]
+]){const source=root.FD.units[reference],id='indigenous_'+key,d={...source,...extra,id,name,reference,indigenous:true,world,building:'neutral_'+(world==='Elyndra'?'wizards':world==='Morvane'?'primates':'humans'),requires:[],research:null,extension:null,special:0,summonOnly:false,reconstructed:false,worker:false,builder:false,ability:null,autoPower:null,brood:1,cost:source.cost.map(v=>Math.ceil(v*.8)),hp:Math.round(source.hp*.8),damage:Math.round(source.damage*.8),time:Math.max(8,Math.round(source.time*.8))};root.FD.units[id]=d;root.FD.indigenous[world].push(id);}
 if(typeof module!=='undefined')module.exports=root.FD;
 })(globalThis);

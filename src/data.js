@@ -9,7 +9,7 @@ const roles={
  scout:{hp:70,damage:5,range:2.8,speed:2.7,pop:1,time:9,cost:[45,0,0,0],vision:11,detector:true},
  melee:{hp:140,damage:19,range:.9,speed:1.9,pop:1,time:12,cost:[65,0,0,0],bonus:'light'},
  rifle:{hp:85,damage:13,range:5,speed:1.65,pop:1,time:12,cost:[60,0,0,0],aa:true},
- aa:{hp:100,damage:27,range:6.4,speed:1.55,pop:2,time:17,cost:[80,20,0,0],aa:true,bonus:'armor'},
+ aa:{hp:100,damage:24,range:6.1,speed:1.55,pop:2,time:17,cost:[80,20,0,0],aa:true,bonus:'armor'},
  support:{hp:90,damage:0,range:4.5,speed:1.7,pop:1,time:16,cost:[50,0,35,0],heal:9},
  heavy:{hp:245,damage:28,range:3.8,speed:1.3,pop:2,time:20,cost:[100,25,0,0],armor:3,bonus:'light'},
  tank:{hp:410,damage:48,range:5.8,speed:1.3,pop:4,time:30,cost:[170,70,0,0],armor:6,armored:true,bonus:'armor'},

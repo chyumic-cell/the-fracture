@@ -19,7 +19,10 @@ const bonusScale={building:1.4,armor:1.35,light:1.3,air:1.35};
 function bonusApplies(bonus,target,targetBuilding=false){const c=category(target,targetBuilding);return bonus==='building'?c==='building':bonus==='armor'?c!=='building'&&!target.air&&(target.armored||target.armor>=3||c==='vehicle'||c==='breacher'):bonus==='light'?['worker','melee','ranged'].includes(c)&&!target.naval&&(target.armor||0)<3:bonus==='air'?!!target.air:false;}
 function multiplier(attacker,target,targetBuilding=false){const a=category(attacker),b=category(target,targetBuilding);let m=matrix[a]?.[b]??1;
  if(attacker.role==='scout'&&!attacker.air&&!attacker.naval&&b==='artillery')m=2.4;
- if(attacker.role==='aa'&&!attacker.naval)m=({air:2,vehicle:1.65,creature:1.6,building:.3,melee:.6,ranged:.65,heavy:.9,artillery:.9,breacher:1.65,ship:.9})[b]??1;
+ // Anti-air and anti-armor infantry are a counter, not a line unit: rounds 10-12 showed them winning 80-98% of their
+ // kills against infantry they are meant to lose to (range 6.4 and 27 damage outweighed the .6 multiplier). Now an
+ // equal-cost group loses to riflemen (about 0.8) and melee (0.6) but still beats tanks (2.0) and aircraft (5.0).
+ if(attacker.role==='aa'&&!attacker.naval)m=({air:2.2,vehicle:2.3,creature:2.2,building:.3,melee:.5,ranged:.55,heavy:.8,artillery:.9,breacher:2.3,ship:.9})[b]??1;
  if(attacker.naval&&shipMatrix[attacker.navalRole])m=shipMatrix[attacker.navalRole][b]??1;
  if(attacker.airOnly&&b==='air')m=1.35;
  if(bonusApplies(attacker.bonus,target,targetBuilding))m*=bonusScale[attacker.bonus];

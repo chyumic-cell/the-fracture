@@ -284,7 +284,9 @@ function step(g,p,ctx={}){
  // While an opponent's base is still unfound after the opening, keep two dedicated scouts (three on maps of 300 tiles
  // and more) and replace losses at once: round-13 Wizards and Dragons searched a 300-tile map for 50 minutes with one
  // rifleman each and never met.
- const AIx=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),huntingScouts=strategyTime>120&&AIx?.unfoundEnemies?.(g,p)?(g.n>=300?3:2):0;
+ const AIx=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),huntingScouts=strategyTime>120&&!threatened&&armySize>=6&&AIx?.unfoundEnemies?.(g,p)?Math.min(g.n>=300?3:2,Math.floor(armySize/4)):0;
+ // Hunting scouts are limited by the army they serve and paused under threat: in round 15 a Machine AI with five
+ // soldiers kept replacing dead scouts and bought 24 Command Relays (1,155 Ore, a third of its income).
  const roles={rifle:3+armySize*.29,melee:1+armySize*.13,aa:Math.max(armySize>=5?1:0,airCount*.75+armorCount*.35,armySize*.10),heavy:armySize>=5?1+armySize*.11:0,tank:armySize>=8?1+armySize*.10:0,siege:armySize>=7?Math.max(1,armySize*.12,fortCount*.8):0,support:armySize>=6?Math.max(1,armySize*.10):0,scout:huntingScouts||Math.min(config.scouts||1,Math.max(1,Math.floor(armySize/12))),fighter:airCount?Math.min(4,airCount*.5):armySize>=20?1:0,gunship:armySize>=14?armySize*.09:0,elite:armySize>=16?armySize*.09:0,giant:armySize>=30?1:0,stealth:armySize>=15?1:0};
  if(islandWar){roles.gunship=Math.max(roles.gunship,8);roles.siege=Math.max(roles.siege,3);roles.fighter=Math.max(roles.fighter,airCount?4:0);}
  // Marginal composition value falls as a role is filled, including reserved queues.
@@ -386,7 +388,9 @@ function step(g,p,ctx={}){
  if(!existingType(inf.id).length&&!sustainable.bootstrap)plan(buildingAction(inf.id,emergencyDefense?140:120));
  // Secure the remote first Ore field before hiring workers it cannot protect.
  if(firstIncomeDefense){const field=ready.find(b=>definition(b)?.kind==='extractor'&&definition(b).resource==='ore'&&distance(b,home)>14),tower=f.buildings.find(b=>b.kind==='defense');
-  if(field&&tower&&!buildings.some(b=>definition(b)?.kind==='defense'&&distance(b,field)<12))plan({kind:'build',def:tower,near:field,priority:142,key:'income-guard:'+field.id});
+  // Only when the tower can be built now: its prerequisite building missing, the unaffordable plan topped the list and
+  // froze all spending (round-15 Humans and Symbiotes sat on 300 Ore with five workers for four minutes).
+  if(field&&tower&&(tower.requires||[]).every(r=>D.buildings[r]?hasReady(r):tech.includes(r))&&!buildings.some(b=>definition(b)?.kind==='defense'&&distance(b,field)<12))plan({kind:'build',def:tower,near:field,priority:142,key:'income-guard:'+field.id});
  }
  const capacity=g.capacity(p.id),population=g.population(p.id),pendingHouse=buildings.some(b=>definition(b)?.kind==='house'&&b.progress<1);
  const wavePopulation=config.macroForecast?Math.min(22,ready.filter(b=>['inf','counter','armor','air','elite'].includes(definition(b)?.kind)).length*3+(workers.length<workerLimit?3:0)):0;

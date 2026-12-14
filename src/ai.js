@@ -225,7 +225,9 @@ function explorationGoal(g,p,u,ctx){const s=state(p),n=g.n,radius=Math.min(10,D.
  // our home (round-13 scouts met Dragon soldiers 60 tiles short of their town, fled, and turned back).
  const sightings=!oreAim&&unfoundEnemies(g,p)?(ctx.knownEnemies||[]).filter(e=>D.units[e.type]&&!D.units[e.type].naval&&dist(e,p.home)>30).sort((a,b)=>dist(a,p.home)-dist(b,p.home)):[],beyond=sightings[0]?(()=>{const e=sightings[0],d=dist(e,p.home)||1;return{x:Math.max(4,Math.min(n-5,e.x+(e.x-p.home.x)/d*35)),y:Math.max(4,Math.min(n-5,e.y+(e.y-p.home.y)/d*35))};})():null;
  const areas=!oreAim&&unfoundEnemies(g,p)?[...(beyond?[beyond]:[]),...likelyEnemyAreas(g,p)]:[],fan=!D.units[u.type].worker&&areas.length>1?u.id%Math.min(3,areas.length):0;
- const likely=oreAim||areas[fan]||null;
+ // Workers searching for Ore sweep nearest-first; only soldiers steer toward the guessed enemy areas (round 16: four
+ // Primate workers followed the mirror-point guess south-west for eight minutes while Ore lay 36 tiles north).
+ const likely=oreAim||(D.units[u.type].worker?null:areas[fan])||null;
  // Marching into the dark: frontier scouting fills in the pocket the scout already stands in, which can take the whole
  // match when the way out crosses unexplored ground (round-13 Narrows: the planned route to the enemy ran through
  // unexplored land beside home while three scouts circled the charted pocket). Half the soldier scouts, and all of them

@@ -348,6 +348,10 @@ third of the health, damage and population and is drawn smaller. A horde army ha
 bodies: it can split, raid several places, surround and absorb focus fire, but area damage (barrages,
 splash, burns) hits every body at full strength, so it is the natural counter.
 
+Brood health (round 16): each body has its share of the health plus 20%. Every body that dies takes its damage with
+it, so an evenly split brood lost each fair fight; across rounds 10-16 Soldier Ants, Talons and Spore Darts traded at
+0.1-0.76 of their full cost. Damage and population are still split evenly.
+
 Rules that keep a brood worth one soldier, not three:
 - Armor is pierced as one creature: a brood body subtracts a third of the target's armor.
 - Flat heals and regeneration on a brood body are a third as large; Mend Tissue from one Talon heals a third.

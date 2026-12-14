@@ -1,0 +1,244 @@
+{
+ "id": 4,
+ "factions": [
+  "wizards",
+  "primates"
+ ],
+ "layout": "mountain-passes",
+ "theme": "Kareth",
+ "size": 200,
+ "seed": 16159,
+ "seconds": 1030,
+ "difficulty": "challenging",
+ "earlyStop": true,
+ "resourceAmount": 0.5,
+ "startingResources": false,
+ "settlements": true,
+ "resourcePlacement": "contested",
+ "analysisOut": "D:\\TheFracture\\docs\\qualitative\\round-16\\game-5.analysis.json",
+ "winner": 0,
+ "values": [
+  10665,
+  1449
+ ],
+ "techs": [
+  11,
+  1
+ ],
+ "army": [
+  54,
+  1
+ ],
+ "civTech": [
+  4,
+  0
+ ],
+ "abilities": [
+  null,
+  null
+ ],
+ "wallMs": 118676,
+ "error": null,
+ "early": true,
+ "play": [
+  {
+   "casts": {
+    "patron": 5,
+    "building": 4
+   },
+   "powers": 9,
+   "upgrades": 0,
+   "powerTech": 4,
+   "patron": 1,
+   "civTech": 4,
+   "research": 11,
+   "trained": 109,
+   "peakArmy": 52,
+   "stall": 90,
+   "stalls": 0,
+   "stallTime": 90,
+   "lived": 1030,
+   "workerIdlePct": 1,
+   "armyIdlePct": 16,
+   "armyStuckPct": 12,
+   "deepMineAt": 740,
+   "ore3At": 120,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 60,
+     "length": 480,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "no collector built": 90,
+      "cannot afford a collector": 120,
+      "workers not sent to its collectors": 270
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 0,
+     "started": null,
+     "sealedAt": null,
+     "holesEnd": null,
+     "cellsEnd": 0,
+     "lines": 0,
+     "maxHoles": 0,
+     "townChecks": 0,
+     "breached": 0,
+     "trapped": 0,
+     "breachEnd": null,
+     "trappedEnd": null
+    },
+    "walls": 0,
+    "traps": 10,
+    "towers": 5,
+    "markets": 2,
+    "houses": 9,
+    "deepSecondary": [],
+    "secondaryGathered": [
+     696,
+     1024,
+     158
+    ],
+    "milestones": {
+     "oreCollector1": 85,
+     "oreCollector3": 120,
+     "firstSoldier": 180,
+     "economyTech": 460,
+     "factory2": 485,
+     "allFour": 525,
+     "firstAttack": 535,
+     "deepTech": 695
+    },
+    "workersPeak": 42,
+    "workersLow": null,
+    "workersEnd": 42,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 15,
+    "idleFactoryTime": 820,
+    "bankAvg": 456,
+    "bankHighTime": 0,
+    "deaths": {
+     "home": 0,
+     "enemyBase": 9,
+     "field": 0
+    },
+    "kills": 17,
+    "attacks": [
+     {
+      "at": 806,
+      "sent": 16,
+      "survived": 14,
+      "result": "retreat"
+     },
+     {
+      "at": 981,
+      "sent": 40,
+      "survived": 40,
+      "result": "success"
+     },
+     {
+      "at": 1013,
+      "sent": 40,
+      "survived": 40,
+      "result": "success"
+     }
+    ],
+    "advancedShare": 14
+   }
+  },
+  {
+   "casts": {},
+   "powers": 0,
+   "upgrades": 0,
+   "powerTech": 0,
+   "patron": 1,
+   "civTech": 0,
+   "research": 1,
+   "trained": 19,
+   "peakArmy": 5,
+   "stall": 570,
+   "stalls": 1,
+   "stallTime": 570,
+   "lived": 1030,
+   "workerIdlePct": 18,
+   "armyIdlePct": 61,
+   "armyStuckPct": 0,
+   "deepMineAt": null,
+   "ore3At": null,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 60,
+     "length": 780,
+     "cause": "no known deposit",
+     "causes": {
+      "no known deposit": 450,
+      "no collector built": 120,
+      "cannot afford a collector": 210
+     }
+    },
+    {
+     "resource": "rift",
+     "start": 900,
+     "length": 120,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 120
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 0,
+     "started": null,
+     "sealedAt": null,
+     "holesEnd": null,
+     "cellsEnd": 0,
+     "lines": 0,
+     "maxHoles": 0,
+     "townChecks": 0,
+     "breached": 0,
+     "trapped": 0,
+     "breachEnd": null,
+     "trappedEnd": null
+    },
+    "walls": 0,
+    "traps": 0,
+    "towers": 0,
+    "markets": 0,
+    "houses": 0,
+    "deepSecondary": [],
+    "secondaryGathered": [
+     146,
+     0,
+     49
+    ],
+    "milestones": {
+     "oreCollector1": 590,
+     "firstSoldier": 600
+    },
+    "workersPeak": 6,
+    "workersLow": null,
+    "workersEnd": 6,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 0,
+    "idleFactoryTime": 15,
+    "bankAvg": 359,
+    "bankHighTime": 0,
+    "deaths": {
+     "home": 17,
+     "enemyBase": 0,
+     "field": 0
+    },
+    "kills": 9,
+    "attacks": [],
+    "advancedShare": 0
+   }
+  }
+ ]
+}

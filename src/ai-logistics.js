@@ -286,7 +286,7 @@ function step(g,p,ctx){
   // to it; otherwise sail on rather than repeatedly charting the home coast.
   if(target&&likely&&dist(carrier,likely)>60&&dist(target,likely)>dist(carrier,likely)-15)target=null;
  }
- if(target&&probe&&!s.sortie&&!s.expansion){const choice=g.transportChoices(probe,target,ctx.enemy).find(c=>c.carrier);if(choice){carrier=g.entity(choice.carrier);s.needAirTransport=choice.mode==='air';}}
+ if(target&&probe&&!s.sortie&&(!s.expansion||ctx.military.length>=30)){const choice=g.transportChoices(probe,target,ctx.enemy).find(c=>c.carrier&&c.carrier!==s.expansion?.carrier);if(choice){carrier=g.entity(choice.carrier);s.needAirTransport=choice.mode==='air';}}
  s.needsTransport=!!target||maritime&&!ctx.targets.length||!!p.aiSustainability?.relocation;
  // Fund the crossing before speculative technology. A new ship is not a failed
  // naval plan merely because the global match clock is already several minutes old.
@@ -364,7 +364,9 @@ function step(g,p,ctx){
    s.expansion={depot:depot.id,carrier:t.id,ids:party.map(u=>u.id),node:node.id,pickup,landing:best.landing,phase:'load',started:g.time,budget:(ferry?240:120)+best.score*(ferry?7:3),...(ferry?{ferry:true,returnLanding:best.departure}:{})};party.forEach(u=>u.aiLogistics=true);g.order([t.id],{kind:'move',...pickup});p.plan='Transporting workers and guards to an observed resource island';break;
   }
  }
- if(carrier&&!s.sortie&&!s.expansion&&!urgentRelocation&&!protectIncome&&g.time>(s.nextSortie||0)&&!carrier.returning){
+ // A worker ferry holds its own ship only (carriers excludes it): with an army of 30 waiting, the other ships sail.
+ // Round 16: a Colony Insect army of 150 waited ten minutes on a river bank while one ship ferried workers.
+ if(carrier&&!s.sortie&&(!s.expansion||ctx.military.length>=30)&&!urgentRelocation&&!protectIncome&&g.time>(s.nextSortie||0)&&!carrier.returning){
   if(target){const available=ctx.military.filter(u=>!g.def(u).air&&!g.def(u).naval&&g.def(u).damage>0&&!u.embarkedBy&&u.hp>u.maxHp*.65&&(!ctx.config.operationalPriorities||!g.knownRoute(u,g.approach(u,target,1))));let embark=pickup(carrier),group=available;
    // Collect stranded forward armies as well as fresh units at the home dock.
    const anchor=[...available].sort((a,b)=>available.filter(u=>dist(u,b)<8).length-available.filter(u=>dist(u,a)<8).length||dist(a,target)-dist(b,target))[0];

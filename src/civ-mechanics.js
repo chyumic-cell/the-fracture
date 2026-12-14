@@ -20,7 +20,7 @@ function helpers(D,fid){
    const cost=tier?[[40,60,60,0],[60,80,90,0],[80,100,110,30]][tier-1]:r.cost;Object.assign(r,{name,description,kind:'trait',affectedBuildings:undefined,cost:[...cost]},extra);return r;},
   addResearch(r){const full={requires:[],time:40,cost:[150,40,40,0],...r};f.research.push(full);D.research[full.id]=full;return full;},
   // Brood: one order hatches n units, each with 1/n of the health, damage and population, for the same price.
-  brood(unitName,n){const u=h.unit(unitName);u.brood=n;u.hp=Math.round(u.hp/n);u.damage=Math.round(u.damage/n*10)/10;u.pop=(u.pop||1)/n;u.traitText=[...(u.traitText||[]),'Brood: each order hatches '+n+', each with 1/'+n+' of the health, damage and population (population is pooled across all broods and rounded up). Their blows pierce armor as one creature. A mass army: many bodies, each one fragile.'];return u;},
+  brood(unitName,n){const u=h.unit(unitName);u.brood=n;u.hp=Math.round(u.hp*1.2/n);u.damage=Math.round(u.damage/n*10)/10;u.pop=(u.pop||1)/n;u.traitText=[...(u.traitText||[]),'Brood: each order hatches '+n+', each with 1/'+n+' of the damage and population and 1/'+n+' of the health plus 20% (population is pooled across all broods and rounded up). Their blows pierce armor as one creature. A mass army: many bodies, each one fragile.'];return u;},
   ability(unitName,key,name,description,extra={}){const u=h.unit(unitName);u.ability=key;u.abilityName=name;u.abilityText=description;Object.assign(u,extra);return u;},
   traits(unitName,...lines){const u=h.unit(unitName);u.traitText=[...(u.traitText||[]),...lines];return u;},
   power(buildingName,key,name,description){const b=h.building(buildingName);(b.powers||=[]).push({key,name,description});return b;},

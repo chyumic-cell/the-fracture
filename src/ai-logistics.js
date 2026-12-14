@@ -406,7 +406,9 @@ function step(g,p,ctx){
  }
  if(s.lastExpansion?.depot&&!unsafe(s.lastExpansion)){
   const site=s.lastExpansion,d=D.buildings[site.depot],crew=workers.filter(w=>!w.aiLogistics&&dist(w,site)<18&&!['build','repair','extract'].includes(w.order?.kind));
-  if(crew.length&&!own.some(b=>b.kind==='building'&&['extractor','deepMine'].includes(g.def(b)?.kind)&&g.def(b)?.resource===d.resource&&dist(b,site)<10)&&canBuy(d))g.aiBuild(p,d,crew,g.entity(site.node)||site,ctx.config.macroForecast?10:4.2);
+  // Not for a resource already piled high: round-11 Machines kept founding Rift observatories on 2,100 Rift Crystal.
+  const glut=d&&d.resource!=='ore'&&(p.stock[D.resources.indexOf(d.resource)]||0)>800;
+  if(crew.length&&!glut&&!own.some(b=>b.kind==='building'&&['extractor','deepMine'].includes(g.def(b)?.kind)&&g.def(b)?.resource===d.resource&&dist(b,site)<10)&&canBuy(d))g.aiBuild(p,d,crew,g.entity(site.node)||site,ctx.config.macroForecast?10:4.2);
  }
  if(s.lastExpansion&&g.time-s.lastExpansion.at>12&&!unsafe(s.lastExpansion)){
   const dock=D.buildings[p.faction+'_dock'],near=workers.filter(u=>dist(u,s.lastExpansion)<18&&!['build','repair','extract'].includes(u.order?.kind));

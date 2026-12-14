@@ -27,7 +27,7 @@ test('Every unit ability does something when used beside enemies and allies',()=
 
 test('Every building power can be used and changes the game',()=>{
  for(const f of Object.values(D.factions))for(const b of f.buildings.filter(b=>b.powers))for(const pw of b.powers.filter(p=>!p.patron)){ // patron powers: tests/patrons.test.cjs
-  const g=arena(f.id),host=g.spawnBuilding(b.id,0,20,20,true);for(const e of [0,1,2,3])g.spawnUnit(D.factions[g.players[1].faction].units.find(x=>x.biological&&!x.worker).id,1,25+e*.4,25);
+  const g=arena(f.id),host=g.spawnBuilding(b.id,0,20,20,true);g.players[0].special=150;for(const e of [0,1,2,3])g.spawnUnit(D.factions[g.players[1].faction].units.find(x=>x.biological&&!x.worker).id,1,25+e*.4,25);
   for(let i=0;i<6;i++){const own=g.spawnUnit(f.units.find(x=>!x.worker&&!x.air&&!x.naval&&x.building!==b.id&&['infernal_b3','infernal_b4'].includes(x.building)||(!x.worker&&!x.air&&!x.naval&&f.id!=='infernal')).id,0,21+i*.4,21.5);own.hp=Math.round(own.maxHp*.5);}
   if(f.id==='infernal'&&pw.key==='hellgate')g.spawnBuilding(bld('infernal','Ash Tower').id,0,32,20,true);
   g.rebuildNav();g.updateVision();g.players[0].visible.fill(1);
@@ -51,9 +51,9 @@ test('Core rules: shields, morphing, growth, raising, shared tissue, captive lab
  // Machines: shields absorb damage before health.
  let g=arena('machines');let u=g.spawnUnit(unit('machines','Blade Drone').id,0,20,20);g.tick(.3);const hp=u.hp;g.damage(u,10,{owner:1});assert.equal(u.hp,hp,'machine shield absorbs');
  // Insects: a Worker Ant building a Soldier Warren is consumed when it completes.
- g=arena('insects');const ant=g.spawnUnit(unit('insects','Worker Ant').id,0,20,20),site=g.spawnBuilding(bld('insects','Soldier Warren').id,0,22,20,false);g.order([ant.id],{kind:'build',target:site.id});g.tick(.3);site.progress=1;g.tick(.3);g.tick(.3);assert(ant.hp<=0,'worker consumed by morphing');
- // Dragons: a whelp matures once Elder Bloodline is known.
- g=arena('dragons');g.players[0].tech.push('dragons_advanced');u=g.spawnUnit(unit('dragons','Dragon Whelp').id,0,20,20);u.kills=3;g.tick(.3);assert.equal(D.units[u.type].name,'Mature Dragon');
+ g=arena('insects');const ant=g.spawnUnit(unit('insects','Worker Ant').id,0,20,20),site=g.spawnBuilding(bld('insects','Soldier Warren').id,0,22,20,false);g.order([ant.id],{kind:'build',target:site.id});g.rebuildNav();Object.assign(ant,g.workSpot(ant,site));site.progress=.999;g.tickWorker(ant,1);assert(ant.hp<=0,'worker consumed by actual morph completion');
+ // Dragons: continuous age growth preserves the unit identity rather than replacing it after kills.
+ g=arena('dragons');g.players[0].tech.push('dragons_advanced');u=g.spawnUnit(unit('dragons','Dragon Whelp').id,0,20,20);const youngHp=u.maxHp,youngSize=u.visualGrowth;u.kills=3;g.time=1200;for(let i=0;i<20;i++)g.tick(.1);assert.equal(D.units[u.type].name,'Dragon Whelp');assert.equal(u.dragonMaturity,1);assert(u.maxHp>youngHp&&u.visualGrowth>youngSize);
  // Night: the Revenant Laboratory raises a corpse.
  g=arena('night');g.spawnBuilding(bld('night','Revenant Laboratory').id,0,20,20,true);const v=g.spawnUnit(D.factions.humans.units.find(x=>x.biological&&!x.worker).id,1,23,20);g.damage(v,99999,{owner:0});const n=g.entities.filter(e=>e.owner===0&&e.kind==='unit').length;for(let i=0;i<70;i++)g.tick(.1);assert.equal(g.entities.filter(e=>e.owner===0&&e.kind==='unit').length,n+1,'corpse raised');
  // Symbiotes: damage is shared with neighbours.

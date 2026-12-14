@@ -1,0 +1,142 @@
+[
+  {
+    "name": "structural",
+    "status": 0,
+    "output": "PASS structural civilization rules\n"
+  },
+  {
+    "name": "tech-tree-reachability",
+    "status": 0,
+    "output": "PASS Every requirement names a real building or technology of the same civilization\nPASS All twelve civilizations can build, research, extend and train everything through real orders\nPASS Requirement messages say whether each item is a building, technology or extension and where to get it\nTOTAL 3 tech tree checks passed\n"
+  },
+  {
+    "name": "tech-tree",
+    "status": 0,
+    "output": "PASS tech tree: 142 buildings across 12 civilizations follow the rules; housing, tower range and trade upgrades take effect\n"
+  },
+  {
+    "name": "infernal-summon",
+    "status": 0,
+    "output": "PASS Infernal buildings are summoned without workers\n"
+  },
+  {
+    "name": "symbiote-crawl",
+    "status": 0,
+    "output": "PASS Symbiote buildings uproot, crawl and take root\n"
+  },
+  {
+    "name": "night-mist",
+    "status": 0,
+    "output": "PASS Night Kingdom buildings stand in mist\n"
+  },
+  {
+    "name": "worker-productivity",
+    "status": 0,
+    "output": "PASS humans every worker increases income\nPASS reptilians every worker increases income\nPASS machines autonomous deep mining without workers\nPASS insects every worker increases income\nPASS primates every worker increases income\nPASS wizards every worker increases income\nPASS elders every worker increases income\nPASS myth every worker increases income\nPASS dragons every worker increases income\nPASS night every worker increases income\nPASS infernal every worker increases income\nPASS symbiotes every worker increases income\nPASS no construction, repair, gathering or deep extraction from another elevation\n"
+  },
+  {
+    "name": "production-exits",
+    "status": 0,
+    "output": "PASS all twelve civilizations spawn beside upper and lower cliff edges\nPASS enclosed site rejected, completed unit held, alternate exit resumes production\nPASS no spawning across a cliff trench\nPASS obstructed preferred exit and every ground production building\n"
+  },
+  {
+    "name": "building-passages",
+    "status": 0,
+    "output": "PASS A visible lane between large buildings is routable at quarter-tile placement offsets\nPASS Building centers and solid foundation interiors remain impassable\nPASS Old saved navigation is refreshed in visible building passages on load\nTOTAL 3 building passage checks passed\n"
+  },
+  {
+    "name": "gathering-distance",
+    "status": 0,
+    "output": "PASS 12 crowded-deposit scenarios: workers at the collector edge, all four resources, deliveries; 30099 working samples\n"
+  },
+  {
+    "name": "group-movement",
+    "status": 0,
+    "output": "PASS a group through a two-tile gap: 11 U-turns, all arrived at 22.3 s\nPASS a group detouring around water: 11 U-turns, all arrived at 42.6 s\nPASS two groups crossing head-on: 3 U-turns, all arrived at 21.1 s\nPASS a group through a cluttered base: 9 U-turns, all arrived at 27.2 s\n"
+  },
+  {
+    "name": "navigation-performance",
+    "status": 0,
+    "output": "PASS 700-map blocked goal uses fewer than 100 cells; safe cached copies, nav invalidation, lookup indexes, save/restore and private fog (259.69ms sampled route)\n"
+  },
+  {
+    "name": "path-budget",
+    "status": 0,
+    "output": "PASS per-player path budget\n"
+  },
+  {
+    "name": "ai-battle-planning",
+    "status": 0,
+    "output": "PASS defenders use supporting tower fire instead of meeting a stronger force in the open\nPASS upper-tier assault timing exploits visible vulnerable construction without changing Relaxed\nPASS ranged troops spread during cooldown before a visible artillery attack\nPASS defensive construction pays its actual currencies without requiring unrelated resource reserves\nPASS ready weapons coordinate immediate kills before reloading allies\nPASS mines follow discovered winding approaches around impassable terrain\n"
+  },
+  {
+    "name": "ai-advanced-tactics",
+    "status": 0,
+    "output": "PASS Expert and stronger fund available soldiers before an optional technology branch\nPASS Earlier casualties do not abort a currently winning assault\nPASS The harder AI still withdraws a truly overwhelmed assault\nPASS Artillery backs out of its minimum firing distance\nPASS A shot already winding up reserves its victim for the rest of the army\nPASS Aircraft focus visible anti-air threats rather than harmless workers\nPASS A wounded aircraft withdraws to friendly support\nPASS Air orders preserve a committed shot through the logistics controller\nPASS Escorts prioritize aircraft while siege ships prioritize shore structures\nPASS Unseen ships and aircraft cannot affect domain tactics\nPASS New tactical state and withdrawal orders survive save/load\nPASS Wounded veterans without a healer do not enter an endless retreat loop\nPASS Top AI only dodges splash when it can escape before impact without sacrificing a ready shot\nPASS Paid production expands only after the current infantry factories are busy\nTOTAL 14 advanced AI regression groups passed\n"
+  },
+  {
+    "name": "ai-defense-access",
+    "status": 0,
+    "output": "{\"layout\":\"natural\",\"approaches\":12,\"open\":0,\"plans\":[{\"kind\":\"choke\",\"cells\":7,\"gates\":1},{\"kind\":\"town\",\"cells\":59,\"gates\":4}],\"stock\":[7530,10000,9860,10000]}\n{\"layout\":\"rivers\",\"approaches\":10,\"open\":0,\"plans\":[{\"kind\":\"choke\",\"cells\":7,\"gates\":1},{\"kind\":\"town\",\"cells\":45,\"gates\":4}],\"stock\":[8150,10000,9900,10000]}\n{\"layout\":\"labyrinth\",\"approaches\":7,\"open\":0,\"plans\":[{\"kind\":\"choke\",\"cells\":5,\"gates\":1},{\"kind\":\"town\",\"cells\":27,\"gates\":4}],\"stock\":[8550,10000,9860,10000]}\n"
+  },
+  {
+    "name": "ai-fortifications",
+    "status": 1,
+    "output": "D:\\TheFracture\\src\\simulation.js:261\r\n hostile(a,b){return a!==undefined&&b!==undefined&&this.players[a].team!==this.players[b].team;}\r\n                                                                                          ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'team')\r\n    at Game.hostile (D:\\TheFracture\\src\\simulation.js:261:91)\r\n    at Object.findChokePoints (D:\\TheFracture\\src\\ai-economy.js:45:52)\r\n    at Object.fortify (D:\\TheFracture\\src\\ai-logistics.js:99:22)\r\n    at Object.<anonymous> (D:\\TheFracture\\tests\\ai-fortifications.test.cjs:6:123)\r\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n\r\nNode.js v24.14.0\r\n"
+  },
+  {
+    "name": "ai-large-map-continuity",
+    "status": 0,
+    "output": "PASS all playable tiers retain moving scouts beyond the old 40-second limit\nPASS all seven map sizes skip unreachable frontier candidates with bounded path probes\nPASS long offensives remain active while progressing\nPASS every playable tier dispatches and retains idle search patrols without free resources\nPASS fully charted maps still receive reconnaissance of unseen areas\n"
+  },
+  {
+    "name": "ai-tactical-playbook",
+    "status": 0,
+    "output": "PASS cumulative tactical books exclude Sandbox and grant no economic multipliers\nPASS Relaxed through Hard raid exposed merchant traffic; Sandbox does not\nPASS Easy through Hard execute bait, withdrawal and tower-supported counterattack\nPASS Hard coordinates a separate reachable objective without stealing its main assault\nPASS Standard attrition planning avoids repeating a recently failed assault\nPASS Hard detaches a small feint while preserving its main assault\nPASS Easy flanking is feasible within its unchanged army limit\n"
+  },
+  {
+    "name": "ai-recovery-operations",
+    "status": 0,
+    "output": "PASS paid evacuation completes a new town after the original HQ is destroyed\nPASS evacuation grants no free resources or hidden-map destinations\nPASS stalled assault releases its troops and schedules a fresh attack\n"
+  },
+  {
+    "name": "aviation-corridor",
+    "status": 0,
+    "output": "PASS geographic bounds, contraction, safety fallback, manual choice, destruction diversion, free return, refuel origin, no HQ, passenger crash\nPASS half endurance for all faction aircraft, specialization, old-save migration and automatic expiration\n"
+  },
+  {
+    "name": "bomber-weapons",
+    "status": 0,
+    "output": "PASS all twelve bomber equivalents drop explosive bombs, splash only enemies, miss escaped targets and return to rearm\n"
+  },
+  {
+    "name": "auto-specials",
+    "status": 0,
+    "output": "PASS every combat unit has a special attack; 94 fired in a skirmish test (sprint, shell, volley, pierce, dive, bombs, poison, stunshot, charge, guard, snare, burn, stomp, chain, cleave)\n"
+  },
+  {
+    "name": "settlement-strategy",
+    "status": 0,
+    "output": "PASS settlement AI buys and routes land merchants, preserving loaded cargo on income switch\nPASS settlement AI buys and routes naval merchants, preserving loaded cargo on income switch\n"
+  },
+  {
+    "name": "patron-ai-overhaul",
+    "status": 0,
+    "output": "PASS automatic situational use of all 36 Patron powers, including harvest boosts with deep miners\nPASS repeated shields refresh protection instead of accumulating without bound\n"
+  },
+  {
+    "name": "save-codec",
+    "status": 0,
+    "output": "PASS Small save round trip preserves every map, entity, player, and custom field\nPASS Sparse tile edits preserve exact floats, absent fields, unusual heights, and arbitrary extra properties\nPASS Literal textures work without a generator and incorrect noise generators fail clearly\nPASS All byte values and raw-versus-run encodings round trip exactly\nPASS Existing version-one saves load unchanged, including optional missing navigation fields\nPASS Browser UMD works without CommonJS, Buffer, or base64 globals\nPASS Malformed descriptors, byte corruption, bad references, and unsupported formats reject clearly\n{\"map\":\"500x500\",\"players\":4,\"entities\":6500,\"utf16Bytes\":3166912,\"characters\":1583456,\"encodeMs\":454,\"decodeMs\":354}\nPASS Fully explored 500-by-500 four-player save fits below four megabytes of UTF-16 storage\nTOTAL 8 compact-save checks passed\n"
+  },
+  {
+    "name": "teams-trade",
+    "status": 0,
+    "output": "PASS custom teams/difficulties save-load, trade premiums and settlement deliveries, allied defense, shared target and bounded staging\n"
+  },
+  {
+    "name": "elimination",
+    "status": 0,
+    "output": "PASS last wall, construction versus blueprint, allied survivor and simultaneous elimination\nPASS mines of all twelve factions do not block victory, including restored saves and teams; living units still count\n"
+  }
+]

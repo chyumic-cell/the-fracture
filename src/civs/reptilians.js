@@ -6,6 +6,12 @@ const from=(g,u,...ids)=>ids.includes(g.def(u).building);
 M.register('reptilians',{
  identity:'The Dominion: kills bring Captives, Captives labor for Ore, Subjugators take enemy soldiers as their own, and legion weapons carry venom; every Reptilian structure is armed.',
  data(h){
+  h.f.resourceWorkers=4;h.f.mineWorkers=8;
+  const slave=h.unit('Laborer');Object.assign(slave,{name:'Mindjack Slave',building:'reptilians_b4',requires:[],cost:slave.cost.map(v=>v*.5),hp:slave.hp*.5,pop:slave.pop/3,special:1,gatherRate:.85,constructionRate:.85,speed:+(slave.speed*.88).toFixed(2)});// dragging a ball and chain: 12% slower than a free Laborer
+  slave.traitText=['Captive labor: trained only in Capture Pens for 1 Captive and 25 Ore. Works at 85% efficiency; one-third population.'];
+  // Eight captive laborers (6.8 workers of output): still the largest start, but no longer double everyone else's.
+  h.f.startUnits=Array(8).fill(slave.id);
+
   // The Dominion fortifies everything it holds: every structure carries venom spitters (towers keep their own weapons).
   for(const b of h.f.buildings)if(!['defense','hq','wall','trap','deepMine'].includes(b.kind)&&!b.armed){b.armed=true;b.damage=b.damage||7;b.range=b.range||6;b.cooldown=b.cooldown||1.7;}
   h.ability('Legionnaire','capture','Take Captive','Drags down a biological enemy unit below 35% health within 1.6 tiles: it is removed from battle and becomes a Captive. 18 s recharge.');

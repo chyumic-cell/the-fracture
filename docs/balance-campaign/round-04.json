@@ -1,0 +1,5184 @@
+{
+ "settings": {
+  "civs": [
+   "humans",
+   "reptilians",
+   "machines",
+   "insects",
+   "primates",
+   "wizards",
+   "elders",
+   "myth",
+   "dragons",
+   "night",
+   "infernal",
+   "symbiotes"
+  ],
+  "layouts": [
+   "natural"
+  ],
+  "seeds": 1,
+  "seconds": 3000,
+  "size": 100,
+  "difficulty": "challenging"
+ },
+ "summary": {
+  "civ": {
+   "humans": {
+    "games": 11,
+    "wins": 2,
+    "losses": 7,
+    "limits": 2,
+    "limitLead": 1,
+    "valueShare": 0.38496081734803006,
+    "errors": 0,
+    "winRate": 0.18181818181818182,
+    "decisiveWinRate": 0.2222222222222222,
+    "score": 0.2727272727272727
+   },
+   "reptilians": {
+    "games": 11,
+    "wins": 8,
+    "losses": 2,
+    "limits": 1,
+    "limitLead": 1,
+    "valueShare": 0.6826890565779589,
+    "errors": 0,
+    "winRate": 0.7272727272727273,
+    "decisiveWinRate": 0.8,
+    "score": 0.7954545454545454
+   },
+   "machines": {
+    "games": 11,
+    "wins": 5,
+    "losses": 4,
+    "limits": 2,
+    "limitLead": 1,
+    "valueShare": 0.5865852148159509,
+    "errors": 0,
+    "winRate": 0.45454545454545453,
+    "decisiveWinRate": 0.5555555555555556,
+    "score": 0.5454545454545454
+   },
+   "insects": {
+    "games": 11,
+    "wins": 6,
+    "losses": 4,
+    "limits": 1,
+    "limitLead": 0,
+    "valueShare": 0.5421172292002531,
+    "errors": 0,
+    "winRate": 0.5454545454545454,
+    "decisiveWinRate": 0.6,
+    "score": 0.5681818181818182
+   },
+   "primates": {
+    "games": 11,
+    "wins": 3,
+    "losses": 8,
+    "limits": 0,
+    "limitLead": 0,
+    "valueShare": 0.32564137832719814,
+    "errors": 0,
+    "winRate": 0.2727272727272727,
+    "decisiveWinRate": 0.2727272727272727,
+    "score": 0.2727272727272727
+   },
+   "wizards": {
+    "games": 11,
+    "wins": 7,
+    "losses": 3,
+    "limits": 1,
+    "limitLead": 0,
+    "valueShare": 0.6138865729521144,
+    "errors": 0,
+    "winRate": 0.6363636363636364,
+    "decisiveWinRate": 0.7,
+    "score": 0.6590909090909091
+   },
+   "elders": {
+    "games": 11,
+    "wins": 4,
+    "losses": 6,
+    "limits": 1,
+    "limitLead": 0,
+    "valueShare": 0.4355075524390624,
+    "errors": 0,
+    "winRate": 0.36363636363636365,
+    "decisiveWinRate": 0.4,
+    "score": 0.38636363636363635
+   },
+   "myth": {
+    "games": 11,
+    "wins": 5,
+    "losses": 5,
+    "limits": 1,
+    "limitLead": 0,
+    "valueShare": 0.48252735645194494,
+    "errors": 0,
+    "winRate": 0.45454545454545453,
+    "decisiveWinRate": 0.5,
+    "score": 0.4772727272727273
+   },
+   "dragons": {
+    "games": 11,
+    "wins": 6,
+    "losses": 5,
+    "limits": 0,
+    "limitLead": 0,
+    "valueShare": 0.5140907192841001,
+    "errors": 0,
+    "winRate": 0.5454545454545454,
+    "decisiveWinRate": 0.5454545454545454,
+    "score": 0.5454545454545454
+   },
+   "night": {
+    "games": 11,
+    "wins": 5,
+    "losses": 5,
+    "limits": 1,
+    "limitLead": 0,
+    "valueShare": 0.49428645663792525,
+    "errors": 0,
+    "winRate": 0.45454545454545453,
+    "decisiveWinRate": 0.5,
+    "score": 0.4772727272727273
+   },
+   "infernal": {
+    "games": 11,
+    "wins": 3,
+    "losses": 3,
+    "limits": 5,
+    "limitLead": 3,
+    "valueShare": 0.47362313856448296,
+    "errors": 0,
+    "winRate": 0.2727272727272727,
+    "decisiveWinRate": 0.5,
+    "score": 0.5227272727272727
+   },
+   "symbiotes": {
+    "games": 11,
+    "wins": 4,
+    "losses": 6,
+    "limits": 1,
+    "limitLead": 1,
+    "valueShare": 0.46408450740097895,
+    "errors": 0,
+    "winRate": 0.36363636363636365,
+    "decisiveWinRate": 0.4,
+    "score": 0.4318181818181818
+   }
+  },
+  "pair": {
+   "humans|insects": {
+    "insects": 0,
+    "humans": 1,
+    "limits": 0
+   },
+   "humans|machines": {
+    "humans": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "humans|primates": {
+    "humans": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "humans|wizards": {
+    "wizards": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "elders|humans": {
+    "humans": 0,
+    "elders": 1,
+    "limits": 0
+   },
+   "humans|myth": {
+    "myth": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "dragons|humans": {
+    "humans": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "humans|night": {
+    "night": 0,
+    "humans": 0,
+    "limits": 1
+   },
+   "humans|reptilians": {
+    "reptilians": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "humans|infernal": {
+    "humans": 0,
+    "infernal": 0,
+    "limits": 1
+   },
+   "insects|reptilians": {
+    "reptilians": 1,
+    "insects": 0,
+    "limits": 0
+   },
+   "humans|symbiotes": {
+    "symbiotes": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "machines|reptilians": {
+    "machines": 0,
+    "reptilians": 0,
+    "limits": 1
+   },
+   "primates|reptilians": {
+    "primates": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "reptilians|wizards": {
+    "reptilians": 0,
+    "wizards": 1,
+    "limits": 0
+   },
+   "myth|reptilians": {
+    "reptilians": 1,
+    "myth": 0,
+    "limits": 0
+   },
+   "elders|reptilians": {
+    "elders": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "dragons|reptilians": {
+    "dragons": 1,
+    "reptilians": 0,
+    "limits": 0
+   },
+   "night|reptilians": {
+    "reptilians": 1,
+    "night": 0,
+    "limits": 0
+   },
+   "reptilians|symbiotes": {
+    "reptilians": 1,
+    "symbiotes": 0,
+    "limits": 0
+   },
+   "insects|machines": {
+    "insects": 1,
+    "machines": 0,
+    "limits": 0
+   },
+   "machines|primates": {
+    "machines": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "elders|machines": {
+    "machines": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "infernal|reptilians": {
+    "infernal": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "machines|myth": {
+    "myth": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "machines|wizards": {
+    "wizards": 1,
+    "machines": 0,
+    "limits": 0
+   },
+   "dragons|machines": {
+    "machines": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "machines|night": {
+    "night": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "machines|symbiotes": {
+    "symbiotes": 1,
+    "machines": 0,
+    "limits": 0
+   },
+   "insects|primates": {
+    "primates": 0,
+    "insects": 1,
+    "limits": 0
+   },
+   "infernal|machines": {
+    "machines": 0,
+    "infernal": 0,
+    "limits": 1
+   },
+   "insects|myth": {
+    "insects": 1,
+    "myth": 0,
+    "limits": 0
+   },
+   "insects|wizards": {
+    "insects": 1,
+    "wizards": 0,
+    "limits": 0
+   },
+   "dragons|insects": {
+    "dragons": 0,
+    "insects": 1,
+    "limits": 0
+   },
+   "insects|night": {
+    "insects": 0,
+    "night": 1,
+    "limits": 0
+   },
+   "elders|insects": {
+    "elders": 1,
+    "insects": 0,
+    "limits": 0
+   },
+   "primates|wizards": {
+    "wizards": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "insects|symbiotes": {
+    "insects": 1,
+    "symbiotes": 0,
+    "limits": 0
+   },
+   "myth|primates": {
+    "myth": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "elders|primates": {
+    "primates": 0,
+    "elders": 1,
+    "limits": 0
+   },
+   "infernal|insects": {
+    "infernal": 0,
+    "insects": 0,
+    "limits": 1
+   },
+   "night|primates": {
+    "night": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "infernal|primates": {
+    "primates": 1,
+    "infernal": 0,
+    "limits": 0
+   },
+   "primates|symbiotes": {
+    "symbiotes": 0,
+    "primates": 1,
+    "limits": 0
+   },
+   "elders|wizards": {
+    "elders": 0,
+    "wizards": 1,
+    "limits": 0
+   },
+   "dragons|primates": {
+    "primates": 1,
+    "dragons": 0,
+    "limits": 0
+   },
+   "myth|wizards": {
+    "wizards": 1,
+    "myth": 0,
+    "limits": 0
+   },
+   "night|wizards": {
+    "wizards": 0,
+    "night": 1,
+    "limits": 0
+   },
+   "infernal|wizards": {
+    "infernal": 1,
+    "wizards": 0,
+    "limits": 0
+   },
+   "elders|myth": {
+    "myth": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "dragons|wizards": {
+    "dragons": 0,
+    "wizards": 1,
+    "limits": 0
+   },
+   "symbiotes|wizards": {
+    "wizards": 0,
+    "symbiotes": 0,
+    "limits": 1
+   },
+   "dragons|elders": {
+    "elders": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "elders|night": {
+    "night": 0,
+    "elders": 1,
+    "limits": 0
+   },
+   "dragons|myth": {
+    "dragons": 0,
+    "myth": 1,
+    "limits": 0
+   },
+   "elders|symbiotes": {
+    "symbiotes": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "myth|night": {
+    "myth": 0,
+    "night": 1,
+    "limits": 0
+   },
+   "elders|infernal": {
+    "elders": 0,
+    "infernal": 0,
+    "limits": 1
+   },
+   "dragons|night": {
+    "night": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "myth|symbiotes": {
+    "myth": 1,
+    "symbiotes": 0,
+    "limits": 0
+   },
+   "infernal|myth": {
+    "infernal": 0,
+    "myth": 0,
+    "limits": 1
+   },
+   "dragons|infernal": {
+    "dragons": 0,
+    "infernal": 1,
+    "limits": 0
+   },
+   "dragons|symbiotes": {
+    "symbiotes": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "night|symbiotes": {
+    "night": 0,
+    "symbiotes": 1,
+    "limits": 0
+   },
+   "infernal|night": {
+    "infernal": 0,
+    "night": 1,
+    "limits": 0
+   },
+   "infernal|symbiotes": {
+    "symbiotes": 0,
+    "infernal": 1,
+    "limits": 0
+   }
+  }
+ },
+ "results": [
+  {
+   "id": 2,
+   "factions": [
+    "insects",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 21003,
+   "size": 100,
+   "seconds": 890,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1050,
+    9798
+   ],
+   "techs": [
+    6,
+    13
+   ],
+   "army": [
+    0,
+    22
+   ],
+   "civTech": [
+    2,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 78474,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 52,
+     "peakArmy": 18,
+     "stall": 120
+    },
+    {
+     "casts": {
+      "patron": 2,
+      "signature": 2
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 5,
+     "research": 13,
+     "trained": 64,
+     "peakArmy": 19,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "factions": [
+    "humans",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 21002,
+   "size": 100,
+   "seconds": 1220,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1693,
+    15427
+   ],
+   "techs": [
+    8,
+    13
+   ],
+   "army": [
+    0,
+    43
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 112933,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 48,
+     "peakArmy": 13,
+     "stall": 450
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 13,
+     "trained": 60,
+     "peakArmy": 41,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "factions": [
+    "humans",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 21004,
+   "size": 100,
+   "seconds": 1070,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9317,
+    568
+   ],
+   "techs": [
+    13,
+    3
+   ],
+   "army": [
+    26,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 68379,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3,
+      "signature": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 4,
+     "research": 13,
+     "trained": 57,
+     "peakArmy": 26,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 18,
+     "peakArmy": 6,
+     "stall": 540
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "factions": [
+    "wizards",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 21005,
+   "size": 100,
+   "seconds": 1140,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9114,
+    2127
+   ],
+   "techs": [
+    13,
+    10
+   ],
+   "army": [
+    17,
+    2
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 79739,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 9
+     },
+     "powers": 9,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 13,
+     "trained": 64,
+     "peakArmy": 18,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 3,
+      "signature": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 45,
+     "peakArmy": 10,
+     "stall": 180
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "factions": [
+    "humans",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 21006,
+   "size": 100,
+   "seconds": 1120,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2556,
+    8197
+   ],
+   "techs": [
+    6,
+    9
+   ],
+   "army": [
+    0,
+    25
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 56310,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 21,
+     "peakArmy": 7,
+     "stall": 570
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 94,
+     "peakArmy": 26,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "factions": [
+    "myth",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 21007,
+   "size": 100,
+   "seconds": 1440,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8746,
+    1540
+   ],
+   "techs": [
+    10,
+    6
+   ],
+   "army": [
+    22,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 83026,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 6,
+     "research": 10,
+     "trained": 97,
+     "peakArmy": 22,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 48,
+     "peakArmy": 4,
+     "stall": 390
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "factions": [
+    "humans",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 21008,
+   "size": 100,
+   "seconds": 1210,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2342,
+    9804
+   ],
+   "techs": [
+    8,
+    13
+   ],
+   "army": [
+    0,
+    24
+   ],
+   "civTech": [
+    4,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 78252,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 67,
+     "peakArmy": 8,
+     "stall": 240
+    },
+    {
+     "casts": {
+      "patron": 6,
+      "signature": 3
+     },
+     "powers": 9,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 13,
+     "trained": 115,
+     "peakArmy": 24,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "factions": [
+    "night",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 21009,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    3317,
+    2796
+   ],
+   "techs": [
+    11,
+    8
+   ],
+   "army": [
+    0,
+    2
+   ],
+   "civTech": [
+    6,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 113816,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 11,
+     "trained": 40,
+     "peakArmy": 10,
+     "stall": 2010
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 34,
+     "peakArmy": 7,
+     "stall": 2370
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "factions": [
+    "reptilians",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 21001,
+   "size": 100,
+   "seconds": 2010,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10079,
+    1678
+   ],
+   "techs": [
+    14,
+    7
+   ],
+   "army": [
+    27,
+    2
+   ],
+   "civTech": [
+    4,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 390327,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1,
+      "signature": 1
+     },
+     "powers": 2,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 14,
+     "trained": 240,
+     "peakArmy": 35,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 80,
+     "peakArmy": 7,
+     "stall": 930
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "factions": [
+    "humans",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 21010,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    5925,
+    2535
+   ],
+   "techs": [
+    9,
+    7
+   ],
+   "army": [
+    11,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 121453,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 11
+     },
+     "powers": 11,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 125,
+     "peakArmy": 11,
+     "stall": 300
+    },
+    {
+     "casts": {
+      "signature": 5,
+      "patron": 2
+     },
+     "powers": 7,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 113,
+     "peakArmy": 11,
+     "stall": 1320
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "factions": [
+    "reptilians",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 21010,
+   "size": 100,
+   "seconds": 960,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7273,
+    1417
+   ],
+   "techs": [
+    8,
+    5
+   ],
+   "army": [
+    16,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 68264,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1,
+      "signature": 1
+     },
+     "powers": 2,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 69,
+     "peakArmy": 20,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 0,
+     "research": 5,
+     "trained": 58,
+     "peakArmy": 8,
+     "stall": 180
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "factions": [
+    "symbiotes",
+    "humans"
+   ],
+   "layout": "natural",
+   "seed": 21011,
+   "size": 100,
+   "seconds": 1750,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9597,
+    2707
+   ],
+   "techs": [
+    10,
+    6
+   ],
+   "army": [
+    22,
+    2
+   ],
+   "civTech": [
+    4,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 145185,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 5,
+      "patron": 1
+     },
+     "powers": 6,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 183,
+     "peakArmy": 38,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 5,
+      "signature": 4
+     },
+     "powers": 9,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 1,
+     "research": 6,
+     "trained": 65,
+     "peakArmy": 7,
+     "stall": 210
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "factions": [
+    "machines",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 21009,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    3139,
+    5988
+   ],
+   "techs": [
+    6,
+    7
+   ],
+   "army": [
+    1,
+    14
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 197815,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 6,
+     "trained": 24,
+     "peakArmy": 7,
+     "stall": 1890
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 67,
+     "peakArmy": 15,
+     "stall": 600
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "factions": [
+    "primates",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 21011,
+   "size": 100,
+   "seconds": 1610,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1602,
+    9551
+   ],
+   "techs": [
+    5,
+    14
+   ],
+   "army": [
+    0,
+    25
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 120494,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 50,
+     "peakArmy": 8,
+     "stall": 450
+    },
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 120,
+     "peakArmy": 24,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "factions": [
+    "reptilians",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 21012,
+   "size": 100,
+   "seconds": 1630,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    645,
+    10896
+   ],
+   "techs": [
+    7,
+    15
+   ],
+   "army": [
+    1,
+    40
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 110218,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 44,
+     "peakArmy": 7,
+     "stall": 60
+    },
+    {
+     "casts": {
+      "building": 13,
+      "patron": 5
+     },
+     "powers": 18,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 15,
+     "trained": 107,
+     "peakArmy": 39,
+     "stall": 90
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "factions": [
+    "reptilians",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 21014,
+   "size": 100,
+   "seconds": 1240,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7359,
+    2448
+   ],
+   "techs": [
+    9,
+    2
+   ],
+   "army": [
+    13,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 65172,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 52,
+     "peakArmy": 14,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 16,
+     "peakArmy": 6,
+     "stall": 690
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "factions": [
+    "elders",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 21013,
+   "size": 100,
+   "seconds": 1380,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1752,
+    8324
+   ],
+   "techs": [
+    5,
+    10
+   ],
+   "army": [
+    0,
+    31
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 85935,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 72,
+     "peakArmy": 10,
+     "stall": 180
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 106,
+     "peakArmy": 31,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "factions": [
+    "dragons",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 21015,
+   "size": 100,
+   "seconds": 1080,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6641,
+    1478
+   ],
+   "techs": [
+    7,
+    5
+   ],
+   "army": [
+    12,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 54545,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 65,
+     "peakArmy": 17,
+     "stall": 180
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 20,
+     "peakArmy": 7,
+     "stall": 570
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "factions": [
+    "reptilians",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 21016,
+   "size": 100,
+   "seconds": 1180,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10364,
+    1425
+   ],
+   "techs": [
+    10,
+    5
+   ],
+   "army": [
+    42,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 104447,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 135,
+     "peakArmy": 41,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 46,
+     "peakArmy": 8,
+     "stall": 330
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "factions": [
+    "reptilians",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 21018,
+   "size": 100,
+   "seconds": 1070,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6816,
+    2122
+   ],
+   "techs": [
+    10,
+    6
+   ],
+   "army": [
+    16,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 72854,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 73,
+     "peakArmy": 23,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 38,
+     "peakArmy": 9,
+     "stall": 360
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "factions": [
+    "insects",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 21017,
+   "size": 100,
+   "seconds": 790,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9710,
+    1339
+   ],
+   "techs": [
+    11,
+    7
+   ],
+   "army": [
+    88,
+    0
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 65106,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 2,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 11,
+     "trained": 104,
+     "peakArmy": 88,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 16,
+     "peakArmy": 8,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "factions": [
+    "machines",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 21018,
+   "size": 100,
+   "seconds": 1000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    13799,
+    1723
+   ],
+   "techs": [
+    15,
+    6
+   ],
+   "army": [
+    52,
+    2
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 65559,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 6
+     },
+     "powers": 6,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 15,
+     "trained": 64,
+     "peakArmy": 51,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 39,
+     "peakArmy": 7,
+     "stall": 180
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "factions": [
+    "machines",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 21020,
+   "size": 100,
+   "seconds": 1050,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9812,
+    1485
+   ],
+   "techs": [
+    13,
+    3
+   ],
+   "army": [
+    29,
+    0
+   ],
+   "civTech": [
+    6,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 45723,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 13,
+     "trained": 33,
+     "peakArmy": 29,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 17,
+     "peakArmy": 6,
+     "stall": 270
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "factions": [
+    "infernal",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 21017,
+   "size": 100,
+   "seconds": 2300,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2007,
+    11092
+   ],
+   "techs": [
+    10,
+    14
+   ],
+   "army": [
+    0,
+    22
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 222980,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 2
+     },
+     "powers": 5,
+     "upgrades": 4,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 10,
+     "trained": 84,
+     "peakArmy": 12,
+     "stall": 1020
+    },
+    {
+     "casts": {
+      "signature": 4,
+      "patron": 2
+     },
+     "powers": 6,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 141,
+     "peakArmy": 28,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "factions": [
+    "myth",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 21021,
+   "size": 100,
+   "seconds": 1090,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    357,
+    9973
+   ],
+   "techs": [
+    3,
+    12
+   ],
+   "army": [
+    0,
+    22
+   ],
+   "civTech": [
+    0,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 43587,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 13,
+     "peakArmy": 5,
+     "stall": 660
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 23,
+     "peakArmy": 22,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "factions": [
+    "wizards",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 21019,
+   "size": 100,
+   "seconds": 1170,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    11528,
+    2631
+   ],
+   "techs": [
+    16,
+    8
+   ],
+   "army": [
+    40,
+    3
+   ],
+   "civTech": [
+    5,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 114785,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 8,
+      "building": 14
+     },
+     "powers": 22,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 5,
+     "research": 16,
+     "trained": 123,
+     "peakArmy": 40,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 1,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 40,
+     "peakArmy": 12,
+     "stall": 90
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "factions": [
+    "machines",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 21022,
+   "size": 100,
+   "seconds": 1010,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1614,
+    8756
+   ],
+   "techs": [
+    7,
+    10
+   ],
+   "army": [
+    2,
+    27
+   ],
+   "civTech": [
+    3,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 71262,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 22,
+     "peakArmy": 10,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 10,
+     "trained": 102,
+     "peakArmy": 30,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "factions": [
+    "night",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 21023,
+   "size": 100,
+   "seconds": 1210,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1007,
+    12786
+   ],
+   "techs": [
+    7,
+    12
+   ],
+   "army": [
+    0,
+    32
+   ],
+   "civTech": [
+    3,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 79549,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 49,
+     "peakArmy": 5,
+     "stall": 150
+    },
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 46,
+     "peakArmy": 31,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "factions": [
+    "symbiotes",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 21025,
+   "size": 100,
+   "seconds": 1240,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8625,
+    2277
+   ],
+   "techs": [
+    9,
+    6
+   ],
+   "army": [
+    38,
+    1
+   ],
+   "civTech": [
+    4,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 95437,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 85,
+     "peakArmy": 36,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 6,
+     "trained": 21,
+     "peakArmy": 7,
+     "stall": 270
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "factions": [
+    "primates",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 21025,
+   "size": 100,
+   "seconds": 1680,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1844,
+    8746
+   ],
+   "techs": [
+    8,
+    8
+   ],
+   "army": [
+    0,
+    54
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 135427,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 79,
+     "peakArmy": 14,
+     "stall": 180
+    },
+    {
+     "casts": {
+      "patron": 7,
+      "signature": 1
+     },
+     "powers": 8,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 138,
+     "peakArmy": 54,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "factions": [
+    "machines",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 21024,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    23553,
+    3033
+   ],
+   "techs": [
+    9,
+    6
+   ],
+   "army": [
+    14,
+    2
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 227886,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 9
+     },
+     "powers": 9,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 113,
+     "peakArmy": 19,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1,
+      "signature": 3
+     },
+     "powers": 4,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 97,
+     "peakArmy": 22,
+     "stall": 1500
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "factions": [
+    "insects",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 21028,
+   "size": 100,
+   "seconds": 950,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7903,
+    720
+   ],
+   "techs": [
+    9,
+    3
+   ],
+   "army": [
+    53,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 53457,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2,
+      "signature": 2
+     },
+     "powers": 4,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 74,
+     "peakArmy": 50,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 15,
+     "peakArmy": 4,
+     "stall": 180
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "factions": [
+    "insects",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 21026,
+   "size": 100,
+   "seconds": 2450,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10129,
+    1539
+   ],
+   "techs": [
+    10,
+    8
+   ],
+   "army": [
+    30,
+    0
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 216813,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 9,
+      "signature": 3
+     },
+     "powers": 12,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 10,
+     "trained": 222,
+     "peakArmy": 41,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "building": 12,
+      "patron": 4
+     },
+     "powers": 16,
+     "upgrades": 0,
+     "powerTech": 4,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 78,
+     "peakArmy": 15,
+     "stall": 840
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "factions": [
+    "dragons",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 21029,
+   "size": 100,
+   "seconds": 1300,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2079,
+    10430
+   ],
+   "techs": [
+    5,
+    11
+   ],
+   "army": [
+    0,
+    31
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 144325,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 66,
+     "peakArmy": 12,
+     "stall": 150
+    },
+    {
+     "casts": {
+      "patron": 6,
+      "signature": 1
+     },
+     "powers": 7,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 11,
+     "trained": 145,
+     "peakArmy": 60,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "factions": [
+    "insects",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 21030,
+   "size": 100,
+   "seconds": 1210,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1890,
+    7015
+   ],
+   "techs": [
+    4,
+    11
+   ],
+   "army": [
+    0,
+    13
+   ],
+   "civTech": [
+    0,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 88502,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 0,
+     "research": 4,
+     "trained": 36,
+     "peakArmy": 8,
+     "stall": 540
+    },
+    {
+     "casts": {
+      "patron": 8
+     },
+     "powers": 8,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 11,
+     "trained": 75,
+     "peakArmy": 14,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "factions": [
+    "elders",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 21027,
+   "size": 100,
+   "seconds": 1890,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    14245,
+    1155
+   ],
+   "techs": [
+    14,
+    8
+   ],
+   "army": [
+    53,
+    0
+   ],
+   "civTech": [
+    7,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 229319,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 9
+     },
+     "powers": 9,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 7,
+     "research": 14,
+     "trained": 186,
+     "peakArmy": 53,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 117,
+     "peakArmy": 34,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "factions": [
+    "wizards",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 21033,
+   "size": 100,
+   "seconds": 740,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6792,
+    2128
+   ],
+   "techs": [
+    13,
+    3
+   ],
+   "army": [
+    12,
+    1
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 48326,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 4,
+      "patron": 1
+     },
+     "powers": 5,
+     "upgrades": 2,
+     "powerTech": 5,
+     "patron": 1,
+     "civTech": 4,
+     "research": 13,
+     "trained": 56,
+     "peakArmy": 13,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 17,
+     "peakArmy": 6,
+     "stall": 240
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "factions": [
+    "insects",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 21032,
+   "size": 100,
+   "seconds": 790,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8516,
+    1881
+   ],
+   "techs": [
+    7,
+    1
+   ],
+   "army": [
+    86,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 60598,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1,
+      "signature": 1
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 64,
+     "peakArmy": 84,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 1,
+     "trained": 4,
+     "peakArmy": 0,
+     "stall": 330
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "factions": [
+    "myth",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 21035,
+   "size": 100,
+   "seconds": 1070,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9267,
+    993
+   ],
+   "techs": [
+    12,
+    6
+   ],
+   "army": [
+    29,
+    0
+   ],
+   "civTech": [
+    8,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 120565,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 8,
+     "research": 12,
+     "trained": 81,
+     "peakArmy": 28,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 47,
+     "peakArmy": 6,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "factions": [
+    "primates",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 21034,
+   "size": 100,
+   "seconds": 1120,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    496,
+    10516
+   ],
+   "techs": [
+    8,
+    8
+   ],
+   "army": [
+    0,
+    46
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 144152,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 61,
+     "peakArmy": 9,
+     "stall": 150
+    },
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 101,
+     "peakArmy": 46,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "factions": [
+    "infernal",
+    "insects"
+   ],
+   "layout": "natural",
+   "seed": 21031,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    4374,
+    1651
+   ],
+   "techs": [
+    14,
+    4
+   ],
+   "army": [
+    2,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 220833,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "signature": 8,
+      "patron": 1
+     },
+     "powers": 9,
+     "upgrades": 8,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 14,
+     "trained": 84,
+     "peakArmy": 17,
+     "stall": 480
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 0,
+     "research": 4,
+     "trained": 40,
+     "peakArmy": 12,
+     "stall": 2070
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "factions": [
+    "night",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 21037,
+   "size": 100,
+   "seconds": 1060,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10286,
+    1391
+   ],
+   "techs": [
+    11,
+    4
+   ],
+   "army": [
+    21,
+    0
+   ],
+   "civTech": [
+    5,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 73713,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 5,
+     "research": 11,
+     "trained": 70,
+     "peakArmy": 20,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 14,
+     "peakArmy": 4,
+     "stall": 630
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "factions": [
+    "primates",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 21038,
+   "size": 100,
+   "seconds": 1540,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10815,
+    2119
+   ],
+   "techs": [
+    13,
+    6
+   ],
+   "army": [
+    22,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 108397,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 13,
+     "trained": 116,
+     "peakArmy": 22,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "signature": 3
+     },
+     "powers": 3,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 45,
+     "peakArmy": 9,
+     "stall": 540
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "factions": [
+    "symbiotes",
+    "primates"
+   ],
+   "layout": "natural",
+   "seed": 21039,
+   "size": 100,
+   "seconds": 970,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1763,
+    10488
+   ],
+   "techs": [
+    5,
+    12
+   ],
+   "army": [
+    0,
+    23
+   ],
+   "civTech": [
+    2,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 63514,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 34,
+     "peakArmy": 13,
+     "stall": 150
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 5,
+     "research": 12,
+     "trained": 81,
+     "peakArmy": 24,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "factions": [
+    "elders",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 21041,
+   "size": 100,
+   "seconds": 1100,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1545,
+    9630
+   ],
+   "techs": [
+    3,
+    12
+   ],
+   "army": [
+    0,
+    30
+   ],
+   "civTech": [
+    1,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 68631,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 25,
+     "peakArmy": 7,
+     "stall": 270
+    },
+    {
+     "casts": {
+      "patron": 6,
+      "building": 1
+     },
+     "powers": 7,
+     "upgrades": 0,
+     "powerTech": 4,
+     "patron": 1,
+     "civTech": 4,
+     "research": 12,
+     "trained": 86,
+     "peakArmy": 30,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "factions": [
+    "primates",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 21036,
+   "size": 100,
+   "seconds": 2140,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    14463,
+    1535
+   ],
+   "techs": [
+    11,
+    6
+   ],
+   "army": [
+    74,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 230958,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 8,
+      "signature": 2
+     },
+     "powers": 10,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 11,
+     "trained": 323,
+     "peakArmy": 72,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 188,
+     "peakArmy": 11,
+     "stall": 90
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "factions": [
+    "wizards",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 21042,
+   "size": 100,
+   "seconds": 1330,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10404,
+    1196
+   ],
+   "techs": [
+    17,
+    9
+   ],
+   "army": [
+    32,
+    0
+   ],
+   "civTech": [
+    6,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 79916,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 7,
+      "patron": 3
+     },
+     "powers": 10,
+     "upgrades": 1,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 6,
+     "research": 17,
+     "trained": 93,
+     "peakArmy": 32,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 54,
+     "peakArmy": 8,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "factions": [
+    "wizards",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 21044,
+   "size": 100,
+   "seconds": 1198,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    219,
+    10244
+   ],
+   "techs": [
+    6,
+    14
+   ],
+   "army": [
+    0,
+    21
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 67150,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "building": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 1,
+     "research": 6,
+     "trained": 29,
+     "peakArmy": 6,
+     "stall": 240
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 73,
+     "peakArmy": 21,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "factions": [
+    "infernal",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 21045,
+   "size": 100,
+   "seconds": 1390,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6064,
+    1971
+   ],
+   "techs": [
+    13,
+    5
+   ],
+   "army": [
+    9,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 74685,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 6
+     },
+     "powers": 6,
+     "upgrades": 8,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 13,
+     "trained": 69,
+     "peakArmy": 12,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 32,
+     "peakArmy": 9,
+     "stall": 660
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "factions": [
+    "myth",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 21049,
+   "size": 100,
+   "seconds": 890,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10309,
+    1274
+   ],
+   "techs": [
+    12,
+    7
+   ],
+   "army": [
+    31,
+    0
+   ],
+   "civTech": [
+    7,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 51756,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 7,
+     "research": 12,
+     "trained": 77,
+     "peakArmy": 29,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "signature": 1,
+      "patron": 1
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 39,
+     "peakArmy": 10,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "factions": [
+    "dragons",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 21043,
+   "size": 100,
+   "seconds": 1540,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1165,
+    14522
+   ],
+   "techs": [
+    9,
+    14
+   ],
+   "army": [
+    0,
+    50
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 147753,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 2,
+      "patron": 1
+     },
+     "powers": 3,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 127,
+     "peakArmy": 7,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "building": 11,
+      "patron": 13
+     },
+     "powers": 24,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 14,
+     "trained": 185,
+     "peakArmy": 48,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "factions": [
+    "wizards",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 21046,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    2088,
+    4058
+   ],
+   "techs": [
+    5,
+    18
+   ],
+   "army": [
+    1,
+    3
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 147147,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "building": 10,
+      "patron": 1
+     },
+     "powers": 11,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 0,
+     "research": 5,
+     "trained": 50,
+     "peakArmy": 8,
+     "stall": 2070
+    },
+    {
+     "casts": {
+      "signature": 2,
+      "patron": 1
+     },
+     "powers": 3,
+     "upgrades": 12,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 18,
+     "trained": 80,
+     "peakArmy": 22,
+     "stall": 1620
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "factions": [
+    "elders",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 21050,
+   "size": 100,
+   "seconds": 1570,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1654,
+    10711
+   ],
+   "techs": [
+    7,
+    13
+   ],
+   "army": [
+    0,
+    37
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 98086,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 38,
+     "peakArmy": 11,
+     "stall": 270
+    },
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 6
+     },
+     "powers": 9,
+     "upgrades": 4,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 13,
+     "trained": 98,
+     "peakArmy": 37,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "factions": [
+    "night",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 21051,
+   "size": 100,
+   "seconds": 1580,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1273,
+    10266
+   ],
+   "techs": [
+    8,
+    11
+   ],
+   "army": [
+    0,
+    30
+   ],
+   "civTech": [
+    4,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 96633,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 28,
+     "peakArmy": 9,
+     "stall": 660
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 11,
+     "trained": 144,
+     "peakArmy": 29,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "factions": [
+    "dragons",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 21057,
+   "size": 100,
+   "seconds": 1011,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1186,
+    7681
+   ],
+   "techs": [
+    4,
+    10
+   ],
+   "army": [
+    0,
+    28
+   ],
+   "civTech": [
+    1,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 42221,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 20,
+     "peakArmy": 5,
+     "stall": 600
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 6,
+     "research": 10,
+     "trained": 63,
+     "peakArmy": 26,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "factions": [
+    "symbiotes",
+    "elders"
+   ],
+   "layout": "natural",
+   "seed": 21053,
+   "size": 100,
+   "seconds": 1050,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8356,
+    2068
+   ],
+   "techs": [
+    7,
+    2
+   ],
+   "army": [
+    39,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 66864,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 68,
+     "peakArmy": 44,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 28,
+     "peakArmy": 6,
+     "stall": 270
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "factions": [
+    "myth",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 21058,
+   "size": 100,
+   "seconds": 1190,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2305,
+    8738
+   ],
+   "techs": [
+    4,
+    12
+   ],
+   "army": [
+    0,
+    17
+   ],
+   "civTech": [
+    0,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 49254,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 6
+     },
+     "powers": 6,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 0,
+     "research": 4,
+     "trained": 13,
+     "peakArmy": 4,
+     "stall": 690
+    },
+    {
+     "casts": {
+      "patron": 3,
+      "signature": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 76,
+     "peakArmy": 18,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "factions": [
+    "elders",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 21052,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    3005,
+    5053
+   ],
+   "techs": [
+    4,
+    12
+   ],
+   "army": [
+    0,
+    1
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 128198,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 1,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 4,
+     "trained": 35,
+     "peakArmy": 6,
+     "stall": 630
+    },
+    {
+     "casts": {
+      "signature": 7
+     },
+     "powers": 7,
+     "upgrades": 6,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 12,
+     "trained": 87,
+     "peakArmy": 17,
+     "stall": 870
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "factions": [
+    "night",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 21065,
+   "size": 100,
+   "seconds": 1120,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2374,
+    10137
+   ],
+   "techs": [
+    4,
+    10
+   ],
+   "army": [
+    0,
+    14
+   ],
+   "civTech": [
+    1,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 58409,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 34,
+     "peakArmy": 10,
+     "stall": 450
+    },
+    {
+     "casts": {
+      "patron": 6
+     },
+     "powers": 6,
+     "upgrades": 1,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 139,
+     "peakArmy": 15,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "factions": [
+    "myth",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 21060,
+   "size": 100,
+   "seconds": 1460,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8540,
+    2478
+   ],
+   "techs": [
+    10,
+    6
+   ],
+   "army": [
+    18,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 110116,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 6,
+     "research": 10,
+     "trained": 83,
+     "peakArmy": 19,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 98,
+     "peakArmy": 31,
+     "stall": 60
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "factions": [
+    "infernal",
+    "myth"
+   ],
+   "layout": "natural",
+   "seed": 21059,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    5542,
+    2899
+   ],
+   "techs": [
+    13,
+    5
+   ],
+   "army": [
+    3,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 146895,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "signature": 4
+     },
+     "powers": 4,
+     "upgrades": 6,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 2,
+     "research": 13,
+     "trained": 88,
+     "peakArmy": 18,
+     "stall": 1590
+    },
+    {
+     "casts": {
+      "patron": 11
+     },
+     "powers": 11,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 20,
+     "peakArmy": 5,
+     "stall": 2100
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "factions": [
+    "dragons",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 21066,
+   "size": 100,
+   "seconds": 1130,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2372,
+    8183
+   ],
+   "techs": [
+    5,
+    10
+   ],
+   "army": [
+    0,
+    16
+   ],
+   "civTech": [
+    2,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 63158,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 24,
+     "peakArmy": 7,
+     "stall": 630
+    },
+    {
+     "casts": {
+      "patron": 2,
+      "building": 8,
+      "signature": 1
+     },
+     "powers": 11,
+     "upgrades": 1,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 3,
+     "research": 10,
+     "trained": 104,
+     "peakArmy": 14,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "factions": [
+    "symbiotes",
+    "dragons"
+   ],
+   "layout": "natural",
+   "seed": 21067,
+   "size": 100,
+   "seconds": 1120,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2327,
+    10192
+   ],
+   "techs": [
+    5,
+    12
+   ],
+   "army": [
+    0,
+    30
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 72379,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 30,
+     "peakArmy": 9,
+     "stall": 510
+    },
+    {
+     "casts": {
+      "patron": 4,
+      "signature": 1
+     },
+     "powers": 5,
+     "upgrades": 3,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 12,
+     "trained": 107,
+     "peakArmy": 31,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "factions": [
+    "night",
+    "symbiotes"
+   ],
+   "layout": "natural",
+   "seed": 21074,
+   "size": 100,
+   "seconds": 921,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1387,
+    9638
+   ],
+   "techs": [
+    3,
+    9
+   ],
+   "army": [
+    0,
+    55
+   ],
+   "civTech": [
+    0,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 48638,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 10,
+     "peakArmy": 1,
+     "stall": 450
+    },
+    {
+     "casts": {
+      "signature": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 68,
+     "peakArmy": 53,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "factions": [
+    "infernal",
+    "night"
+   ],
+   "layout": "natural",
+   "seed": 21073,
+   "size": 100,
+   "seconds": 2290,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1588,
+    8083
+   ],
+   "techs": [
+    7,
+    8
+   ],
+   "army": [
+    0,
+    17
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 120111,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 1
+     },
+     "powers": 4,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 72,
+     "peakArmy": 15,
+     "stall": 1290
+    },
+    {
+     "casts": {
+      "patron": 16
+     },
+     "powers": 16,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 118,
+     "peakArmy": 18,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "factions": [
+    "symbiotes",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 21081,
+   "size": 100,
+   "seconds": 1890,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2281,
+    7870
+   ],
+   "techs": [
+    3,
+    18
+   ],
+   "army": [
+    0,
+    15
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 76653,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 19,
+     "peakArmy": 12,
+     "stall": 1410
+    },
+    {
+     "casts": {
+      "signature": 6,
+      "patron": 1
+     },
+     "powers": 7,
+     "upgrades": 12,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 18,
+     "trained": 77,
+     "peakArmy": 23,
+     "stall": 0
+    }
+   ]
+  }
+ ]
+}

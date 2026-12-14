@@ -6,7 +6,8 @@ function rgb(hex){return hex.match(/\w\w/g).map(x=>parseInt(x,16));}function tin
 // World presentation scales distinguish a multi-ton chassis from a standing soldier.
 const vehicleScales={'Infantry Fighting Vehicle':1.5,'Main Battle Tank':1.65,'Self-Propelled Artillery':1.6,'Fighter Aircraft':1.35,'Gunship':1.35,'Imperial Tank':1.6,'Siege Walker':1.35,'Winged Hunter':1.25,'Heavy Walker':1.35,'Siege Crawler':1.4,'Juggernaut':1.4,'Hunter-Killer':1.3,'Interceptor Drone':1.15,'Sentinel':1.2,'Battering Ram':1.3,'Heavy Catapult':1.35,'Runic Siege Engine':1.35,'Advanced Dwarven Artillery':1.45,'Nightbreaker Combat Vehicle':1.55};
 // Brood bodies are drawn smaller so a hatched brood reads as a swarm, not three full soldiers.
-function unitScale(d){return (vehicleScales[d?.name]||1)*(d?.brood?.72:1);}
+const symbioteScales={symbiotes_u0:1.12,symbiotes_u1:1.08,symbiotes_u2:1.18,symbiotes_u3:1.14,symbiotes_u4:1.22,symbiotes_u5:1.2,symbiotes_u6:1.3,symbiotes_u7:1.25,symbiotes_u8:1.5,symbiotes_u9:1.55,symbiotes_u10:1.3,symbiotes_u11:1.3,symbiotes_u12:1.7,symbiotes_merchant_ship:1.08,symbiotes_transport_ship:1.1,symbiotes_warship:1.2,symbiotes_scout_boat:1.04,symbiotes_escort_ship:1.12,symbiotes_siege_ship:1.25,symbiotes_bomber:1.25,symbiotes_air_transport:1.2,symbiotes_merchant:1.12};
+function unitScale(d,e){return (symbioteScales[d?.id]||vehicleScales[d?.name]||1)*(d?.brood?.72:1)*(e?.visualGrowth??1);}
 function mixColor(a,b,t=.5){const aa=rgb(a),bb=rgb(b);return '#'+aa.map((x,i)=>Math.round(x+(bb[i]-x)*t).toString(16).padStart(2,'0')).join('');}
 function unitLivery(d,f){const rows=f.units.filter(u=>u.role===d.role),i=Math.max(0,rows.findIndex(u=>u.id===d.id)),base={worker:'#9b865d',scout:'#60785e',melee:'#8a5c50',rifle:'#5a7b8b',heavy:'#687184',aa:'#92704e',support:'#a8ad92',stealth:'#475f64',fighter:'#657c99',gunship:'#88666e',siege:'#928159',elite:'#857292',tank:'#6e7a68',giant:'#73685a'}[d.role]||'#7e8170';return {primary:tint(base,i%2?17:-i*6),trim:tint(base,45-i*4),variant:i};}
 function buildingLivery(d,f){const i=Math.max(0,f.buildings.filter(b=>b.kind===d.kind).findIndex(b=>b.id===d.id)),colors=['#5c7884','#956d52','#788257','#866b8e','#69938d'],base={hq:'#717b8b',house:'#988262',inf:'#816b55',armor:'#8a6251',air:'#647f87',lab:colors[i%5],elite:'#8d7692',defense:'#717764',depot:'#9a895b',counter:'#736477',support:'#93a38a',extractor:{ore:'#958361',oil:'#53716d',aether:'#7ba6a1',rift:'#9578ae'}[d.resource]||'#898b78'}[d.kind]||colors[i%5];return {primary:i&&d.kind!=='lab'?mixColor(base,colors[i%5],.6):base,variant:i};}
@@ -15,6 +16,11 @@ function paintOwner(c,color){const p=c.ownerPaint;if(!p||p.color===color)return 
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true});return c;}
 function poly(c,p,fill,stroke){c.beginPath();p.forEach((v,i)=>i?c.lineTo(...v):c.moveTo(...v));c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}}
 function ellipse(c,x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);c.fill();}
+// Where a building carries its owner's colour when the automatic choice (its largest upper surface) does not suit it.
+// Insect hives are patterned domes: one ring around the main dome reads as a painted body section.
+const TEAM_PARTS={building(d,f){if(d.faction==='insects'||String(d.id).startsWith('insects_'))return{minF:.1,maxF:.6,minH:.15,band:[.4,.66]};
+ // Symbiote buildings carry it in their vascular strands, as their units do in the vein lattice.
+ if(d.faction==='symbiotes'||String(d.id).startsWith('symbiotes_'))return{colors:['#9a6a24']};return null;}};
 class Art{
  constructor(){this.cache=new Map();this.tiles={};root.FractureAsyncArt?.attach(this);}
  project(x,y,z=0){return{x:(x-y)*24,y:(x+y)*12-z*8};}
@@ -107,7 +113,9 @@ class Art{
  ruin(d,f,variant=0){this.ruinCache??=new Map();const key=d.id+'_'+f.id+'_'+variant; if(this.ruinCache.has(key))return this.ruinCache.get(key);if(this.liveRendering&&this.deferRuin?.(key,d,f,variant))return this.emptyRuin??=(canvas(1,1));const c=canvas(320,294);root.FractureRuinsArt.render(c.getContext('2d'),d,f,variant);this.ruinCache.set(key,c);while(this.ruinCache.size>64)this.ruinCache.delete(this.ruinCache.keys().next().value);return c;}
  gatePortrait(d,f,angle=0,color='#6eb8c6'){const key=['gatePortrait',d.id,angle,color].join(':');if(this.cache.has(key))return this.cache.get(key);const c=canvas(480,440),ctx=c.getContext('2d'),unit=30/(d.size*.53),scale=.65;ctx.imageSmoothingEnabled=false;for(const role of [-1,0,1]){const im=paintOwner(this.building(d,f,{mask:17,gate:{angle,role,open:true}}),color),dx=role*(Math.cos(angle)-Math.sin(angle))*unit*.8*2,dy=role*(Math.cos(angle)+Math.sin(angle))*unit*.4*2;ctx.drawImage(im,84+dx*scale,77+dy*scale,480*scale,440*scale);}this.cache.set(key,c);return c;}
  building(d,f,wallMask=null){if(d.kind==='wall')d={...d,wallMask:wallMask?.mask??wallMask??17,wallArms:wallMask?.arms,wallGate:wallMask?.gate};const key='architecture7_'+d.id+(d.kind==='wall'?'_'+d.wallMask+'_'+JSON.stringify(d.wallArms||[])+'_'+JSON.stringify(d.wallGate||null):'');if(this.cache.has(key))return this.cache.get(key);
- if(root.FractureBuildingArt){const c=canvas(480,440);root.FractureBuildingArt.render(c.getContext('2d'),d,f);this.cache.set(key,c);return c;}
+ // Every surface a building draws in its civilization's colour (banners, pennants, pillars, crystals, painted
+ // panels) becomes the owner's colour.
+ if(root.FractureBuildingArt){const c=canvas(480,440),M=root.FractureSpriteMesh;if(M)M.pendingOwner=d.kind==='wall'?null:{team:f.color,override:(root.FractureTeamParts||TEAM_PARTS).building(d,f)};try{root.FractureBuildingArt.render(c.getContext('2d'),d,f);}finally{if(M)M.pendingOwner=null;}this.cache.set(key,c);return c;}
  const c=canvas(240,220),ctx=c.getContext('2d'),p=(x,y,z=0)=>[120+(x-y)*.8,181+(x+y)*.4-z],col=f.color,style=f.style,kind=d.kind;
  const technical=['industrial','machine','reptile','night'].includes(style),organic=['insect','fungal'].includes(style);
  const mat=({industrial:'#737e7a',machine:'#647b81',reptile:'#85896b',night:'#696677',wizard:'#858699',elder:'#8b9680',myth:'#afa88c',dragon:'#8c7560',ape:'#84745a',demon:'#72635c',insect:'#8c7853',fungal:'#86917c'})[style];
@@ -291,6 +299,7 @@ class Art{
  const idleLean=idleFrame>20&&idleFrame<30?Math.sin((idleFrame-20)*Math.PI/10)*2:0;
  const idleScratch=idleFrame>32&&idleFrame<40;
  const idleYawn=idleFrame>40&&idleFrame<46;
+ if(root.FractureIndigenousArt?.render(ctx,d,f,angle,action,frame))return this.keepUnit(key,c);
  if(root.FractureExpansionArt?.unit(ctx,d,f,angle,action,frame,occupancy))return this.keepUnit(key,c);
  if(root.FractureIdentity?.render(ctx,d,f,angle,action,frame))return this.keepUnit(key,c);
  ctx.scale(3,3);

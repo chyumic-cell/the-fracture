@@ -8,6 +8,7 @@ const grandNear=(g,b,pt,H)=>pt&&H.near(g,pt,8,v=>v.owner===b.owner&&g.def(v).nam
 M.register('wizards',{
  identity:'Spellcraft: each academy grants a spell cast anywhere you can see (Fireball, Mass Mend, Blink, Quagmire, Aegis, Meteor), and every wizard unit carries a recharging mana ward.',
  data(h){
+  for(const b of h.f.buildings)if(/Academy/.test(b.name)){b.workerActivity={kind:'study',capacity:b.name==='Grand Academy'?6:4,rate:.12,label:'Study',resource:'Mana'};}
   // No walls: the Warding Sanctum raises an arcane ward that burns intruders, and the academies defend
   // themselves with arcane bolts.
   h.purpose('Warding Sanctum','Raises a visible arcane ward 7 tiles across. Enemies inside burn: 5 damage per second from the first wizard structure in the ward, and each further structure adds half as much as the one before (up to 10 per second). Destroy the sanctums to break the ward. The sanctum itself also fires.');

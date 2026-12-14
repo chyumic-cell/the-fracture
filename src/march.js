@@ -38,6 +38,12 @@ function install(Game,D){
    if(blocked)g.clearSince=null;else g.clearSince??=this.time;
    g.narrow=blocked||g.narrow&&this.time-g.clearSince<1.8;
    g.columnBlend=Math.max(0,Math.min(1,(g.columnBlend||0)+(g.narrow?1:-1)*dt*.65));
+   // The column order is fixed when the group starts to narrow: within each formation rank, whoever is furthest
+   // forward leads, so nobody is handed a column place behind where it already stands. It resets once the group
+   // has fully opened out again.
+   if(g.narrow&&!g.trailOrder){const fwd=u=>(u.x-g.anchor.x)*Math.cos(face)+(u.y-g.anchor.y)*Math.sin(face);g.trailOrder=[...us].sort((a,b)=>this.formationRank(a)-this.formationRank(b)||fwd(b)-fwd(a)).map(u=>u.id);}
+   else if(!g.narrow&&g.columnBlend<=0)g.trailOrder=null;
+   if(g.trailOrder)for(const u of us)if(!g.trailOrder.includes(u.id))g.trailOrder.push(u.id);
    const sorted=[...us].sort((a,b)=>g.trailOrder?g.trailOrder.indexOf(a.id)-g.trailOrder.indexOf(b.id):this.formationRank(a)-this.formationRank(b)||a.id-b.id);
    for(const [i,u]of sorted.entries()){const wide=slots.find(s=>s.unit.id===u.id),column=trail(g,i*.78),slot={x:wide.x+(column.x-wide.x)*g.columnBlend,y:wide.y+(column.y-wide.y)*g.columnBlend};const blend=Math.min(1,(g.travelled||0)/(g.blendDistance||1)),initial=g.initial?.[u.id],x=initial?g.anchor.x+initial.x+(slot.x-g.anchor.x-initial.x)*blend:slot.x,y=initial?g.anchor.y+initial.y+(slot.y-g.anchor.y-initial.y)*blend:slot.y;// A column place behind the unit (early in a march the walked trail is still short, so it reaches
     // back to the start) means waiting for the column, not turning around to walk back to it.

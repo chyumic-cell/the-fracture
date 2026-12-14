@@ -26,7 +26,7 @@ console.log('PASS this calibration changes only Challenging');
  const E=require('../src/ai-economy');
  for(const f of Object.values(D.factions)){
   const g=arena(),p=g.players[0];p.faction=f.id;p.knowledge={};g.entities=g.entities.filter(e=>e.owner!==0);p.tech.push(f.id+'_economy',f.id+'_advanced',f.id+'_deep_extraction');
-  g.spawnBuilding(f.id+'_b0',0,8,8,true);g.spawnUnit(f.units.find(u=>u.worker).id,0,12,12);
+  g.spawnBuilding(f.id+'_b0',0,8,8,true);g.spawnUnit((f.units.find(u=>u.worker)||f.units.find(u=>u.builder)).id,0,12,12);
   const up=D.extensions[f.id+'_deepen_ore'],collector=g.spawnBuilding(up.building,0,15,15,true);
   const deposit=g.add({kind:'resource',resource:0,x:15,y:15,hp:1,amount:0,maxAmount:100,size:.85});
   p.knowledge[deposit.id]={...deposit};g.time=150;g.rebuildNav();p.explored.fill(1);p.knownNav.set(g.nav);p.knownTiles.fill(0);g.updateVision();

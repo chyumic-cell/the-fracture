@@ -15,7 +15,7 @@ for(const f of Object.values(D.factions)){
 
  const building=(suffix,name,kind,extra={})=>{const b={id:f.id+'_'+suffix,name,kind,hp:600,size:1.6,time:30,cost:[180,0,0,0],requires:[],...extra};f.buildings.push(b);D.buildings[b.id]=b;return b;};
  const unit=(suffix,name,building,extra={})=>{const u={id:f.id+'_'+suffix,name,faction:f.id,variant:f.units.length,role:'transport',building,hp:240,damage:0,range:0,speed:1.7,pop:3,time:32,cost:[130,35,0,0],armor:2,vision:8,cooldown:2,requires:[],biological:!['humans','machines','night','reptilians'].includes(f.id),...extra};f.units.push(u);D.units[u.id]=u;return u;};
- building('wall',n[0],'wall',{hp:900,size:.62,time:12,cost:[30,0,0,0],armor:6});
+ building('wall',n[0],'wall',{hp:900,size:.62,time:5,cost:[30,0,0,0],armor:6});
  building('trap',n[1],'trap',{hp:80,size:.3,time:9,cost:[35,0,10,0],trapDamage:105,vision:0,concealedTrap:true});
  const dock=building('dock',n[2],'dock',{hp:900,size:1.5,cost:[170,0,0,0]});
  unit('merchant_ship',n[2]+' Merchant Ship',dock.id,{naval:true,navalRole:'merchant',role:'navalMerchant',hp:240,armor:1,pop:2,speed:1.7,cost:[120,20,0,0],time:28,description:'Unarmed merchant vessel. Trades between connected friendly docks for Trade Credits; longer completed water routes earn more.'});

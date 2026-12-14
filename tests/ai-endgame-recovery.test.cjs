@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),{Game}=require('../src/simulation'),A
 function arena(){const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['humans','machines']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));g.players.forEach(p=>{p.ai=false;p.knowledge={};});g.players[0].home={x:12,y:12};g.time=8200;return g;}
 function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.explored.fill(1);p.knownNav.set(g.nav);p.knownTiles.fill(0);}g.pathCache?.clear();}
 {
- const g=arena(),p=g.players[0],u=g.spawnUnit('humans_u2',0,30,30),foe=g.spawnUnit('machines_u0',1,37,30);chart(g);const ctx=A.context(g,p);assert(ctx.enemy.some(e=>e.id===foe.id));A.competences.huntSweep(g,p,ctx,ctx.config);assert.equal(u.order?.kind,'attackMove');assert.equal(u.order.x,foe.x,'a lone soldier pursues a seen surviving worker');
+ const g=arena(),p=g.players[0],u=g.spawnUnit('humans_u2',0,30,30),foe=g.spawnUnit('humans_u0',1,37,30);chart(g);const ctx=A.context(g,p);assert(ctx.enemy.some(e=>e.id===foe.id));A.competences.huntSweep(g,p,ctx,ctx.config);assert.equal(u.order?.kind,'attackMove');assert.equal(u.order.x,foe.x,'a lone soldier pursues a seen surviving worker');
  foe.x=85;foe.y=85;u.order=null;p.aiState={};g.updateVision();const hidden=A.context(g,p);assert(!hidden.enemy.some(e=>e.id===foe.id));A.competences.huntSweep(g,p,hidden,hidden.config);assert(u.order?.x!==foe.x||u.order?.y!==foe.y,'unseen survivor is not tracked');
  console.log('PASS lone survivors are pursued only from visible intelligence');
 }
@@ -26,7 +26,9 @@ function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.ex
 
 
 {
- const g=arena(),p=g.players[0],u=g.spawnUnit('humans_u2',0,30,30),foe=g.spawnUnit('machines_u0',1,37,30);chart(g);p.stock=[0,0,0,0];
+ const g=arena(),p=g.players[0],u=g.spawnUnit('humans_u2',0,30,30),foe=g.spawnUnit('humans_u0',1,37,30);chart(g);p.stock=[0,0,0,0];
  for(let i=0;i<800&&g.winner===null;i++){if(i%8===0)A.step(g,p);g.tick(.15);}
  assert.equal(g.winner,0,'full AI finishes the last seen worker with its lone soldier');assert(foe.hp<=0);console.log('PASS full AI loop wins by destroying the last surviving enemy unit');
 }
+
+{const g=arena(),p=g.players[0];p.faction='machines';p.stock=[0,0,0,0];const drone=g.spawnUnit('machines_u2',0,30,30),foe=g.spawnUnit('humans_u0',1,34,30);chart(g);const ctx=A.context(g,p);assert(ctx.military.includes(drone),'stranded armed constructor remains available for combat');A.competences.huntSweep(g,p,ctx,ctx.config);assert.equal(drone.order?.kind,'attackMove');assert.equal(drone.order.x,foe.x);p.stock=[500,500,500,500];const rebuilding=A.context(g,p);assert(rebuilding.workers.includes(drone),'funded recovery reserves the constructor again');console.log('PASS workerless Machine survivor attacks while recovery is unfunded and returns to construction when affordable');}

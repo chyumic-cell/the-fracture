@@ -3,7 +3,7 @@
 (function(root){
 const M=root.FractureCivMechanics||(typeof require!=='undefined'?require('../civ-mechanics.js'):null);
 const GROUND=['insects_b0','insects_b2','insects_b6'],MORPH=['inf','armor','air','lab','elite','defense','counter','support','depot','market','dock'],insect=(g,e)=>e.kind==='unit'&&g.players[e.owner]?.faction==='insects';
-const onGround=(g,u,H)=>H.ownBuildingNear(g,u.owner,u,12,GROUND);
+const onGround=(g,u,H)=>g.slowFields().some(f=>f.ground&&f.owner===u.owner&&g.fieldReaches(f,u));
 M.register('insects',{
  identity:'The hive: workers turn into the buildings they make, pheromone ground speeds and heals the swarm, and every nearby insect makes the others stronger.',
  data(h){
@@ -41,9 +41,7 @@ M.register('insects',{
  tick(g,p,dt,H){
   for(const u of g.entitiesByKind('unit')){if(u.owner!==p.id||u.hp<=0||u.embarkedBy||u.hp>=u.maxHp)continue;
    if(onGround(g,u,H)){H.heal(g,u,1*dt);H.float(g,u,'Pheromone ground','#c9e07a',{gap:12});}if(H.ownBuildingNear(g,p.id,u,8,['insects_b2']))H.heal(g,u,2*dt);if(H.has(g,p.id,'insects_armor1')&&g.time-(u.hitAt??-99)>6)H.heal(g,u,3*dt);}
-  for(const b of g.entitiesByKind('building')){if(b.owner!==p.id||b.hp<=0)continue;
-   if(b.progress<1&&!b.morphBuilder&&MORPH.includes(g.def(b).kind)){const w=g.entitiesByKind('unit').find(u=>u.owner===p.id&&u.hp>0&&u.order?.kind==='build'&&u.order.target===b.id);if(w)b.morphBuilder=w.id;}
-   else if(b.progress>=1&&b.morphBuilder){const w=g.entity(b.morphBuilder);b.morphBuilder=0;if(w&&w.hp>0&&MORPH.includes(g.def(b).kind)&&H.dist(w,b)<6){w.hp=0;g.effects.push({kind:'heal',x:b.x,y:b.y,owner:p.id,time:1,max:1});H.float(g,b,'Worker morphed into '+g.def(b).name,'#c9e07a',{force:true,big:true});}}}},
+ },
  abilities:{
   frenzy:{target:'none',cooldown:18,use(g,u,t,H){const f=H.fx(u),n=Math.min(5,Math.floor(H.allies(g,u,4,v=>insect(g,v)).reduce((s,v)=>s+1/(g.def(v).brood||1),0)));f.hasteUntil=g.time+5;f.haste=.4+n*.05;},ai(g,u,H){return H.enemies(g,u,2.5,e=>e.kind==='unit').length>0;}},
   burrow:{target:'toggle',use(g,u,t,H){const f=H.fx(u);if(!f.burrowed){g.order([u.id],{kind:'hold'});g.civBurrow(u,true);return;}

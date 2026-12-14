@@ -35,12 +35,12 @@ function uniform(d,f){
  const ceremonial={'Dwarf Shieldbearer':'#233c8b','Undead Knight':'#51418d','Spellguard':'#253ca1','Draconian Spearman':'#28458f','Legionnaire':'#a34832','Imperial Guard':'#952e39','Centaur Archer':'#304f98','Rifleman':'#244b75'};
  return [ceremonial[d.name]||rich(colors[0]),rich(colors[1])];
 }
-function identity(d,f){if(profiles[d.name])return profiles[d.name];if(f.id==='insects'||f.id==='symbiotes')return 'colony';if(/Tank|Fighting Vehicle|Self-Propelled|Aircraft|Gunship|Nightbreaker/.test(d.name))return 'vehicle';if(f.id==='machines')return 'robot';if(/Minotaur/.test(d.name))return 'minotaur';if(/Satyr/.test(d.name))return 'satyr';if(/Kobold/.test(d.name))return 'kobold';if(/Draconian|Dragon Sage/.test(d.name))return 'draconian';if(/Goblin/.test(d.name))return 'goblin';if(/Dwarf/.test(d.name))return 'dwarf';if(/Elf/.test(d.name))return 'elf';if(/Orc/.test(d.name))return 'orc';if(/Troll/.test(d.name))return 'troll';if(f.id==='primates')return 'ape';if(f.id==='reptilians')return /Thrall/.test(d.name)?'thrall':'reptilian';if(f.id==='wizards')return 'wizard';if(f.id==='night')return /Undead|Revenant/.test(d.name)?'skeleton':/Ghoul/.test(d.name)?'ghoul':'vampire';if(f.id==='infernal')return /Imp/.test(d.name)?'imp':'demon';return 'human';}
+function identity(d,f){if(d.id==='reptilians_u0')return 'human';if(profiles[d.name])return profiles[d.name];if(f.id==='insects'||f.id==='symbiotes')return 'colony';if(/Tank|Fighting Vehicle|Self-Propelled|Aircraft|Gunship|Nightbreaker/.test(d.name))return 'vehicle';if(f.id==='machines')return 'robot';if(/Minotaur/.test(d.name))return 'minotaur';if(/Satyr/.test(d.name))return 'satyr';if(/Kobold/.test(d.name))return 'kobold';if(/Draconian|Dragon Sage/.test(d.name))return 'draconian';if(/Goblin/.test(d.name))return 'goblin';if(/Dwarf/.test(d.name))return 'dwarf';if(/Elf/.test(d.name))return 'elf';if(/Orc/.test(d.name))return 'orc';if(/Troll/.test(d.name))return 'troll';if(f.id==='primates')return 'ape';if(f.id==='reptilians')return /Thrall/.test(d.name)?'thrall':'reptilian';if(f.id==='wizards')return 'wizard';if(f.id==='night')return /Undead|Revenant/.test(d.name)?'skeleton':/Ghoul/.test(d.name)?'ghoul':'vampire';if(f.id==='infernal')return /Imp/.test(d.name)?'imp':'demon';return 'human';}
 function render(ctx,d,f,angle,action,frame){
  if(root.FractureSpecialistArt?.render(ctx,d,f,angle,action,frame)||root.FractureMachineArt?.render(ctx,d,f,angle,action,frame)||root.FractureSymbioteArt?.renderUnit(ctx,d,f,angle,action,frame))return true;
  if(root.FractureDetailArt?.vehicle(ctx,d,f,angle,action,frame))return true;
  if(root.FractureReptilianArt?.render(ctx,d,f,angle,action,frame))return true;
- if(root.FractureDetailArt?.figure(ctx,d,f,angle,action,frame))return true;
+ if(d.id!=='reptilians_u0'&&root.FractureDetailArt?.figure(ctx,d,f,angle,action,frame))return true;
  const kind=identity(d,f);
  const {tint,poly,ellipse}=root.FractureArt,dir=Math.round(angle/(Math.PI/4))*Math.PI/4,ca=Math.cos(dir),sa=Math.sin(dir),dead=action==='dead',walk=(action==='walk'||action==='walkReady')?Math.sin(frame*Math.PI/3):0,att=action==='attack',ready=action==='ready'||action==='walkReady',gesture=action==='scratch'||action==='yawn',gestureLift=gesture?[.35,1,1,.35][frame%4]:0,work=action==='gather'||action==='gatherOil'||action==='build'||action==='heal',phase=frame%4,wind=att?[-.35,1.15,1.3,.2][phase]:0,seq=[],team=f.color;
  const p=(x,y,z=0)=>{const xx=x*ca-y*sa,yy=x*sa+y*ca;return[56+(xx-yy)*.8,87+(xx+yy)*.4-(dead?z*.16:z)];};
@@ -258,7 +258,7 @@ function render(ctx,d,f,angle,action,frame){
  let cloth=({human:d.role==='heavy'?'#48565a':d.role==='scout'||d.role==='stealth'?'#53604c':'#586965',wizard:'#686397',elf:'#50856b',dwarf:'#777f7c',orc:'#786d53',vampire:'#594658',ghoul:'#756e68',skeleton:'#6b7780',satyr:'#b09a69',minotaur:'#967e57',draconian:'#967952',reptilian:'#7c885d',kobold:'#a18b5d',goblin:'#82794f',demon:'#755c4f',imp:'#9a7152',treant:'#7c8b63'})[kind]||tint(team,-22);
  const outfit=uniform(d,f);
  if(outfit)cloth=outfit[0];else{if(d.worker)cloth=tint(cloth,10);if(d.role==='support')cloth=tint(cloth,24);if(d.role==='stealth')cloth=tint(cloth,-25);}
- if(kind==='reptilian'&&!d.worker)cloth='#454d42';
+ if(kind==='reptilian'&&!d.worker)cloth='#454d42';if(d.id==='reptilians_u0')cloth='#746957';
 
  const h=huge?43:bull?37:wolf?34:ape?apeForm[0]:small?25:short?29:40,width=huge?9:ape?apeForm[1]:bull?7:wolf?6:short?6:small?3.5:d.role==='heavy'?5.8:d.role==='scout'?3.9:4.5,zz=centaur?13:kind==='broom'?11:0,robe=['wizard','vampire'].includes(kind)||/Mage|Sage|Seer|Healer|Flamecaster/.test(d.name),armor=d.role==='heavy'||d.role==='elite'||/Shieldbearer|Knight|Legionnaire|Guard/.test(d.name)||kind==='human'&&!d.worker&&d.role!=='support',swing=(action==='heal'?[2,4,6,4][phase]:action==='gatherOil'&&d.worker?[2,10,16,8][phase]:action==='gather'&&d.worker?[6,28,-4,2][phase]:work?[3,16,1,4][phase]:att?[10,24,-2,6][phase]:ready?8:0),bent=wolf||ape||huge?4:0;
  mesh.ownership([{x:[-width*1.8,width*1.8],y:[-width*1.5,width*1.5],z:[zz+h*.48,zz+h*.57]},{x:[-width,width],y:[-width*1.5,width*1.5],z:[zz+h*.79,zz+h*.84]}],kind==='reptilian'&&!d.worker?null:armor?['cloth','paint']:null);
@@ -407,7 +407,7 @@ for(const side of [-1,1]){mesh.material('metal');const shoulder=d.role==='heavy'
  }
  let hands=[];for(const side of [-1,1]){const bowPose=(att||ready)&&/Archer/.test(d.name),ranged=d.range>2&&!/Thrower|Slinger|Hexer/.test(d.name),alert=att||ready;
  const restHand=[2-((action==='walk'||action==='walkReady')?root.FractureMotion.step(frame,side<0?.5:0,small?5.5:7.5).x*.42:0),side*(width+2),zz+h*.36];
- const hand=bowPose?[side===1?18:att?[15,8,18,15][phase]:15,4,zz+h*.7]:alert&&ranged?[side===1?8:(att?[14,10,19,14][phase]:16),4,zz+h*.69+(att?[1,2,-2,0][phase]:0)]:alert?[ready?9:[5,-4,22,12][phase],side*(width+2),zz+h*.55+swing]:work?[8,side*(width+2),zz+h*.55+swing]:restHand;
+ const hand=action==='worship'?[6,side*1.3,zz+h*.7]:bowPose?[side===1?18:att?[15,8,18,15][phase]:15,4,zz+h*.7]:alert&&ranged?[side===1?8:(att?[14,10,19,14][phase]:16),4,zz+h*.69+(att?[1,2,-2,0][phase]:0)]:alert?[ready?9:[5,-4,22,12][phase],side*(width+2),zz+h*.55+swing]:work?[8,side*(width+2),zz+h*.55+swing]:restHand;
  if(side===-1&&(/Shield|Guardian|Knight|Legionnaire|Flameguard/.test(d.name)||['Spellguard','Spear Warrior','Greater Demon'].includes(d.name))){hand[0]=3;hand[1]=-width-3;hand[2]=h*.6+zz;}
  // The free hand reaches the nose/mouth; the weapon hand keeps its equipment.
  if(gesture&&side===-1){const target=[bent+(action==='scratch'?4.6:5.7),action==='scratch'?-1:0,zz+h+(action==='scratch'?.6:-1.8)];for(let j=0;j<3;j++)hand[j]+=(target[j]-hand[j])*gestureLift;}
@@ -502,7 +502,7 @@ if(kind==='cyclops')eye(hx+4.5,0,hz+1,'#e0d9b7');else for(const side of [-1,1])e
   mesh.wedge([-width*.86,-width*.95,h*.76+zz],[-width*.86,width*.95,h*.76+zz],1.3,1.3,1.3,1.3,tint(cloth,-13));
   for(const side of [-1,1])mesh.seg([-width*1.2,side*width*.5,h*.76+zz],[-width*.5,side*width*.5,h*.76+zz],tint(sat,-8),.4);
  }
- if(d.worker){
+ if(d.worker&&action!=='worship'){
   // Frame pack with shoulder straps and a carried load, and a forged pick instead of a plain bar.
   const packC=kind==='human'?'#8b8769':tint(cloth,-15),packZ=h*.5+zz;
   box(-5,0,packZ,3.5,4,8,packC);
@@ -543,6 +543,26 @@ if(kind==='cyclops')eye(hx+4.5,0,hz+1,'#e0d9b7');else for(const side of [-1,1])e
  if(d.name==='Lycan Heavy Fighter'){for(const side of [-1,1])box(0,side*6,24,3,2,5,'#778589');}if(d.name==='Lycan Assault Trooper'){for(const side of [-1,1]){seg([6,side*4,27],[5.8,side*-4,18],'#684d3d',1.6);box(6.2,side*3.5,18,1,1.3,3.4,'#7c674d');}orb(6.4,0,22.5,1.2,1.2,1.2,'#bbb28c');}if(d.name==='Lycan Tracker')orb(-4,0,26,6,5,4,'#827b6d');
  if(gesture&&action==='yawn'){mesh.material('skin');orb(hx+3.9,0,hz-2,.35,1.1*gestureLift,1.7*gestureLift,'#473d39');}
  root.FractureDetailArt?.humanoid(mesh,d,{kind,h,width,zz,armor,robe,skin,cloth,hands,head:[hx,0,hz],headPart,action,frame});
+ if(d.id==='reptilians_u0'){
+  mesh.material('metal');mesh.part=headPart;
+  // An exposed human face beneath a fitted neural-control cage, not reptilian anatomy or a worker hardhat.
+  mesh.loft([[hx-.8,0,hz+1,4,3.7],[hx-1,0,hz+3.4,4.3,4],[hx-1.4,0,hz+5.7,3.1,3],[hx-1.8,0,hz+6.5,1.6,1.8]],'#53646a',14);
+  for(const side of [-1,1]){mesh.box(hx-1.3,side*3.9,hz-.3,1.9,1,4.8,'#39464c');mesh.seg([hx-2,side*4.2,hz+2],[hx+2.5,side*3.2,hz+2],'#c0c6be',.65);mesh.seg([hx-2.7,side*3,hz],[hx-4,side*3.5,hz-4.5],'#46565a',.9);mesh.material('glow');mesh.orb(hx-.1,side*5,hz+1,.7,.35,.8,'#83c7c4');mesh.material('metal');}
+  mesh.box(hx-2,0,hz+5.8,2,.9,1.6,'#a2ada8');mesh.loft([[hx-1,0,hz-6,3.3,3.4],[hx-1,0,hz-4.5,3.5,3.6]],'#65747b',12);mesh.part=null;
+  const chain=(a,b,sag)=>{const count=Math.max(7,Math.ceil(Math.hypot(...a.map((v,i)=>v-b[i]))/1.5));for(let j=0;j<=count;j++){const t=j/count,c=a.map((v,i)=>v+(b[i]-v)*t);c[2]-=Math.sin(t*Math.PI)*sag;let prev=null;for(let k=0;k<=8;k++){const q=k*Math.PI/4,point=[c[0]+Math.cos(q)*.9,c[1]+(j%2?Math.sin(q)*.65:0),c[2]+(j%2?0:Math.sin(q)*.65)];if(prev)mesh.seg(prev,point,j%2?'#adb5ad':'#66767c',.38);prev=point;}}};
+  mesh.material('metal');const wrists=hands.map(hand=>[hand[0]-.5,hand[1],hand[2]+1.2]);for(const hand of wrists){mesh.orb(...hand,1.85,1.7,1.05,'#728087');mesh.box(hand[0]+1.5,hand[1],hand[2]-.5,.65,1,1.2,'#bbc0b3');}chain(wrists[0],wrists[1],3.8);
+  const ankles=[-1,1].map(side=>{const gait=['walk','walkReady'].includes(action)?root.FractureMotion.step(frame,side<0?.5:0,7.5):{x:0,lift:0};return[gait.x,side*4.4,zz+4.5+gait.lift];});for(const ankle of ankles)mesh.loft([[ankle[0],ankle[1],ankle[2]-.8,2.1,2.1],[ankle[0],ankle[1],ankle[2]+.8,2.2,2.2]],'#79878b',10);chain(ankles[0],ankles[1],1.7);
+  // Irregular threadbare tunic tails, mismatched repairs and exposed tears stay attached to the torso.
+  mesh.material('cloth');
+  for(const side of [-1,1]){
+   for(let j=0;j<5;j++){const y=-width+j*width*.4,z=zz+h*.48,hem=z-2.2-(j*3%5);mesh.face([[side*width*.88,y,z+3],[side*width*.88,y+width*.39,z+3],[side*width*.94,y+width*.31,hem+.8],[side*width*.96,y+width*.12,hem]],j%2?'#71634f':'#8a7b60');mesh.seg([side*width*.96,y+width*.12,hem],[side*width*.99,y+width*.16,hem-1.2],'#a99a79',.22);}
+   const x=side*width*.83;mesh.face([[x,-2.1,h*.68],[x,1.1,h*.66],[x,.7,h*.57],[x,-2.5,h*.58]],side<0?'#61594b':'#99866a');
+   for(let j=0;j<4;j++)mesh.seg([x*1.02,-2.1+j*.8,h*.665],[x*1.03,-2+j*.8,h*.643],'#b6a17a',.22);
+   mesh.material('skin');mesh.face([[x*1.02,1.6,h*.72],[x*1.02,3.1,h*.7],[x*1.03,2.5,h*.64]],skin);mesh.material('cloth');mesh.seg([x*1.04,1.6,h*.72],[x*1.04,2.5,h*.64],'#4e493e',.35);
+  }
+  mesh.material('skin');mesh.part=headPart;for(const side of [-1,1]){mesh.seg([hx+3.1,side*1.3,hz-.7],[hx+3,side*2.5,hz-1.2],'#806c59',.45);mesh.seg([hx+3,side*2,hz-2],[hx+2.6,side*2.5,hz-3.8],'#a18165',.3);}mesh.part=null;
+ }
+
  if(kind==='horror'){for(let j=0;j<4;j++)seg([7,-4,17+j*5],[7,4,17+j*5],'#695c53',1);for(let j=0;j<7;j++)seg([7,-2+j*.8,19],[7,-1+j*.8,23],'#c8bd97',.7);}
  }
  mesh.finish();return true;

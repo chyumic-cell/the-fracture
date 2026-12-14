@@ -1,0 +1,494 @@
+{
+ "settings": {
+  "civs": [
+   "machines",
+   "reptilians",
+   "wizards",
+   "infernal"
+  ],
+  "layouts": [
+   "natural"
+  ],
+  "seeds": 1,
+  "seconds": 600,
+  "size": 100,
+  "difficulty": "standard"
+ },
+ "summary": {
+  "civ": {
+   "machines": {
+    "games": 3,
+    "wins": 0,
+    "losses": 0,
+    "limits": 3,
+    "limitLead": 0,
+    "valueShare": 0.3592609413061567,
+    "errors": 0,
+    "winRate": 0,
+    "decisiveWinRate": null,
+    "score": 0.25
+   },
+   "reptilians": {
+    "games": 3,
+    "wins": 0,
+    "losses": 0,
+    "limits": 3,
+    "limitLead": 2,
+    "valueShare": 0.6105465976778343,
+    "errors": 0,
+    "winRate": 0,
+    "decisiveWinRate": null,
+    "score": 0.5833333333333334
+   },
+   "wizards": {
+    "games": 3,
+    "wins": 0,
+    "losses": 0,
+    "limits": 3,
+    "limitLead": 1,
+    "valueShare": 0.44987999592301264,
+    "errors": 0,
+    "winRate": 0,
+    "decisiveWinRate": null,
+    "score": 0.4166666666666667
+   },
+   "infernal": {
+    "games": 3,
+    "wins": 0,
+    "losses": 0,
+    "limits": 3,
+    "limitLead": 2,
+    "valueShare": 0.5803124650929963,
+    "errors": 0,
+    "winRate": 0,
+    "decisiveWinRate": null,
+    "score": 0.5833333333333334
+   }
+  },
+  "pair": {
+   "machines|wizards": {
+    "machines": 0,
+    "wizards": 0,
+    "limits": 1
+   },
+   "infernal|machines": {
+    "infernal": 0,
+    "machines": 0,
+    "limits": 1
+   },
+   "machines|reptilians": {
+    "reptilians": 0,
+    "machines": 0,
+    "limits": 1
+   },
+   "reptilians|wizards": {
+    "wizards": 0,
+    "reptilians": 0,
+    "limits": 1
+   },
+   "infernal|wizards": {
+    "infernal": 0,
+    "wizards": 0,
+    "limits": 1
+   },
+   "infernal|reptilians": {
+    "reptilians": 0,
+    "infernal": 0,
+    "limits": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": 1,
+   "factions": [
+    "machines",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1002,
+   "size": 100,
+   "seconds": 600,
+   "difficulty": "standard",
+   "earlyStop": false,
+   "winner": null,
+   "values": [
+    3057,
+    4326
+   ],
+   "techs": [
+    2,
+    8
+   ],
+   "army": [
+    4,
+    7
+   ],
+   "civTech": [
+    0,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 35827,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 16,
+     "peakArmy": 10,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 42,
+     "peakArmy": 7,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "factions": [
+    "infernal",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1003,
+   "size": 100,
+   "seconds": 600,
+   "difficulty": "standard",
+   "earlyStop": false,
+   "winner": null,
+   "values": [
+    5981,
+    2909
+   ],
+   "techs": [
+    8,
+    2
+   ],
+   "army": [
+    14,
+    8
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 49547,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 3,
+      "building": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 47,
+     "peakArmy": 14,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 18,
+     "peakArmy": 8,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "factions": [
+    "reptilians",
+    "machines"
+   ],
+   "layout": "natural",
+   "seed": 1001,
+   "size": 100,
+   "seconds": 600,
+   "difficulty": "standard",
+   "earlyStop": false,
+   "winner": null,
+   "values": [
+    3839,
+    1947
+   ],
+   "techs": [
+    6,
+    1
+   ],
+   "army": [
+    5,
+    5
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 50337,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 24,
+     "peakArmy": 13,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 1,
+     "trained": 20,
+     "peakArmy": 8,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "factions": [
+    "wizards",
+    "reptilians"
+   ],
+   "layout": "natural",
+   "seed": 1009,
+   "size": 100,
+   "seconds": 600,
+   "difficulty": "standard",
+   "earlyStop": false,
+   "winner": null,
+   "values": [
+    2701,
+    4630
+   ],
+   "techs": [
+    3,
+    6
+   ],
+   "army": [
+    0,
+    13
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 51530,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 35,
+     "peakArmy": 5,
+     "stall": 60
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 44,
+     "peakArmy": 13,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "factions": [
+    "infernal",
+    "wizards"
+   ],
+   "layout": "natural",
+   "seed": 1017,
+   "size": 100,
+   "seconds": 600,
+   "difficulty": "standard",
+   "earlyStop": false,
+   "winner": null,
+   "values": [
+    5133,
+    3355
+   ],
+   "techs": [
+    8,
+    5
+   ],
+   "army": [
+    6,
+    3
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 39584,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 25,
+     "peakArmy": 7,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 0,
+     "research": 5,
+     "trained": 11,
+     "peakArmy": 3,
+     "stall": 90
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "factions": [
+    "reptilians",
+    "infernal"
+   ],
+   "layout": "natural",
+   "seed": 1010,
+   "size": 100,
+   "seconds": 600,
+   "difficulty": "standard",
+   "earlyStop": false,
+   "winner": null,
+   "values": [
+    4753,
+    4105
+   ],
+   "techs": [
+    7,
+    6
+   ],
+   "army": [
+    10,
+    7
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59132,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 22,
+     "peakArmy": 11,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 46,
+     "peakArmy": 7,
+     "stall": 0
+    }
+   ]
+  }
+ ]
+}

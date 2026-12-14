@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),D=require('../src/data'),A=require('.
 function arena(f='humans',difficulty='easy'){
  const g=new Game({size:64,seed:42,factions:[f,f],difficulty});g.entities=[];g.map.forEach(t=>{t.water=false;t.height=0;});g.players.forEach(p=>{p.ai=false;p.knowledge={};});
  const p=g.players[0];p.home={x:12,y:12};p.stock=[2500,1000,1000,0];g.spawnBuilding(f+'_b0',0,12,12,true);g.spawnBuilding(f+'_b0',1,56,56,true);
- for(let i=0;i<8;i++)g.spawnUnit(D.factions[f].units.find(u=>u.worker).id,0,17+i*.3,15);
+ for(let i=0;i<8;i++)g.spawnUnit((D.factions[f].units.find(u=>u.worker)||D.factions[f].units.find(u=>u.builder)).id,0,17+i*.3,15);
  g.time=150;chart(g);return g;
 }
 function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.explored.fill(1);p.knownNav.set(g.nav);p.knownTiles.set(g.map.map(t=>(t.water?128:0)|t.height));p.navigationRevision++;}g.pathCache?.clear();}

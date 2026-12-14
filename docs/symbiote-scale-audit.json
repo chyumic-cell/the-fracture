@@ -1,0 +1,398 @@
+[
+  {
+    "id": "symbiotes_u0",
+    "name": "Harvester",
+    "role": "worker",
+    "scale": 1.12,
+    "sourceBounds": [
+      146,
+      164,
+      190,
+      266
+    ],
+    "renderedExtent": 114.24000000000001,
+    "stats": {
+      "hp": 65,
+      "damage": 4,
+      "range": 0.75
+    }
+  },
+  {
+    "id": "symbiotes_u1",
+    "name": "Prowler",
+    "role": "scout",
+    "scale": 1.08,
+    "sourceBounds": [
+      125,
+      185,
+      207,
+      287
+    ],
+    "renderedExtent": 110.16000000000001,
+    "stats": {
+      "hp": 78,
+      "damage": 5.3,
+      "range": 2.8
+    }
+  },
+  {
+    "id": "symbiotes_u2",
+    "name": "Talon",
+    "role": "melee",
+    "scale": 0.8495999999999999,
+    "sourceBounds": [
+      139,
+      159,
+      195,
+      267
+    ],
+    "renderedExtent": 91.75679999999998,
+    "stats": {
+      "hp": 78,
+      "damage": 10,
+      "range": 0.9
+    }
+  },
+  {
+    "id": "symbiotes_u3",
+    "name": "Spore Dart",
+    "role": "rifle",
+    "scale": 0.8207999999999999,
+    "sourceBounds": [
+      139,
+      159,
+      194,
+      267
+    ],
+    "renderedExtent": 88.64639999999999,
+    "stats": {
+      "hp": 31,
+      "damage": 4.5,
+      "range": 5
+    }
+  },
+  {
+    "id": "symbiotes_u4",
+    "name": "Listener",
+    "role": "aa",
+    "scale": 0.8784,
+    "sourceBounds": [
+      139,
+      135,
+      196,
+      267
+    ],
+    "renderedExtent": 115.94879999999999,
+    "stats": {
+      "hp": 56,
+      "damage": 14.2,
+      "range": 6.4
+    }
+  },
+  {
+    "id": "symbiotes_u5",
+    "name": "Husk",
+    "role": "melee",
+    "scale": 1.2,
+    "sourceBounds": [
+      139,
+      161,
+      196,
+      267
+    ],
+    "renderedExtent": 127.19999999999999,
+    "stats": {
+      "hp": 157,
+      "damage": 20,
+      "range": 1.05
+    }
+  },
+  {
+    "id": "symbiotes_u6",
+    "name": "Stalker",
+    "role": "heavy",
+    "scale": 1.3,
+    "sourceBounds": [
+      141,
+      169,
+      195,
+      273
+    ],
+    "renderedExtent": 135.20000000000002,
+    "stats": {
+      "hp": 224,
+      "damage": 25.2,
+      "range": 1.05
+    }
+  },
+  {
+    "id": "symbiotes_u7",
+    "name": "Spitter",
+    "role": "aa",
+    "scale": 1.25,
+    "sourceBounds": [
+      141,
+      154,
+      196,
+      267
+    ],
+    "renderedExtent": 141.25,
+    "stats": {
+      "hp": 112,
+      "damage": 28.4,
+      "range": 6.4
+    }
+  },
+  {
+    "id": "symbiotes_u8",
+    "name": "Brute",
+    "role": "tank",
+    "scale": 1.5,
+    "sourceBounds": [
+      124,
+      115,
+      217,
+      269
+    ],
+    "renderedExtent": 231,
+    "stats": {
+      "hp": 459,
+      "damage": 50.4,
+      "range": 5.8
+    }
+  },
+  {
+    "id": "symbiotes_u9",
+    "name": "Carapace Beast",
+    "role": "tank",
+    "scale": 1.55,
+    "sourceBounds": [
+      115,
+      115,
+      221,
+      300
+    ],
+    "renderedExtent": 286.75,
+    "stats": {
+      "hp": 459,
+      "damage": 50.4,
+      "range": 1.05
+    }
+  },
+  {
+    "id": "symbiotes_u10",
+    "name": "Spore Flyer",
+    "role": "gunship",
+    "scale": 1.3,
+    "sourceBounds": [
+      84,
+      148,
+      251,
+      238
+    ],
+    "renderedExtent": 217.1,
+    "stats": {
+      "hp": 246,
+      "damage": 31.5,
+      "range": 5
+    }
+  },
+  {
+    "id": "symbiotes_u11",
+    "name": "Neural Binder",
+    "role": "elite",
+    "scale": 1.3,
+    "sourceBounds": [
+      138,
+      129,
+      192,
+      267
+    ],
+    "renderedExtent": 179.4,
+    "stats": {
+      "hp": 269,
+      "damage": 36.8,
+      "range": 5.2
+    }
+  },
+  {
+    "id": "symbiotes_u12",
+    "name": "Root Colossus",
+    "role": "giant",
+    "scale": 1.7,
+    "sourceBounds": [
+      111,
+      87,
+      235,
+      279
+    ],
+    "renderedExtent": 326.4,
+    "stats": {
+      "hp": 918,
+      "damage": 89.3,
+      "range": 4.5
+    }
+  },
+  {
+    "id": "symbiotes_merchant_ship",
+    "name": "Tidal Colony Merchant Ship",
+    "role": "navalMerchant",
+    "scale": 1.08,
+    "sourceBounds": [
+      77,
+      178,
+      257,
+      317
+    ],
+    "renderedExtent": 194.4,
+    "stats": {
+      "hp": 240,
+      "damage": 0,
+      "range": 0
+    }
+  },
+  {
+    "id": "symbiotes_transport_ship",
+    "name": "Living Ferry",
+    "role": "transport",
+    "scale": 1.1,
+    "sourceBounds": [
+      71,
+      170,
+      263,
+      326
+    ],
+    "renderedExtent": 211.20000000000002,
+    "stats": {
+      "hp": 360,
+      "damage": 0,
+      "range": 0
+    }
+  },
+  {
+    "id": "symbiotes_warship",
+    "name": "Spine Skimmer",
+    "role": "tank",
+    "scale": 1.2,
+    "sourceBounds": [
+      81,
+      172,
+      253,
+      323
+    ],
+    "renderedExtent": 206.4,
+    "stats": {
+      "hp": 515,
+      "damage": 39.9,
+      "range": 7
+    }
+  },
+  {
+    "id": "symbiotes_scout_boat",
+    "name": "Tendril Skimmer",
+    "role": "scout",
+    "scale": 1.04,
+    "sourceBounds": [
+      97,
+      164,
+      237,
+      310
+    ],
+    "renderedExtent": 151.84,
+    "stats": {
+      "hp": 213,
+      "damage": 12.6,
+      "range": 4.5
+    }
+  },
+  {
+    "id": "symbiotes_escort_ship",
+    "name": "Spineward Colony",
+    "role": "aa",
+    "scale": 1.12,
+    "sourceBounds": [
+      77,
+      172,
+      256,
+      323
+    ],
+    "renderedExtent": 200.48000000000002,
+    "stats": {
+      "hp": 448,
+      "damage": 25.2,
+      "range": 8
+    }
+  },
+  {
+    "id": "symbiotes_siege_ship",
+    "name": "Spore Mortar Vessel",
+    "role": "siege",
+    "scale": 1.25,
+    "sourceBounds": [
+      82,
+      172,
+      252,
+      326
+    ],
+    "renderedExtent": 212.5,
+    "stats": {
+      "hp": 728,
+      "damage": 71.4,
+      "range": 11
+    }
+  },
+  {
+    "id": "symbiotes_bomber",
+    "name": "Buoyant Carrier Bomber",
+    "role": "gunship",
+    "scale": 1.25,
+    "sourceBounds": [
+      127,
+      124,
+      208,
+      251
+    ],
+    "renderedExtent": 158.75,
+    "stats": {
+      "hp": 314,
+      "damage": 68.3,
+      "range": 5
+    }
+  },
+  {
+    "id": "symbiotes_air_transport",
+    "name": "Buoyant Carrier",
+    "role": "transport",
+    "scale": 1.2,
+    "sourceBounds": [
+      120,
+      100,
+      218,
+      251
+    ],
+    "renderedExtent": 181.2,
+    "stats": {
+      "hp": 260,
+      "damage": 0,
+      "range": 0
+    }
+  },
+  {
+    "id": "symbiotes_merchant",
+    "name": "Trade Organism",
+    "role": "merchant",
+    "scale": 1.12,
+    "sourceBounds": [
+      130,
+      154,
+      205,
+      294
+    ],
+    "renderedExtent": 156.8,
+    "stats": {
+      "hp": 110,
+      "damage": 0,
+      "range": 0
+    }
+  }
+]

@@ -8,7 +8,7 @@ mats.leaf=[.08,12,.35];
 mats.mold=[.045,9,2.6];mats.scales=[.38,34,.8];mats.brick=[.035,9,1.8];mats.cinderblock=[.025,8,2.1];mats.concrete=[.03,10,1.6];mats.bio=[.06,11,1.5];mats.mail=[.6,34,.6];mats.leather=[.13,19,1.2];
 const materialIds=Object.fromEntries(Object.keys(mats).map((m,i)=>[m,i+1]));
 class SpriteMesh{
- constructor(ctx,angle=0,dead=false,options={}){this.ctx=ctx;this.w=ctx.canvas.width;this.h=ctx.canvas.height;this.scale=this.w/(options.logicalWidth||112);this.ox=options.originX??56;this.oy=options.originY??87;this.ca=Math.cos(angle);this.sa=Math.sin(angle);this.dead=dead;this.image=ctx.createImageData(this.w,this.h);const count=this.w*this.h;this.depth=new Float32Array(count).fill(-Infinity);this.xyz=new Float32Array(count*3);this.lit=new Uint8Array(count);this.surfaceMaterial=new Uint8Array(count);this.normalZ=new Float32Array(count);this.colors=new Map();this.light=norm([-.9,.65,1.55]);this.eye=norm([1,1,.8]);this.half=norm(this.light.map((x,i)=>x+this.eye[i]));this.su=norm([this.light[1],-this.light[0],0]);this.sv=cross(this.light,this.su);this.sw=options.logicalWidth?384:256;this.ss=options.logicalWidth?1.65:2;this.shadow=new Float32Array(this.sw*this.sw).fill(-Infinity);this.mat='paint';this.detail=options.detail!==false;}
+ constructor(ctx,angle=0,dead=false,options={}){this.ctx=ctx;this.w=ctx.canvas.width;this.h=ctx.canvas.height;this.scale=this.w/(options.logicalWidth||112);this.ox=options.originX??56;this.oy=options.originY??87;this.ca=Math.cos(angle);this.sa=Math.sin(angle);this.dead=dead;this.image=ctx.createImageData(this.w,this.h);const count=this.w*this.h;this.depth=new Float32Array(count).fill(-Infinity);this.xyz=new Float32Array(count*3);this.lit=new Uint8Array(count);this.surfaceMaterial=new Uint8Array(count);this.surfaceColor=new Uint16Array(count);this.colorIds=new Map();this.colorStats=new Map();this.normalZ=new Float32Array(count);this.colors=new Map();this.light=norm([-.9,.65,1.55]);this.eye=norm([1,1,.8]);this.half=norm(this.light.map((x,i)=>x+this.eye[i]));this.su=norm([this.light[1],-this.light[0],0]);this.sv=cross(this.light,this.su);this.sw=options.logicalWidth?384:256;this.ss=options.logicalWidth?1.65:2;this.shadow=new Float32Array(this.sw*this.sw).fill(-Infinity);this.mat='paint';this.detail=options.detail!==false;}
  pose(d,action,frame){
   this.unit=d;this.modelScale=d.naval?(d.faction==='symbiotes'&&d.navalRole==='siege'?.79:.82):d.bomber?.9:['Infernal Guard','Satyr Javelin Thrower'].includes(d.name)?.9:1;this.action=action;this.frame=frame;
   const moving=action==='walk'||action==='walkReady',air=!!d.air,heavy=['tank','siege','giant'].includes(d.role),phase=frame%4,t=frame*Math.PI/3;
@@ -18,7 +18,32 @@ class SpriteMesh{
    sway:moving&&!air&&!heavy?Math.sin(t)*.45:0};return this;
  }
  ownership(zones,materials=null){this.ownerZones=zones;this.ownerMaterials=materials?.map(m=>materialIds[m]);return this;}
- posed(v){if(this.modelScale&&this.modelScale!==1)v=v.map(x=>x*this.modelScale);if(this.part){const {origin,scale}=this.part;v=v.map((x,i)=>origin[i]+(x-origin[i])*scale);}if(!this.motion)return v;const m=this.motion,w=Math.max(0,Math.min(1,v[2]/16));return[v[0]+(m.shift+v[2]*m.lean)*w,v[1]+m.sway*w,v[2]+m.bob*w];}
+ // Team colour by source colour: every surface drawn in one of these colours (a whole tunic, banner, armour plate or
+ // body segment) takes the owner's colour. band limits it to a height range of the model (fractions of its height).
+ ownerParts(colors,band=null){this.ownerColors=colors;this.ownerBand=band;return this;}
+ colorId(hex){let id=this.colorIds.get(hex);if(!id){id=this.colorIds.size+1;this.colorIds.set(hex,id);}return id;}
+ // Pick a unit's team part: the largest garment, armour, hide or body-surface colour covering 6-50% of the model.
+ // A colour that covers more (a single-coloured body) is limited to the middle band, one section of the body.
+ autoOwnerParts(){const stats=[...this.colorStats.values()].filter(v=>!v.hex.endsWith('!')),total=stats.reduce((a,v)=>a+v.area,0)||1,top=Math.max(1,...stats.map(v=>v.top||0)),bad=['skin','glass','glow','bone','rock','leaf'];
+  const all=stats.map(v=>({v,f:v.area/total,h:v.z/v.area/top,main:Object.entries(v.mats).sort((a,b)=>b[1]-a[1])[0]?.[0]}));
+  // One garment, armour, hull or carapace part, 8-60% of the model, at body height (not boots, not hats).
+  const fit=all.filter(u=>!bad.includes(u.main)&&u.f>=.08&&u.f<=.6&&u.h>=.22&&u.h<=.88).sort((a,b)=>b.f*(1-Math.abs(b.h-.55)*.8)-a.f*(1-Math.abs(a.h-.55)*.8));
+  // Clothes and armour first: a centaur's tunic, not its horse body. Bodies (fur, scales, hide, chitin) only when the unit wears nothing.
+  const body=['fur','scales','skin','leather','hide','chitin','mold','bio'],bodyShare=u=>{const m=u.v.mats,t=Object.values(m).reduce((a,b)=>a+b,0)||1;return body.reduce((a,k)=>a+(m[k]||0),0)/t;},worn=all.filter(u=>!bad.includes(u.main)&&!body.includes(u.main)&&bodyShare(u)<.12&&u.f>=.04&&u.f<=.6&&u.h>=.22&&u.h<=.92).sort((a,b)=>b.f-a.f);
+  if(worn.length&&!['insects','symbiotes'].includes(this.unit?.faction)){this.ownerAlts=[...worn.slice(1,3),...fit.slice(0,1)].map(u=>u.v.hex);return{colors:[worn[0].v.hex]};}
+  if(fit.length){const best=fit[0];this.ownerAlts=fit.slice(1,3).map(u=>u.v.hex);
+   // A hide, fur or scale body is not repainted whole: a long, four-legged body gets a saddle section across its middle,
+   // an upright one a chest band. Insect carapace segments and Symbiote veins are already sections.
+   if(['fur','scales','skin','leather'].includes(best.main)&&best.f>.28&&!['insects','symbiotes'].includes(this.unit?.faction)){const x0=Math.min(...stats.map(v=>v.x0??0)),x1=Math.max(...stats.map(v=>v.x1??0)),len=x1-x0;
+    if(len>top*1.1)return{colors:[best.v.hex],xband:[x0+len*.36,x0+len*.62]};return{colors:[best.v.hex],band:[.42,.7]};}
+   return{colors:[best.v.hex]};}
+  // No such garment (a furred, scaled or single-coloured body): the middle band of the main body surface.
+  const big=all.filter(u=>!['glass','glow'].includes(u.main)).sort((a,b)=>b.f-a.f)[0];return big?{colors:[big.v.hex],band:[.38,.66]}:null;}
+ autoBuildingParts(o={}){const stats=[...this.colorStats.values()].filter(v=>!v.hex.endsWith('!')),total=stats.reduce((a,v)=>a+v.area,0)||1,top=Math.max(1,...stats.map(v=>v.top||0)),bad=['glass','glow','leaf'];
+  const c=stats.map(v=>({v,f:v.area/total,h:v.z/v.area/top,main:Object.entries(v.mats).sort((a,b)=>b[1]-a[1])[0]?.[0]})).filter(u=>!bad.includes(u.main)&&u.f>=(o.minF??.07)&&u.f<=(o.maxF??.35)&&u.h>=(o.minH??.3)&&(!o.mats||o.mats.includes(u.main))).sort((a,b)=>b.f*(.4+b.h)-a.f*(.4+a.h));
+  const pick=c[o.rank||0]||c[0];return pick?{colors:[pick.v.hex,...(o.also?c.slice(1,1+o.also).map(u=>u.v.hex):[])],band:o.band}:null;}
+ noteColor(id,hex,a,b,c){const ab=sub(b,a),ac=sub(c,a),area=Math.hypot(...cross(ab,ac))/2;if(!area)return;let s=this.colorStats.get(id);if(!s){s={hex,area:0,z:0,mat:this.mat,mats:{}};this.colorStats.set(id,s);}s.area+=area;s.z+=area*(a[2]+b[2]+c[2])/3;s.top=Math.max(s.top||0,a[2],b[2],c[2]);s.x0=Math.min(s.x0??Infinity,a[0],b[0],c[0]);s.x1=Math.max(s.x1??-Infinity,a[0],b[0],c[0]);s.mats[this.mat]=(s.mats[this.mat]||0)+area;}
+ posed(v){if(this.modelScale&&this.modelScale!==1)v=v.map(x=>x*this.modelScale);if(this.part){const {origin,scale}=this.part;v=v.map((x,i)=>origin[i]+(x-origin[i])*scale);}if(this.action==='worship'){const z=v[2],bow=[.08,.22,.38,.22][this.frame%4],bend=Math.max(0,z-12);v=[v[0]+(z<10?-6+z*.9:3)+bend*bow,v[1],z<10?z*.25:z-7.5-bend*bow*.25];}if(!this.motion)return v;const m=this.motion,w=Math.max(0,Math.min(1,v[2]/16));return[v[0]+(m.shift+v[2]*m.lean)*w,v[1]+m.sway*w,v[2]+m.bob*w];}
  material(kind){if(this.buildingFaction==='symbiotes'&&['skin','fur','chitin'].includes(kind))kind='bio';this.mat=mats[kind]?kind:'paint';return this;}
  project(v){v=this.posed(v);const x=v[0]*this.ca-v[1]*this.sa,y=v[0]*this.sa+v[1]*this.ca,z=this.dead?v[2]*.16:v[2];return[(this.ox+(x-y)*.8)*this.scale,(this.oy+(x+y)*.4-z)*this.scale,x+y+z*.8];}
  rotate(n){return[n[0]*this.ca-n[1]*this.sa,n[0]*this.sa+n[1]*this.ca,n[2]];}
@@ -26,8 +51,8 @@ class SpriteMesh{
  shadowPoint(v){return[this.sw*.5+dot(v,this.su)*this.ss,this.sw*.65-dot(v,this.sv)*this.ss,dot(v,this.light)];}
  color(hex){if(!this.colors.has(hex))this.colors.set(hex,hex.slice(1,7).match(/../g).map(x=>parseInt(x,16)));return this.colors.get(hex);}
  triangle(a,b,c,color,normals){if(!color)return;const pa=this.project(a),pb=this.project(b),pc=this.project(c),det=(pb[1]-pc[1])*(pa[0]-pc[0])+(pc[0]-pb[0])*(pa[1]-pc[1]);const wa=this.world(a),wb=this.world(b),wc=this.world(c);this.shadowTriangle(this.shadowPoint(wa),this.shadowPoint(wb),this.shadowPoint(wc));if(Math.abs(det)<.015)return;
- const lowX=Math.max(0,Math.floor(Math.min(pa[0],pb[0],pc[0]))),highX=Math.min(this.w-1,Math.ceil(Math.max(pa[0],pb[0],pc[0]))),lowY=Math.max(0,Math.floor(Math.min(pa[1],pb[1],pc[1]))),highY=Math.min(this.h-1,Math.ceil(Math.max(pa[1],pb[1],pc[1]))),col=this.color(color),normal=norm(this.rotate(cross(sub(b,a),sub(c,a))));
- const ns=normals?normals.map(n=>this.rotate(n)):null;if(!ns&&dot(normal,this.eye)<0)for(let j=0;j<3;j++)normal[j]*=-1;const material=mats[this.mat],glow=this.mat==='glow',mat=this.mat,light=this.light,half=this.half,data=this.image.data;
+ const lowX=Math.max(0,Math.floor(Math.min(pa[0],pb[0],pc[0]))),highX=Math.min(this.w-1,Math.ceil(Math.max(pa[0],pb[0],pc[0]))),lowY=Math.max(0,Math.floor(Math.min(pa[1],pb[1],pc[1]))),highY=Math.min(this.h-1,Math.ceil(Math.max(pa[1],pb[1],pc[1]))),col=this.color(color),cid=this.colorId(this.noTeam?color+'!':color),normal=norm(this.rotate(cross(sub(b,a),sub(c,a))));
+ this.noteColor(cid,this.noTeam?color+'!':color,a,b,c);const ns=normals?normals.map(n=>this.rotate(n)):null;if(!ns&&dot(normal,this.eye)<0)for(let j=0;j<3;j++)normal[j]*=-1;const material=mats[this.mat],glow=this.mat==='glow',mat=this.mat,light=this.light,half=this.half,data=this.image.data;
  for(let y=lowY;y<=highY;y++)for(let x=lowX;x<=highX;x++){const u=((pb[1]-pc[1])*(x+.5-pc[0])+(pc[0]-pb[0])*(y+.5-pc[1]))/det,v=((pc[1]-pa[1])*(x+.5-pc[0])+(pa[0]-pc[0])*(y+.5-pc[1]))/det,w=1-u-v;if(u<-.0001||v<-.0001||w<-.0001)continue;const z=pa[2]*u+pb[2]*v+pc[2]*w,i=y*this.w+x;if(z<this.depth[i]-.008)continue;this.depth[i]=z;
  let nx=normal[0],ny=normal[1],nz=normal[2];if(ns){nx=ns[0][0]*u+ns[1][0]*v+ns[2][0]*w;ny=ns[0][1]*u+ns[1][1]*v+ns[2][1]*w;nz=ns[0][2]*u+ns[1][2]*v+ns[2][2]*w;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;}
  const diff=Math.max(0,nx*light[0]+ny*light[1]+nz*light[2]),spec=material[0]*Math.pow(Math.max(0,nx*half[0]+ny*half[1]+nz*half[2]),material[1])*(this.unit&&this.mat==='metal'?155:105);
@@ -116,7 +141,7 @@ class SpriteMesh{
   pattern+=Math.sin(ring*5+knot*3)*2.2-knot*4;
  }
  const k=i*4,amb=.30+Math.max(0,nz)*.18;
- for(let j=0;j<3;j++){const warm=j===0?1.06:j===1?1.015:.91,ambient=j===2?1.18:j===0?.93:1.02;data[k+j]=Math.max(0,Math.min(255,Math.round(glow?col[j]*1.12:(col[j]*(amb*ambient+diff*.72*warm)+spec*.72+grain+pattern))));}data[k+3]=255;this.surfaceMaterial[i]=materialIds[mat];this.lit[i]=glow?0:Math.round(diff*255);this.normalZ[i]=nz;this.xyz[i*3]=wa[0]*u+wb[0]*v+wc[0]*w;this.xyz[i*3+1]=wa[1]*u+wb[1]*v+wc[1]*w;this.xyz[i*3+2]=wa[2]*u+wb[2]*v+wc[2]*w;
+ for(let j=0;j<3;j++){const warm=j===0?1.06:j===1?1.015:.91,ambient=j===2?1.18:j===0?.93:1.02;data[k+j]=Math.max(0,Math.min(255,Math.round(glow?col[j]*1.12:(col[j]*(amb*ambient+diff*.72*warm)+spec*.72+grain+pattern))));}data[k+3]=255;this.surfaceMaterial[i]=materialIds[mat];this.surfaceColor[i]=cid;this.lit[i]=glow?0:Math.round(diff*255);this.normalZ[i]=nz;this.xyz[i*3]=wa[0]*u+wb[0]*v+wc[0]*w;this.xyz[i*3+1]=wa[1]*u+wb[1]*v+wc[1]*w;this.xyz[i*3+2]=wa[2]*u+wb[2]*v+wc[2]*w;
  }
  }
  shadowTriangle(a,b,c){const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(det)<.02)return;const x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(this.sw-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(this.sw-1,Math.ceil(Math.max(a[1],b[1],c[1])));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const u=((b[1]-c[1])*(x+.5-c[0])+(c[0]-b[0])*(y+.5-c[1]))/det,v=((c[1]-a[1])*(x+.5-c[0])+(a[0]-c[0])*(y+.5-c[1]))/det,w=1-u-v;if(u<0||v<0||w<0)continue;const z=a[2]*u+b[2]*v+c[2]*w,i=y*this.sw+x;if(z>this.shadow[i])this.shadow[i]=z;}}
@@ -196,13 +221,28 @@ class SpriteMesh{
  finish(){if(this.unit)root.FractureDetailArt?.unit(this,this.unit);const data=this.image.data,depth=this.depth,s=this.scale,sw=this.sw;for(let y=1;y<this.h-1;y++)for(let x=1;x<this.w-1;x++){const i=y*this.w+x;if(!data[i*4+3])continue;let shade=1;const px=this.xyz[i*3],py=this.xyz[i*3+1],pz=this.xyz[i*3+2],sx=Math.round(sw*.5+(px*this.su[0]+py*this.su[1]+pz*this.su[2])*this.ss),sy=Math.round(sw*.65-(px*this.sv[0]+py*this.sv[1]+pz*this.sv[2])*this.ss),sd=px*this.light[0]+py*this.light[1]+pz*this.light[2];if(sx>0&&sy>0&&sx<sw-1&&sy<sw-1&&this.lit[i]>0){let occluded=0;for(const [dx,dy]of [[0,0],[1,0],[0,1],[-1,0],[0,-1]])if(this.shadow[(sy+dy)*sw+sx+dx]>sd+1.25)occluded++;shade-=occluded*.065*(.4+this.lit[i]/425);}
  let cavity=0;for(const [dx,dy]of [[-2,0],[2,0],[0,-2],[0,2],[-3,-3],[3,-3]]){const xx=x+Math.round(dx*s*.6),yy=y+Math.round(dy*s*.6);if(xx<0||yy<0||xx>=this.w||yy>=this.h)continue;const dz=depth[yy*this.w+xx]-depth[i];if(dz>1.3&&dz<10)cavity+=.017;}shade-=Math.min(.1,cavity);if(!data[(i-1)*4+3]||!data[(i+1)*4+3]||!data[(i-this.w)*4+3]||!data[(i+this.w)*4+3])shade*=.86;for(let k=0;k<3;k++)data[i*4+k]=Math.round(data[i*4+k]*shade);}
  this.ctx.putImageData(this.image,0,0);
- if(this.unit){
-  if(Number.isFinite(this.modelScale)&&this.modelScale!==1&&this.unit.faction){const muzzle=root.FractureProjectiles?.profile(this.unit,root.FD?.factions[this.unit.faction])?.muzzle;if(muzzle)this.ctx.canvas.weaponMuzzle=Object.fromEntries(Object.entries(muzzle).map(([k,v])=>[k,v*this.modelScale]));}
-  const d=this.unit,n=d.name,animal=/Dragon|Drake|Wyvern|Beast|Prowler|Spitter|Chimera|Hydra|Hellhound|Familiar/.test(n),machine=d.faction==='machines'||/Tank|Vehicle|Artillery|Gunship|Aircraft|Walker|Crawler|Ram|Catapult/.test(n),bug=d.faction==='insects';
+ // Buildings: the civilization-coloured trim plus one whole upper surface (roof, awning, upper panels or top tier).
+ const pend=root.FractureSpriteMesh?.pendingOwner;if(!this.unit&&!this.ownerColors&&pend){const pick=pend.override?.colors?pend.override:this.autoBuildingParts(pend.override||{});this.ownerColors=[...(pend.team?[pend.team]:[]),...(pick?.colors||[])];if(pick?.band)this.ownerBand=pick.band;}
+ if(this.unit||this.ownerColors){
+  if(this.unit&&Number.isFinite(this.modelScale)&&this.modelScale!==1&&this.unit.faction){const muzzle=root.FractureProjectiles?.profile(this.unit,root.FD?.factions[this.unit.faction])?.muzzle;if(muzzle)this.ctx.canvas.weaponMuzzle=Object.fromEntries(Object.entries(muzzle).map(([k,v])=>[k,v*this.modelScale]));}
+  const d=this.unit||{},n=d.name||'',animal=/Dragon|Drake|Wyvern|Beast|Prowler|Spitter|Chimera|Hydra|Hellhound|Familiar/.test(n),machine=d.faction==='machines'||/Tank|Vehicle|Artillery|Gunship|Aircraft|Walker|Crawler|Ram|Catapult/.test(n),bug=d.faction==='insects';
   const zones=this.ownerZones||(n==='Broom Rider'?[{x:[-6,7],y:[-7,7],z:[21,24]}]:bug?[{x:[-11,-6],y:[-14,14],z:[15,42]}]:machine?[{x:[-9,-4],y:[-20,20],z:[11,50]},{x:[4,8],y:[-20,20],z:[11,50]}]:animal?[{x:[-8,-3],y:[-13,13],z:[20,55]}]:[{x:[-12,12],y:[-12,12],z:[20,24]}]);
-  const marks=[];let x0=this.w,y0=this.h,x1=0,y1=0;
-  for(let i=0;i<this.w*this.h;i++){if(!data[i*4+3])continue;const wx=this.xyz[i*3],wy=this.xyz[i*3+1],z=this.xyz[i*3+2]/(this.dead?.16:1)/(this.modelScale||1),x=(wx*this.ca+wy*this.sa)/(this.modelScale||1),y=(-wx*this.sa+wy*this.ca)/(this.modelScale||1);if(this.ownerMaterials&&!this.ownerMaterials.includes(this.surfaceMaterial[i]))continue;if(!zones.some(q=>x>=q.x[0]&&x<=q.x[1]&&y>=q.y[0]&&y<=q.y[1]&&z>=q.z[0]&&z<=q.z[1]))continue;const px=i%this.w,py=Math.floor(i/this.w);x0=Math.min(x0,px);y0=Math.min(y0,py);x1=Math.max(x1,px);y1=Math.max(y1,py);const luminance=(data[i*4]*.2126+data[i*4+1]*.7152+data[i*4+2]*.0722)/255;marks.push([px,py,Math.max(.25,Math.min(.98,.24+luminance*.83))]);}
-  if(marks.length){const w=x1-x0+1,h=y1-y0+1,region=this.ctx.getImageData(x0,y0,w,h);this.ctx.canvas.ownerPaint={x:x0,y:y0,data:region,indices:marks.map(p=>((p[1]-y0)*w+p[0]-x0)*4),light:marks.map(p=>p[2])};root.FractureArt?.paintOwner(this.ctx.canvas,'#6eb8c6');}
+  const auto=this.ownerColors?null:this.unit?this.autoOwnerParts():null,partHexes=this.ownerColors||auto?.colors,parts=partHexes?new Set(partHexes.map(h=>this.colorIds.get(h)).filter(Boolean)):null,band=this.ownerBand||auto?.band,xband=auto?.xband,top=Math.max(1,...[...this.colorStats.values()].map(v=>v.top||0));
+  const collect=(parts,band)=>{const marks=[];let x0=this.w,y0=this.h,x1=0,y1=0,opaque=0;
+  for(let i=0;i<this.w*this.h;i++){if(!data[i*4+3])continue;opaque++;const wx=this.xyz[i*3],wy=this.xyz[i*3+1],z=this.xyz[i*3+2]/(this.dead?.16:1)/(this.modelScale||1),x=(wx*this.ca+wy*this.sa)/(this.modelScale||1),y=(-wx*this.sa+wy*this.ca)/(this.modelScale||1);if(parts&&parts.size){if(!parts.has(this.surfaceColor[i]))continue;if(band&&(z<band[0]*top||z>band[1]*top))continue;if(xband&&(x<xband[0]||x>xband[1]))continue;}else{if(this.ownerMaterials&&!this.ownerMaterials.includes(this.surfaceMaterial[i]))continue;if(!zones.some(q=>x>=q.x[0]&&x<=q.x[1]&&y>=q.y[0]&&y<=q.y[1]&&z>=q.z[0]&&z<=q.z[1]))continue;}const px=i%this.w,py=Math.floor(i/this.w);x0=Math.min(x0,px);y0=Math.min(y0,py);x1=Math.max(x1,px);y1=Math.max(y1,py);const luminance=(data[i*4]*.2126+data[i*4+1]*.7152+data[i*4+2]*.0722)/255;marks.push([px,py,Math.max(.25,Math.min(.98,.24+luminance*.83)),z]);}
+   return {marks,x0,y0,x1,y1,opaque};};
+  let got=collect(parts,band);
+  // A building whose team parts cover under a tenth of it falls back to the upper part of its largest surface.
+  if(!this.unit&&got.marks.length<got.opaque*.1){const alt=this.autoBuildingParts({minH:.15,maxF:.35,minF:.04});if(alt){const altParts=new Set(alt.colors.map(h=>this.colorIds.get(h)).filter(Boolean));for(const p of parts||[])altParts.add(p);const t=Math.max(1,...[...this.colorStats.values()].map(v=>v.top||0));const fb=collect(altParts,null);if(fb.marks.length>got.marks.length)got=fb;}}
+  // A unit whose chosen part is hidden in this view (or very small) adds its next parts, then falls back to its body zone.
+  if(this.unit&&!this.ownerColors&&got.marks.length<Math.max(12,got.opaque*.04)){const ids=h=>h.map(x=>this.colorIds.get(x)).filter(Boolean);
+   if(this.ownerAlts?.length){const more=new Set([...(parts||[]),...ids(this.ownerAlts)]);const t=collect(more,null);if(t.marks.length>got.marks.length)got=t;}
+   if(got.marks.length<Math.max(12,got.opaque*.04)){const t=collect(null,null);if(t.marks.length>got.marks.length)got=t;}}
+  // The owner colour marks a unit without replacing its own colours: at most about a fifth of the model, taken from
+  // the top of the chosen part (a tank's turret and upper hull, a soldier's shoulders and chest), cut at one height.
+  const cap=this.unit?.2:.12;if(got.marks.length>got.opaque*(cap+.05)){const keep=Math.round(got.opaque*cap),cut=got.marks.map(m=>m[3]).sort((a,b)=>b-a)[keep];got.marks=got.marks.filter(m=>m[3]>=cut);}
+  const {marks,x0,y0,x1,y1}=got;
+  if(marks.length){const mean=marks.reduce((a,m)=>a+m[2],0)/marks.length;for(const m of marks)m[2]=Math.max(.32,Math.min(1.12,m[2]/mean*.8));const w=x1-x0+1,h=y1-y0+1,region=this.ctx.getImageData(x0,y0,w,h);this.ctx.canvas.ownerPaint={x:x0,y:y0,data:region,indices:marks.map(p=>((p[1]-y0)*w+p[0]-x0)*4),light:marks.map(p=>p[2])};root.FractureArt?.paintOwner(this.ctx.canvas,'#6eb8c6');}
  }
  }
 }
@@ -210,6 +250,7 @@ root.FractureMotion={
  // An occasional gesture, staggered by stable unit ID. Only a handful of unique
  // baked poses are needed; a 48-frame idle loop would thrash the sprite cache.
  visual(u,d,time){
+  if(u.activityPose==='worship')return{action:'worship',frame:Math.floor(time*1.4+(u.id||0)*.3)%4};
   if(u.windup)return{action:'attack',frame:u.windup.fired?(u.windup.time<.12?3:2):(u.windup.time>.45?0:1)};
   if(u.action==='ready')return{action:'ready',frame:0};
   if(u.action==='idle'&&!d.air&&!d.naval){

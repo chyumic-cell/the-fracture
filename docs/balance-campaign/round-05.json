@@ -1,0 +1,5145 @@
+{
+ "settings": {
+  "civs": [
+   "humans",
+   "reptilians",
+   "machines",
+   "insects",
+   "primates",
+   "wizards",
+   "elders",
+   "myth",
+   "dragons",
+   "night",
+   "infernal",
+   "symbiotes"
+  ],
+  "layouts": [
+   "kareth-canyons"
+  ],
+  "seeds": 1,
+  "seconds": 3000,
+  "size": 100,
+  "difficulty": "challenging"
+ },
+ "summary": {
+  "civ": {
+   "humans": {
+    "games": 11,
+    "wins": 4,
+    "losses": 5,
+    "limits": 2,
+    "limitLead": 0,
+    "valueShare": 0.4835418872222157,
+    "errors": 0,
+    "winRate": 0.36363636363636365,
+    "decisiveWinRate": 0.4444444444444444,
+    "score": 0.4090909090909091
+   },
+   "reptilians": {
+    "games": 11,
+    "wins": 8,
+    "losses": 3,
+    "limits": 0,
+    "limitLead": 0,
+    "valueShare": 0.643594075554584,
+    "errors": 0,
+    "winRate": 0.7272727272727273,
+    "decisiveWinRate": 0.7272727272727273,
+    "score": 0.7272727272727273
+   },
+   "machines": {
+    "games": 11,
+    "wins": 9,
+    "losses": 1,
+    "limits": 1,
+    "limitLead": 0,
+    "valueShare": 0.7731013208283617,
+    "errors": 0,
+    "winRate": 0.8181818181818182,
+    "decisiveWinRate": 0.9,
+    "score": 0.8409090909090909
+   },
+   "insects": {
+    "games": 11,
+    "wins": 6,
+    "losses": 4,
+    "limits": 1,
+    "limitLead": 1,
+    "valueShare": 0.5878406449716663,
+    "errors": 0,
+    "winRate": 0.5454545454545454,
+    "decisiveWinRate": 0.6,
+    "score": 0.6136363636363636
+   },
+   "primates": {
+    "games": 11,
+    "wins": 1,
+    "losses": 9,
+    "limits": 1,
+    "limitLead": 1,
+    "valueShare": 0.28872749604692055,
+    "errors": 0,
+    "winRate": 0.09090909090909091,
+    "decisiveWinRate": 0.1,
+    "score": 0.1590909090909091
+   },
+   "wizards": {
+    "games": 11,
+    "wins": 6,
+    "losses": 2,
+    "limits": 3,
+    "limitLead": 1,
+    "valueShare": 0.6052801035015055,
+    "errors": 0,
+    "winRate": 0.5454545454545454,
+    "decisiveWinRate": 0.75,
+    "score": 0.6590909090909091
+   },
+   "elders": {
+    "games": 11,
+    "wins": 4,
+    "losses": 7,
+    "limits": 0,
+    "limitLead": 0,
+    "valueShare": 0.3715288392567983,
+    "errors": 0,
+    "winRate": 0.36363636363636365,
+    "decisiveWinRate": 0.36363636363636365,
+    "score": 0.36363636363636365
+   },
+   "myth": {
+    "games": 11,
+    "wins": 3,
+    "losses": 8,
+    "limits": 0,
+    "limitLead": 0,
+    "valueShare": 0.34229331475132335,
+    "errors": 0,
+    "winRate": 0.2727272727272727,
+    "decisiveWinRate": 0.2727272727272727,
+    "score": 0.2727272727272727
+   },
+   "dragons": {
+    "games": 11,
+    "wins": 8,
+    "losses": 3,
+    "limits": 0,
+    "limitLead": 0,
+    "valueShare": 0.6572523731160226,
+    "errors": 0,
+    "winRate": 0.7272727272727273,
+    "decisiveWinRate": 0.7272727272727273,
+    "score": 0.7272727272727273
+   },
+   "night": {
+    "games": 11,
+    "wins": 1,
+    "losses": 8,
+    "limits": 2,
+    "limitLead": 1,
+    "valueShare": 0.2949499809112648,
+    "errors": 0,
+    "winRate": 0.09090909090909091,
+    "decisiveWinRate": 0.1111111111111111,
+    "score": 0.18181818181818182
+   },
+   "infernal": {
+    "games": 11,
+    "wins": 3,
+    "losses": 5,
+    "limits": 3,
+    "limitLead": 0,
+    "valueShare": 0.3849597680501243,
+    "errors": 0,
+    "winRate": 0.2727272727272727,
+    "decisiveWinRate": 0.375,
+    "score": 0.3409090909090909
+   },
+   "symbiotes": {
+    "games": 11,
+    "wins": 6,
+    "losses": 4,
+    "limits": 1,
+    "limitLead": 1,
+    "valueShare": 0.5669301957892127,
+    "errors": 0,
+    "winRate": 0.5454545454545454,
+    "decisiveWinRate": 0.6,
+    "score": 0.6136363636363636
+   }
+  },
+  "pair": {
+   "humans|machines": {
+    "machines": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "humans|reptilians": {
+    "humans": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "humans|primates": {
+    "primates": 0,
+    "humans": 1,
+    "limits": 0
+   },
+   "humans|insects": {
+    "humans": 1,
+    "insects": 0,
+    "limits": 0
+   },
+   "humans|wizards": {
+    "humans": 0,
+    "wizards": 0,
+    "limits": 1
+   },
+   "humans|myth": {
+    "humans": 0,
+    "myth": 1,
+    "limits": 0
+   },
+   "dragons|humans": {
+    "dragons": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "elders|humans": {
+    "elders": 0,
+    "humans": 1,
+    "limits": 0
+   },
+   "humans|infernal": {
+    "infernal": 1,
+    "humans": 0,
+    "limits": 0
+   },
+   "humans|symbiotes": {
+    "humans": 1,
+    "symbiotes": 0,
+    "limits": 0
+   },
+   "machines|reptilians": {
+    "reptilians": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "insects|reptilians": {
+    "insects": 1,
+    "reptilians": 0,
+    "limits": 0
+   },
+   "primates|reptilians": {
+    "reptilians": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "reptilians|wizards": {
+    "wizards": 1,
+    "reptilians": 0,
+    "limits": 0
+   },
+   "elders|reptilians": {
+    "reptilians": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "myth|reptilians": {
+    "myth": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "humans|night": {
+    "humans": 0,
+    "night": 0,
+    "limits": 1
+   },
+   "night|reptilians": {
+    "night": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "infernal|reptilians": {
+    "reptilians": 1,
+    "infernal": 0,
+    "limits": 0
+   },
+   "dragons|reptilians": {
+    "reptilians": 1,
+    "dragons": 0,
+    "limits": 0
+   },
+   "reptilians|symbiotes": {
+    "symbiotes": 0,
+    "reptilians": 1,
+    "limits": 0
+   },
+   "machines|primates": {
+    "primates": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "machines|wizards": {
+    "machines": 1,
+    "wizards": 0,
+    "limits": 0
+   },
+   "elders|machines": {
+    "elders": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "insects|machines": {
+    "machines": 0,
+    "insects": 0,
+    "limits": 1
+   },
+   "machines|myth": {
+    "machines": 1,
+    "myth": 0,
+    "limits": 0
+   },
+   "machines|night": {
+    "machines": 0,
+    "night": 1,
+    "limits": 0
+   },
+   "infernal|machines": {
+    "infernal": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "dragons|machines": {
+    "dragons": 0,
+    "machines": 1,
+    "limits": 0
+   },
+   "insects|wizards": {
+    "wizards": 1,
+    "insects": 0,
+    "limits": 0
+   },
+   "machines|symbiotes": {
+    "machines": 1,
+    "symbiotes": 0,
+    "limits": 0
+   },
+   "insects|myth": {
+    "myth": 0,
+    "insects": 1,
+    "limits": 0
+   },
+   "insects|primates": {
+    "insects": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "elders|insects": {
+    "insects": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "insects|night": {
+    "night": 0,
+    "insects": 1,
+    "limits": 0
+   },
+   "dragons|insects": {
+    "insects": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "insects|symbiotes": {
+    "symbiotes": 1,
+    "insects": 0,
+    "limits": 0
+   },
+   "elders|primates": {
+    "elders": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "infernal|insects": {
+    "insects": 1,
+    "infernal": 0,
+    "limits": 0
+   },
+   "myth|primates": {
+    "primates": 0,
+    "myth": 1,
+    "limits": 0
+   },
+   "primates|wizards": {
+    "primates": 0,
+    "wizards": 0,
+    "limits": 1
+   },
+   "dragons|primates": {
+    "dragons": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "night|primates": {
+    "primates": 1,
+    "night": 0,
+    "limits": 0
+   },
+   "primates|symbiotes": {
+    "primates": 0,
+    "symbiotes": 1,
+    "limits": 0
+   },
+   "infernal|primates": {
+    "infernal": 1,
+    "primates": 0,
+    "limits": 0
+   },
+   "elders|wizards": {
+    "wizards": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "dragons|wizards": {
+    "wizards": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "myth|wizards": {
+    "myth": 0,
+    "wizards": 1,
+    "limits": 0
+   },
+   "night|wizards": {
+    "night": 0,
+    "wizards": 1,
+    "limits": 0
+   },
+   "elders|myth": {
+    "elders": 1,
+    "myth": 0,
+    "limits": 0
+   },
+   "symbiotes|wizards": {
+    "symbiotes": 0,
+    "wizards": 1,
+    "limits": 0
+   },
+   "elders|night": {
+    "elders": 1,
+    "night": 0,
+    "limits": 0
+   },
+   "infernal|wizards": {
+    "wizards": 0,
+    "infernal": 0,
+    "limits": 1
+   },
+   "dragons|elders": {
+    "dragons": 1,
+    "elders": 0,
+    "limits": 0
+   },
+   "elders|infernal": {
+    "infernal": 0,
+    "elders": 1,
+    "limits": 0
+   },
+   "dragons|myth": {
+    "myth": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "elders|symbiotes": {
+    "elders": 0,
+    "symbiotes": 1,
+    "limits": 0
+   },
+   "myth|night": {
+    "night": 0,
+    "myth": 1,
+    "limits": 0
+   },
+   "infernal|myth": {
+    "myth": 0,
+    "infernal": 1,
+    "limits": 0
+   },
+   "dragons|night": {
+    "dragons": 1,
+    "night": 0,
+    "limits": 0
+   },
+   "dragons|infernal": {
+    "infernal": 0,
+    "dragons": 1,
+    "limits": 0
+   },
+   "myth|symbiotes": {
+    "symbiotes": 1,
+    "myth": 0,
+    "limits": 0
+   },
+   "dragons|symbiotes": {
+    "dragons": 0,
+    "symbiotes": 1,
+    "limits": 0
+   },
+   "night|symbiotes": {
+    "symbiotes": 1,
+    "night": 0,
+    "limits": 0
+   },
+   "infernal|night": {
+    "night": 0,
+    "infernal": 0,
+    "limits": 1
+   },
+   "infernal|symbiotes": {
+    "infernal": 0,
+    "symbiotes": 0,
+    "limits": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": 1,
+   "factions": [
+    "machines",
+    "humans"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22002,
+   "size": 100,
+   "seconds": 1498,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9652,
+    1616
+   ],
+   "techs": [
+    10,
+    4
+   ],
+   "army": [
+    31,
+    0
+   ],
+   "civTech": [
+    4,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 76558,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 41,
+     "peakArmy": 30,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 19,
+     "peakArmy": 4,
+     "stall": 1020
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "factions": [
+    "humans",
+    "reptilians"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22001,
+   "size": 100,
+   "seconds": 1270,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1140,
+    5947
+   ],
+   "techs": [
+    2,
+    7
+   ],
+   "army": [
+    0,
+    15
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 90696,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 20,
+     "peakArmy": 3,
+     "stall": 570
+    },
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 65,
+     "peakArmy": 14,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "factions": [
+    "primates",
+    "humans"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22004,
+   "size": 100,
+   "seconds": 1300,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1893,
+    10372
+   ],
+   "techs": [
+    7,
+    12
+   ],
+   "army": [
+    0,
+    28
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 110388,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 55,
+     "peakArmy": 8,
+     "stall": 120
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 89,
+     "peakArmy": 27,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "factions": [
+    "humans",
+    "insects"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22003,
+   "size": 100,
+   "seconds": 1530,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    15747,
+    3370
+   ],
+   "techs": [
+    16,
+    8
+   ],
+   "army": [
+    53,
+    0
+   ],
+   "civTech": [
+    6,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 188151,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 6,
+      "signature": 3
+     },
+     "powers": 9,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 6,
+     "research": 16,
+     "trained": 141,
+     "peakArmy": 53,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 4,
+      "signature": 1
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 95,
+     "peakArmy": 29,
+     "stall": 180
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "factions": [
+    "humans",
+    "wizards"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22005,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    2571,
+    2522
+   ],
+   "techs": [
+    7,
+    5
+   ],
+   "army": [
+    0,
+    0
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 111621,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 41,
+     "peakArmy": 6,
+     "stall": 1830
+    },
+    {
+     "casts": {
+      "building": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 30,
+     "peakArmy": 9,
+     "stall": 2190
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "factions": [
+    "humans",
+    "myth"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22007,
+   "size": 100,
+   "seconds": 1110,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2171,
+    7611
+   ],
+   "techs": [
+    8,
+    11
+   ],
+   "army": [
+    0,
+    19
+   ],
+   "civTech": [
+    3,
+    7
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 53080,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 21,
+     "peakArmy": 5,
+     "stall": 480
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 7,
+     "research": 11,
+     "trained": 48,
+     "peakArmy": 20,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "factions": [
+    "dragons",
+    "humans"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22008,
+   "size": 100,
+   "seconds": 970,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6041,
+    983
+   ],
+   "techs": [
+    7,
+    3
+   ],
+   "army": [
+    13,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 39468,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 54,
+     "peakArmy": 13,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 23,
+     "peakArmy": 3,
+     "stall": 390
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "factions": [
+    "elders",
+    "humans"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22006,
+   "size": 100,
+   "seconds": 1840,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1891,
+    10273
+   ],
+   "techs": [
+    7,
+    10
+   ],
+   "army": [
+    0,
+    30
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 119653,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 63,
+     "peakArmy": 5,
+     "stall": 630
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 97,
+     "peakArmy": 33,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "factions": [
+    "infernal",
+    "humans"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22010,
+   "size": 100,
+   "seconds": 1270,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7166,
+    2341
+   ],
+   "techs": [
+    10,
+    5
+   ],
+   "army": [
+    12,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 85219,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 4
+     },
+     "powers": 4,
+     "upgrades": 4,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 10,
+     "trained": 80,
+     "peakArmy": 14,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 2,
+      "signature": 3
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 34,
+     "peakArmy": 5,
+     "stall": 480
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "factions": [
+    "humans",
+    "symbiotes"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22011,
+   "size": 100,
+   "seconds": 1250,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8172,
+    749
+   ],
+   "techs": [
+    9,
+    4
+   ],
+   "army": [
+    20,
+    1
+   ],
+   "civTech": [
+    4,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 58319,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 65,
+     "peakArmy": 20,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 18,
+     "peakArmy": 11,
+     "stall": 810
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "factions": [
+    "reptilians",
+    "machines"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22009,
+   "size": 100,
+   "seconds": 1520,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    860,
+    10774
+   ],
+   "techs": [
+    6,
+    9
+   ],
+   "army": [
+    0,
+    34
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 69591,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 9,
+     "peakArmy": 6,
+     "stall": 1080
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 40,
+     "peakArmy": 34,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "factions": [
+    "insects",
+    "reptilians"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22010,
+   "size": 100,
+   "seconds": 910,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6417,
+    742
+   ],
+   "techs": [
+    7,
+    5
+   ],
+   "army": [
+    51,
+    1
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 57998,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 64,
+     "peakArmy": 64,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 11,
+     "peakArmy": 6,
+     "stall": 420
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "factions": [
+    "reptilians",
+    "primates"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22011,
+   "size": 100,
+   "seconds": 1130,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6197,
+    2279
+   ],
+   "techs": [
+    8,
+    4
+   ],
+   "army": [
+    14,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 56238,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 51,
+     "peakArmy": 15,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 2,
+     "research": 4,
+     "trained": 18,
+     "peakArmy": 7,
+     "stall": 360
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "factions": [
+    "wizards",
+    "reptilians"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22012,
+   "size": 100,
+   "seconds": 1510,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    4075,
+    547
+   ],
+   "techs": [
+    6,
+    5
+   ],
+   "army": [
+    12,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 66065,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 2,
+      "patron": 2
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 41,
+     "peakArmy": 12,
+     "stall": 480
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 15,
+     "peakArmy": 6,
+     "stall": 1080
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "factions": [
+    "reptilians",
+    "elders"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22013,
+   "size": 100,
+   "seconds": 1140,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8559,
+    802
+   ],
+   "techs": [
+    6,
+    5
+   ],
+   "army": [
+    27,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 78364,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 71,
+     "peakArmy": 28,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 31,
+     "peakArmy": 7,
+     "stall": 300
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "factions": [
+    "myth",
+    "reptilians"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22014,
+   "size": 100,
+   "seconds": 1084,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    317,
+    6899
+   ],
+   "techs": [
+    4,
+    7
+   ],
+   "army": [
+    0,
+    28
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 48767,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 0,
+     "research": 4,
+     "trained": 11,
+     "peakArmy": 1,
+     "stall": 450
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 55,
+     "peakArmy": 27,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "factions": [
+    "humans",
+    "night"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22009,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    7117,
+    7968
+   ],
+   "techs": [
+    14,
+    9
+   ],
+   "army": [
+    6,
+    11
+   ],
+   "civTech": [
+    6,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 316870,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 14,
+      "signature": 4
+     },
+     "powers": 18,
+     "upgrades": 0,
+     "powerTech": 3,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 255,
+     "peakArmy": 20,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 29
+     },
+     "powers": 29,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 5,
+     "research": 9,
+     "trained": 215,
+     "peakArmy": 25,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "factions": [
+    "night",
+    "reptilians"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22016,
+   "size": 100,
+   "seconds": 1050,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2126,
+    6795
+   ],
+   "techs": [
+    1,
+    9
+   ],
+   "army": [
+    0,
+    17
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 50914,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 1,
+     "trained": 14,
+     "peakArmy": 3,
+     "stall": 600
+    },
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 54,
+     "peakArmy": 17,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "factions": [
+    "reptilians",
+    "infernal"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22017,
+   "size": 100,
+   "seconds": 960,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6342,
+    1674
+   ],
+   "techs": [
+    6,
+    2
+   ],
+   "army": [
+    15,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 49898,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 37,
+     "peakArmy": 15,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 15,
+     "peakArmy": 9,
+     "stall": 570
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "factions": [
+    "reptilians",
+    "dragons"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22015,
+   "size": 100,
+   "seconds": 2050,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    12561,
+    1730
+   ],
+   "techs": [
+    15,
+    10
+   ],
+   "army": [
+    33,
+    3
+   ],
+   "civTech": [
+    6,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 203586,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3,
+      "signature": 6
+     },
+     "powers": 9,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 15,
+     "trained": 192,
+     "peakArmy": 32,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "patron": 10,
+      "signature": 3
+     },
+     "powers": 13,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 168,
+     "peakArmy": 23,
+     "stall": 240
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "factions": [
+    "symbiotes",
+    "reptilians"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22018,
+   "size": 100,
+   "seconds": 1860,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1166,
+    11959
+   ],
+   "techs": [
+    8,
+    16
+   ],
+   "army": [
+    0,
+    27
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 186788,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 6,
+      "patron": 3
+     },
+     "powers": 9,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 111,
+     "peakArmy": 18,
+     "stall": 210
+    },
+    {
+     "casts": {
+      "patron": 2,
+      "signature": 4
+     },
+     "powers": 6,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 16,
+     "trained": 170,
+     "peakArmy": 32,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "factions": [
+    "primates",
+    "machines"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22018,
+   "size": 100,
+   "seconds": 1370,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1948,
+    15227
+   ],
+   "techs": [
+    5,
+    14
+   ],
+   "army": [
+    2,
+    34
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 83448,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 64,
+     "peakArmy": 8,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 47,
+     "peakArmy": 34,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "factions": [
+    "machines",
+    "wizards"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22019,
+   "size": 100,
+   "seconds": 1970,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    12757,
+    524
+   ],
+   "techs": [
+    12,
+    7
+   ],
+   "army": [
+    27,
+    0
+   ],
+   "civTech": [
+    6,
+    3
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 92692,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 41,
+     "peakArmy": 27,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1,
+      "building": 2
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 28,
+     "peakArmy": 9,
+     "stall": 600
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "factions": [
+    "elders",
+    "machines"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22020,
+   "size": 100,
+   "seconds": 1497,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    355,
+    8807
+   ],
+   "techs": [
+    3,
+    10
+   ],
+   "army": [
+    0,
+    26
+   ],
+   "civTech": [
+    1,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59811,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 22,
+     "peakArmy": 6,
+     "stall": 330
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 30,
+     "peakArmy": 26,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "factions": [
+    "machines",
+    "insects"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22017,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    2343,
+    7205
+   ],
+   "techs": [
+    8,
+    8
+   ],
+   "army": [
+    5,
+    41
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 309687,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 52,
+     "peakArmy": 9,
+     "stall": 510
+    },
+    {
+     "casts": {
+      "patron": 7,
+      "signature": 1
+     },
+     "powers": 8,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 211,
+     "peakArmy": 45,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "factions": [
+    "machines",
+    "myth"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22021,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10776,
+    2193
+   ],
+   "techs": [
+    9,
+    2
+   ],
+   "army": [
+    32,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 64838,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 30,
+     "peakArmy": 32,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 12,
+     "peakArmy": 1,
+     "stall": 1110
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "factions": [
+    "machines",
+    "night"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22023,
+   "size": 100,
+   "seconds": 1390,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1656,
+    11082
+   ],
+   "techs": [
+    8,
+    11
+   ],
+   "army": [
+    0,
+    37
+   ],
+   "civTech": [
+    3,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 74362,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 2,
+     "peakArmy": 5,
+     "stall": 990
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 5,
+     "research": 11,
+     "trained": 91,
+     "peakArmy": 35,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "factions": [
+    "infernal",
+    "machines"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22024,
+   "size": 100,
+   "seconds": 1350,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    456,
+    13861
+   ],
+   "techs": [
+    5,
+    14
+   ],
+   "army": [
+    0,
+    34
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 70021,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 32,
+     "peakArmy": 13,
+     "stall": 630
+    },
+    {
+     "casts": {
+      "patron": 6
+     },
+     "powers": 6,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 54,
+     "peakArmy": 34,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "factions": [
+    "dragons",
+    "machines"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22022,
+   "size": 100,
+   "seconds": 2260,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2854,
+    13721
+   ],
+   "techs": [
+    6,
+    13
+   ],
+   "army": [
+    0,
+    34
+   ],
+   "civTech": [
+    2,
+    6
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 133658,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 57,
+     "peakArmy": 8,
+     "stall": 1230
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 13,
+     "trained": 54,
+     "peakArmy": 33,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "factions": [
+    "wizards",
+    "insects"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22026,
+   "size": 100,
+   "seconds": 1050,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    5488,
+    1995
+   ],
+   "techs": [
+    12,
+    3
+   ],
+   "army": [
+    7,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 39722,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 12,
+     "trained": 34,
+     "peakArmy": 9,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 21,
+     "peakArmy": 8,
+     "stall": 570
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "factions": [
+    "machines",
+    "symbiotes"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22025,
+   "size": 100,
+   "seconds": 1470,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    13296,
+    1302
+   ],
+   "techs": [
+    12,
+    6
+   ],
+   "army": [
+    30,
+    0
+   ],
+   "civTech": [
+    5,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 91489,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 5,
+     "research": 12,
+     "trained": 55,
+     "peakArmy": 30,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 35,
+     "peakArmy": 10,
+     "stall": 270
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "factions": [
+    "myth",
+    "insects"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22028,
+   "size": 100,
+   "seconds": 760,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2132,
+    6619
+   ],
+   "techs": [
+    1,
+    7
+   ],
+   "army": [
+    0,
+    29
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 34175,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 1,
+     "trained": 6,
+     "peakArmy": 0,
+     "stall": 330
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 52,
+     "peakArmy": 26,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "factions": [
+    "insects",
+    "primates"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22025,
+   "size": 100,
+   "seconds": 1500,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6836,
+    1690
+   ],
+   "techs": [
+    7,
+    6
+   ],
+   "army": [
+    94,
+    1
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 132426,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 102,
+     "peakArmy": 94,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 59,
+     "peakArmy": 9,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "factions": [
+    "insects",
+    "elders"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22027,
+   "size": 100,
+   "seconds": 1810,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7371,
+    572
+   ],
+   "techs": [
+    7,
+    6
+   ],
+   "army": [
+    37,
+    1
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 143524,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 7
+     },
+     "powers": 7,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 122,
+     "peakArmy": 44,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 6,
+     "trained": 72,
+     "peakArmy": 14,
+     "stall": 210
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "factions": [
+    "night",
+    "insects"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22030,
+   "size": 100,
+   "seconds": 1390,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1764,
+    8943
+   ],
+   "techs": [
+    3,
+    8
+   ],
+   "army": [
+    0,
+    47
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 85538,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 21,
+     "peakArmy": 9,
+     "stall": 420
+    },
+    {
+     "casts": {
+      "patron": 8,
+      "signature": 2
+     },
+     "powers": 10,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 145,
+     "peakArmy": 47,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "factions": [
+    "insects",
+    "dragons"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22029,
+   "size": 100,
+   "seconds": 1590,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1359,
+    9174
+   ],
+   "techs": [
+    6,
+    8
+   ],
+   "army": [
+    0,
+    22
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 113584,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 70,
+     "peakArmy": 15,
+     "stall": 480
+    },
+    {
+     "casts": {
+      "patron": 3,
+      "signature": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 109,
+     "peakArmy": 22,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "factions": [
+    "symbiotes",
+    "insects"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22032,
+   "size": 100,
+   "seconds": 1080,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7844,
+    1444
+   ],
+   "techs": [
+    7,
+    2
+   ],
+   "army": [
+    23,
+    0
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 65922,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 44,
+     "peakArmy": 32,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 2,
+     "trained": 22,
+     "peakArmy": 13,
+     "stall": 630
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "factions": [
+    "elders",
+    "primates"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22034,
+   "size": 100,
+   "seconds": 1250,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8633,
+    1647
+   ],
+   "techs": [
+    12,
+    4
+   ],
+   "army": [
+    23,
+    1
+   ],
+   "civTech": [
+    6,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 50980,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 81,
+     "peakArmy": 23,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 22,
+     "peakArmy": 6,
+     "stall": 660
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "factions": [
+    "insects",
+    "infernal"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22031,
+   "size": 100,
+   "seconds": 2240,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8168,
+    2488
+   ],
+   "techs": [
+    7,
+    7
+   ],
+   "army": [
+    66,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 178227,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 108,
+     "peakArmy": 58,
+     "stall": 30
+    },
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 1
+     },
+     "powers": 4,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 57,
+     "peakArmy": 14,
+     "stall": 990
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "factions": [
+    "primates",
+    "myth"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22035,
+   "size": 100,
+   "seconds": 1130,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1983,
+    9321
+   ],
+   "techs": [
+    6,
+    8
+   ],
+   "army": [
+    0,
+    24
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 43025,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 21,
+     "peakArmy": 7,
+     "stall": 570
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 57,
+     "peakArmy": 22,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "factions": [
+    "primates",
+    "wizards"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22033,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    10862,
+    1950
+   ],
+   "techs": [
+    10,
+    9
+   ],
+   "army": [
+    17,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 203970,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 2,
+      "signature": 1
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 10,
+     "trained": 245,
+     "peakArmy": 20,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "building": 13,
+      "patron": 12
+     },
+     "powers": 25,
+     "upgrades": 0,
+     "powerTech": 5,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 50,
+     "peakArmy": 11,
+     "stall": 1260
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "factions": [
+    "dragons",
+    "primates"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22036,
+   "size": 100,
+   "seconds": 1280,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    11555,
+    877
+   ],
+   "techs": [
+    12,
+    3
+   ],
+   "army": [
+    41,
+    0
+   ],
+   "civTech": [
+    3,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 64317,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 8,
+      "signature": 1
+     },
+     "powers": 9,
+     "upgrades": 2,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 12,
+     "trained": 98,
+     "peakArmy": 41,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 36,
+     "peakArmy": 8,
+     "stall": 150
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "factions": [
+    "primates",
+    "night"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22037,
+   "size": 100,
+   "seconds": 1430,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    10450,
+    2524
+   ],
+   "techs": [
+    14,
+    5
+   ],
+   "army": [
+    16,
+    0
+   ],
+   "civTech": [
+    6,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 83320,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 14,
+     "trained": 121,
+     "peakArmy": 21,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 1,
+     "research": 5,
+     "trained": 30,
+     "peakArmy": 8,
+     "stall": 480
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "factions": [
+    "primates",
+    "symbiotes"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22039,
+   "size": 100,
+   "seconds": 900,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1186,
+    9124
+   ],
+   "techs": [
+    5,
+    7
+   ],
+   "army": [
+    1,
+    53
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 48403,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 34,
+     "peakArmy": 8,
+     "stall": 180
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 88,
+     "peakArmy": 53,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "factions": [
+    "infernal",
+    "primates"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22038,
+   "size": 100,
+   "seconds": 1630,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6883,
+    2503
+   ],
+   "techs": [
+    15,
+    3
+   ],
+   "army": [
+    9,
+    1
+   ],
+   "civTech": [
+    2,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 61900,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 8
+     },
+     "powers": 8,
+     "upgrades": 10,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 15,
+     "trained": 44,
+     "peakArmy": 14,
+     "stall": 30
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 14,
+     "peakArmy": 5,
+     "stall": 900
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "factions": [
+    "wizards",
+    "elders"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22041,
+   "size": 100,
+   "seconds": 1350,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    6288,
+    859
+   ],
+   "techs": [
+    9,
+    4
+   ],
+   "army": [
+    16,
+    0
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 54733,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 2,
+      "patron": 4
+     },
+     "powers": 6,
+     "upgrades": 0,
+     "powerTech": 4,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 62,
+     "peakArmy": 16,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 29,
+     "peakArmy": 7,
+     "stall": 300
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "factions": [
+    "wizards",
+    "dragons"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22043,
+   "size": 100,
+   "seconds": 1240,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1187,
+    7041
+   ],
+   "techs": [
+    3,
+    8
+   ],
+   "army": [
+    0,
+    10
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 45839,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "building": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 18,
+     "peakArmy": 4,
+     "stall": 690
+    },
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 60,
+     "peakArmy": 11,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "factions": [
+    "myth",
+    "wizards"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22042,
+   "size": 100,
+   "seconds": 1480,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    918,
+    11327
+   ],
+   "techs": [
+    7,
+    15
+   ],
+   "army": [
+    0,
+    33
+   ],
+   "civTech": [
+    2,
+    5
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 78411,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 10
+     },
+     "powers": 10,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 38,
+     "peakArmy": 6,
+     "stall": 450
+    },
+    {
+     "casts": {
+      "patron": 3,
+      "building": 21
+     },
+     "powers": 24,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 5,
+     "research": 15,
+     "trained": 102,
+     "peakArmy": 32,
+     "stall": 120
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "factions": [
+    "night",
+    "wizards"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22044,
+   "size": 100,
+   "seconds": 1570,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    556,
+    9342
+   ],
+   "techs": [
+    6,
+    13
+   ],
+   "army": [
+    0,
+    14
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 69441,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 34,
+     "peakArmy": 6,
+     "stall": 480
+    },
+    {
+     "casts": {
+      "patron": 5,
+      "building": 5
+     },
+     "powers": 10,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 13,
+     "trained": 66,
+     "peakArmy": 17,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "factions": [
+    "elders",
+    "myth"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22049,
+   "size": 100,
+   "seconds": 1210,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    7714,
+    2488
+   ],
+   "techs": [
+    9,
+    3
+   ],
+   "army": [
+    14,
+    0
+   ],
+   "civTech": [
+    4,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 44321,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3,
+      "signature": 2
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 103,
+     "peakArmy": 19,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 8
+     },
+     "powers": 8,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 24,
+     "peakArmy": 5,
+     "stall": 480
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "factions": [
+    "symbiotes",
+    "wizards"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22046,
+   "size": 100,
+   "seconds": 1330,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1305,
+    9928
+   ],
+   "techs": [
+    7,
+    14
+   ],
+   "army": [
+    0,
+    27
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 75517,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 1
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 55,
+     "peakArmy": 19,
+     "stall": 90
+    },
+    {
+     "casts": {
+      "patron": 8,
+      "building": 12
+     },
+     "powers": 20,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 14,
+     "trained": 92,
+     "peakArmy": 27,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "factions": [
+    "elders",
+    "night"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22051,
+   "size": 100,
+   "seconds": 1330,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9924,
+    1466
+   ],
+   "techs": [
+    8,
+    5
+   ],
+   "army": [
+    47,
+    0
+   ],
+   "civTech": [
+    3,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 59572,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 8,
+     "trained": 95,
+     "peakArmy": 46,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 23,
+     "peakArmy": 5,
+     "stall": 390
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "factions": [
+    "wizards",
+    "infernal"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22045,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    4344,
+    3153
+   ],
+   "techs": [
+    12,
+    7
+   ],
+   "army": [
+    7,
+    0
+   ],
+   "civTech": [
+    4,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 163628,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "building": 12,
+      "patron": 3
+     },
+     "powers": 15,
+     "upgrades": 0,
+     "powerTech": 6,
+     "patron": 1,
+     "civTech": 4,
+     "research": 12,
+     "trained": 59,
+     "peakArmy": 11,
+     "stall": 1470
+    },
+    {
+     "casts": {
+      "signature": 3,
+      "patron": 1
+     },
+     "powers": 4,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 77,
+     "peakArmy": 15,
+     "stall": 1920
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "factions": [
+    "dragons",
+    "elders"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22050,
+   "size": 100,
+   "seconds": 1480,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9184,
+    2772
+   ],
+   "techs": [
+    13,
+    5
+   ],
+   "army": [
+    26,
+    0
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 85180,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 9,
+      "signature": 1
+     },
+     "powers": 10,
+     "upgrades": 5,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 13,
+     "trained": 77,
+     "peakArmy": 26,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 53,
+     "peakArmy": 5,
+     "stall": 180
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "factions": [
+    "infernal",
+    "elders"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22052,
+   "size": 100,
+   "seconds": 1410,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1798,
+    5845
+   ],
+   "techs": [
+    4,
+    9
+   ],
+   "army": [
+    0,
+    11
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 62518,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 4,
+     "trained": 28,
+     "peakArmy": 5,
+     "stall": 510
+    },
+    {
+     "casts": {
+      "patron": 4
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 54,
+     "peakArmy": 11,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "factions": [
+    "myth",
+    "dragons"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22057,
+   "size": 100,
+   "seconds": 1300,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1557,
+    9573
+   ],
+   "techs": [
+    3,
+    12
+   ],
+   "army": [
+    0,
+    34
+   ],
+   "civTech": [
+    1,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 57187,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 49,
+     "peakArmy": 5,
+     "stall": 60
+    },
+    {
+     "casts": {
+      "patron": 4,
+      "signature": 1
+     },
+     "powers": 5,
+     "upgrades": 3,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 12,
+     "trained": 87,
+     "peakArmy": 34,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "factions": [
+    "elders",
+    "symbiotes"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22053,
+   "size": 100,
+   "seconds": 1780,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1528,
+    8596
+   ],
+   "techs": [
+    6,
+    8
+   ],
+   "army": [
+    0,
+    77
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 100235,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 37,
+     "peakArmy": 12,
+     "stall": 360
+    },
+    {
+     "casts": {
+      "signature": 2,
+      "patron": 2
+     },
+     "powers": 4,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 8,
+     "trained": 125,
+     "peakArmy": 74,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "factions": [
+    "night",
+    "myth"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22058,
+   "size": 100,
+   "seconds": 1420,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1616,
+    7690
+   ],
+   "techs": [
+    4,
+    13
+   ],
+   "army": [
+    0,
+    20
+   ],
+   "civTech": [
+    1,
+    8
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 56996,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 1,
+     "research": 4,
+     "trained": 39,
+     "peakArmy": 9,
+     "stall": 240
+    },
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 8,
+     "research": 13,
+     "trained": 80,
+     "peakArmy": 20,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "factions": [
+    "myth",
+    "infernal"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22059,
+   "size": 100,
+   "seconds": 1240,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    2747,
+    8197
+   ],
+   "techs": [
+    3,
+    9
+   ],
+   "army": [
+    0,
+    10
+   ],
+   "civTech": [
+    0,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 63994,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 0,
+     "research": 3,
+     "trained": 30,
+     "peakArmy": 5,
+     "stall": 570
+    },
+    {
+     "casts": {
+      "signature": 5
+     },
+     "powers": 5,
+     "upgrades": 3,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 9,
+     "trained": 72,
+     "peakArmy": 15,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "factions": [
+    "dragons",
+    "night"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22065,
+   "size": 100,
+   "seconds": 1140,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    9345,
+    1865
+   ],
+   "techs": [
+    12,
+    1
+   ],
+   "army": [
+    21,
+    0
+   ],
+   "civTech": [
+    6,
+    0
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 53070,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 2
+     },
+     "powers": 2,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 6,
+     "research": 12,
+     "trained": 71,
+     "peakArmy": 21,
+     "stall": 0
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 0,
+     "research": 1,
+     "trained": 13,
+     "peakArmy": 3,
+     "stall": 660
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "factions": [
+    "infernal",
+    "dragons"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22066,
+   "size": 100,
+   "seconds": 1010,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1890,
+    9082
+   ],
+   "techs": [
+    7,
+    6
+   ],
+   "army": [
+    1,
+    40
+   ],
+   "civTech": [
+    2,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 45997,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 1,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 7,
+     "trained": 26,
+     "peakArmy": 7,
+     "stall": 420
+    },
+    {
+     "casts": {
+      "signature": 1,
+      "patron": 2
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 1,
+     "research": 6,
+     "trained": 93,
+     "peakArmy": 38,
+     "stall": 0
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "factions": [
+    "symbiotes",
+    "myth"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22060,
+   "size": 100,
+   "seconds": 1960,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8749,
+    1790
+   ],
+   "techs": [
+    9,
+    6
+   ],
+   "army": [
+    35,
+    0
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 92329,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "signature": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 93,
+     "peakArmy": 38,
+     "stall": 120
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 4,
+     "research": 6,
+     "trained": 25,
+     "peakArmy": 9,
+     "stall": 1320
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "factions": [
+    "dragons",
+    "symbiotes"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22067,
+   "size": 100,
+   "seconds": 1350,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 1,
+   "values": [
+    1199,
+    7976
+   ],
+   "techs": [
+    5,
+    9
+   ],
+   "army": [
+    0,
+    39
+   ],
+   "civTech": [
+    2,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 88860,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 5,
+     "trained": 48,
+     "peakArmy": 11,
+     "stall": 210
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 9,
+     "trained": 110,
+     "peakArmy": 41,
+     "stall": 30
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "factions": [
+    "symbiotes",
+    "night"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22074,
+   "size": 100,
+   "seconds": 1250,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": 0,
+   "values": [
+    8918,
+    887
+   ],
+   "techs": [
+    8,
+    6
+   ],
+   "army": [
+    50,
+    1
+   ],
+   "civTech": [
+    4,
+    4
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 63249,
+   "error": null,
+   "early": true,
+   "play": [
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 8,
+     "trained": 77,
+     "peakArmy": 48,
+     "stall": 0
+    },
+    {
+     "casts": {
+      "patron": 1
+     },
+     "powers": 1,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 4,
+     "research": 6,
+     "trained": 39,
+     "peakArmy": 11,
+     "stall": 540
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "factions": [
+    "night",
+    "infernal"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22073,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    4096,
+    2372
+   ],
+   "techs": [
+    7,
+    3
+   ],
+   "army": [
+    1,
+    0
+   ],
+   "civTech": [
+    3,
+    1
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 128420,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "patron": 5
+     },
+     "powers": 5,
+     "upgrades": 0,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 3,
+     "research": 7,
+     "trained": 86,
+     "peakArmy": 13,
+     "stall": 1080
+    },
+    {
+     "casts": {},
+     "powers": 0,
+     "upgrades": 0,
+     "powerTech": 0,
+     "patron": 1,
+     "civTech": 1,
+     "research": 3,
+     "trained": 76,
+     "peakArmy": 7,
+     "stall": 1650
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "factions": [
+    "infernal",
+    "symbiotes"
+   ],
+   "layout": "kareth-canyons",
+   "seed": 22081,
+   "size": 100,
+   "seconds": 3000,
+   "difficulty": "challenging",
+   "earlyStop": true,
+   "resourceAmount": 1,
+   "startingResources": true,
+   "settlements": true,
+   "resourcePlacement": "random",
+   "winner": null,
+   "values": [
+    3044,
+    6194
+   ],
+   "techs": [
+    11,
+    6
+   ],
+   "army": [
+    0,
+    38
+   ],
+   "civTech": [
+    2,
+    2
+   ],
+   "abilities": [
+    null,
+    null
+   ],
+   "wallMs": 146484,
+   "error": null,
+   "early": false,
+   "play": [
+    {
+     "casts": {
+      "signature": 6,
+      "patron": 1
+     },
+     "powers": 7,
+     "upgrades": 6,
+     "powerTech": 2,
+     "patron": 1,
+     "civTech": 2,
+     "research": 11,
+     "trained": 86,
+     "peakArmy": 12,
+     "stall": 1440
+    },
+    {
+     "casts": {
+      "patron": 3
+     },
+     "powers": 3,
+     "upgrades": 0,
+     "powerTech": 1,
+     "patron": 1,
+     "civTech": 2,
+     "research": 6,
+     "trained": 179,
+     "peakArmy": 51,
+     "stall": 360
+    }
+   ]
+  }
+ ]
+}

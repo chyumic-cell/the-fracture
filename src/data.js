@@ -156,5 +156,18 @@ const expansion=root.FractureExpansionData||(typeof require!=='undefined'?requir
 const civilizations=root.FractureCivilizations||(typeof require!=='undefined'?require('./civilizations.js'):null);if(civilizations)civilizations.apply(root.FD);
 const civMechanics=root.FractureCivMechanics||(typeof require!=='undefined'?require('./civ-mechanics.js'):null);if(civMechanics)civMechanics.apply(root.FD);
 const combat=root.FractureCombat||(typeof require!=='undefined'?require('./combat.js'):null);if(combat)combat.apply(root.FD);
+// Independent settlement auxiliaries: reference statistics, never playable factions.
+root.FD.indigenous={Kareth:[],Elyndra:[],Morvane:[]};
+for(const [world,key,name,reference,extra] of [
+ ['Kareth','ironhand','Ironhand Frontiersman','reptilians_u2',{faction:'humans',nativeShape:'cyborg',biological:true}],
+ ['Kareth','scalewire','Scalewire Sharpshooter','reptilians_u3',{nativeShape:'cyberReptile',projectileKind:'bullet'}],
+ ['Kareth','siegeback','Siegeback Rocketeer','humans_u8',{faction:'primates',nativeShape:'rocketGorilla',biological:true,projectileKind:'rocket'}],
+ ['Elyndra','wingbound','Wingbound Arcanist','wizards_u2',{nativeShape:'wingMage',projectileKind:'spell'}],
+ ['Elyndra','cinderwing','Cinderwing Dragon','dragons_u8',{nativeShape:'nativeDragon',projectileKind:'flame'}],
+ ['Elyndra','starcaller','Starfall Invoker','wizards_u11',{faction:'elders',nativeShape:'spellElf',projectileKind:'spell',splash:1.8}],
+ ['Morvane','ashhorn','Ashhorn Marauder','infernal_u3',{nativeShape:'scrapDemon'}],
+ ['Morvane','moonshot','Moonshot Riflewolf','humans_u2',{faction:'night',nativeShape:'rifleWolf',projectileKind:'bullet'}],
+ ['Morvane','gravehauler','Gravehauler Gun Truck','humans_u8',{faction:'night',nativeShape:'gunTruck',projectileKind:'shell',splash:1.8}]
+]){const source=root.FD.units[reference],id='indigenous_'+key,d={...source,...extra,id,name,reference,indigenous:true,world,building:'neutral_'+(world==='Elyndra'?'wizards':world==='Morvane'?'primates':'humans'),requires:[],research:null,extension:null,special:0,summonOnly:false,reconstructed:false,worker:false,builder:false,ability:null,autoPower:null,brood:1,cost:source.cost.map(v=>Math.ceil(v*.6)),hp:Math.round(source.hp*.8),damage:Math.round(source.damage*.8),time:Math.max(8,Math.round(source.time*.8))};root.FD.units[id]=d;root.FD.indigenous[world].push(id);}
 if(typeof module!=='undefined')module.exports=root.FD;
 })(globalThis);

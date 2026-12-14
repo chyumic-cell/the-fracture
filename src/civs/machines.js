@@ -6,11 +6,17 @@ const NODES=['machines_b0','machines_b1','machines_b2'],PRODUCTION=['inf','armor
 M.register('machines',{
  identity:'The network: recharging energy shields, production that needs power, salvage from every wreck, Recall, Overclock and Fortress Mode.',
  data(h){
+  h.f.autonomousEconomy=true;h.f.startUnits=['machines_u2','machines_u2','machines_u3'];
+  for(const name of ['Blade Drone','Pulse Sentry','Recon Spider']){const u=h.unit(name);u.builder=true;u.mechanicalRepair=true;}
+  h.move('Blade Drone','Central Kernel');
+  for(const b of h.f.buildings)if(['extractor','deepMine'].includes(b.kind)){b.autonomousRate=b.kind==='deepMine'?2.4:3;b.civilizationPurpose='Autonomous '+b.resource+' extraction; no assigned workers.';}
+
   for(const n of ['Blade Drone','Pulse Sentry'])h.ability(n,'overcharge','Shield Overcharge','Instantly refills its energy shield and doubles it for 5 seconds. 25 s recharge.');
   {const u=h.unit('Pulse Sentry');u.armor=(u.armor||0)+1;u.cost[1]+=10;}
   h.purpose('Reclamation Station','Network node and salvage yard: any unit destroyed within 10 tiles, yours or the enemy\'s, returns 20% of its Ore cost. Powers production within 10 tiles and builds Repair Drones.');
   h.move('Repair Drone','Reclamation Station');
-  h.traits('Construction Drone','Every machine carries an energy shield worth 30% of its health that recharges after 6 seconds without damage.');
+  h.traits('Blade Drone','Builder and mechanical repair unit. Every machine carries an energy shield worth 30% of its health that recharges after 6 seconds without damage.');
+  const retired=h.unit('Construction Drone');retired.retired=true;retired.worker=false;retired.builder=true;h.f.units=h.f.units.filter(u=>u!==retired);
   h.ability('Command Relay','recall','Recall','Teleports up to 10 of your units within 6 tiles back to the Central Kernel. 90 s recharge.');
   h.ability('Hunter-Killer','overclock','Overclock','+60% attack speed for 6 seconds, then shuts down for 3 seconds. 25 s recharge.');
   h.ability('Juggernaut','fortress','Fortress Mode','Toggle. Cannot move; +50% range and shields recharge twice as fast. Switching takes 3 seconds.');

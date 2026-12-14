@@ -1,3 +1,29 @@
+# AI fortification, bases, settlements and player colours - 14 December 2026
+
+The AI now fortifies before it finds the enemy (probed attack routes, whole chokes and outposts; field and ward
+lines for Machines, Insects and Wizards), builds forward air bases on large maps, and re-scouts explored ground;
+player auto-explore keeps patrolling stale areas. Settlements are usable (Trade Credit prices with a goods
+fallback, recruiting needs only allegiance) and the AI uses them when they help. Infernal shows its Build tab only
+with nothing selected; Machines may place unguarded remote collectors on fully explored, safe deposits; Mindjack
+Slaves are slower and drag a ball and chain. Team colour now replaces part of each model (clothing or armour first,
+at most about a fifth of a unit and an eighth of a building) instead of a flag and stripes. Unit voices resume after
+the browser suspends audio. NOT done: backup forts and forward attack bases are implemented but were not seen in a
+full game; balance round 9 was stopped after 6 games, so balance is unmeasured for this code and no numbers changed.
+109 of 121 node test files pass; the 11 failing at 971529f still fail and ai-long-session was not rerun. See
+[the development report](DEVELOPMENT-2026-12-14.md).
+
+# Civilization overhaul, AI economy repairs and balance rounds - 13 December 2026
+
+The civilization overhaul is implemented and covered by 55 targeted suites: Mindjack Slaves, workerless Machines,
+Insect cocoon builders, connected Machine/Wizard fields with elevation-dependent reach, Wizard academies and
+collaborative spells, Infernal worship, Dragon maturation, continuous-flight aircraft, neutral settlements with
+trade and auxiliaries, and match recording. AI economy faults found in two user saves and in balance rounds 4-6
+are fixed (first Ore collector funding, exhausted deposits, deep-mine timing, vetoed plans), home Ore deposits hold
+1,400, and AI attacks escalate after a failure instead of trickling. Balance is not yet even: two-player rounds at
+Challenging still range from about 0% to 82% per civilization, with about ±30 points of uncertainty per round.
+Eleven older test files that already failed at 971529f still fail. See
+[the development report](DEVELOPMENT-2026-12-13.md) and [the balance log](balance-campaign/LOG.md).
+
 # Structural civilization rules and unit power pacing - 9 December 2026 (night)
 
 Built the remaining structural differences: Infernal summoned buildings, Dragon hoard population, Primate tribe size

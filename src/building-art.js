@@ -55,7 +55,7 @@ const roof=(x,y,z,w,l,h,c=roofColor)=>{const m=style==='ape'?'wood':industrial?'
   face([a,b,[b[0],b[1],b[2]-1.9],[a[0],a[1]-sy*.9,a[2]-1.9]],tint(c,-17),m);beam(a,b,tint(trim,-8),.55,m);}
  if(industrial)for(const side of [-1,1]){beam([x-w,y+side*(l+1),z],[x+w,y+side*(l+1),z],tint(trim,-22),1.1,'metal');beam([x+w,y+side*(l+1),z],[x+w+1,y+side*(l+1),4],tint(trim,-25),.9,'metal');}
 };
-const stairs=(x,y,z,w,count=6)=>{for(let i=0;i<count;i++)box(x,y+i*3,z,w,2,(count-i)*1.7,trim);};
+const stairs=(x,y,z,w,count=6)=>{M.noTeam=true;for(let i=0;i<count;i++)box(x,y+i*3,z,w,2,(count-i)*1.7,trim);M.noTeam=false;};
 const lamp=(x,y,z,c=accent)=>{tube(x,y,z,2,3,trim,'metal');orb(x,y,z+4,1.8,1.8,2.4,c,'glow');};
 const antenna=(x,y,z)=>{beam([x,y,z],[x,y,z+21],trim,1);for(const zz of [8,15])beam([x-5,y,z+zz],[x+5,y,z+zz],trim,.8);lamp(x,y,z+21,'#d78564');};
 const crystal=(x,y,z,r=5,h=18,c=accent)=>{const ring=Array.from({length:6},(_,i)=>[x+Math.cos(i*Math.PI/3)*r,y+Math.sin(i*Math.PI/3)*r,z+h*.25]);for(let i=0;i<6;i++){face([ring[i],ring[(i+1)%6],[x,y,z+h]],i%2?tint(c,20):c,'glass');face([ring[i],[x,y,z-3],ring[(i+1)%6]],tint(c,-20),'glass');}};

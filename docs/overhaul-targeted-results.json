@@ -1,0 +1,164 @@
+[
+  {
+    "name": "simulation",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Exactly twelve civilizations, four resource types, and two kill counters\nPASS All unit, production, research and extension references resolve\nPASS Building and research prerequisite graphs are acyclic\nPASS humans: intended starting workforce, capacity, and accessible deposits\nPASS reptilians: intended starting workforce, capacity, and accessible deposits\nPASS machines: intended starting workforce, capacity, and accessible deposits\nPASS insects: intended starting workforce, capacity, and accessible deposits\nPASS primates: intended starting workforce, capacity, and accessible deposits\nPASS wizards: intended starting workforce, capacity, and accessible deposits\nPASS elders: intended starting workforce, capacity, and accessible deposits\nPASS myth: intended starting workforce, capacity, and accessible deposits\nPASS dragons: intended starting workforce, capacity, and accessible deposits\nPASS night: intended starting workforce, capacity, and accessible deposits\nPASS infernal: intended starting workforce, capacity, and accessible deposits\nPASS symbiotes: intended starting workforce, capacity, and accessible deposits\nPASS Workers physically gather, deliver, and deplete Ore\nPASS Oil requires a well; completed extraction allows physical collection\nPASS Construction costs Ore and cannot train until complete\nPASS Population reservations prevent over-queuing and housing adds capacity\nPASS Tank requires research and the correct physical extension\nPASS humans: every roster entry can be queued after its declared prerequisites\nPASS reptilians: every roster entry can be queued after its declared prerequisites\nPASS machines: every roster entry can be queued after its declared prerequisites\nPASS insects: every roster entry can be queued after its declared prerequisites\nPASS primates: every roster entry can be queued after its declared prerequisites\nPASS wizards: every roster entry can be queued after its declared prerequisites\nPASS elders: every roster entry can be queued after its declared prerequisites\nPASS myth: every roster entry can be queued after its declared prerequisites\nPASS dragons: every roster entry can be queued after its declared prerequisites\nPASS night: every roster entry can be queued after its declared prerequisites\nPASS infernal: every roster entry can be queued after its declared prerequisites\nPASS symbiotes: every roster entry can be queued after its declared prerequisites\nPASS Basic Ore-only army remains available with no rare resources or kill counters\nPASS Ranged attack has wind-up, then a traveling projectile, then damage\nPASS Biological counters exclude machines, vehicles, buildings, friendly and reconstructed kills\nPASS Concealed enemies require a detector, and ordinary weapons cannot hit air\nPASS Aircraft return to base and refuel rather than flying forever\nPASS Unknown obstacles do not preemptively block orders; known obstacles affect routes\nPASS Save/load round trip preserves economy, research and exploration\nPASS Victory requires destroying the last enemy unit and building\nPASS Changing deposits delivers the original cargo without converting its resource type\nTOTAL 41 tests passed\n"
+  },
+  {
+    "name": "legacy-gameplay",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Layered formations keep armor ahead of ranged units and siege at every facing\nPASS Circle nests ranged and support inside the armored perimeter and faces outward\nPASS A lone unit moves to the exact anchor and preserves Hold after repositioning\nPASS Hidden structures cannot alter either player’s route\nPASS Private fog remembers a destroyed building until a scout revisits it\nPASS A lost enemy is pursued only to its last visible location\nPASS A distant unknown destination is explored and rerouted around an obstacle\nPASS Ordinary worker traffic crosses without permanent congestion\nPASS Queue cancellation refunds unused work and releases reserved population\nPASS Control groups and Hold stance survive saved games\nPASS AI assembles before attacking and withdraws after major losses\nTOTAL 11 legacy-inspired gameplay checks passed\n"
+  },
+  {
+    "name": "civilizations",
+    "status": 0,
+    "signal": null,
+    "output": "PASS humans paid research graph and independent renewable economy\nPASS humans worker economy, depletion and save/load\nPASS reptilians paid research graph and independent renewable economy\nPASS reptilians worker economy, depletion and save/load\nPASS machines paid research graph and independent renewable economy\nPASS machines worker economy, depletion and save/load\nPASS insects paid research graph and independent renewable economy\nPASS insects worker economy, depletion and save/load\nPASS primates paid research graph and independent renewable economy\nPASS primates worker economy, depletion and save/load\nPASS wizards paid research graph and independent renewable economy\nPASS wizards worker economy, depletion and save/load\nPASS elders paid research graph and independent renewable economy\nPASS elders worker economy, depletion and save/load\nPASS myth paid research graph and independent renewable economy\nPASS myth worker economy, depletion and save/load\nPASS dragons paid research graph and independent renewable economy\nPASS dragons worker economy, depletion and save/load\nPASS night paid research graph and independent renewable economy\nPASS night worker economy, depletion and save/load\nPASS infernal paid research graph and independent renewable economy\nPASS infernal worker economy, depletion and save/load\nPASS symbiotes paid research graph and independent renewable economy\nPASS symbiotes worker economy, depletion and save/load\nPASS Elder and Night racial buildings preserved; wizard schools repurposed\nPASS Military specialization applies only to its intended branch\nPASS Relay destruction disables machine acceleration and symbiote transport\nPASS Insect work groups, primate cargo and dragon reserves change economy choices\nPASS Wizard resource disciplines and infernal fuel are functional\nPASS AI research prerequisite resolution skips completed institutions\nPASS Every civilization keeps paid deep miners productive\nPASS Ritual work resets on movement and ghoul recovery respects recent damage\nPASS AI proposes usable paid relay construction rather than a disconnected node\nPASS Every unit can be paid for at its current institution after legitimate unlocks\nPASS Racial and discipline producers match the intended roster and aircraft can return\nTOTAL 35 civilization checks\n"
+  },
+  {
+    "name": "civ-identities",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Every civilization has a registered identity and its own technologies\nPASS Every unit ability does something when used beside enemies and allies\nPASS Every building power can be used and changes the game\nPASS A targeted ability on an out-of-range enemy walks into range and casts on that enemy, and a new order cancels it\nPASS Decrees and Rites exclude their alternatives\nPASS Core rules: shields, morphing, growth, raising, shared tissue, captive labor, spoils, tithe, soul harvest\nTOTAL 6 civilization identity checks passed\n"
+  },
+  {
+    "name": "overhaul-integration",
+    "status": 0,
+    "signal": null,
+    "output": "PASS humans 3 productive gatherers and 6 mine seats, overflow rejection and save/load\nPASS reptilians 4 productive gatherers and 8 mine seats, overflow rejection and save/load\nPASS continuous flight preserves polymorph, haste and hostile ward damage\nPASS wizards academic/ritual labor obeys shared status effects\nPASS infernal academic/ritual labor obeys shared status effects\nPASS Wizard AI requests academy capacity when its workforce outgrows study places\nPASS Infernal Patron spending reserves Souls for an affordable Archdemon summon\n"
+  },
+  {
+    "name": "overhaul-economies",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Machines start without workers and autonomously collect all four resources\nPASS wizards explicit work, generation, reassignment and save persistence\nPASS infernal explicit work, generation, reassignment and save persistence\nPASS collaborative spell consumes all participant cooldowns and prevents reuse\nPASS continuous aircraft keep moving while a helicopter can hover\n"
+  },
+  {
+    "name": "building-activity",
+    "status": 0,
+    "signal": null,
+    "output": "PASS arrival-gated single host, helper completion, save continuity and exactly one consumed worker\nPASS killed host replacement and destroyed-foundation release\nPASS extractor active phase, half-speed unpowered, full-speed powered, depletion behavior and saves\nPASS deepMine active phase, half-speed unpowered, full-speed powered, depletion behavior and saves\nPASS cancelled cocoon releases its living host without consuming it\n"
+  },
+  {
+    "name": "civilization-maturation-labor",
+    "status": 0,
+    "signal": null,
+    "output": "PASS dragon growth milestones, smooth diminishing growth, health ratio and save persistence\nPASS eight captive workers, specified attributes, exclusive producer, captive cost and fractional queued population\n"
+  },
+  {
+    "name": "fields",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Machines have no walls; the Defense Node is a Force-Field Projector and every structure is armed\nPASS A wizard ward burns intruders instead of slowing them, stacking with diminishing strength\nPASS A force field slows enemies; each building inside adds half as much as the one before\nPASS Destroying the projector brings the dome down\nPASS Insect pheromone ground slows enemies and stacks the same way\nPASS Any machine structure fires at enemies in range\nTOTAL 6 field checks passed\nPASS domes curve with height and flight; pheromone ground spreads slowly and stays on the ground\n"
+  },
+  {
+    "name": "field-terrain-revision",
+    "status": 0,
+    "signal": null,
+    "output": "PASS linear 20-minute growth, equal-rate decay, overlap, and save restoration\nPASS fields and ranged weapons extend downhill and contract uphill; melee reach unchanged\nPASS overlapping fields yield one rounded contour, separate fields stay separate, and perimeter animation wraps\nPASS a same-tick destruction and save starts pheromone decay immediately\n"
+  },
+  {
+    "name": "machine-field-render",
+    "status": 0,
+    "signal": null,
+    "output": "PASS all 64 Machine scan-beam phases wrap safely, including negative and overflow indices\n"
+  },
+  {
+    "name": "match-analysis",
+    "status": 0,
+    "signal": null,
+    "output": "PASS automatic recording, historical save continuity, configuration and honest replay metadata\nPASS bounded event retention with compaction accounting\nPASS live AI emits actual economic and target decision inputs\nPASS long-history summaries remain bounded and exported events are stable\nPASS initial terrain/resources captured before the first simulation tick\n"
+  },
+  {
+    "name": "settlement-allegiance",
+    "status": 0,
+    "signal": null,
+    "output": "PASS exclusive allegiance, increasing wealth-based prices, no refund, lost routes and save\nPASS one income type per delivery and no payment on preference changes or lost allegiance\nPASS isolated non-economic survivor excluded from settlement wealth\nPASS all nine affordable auxiliaries recruit without a lifetime cap using normal population\nPASS settlement queues reserve population, survive saves and release capacity on allegiance loss\n"
+  },
+  {
+    "name": "market-trade",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Trade income uses straight-line distance and far routes earn more per minute\nPASS At most ten market merchants per player, counting those in training\nPASS Market prices are not capped in either direction\nTOTAL 3 market-trade groups passed\nPASS Merchant cap combines living land and sea units with queues at different ports\n"
+  },
+  {
+    "name": "patrons",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Every civilization offers three exclusive patrons at its headquarters\nPASS Each civilization has three patrons with one power each: one attack, one defense, one economic\nPASS Every patron power works, hidden until researched, costs its own favor and recharges\nPASS Each civilization earns favor its own way\nPASS Primate warriors can construct buildings\nPASS Patron bonuses apply: damage, damage taken and production\nPASS The AI pledges itself to a patron early in the match\nTOTAL 7 patron checks passed\n"
+  },
+  {
+    "name": "ai-endgame-recovery",
+    "status": 0,
+    "signal": null,
+    "output": "PASS lone survivors are pursued only from visible intelligence\nPASS stalled patrol releases its old movement and resumes searching\nPASS escaped worker rebuilds near its new position using ordinary funds\nPASS last-worker replacement takes priority without free resources or duplicate queues\nPASS failed construction searches have bounded path work and resume on later updates\nPASS full AI loop wins by destroying the last surviving enemy unit\nPASS workerless Machine survivor attacks while recovery is unfunded and returns to construction when affordable\n"
+  },
+  {
+    "name": "ai-decision-competences",
+    "status": 0,
+    "signal": null,
+    "output": "PASS Standard stays fixed; upper-tier inheritance respects the active calibration boundary\nPASS Spend-down queues a combat unit at its normal price only when the bank is large\nPASS Goal realism shelves a savings goal whose missing resource has no income, but keeps a fundable one\nPASS Army-aware timing waits while the observed enemy army is stronger and the AI never reads hidden units\nPASS Hunt sweep sends idle troops toward reachable unseen ground when no enemy structure is known\nPASS Field control stations a guard at an exposed own Ore collector\nPASS Home towers are paid for at normal cost only against a stronger observed army\nPASS A decoy feint detaches a few fast troops toward a different known target and leaves the main force intact\nTOTAL 8 decision-competence groups passed\n"
+  },
+  {
+    "name": "ai-operational-recovery",
+    "status": 0,
+    "signal": null,
+    "output": "PASS all eight tiers above Relaxed retain wounded combatants when healing is unavailable\nPASS wounded soldiers still withdraw to actual healing support\nPASS all eight stronger tiers physically deliver cargo without reassignment or extra resources\nPASS currency-specific spending preserves actual commitments without unrelated resource deadlocks\nPASS stronger economies fund real collection routes, preserve mine capital and avoid known hostile bases\nPASS impossible cliff mines switch to paid trade using private terrain knowledge\nPASS resource choices account for actual outward and return routes around winding terrain\nPASS stronger ranged micro uses real range advantages without forfeiting a ready shot\nPASS mechanical healing retreats require real repair funds\nPASS poor openings finance a complete trading fallback before consuming capital on drilling research\nPASS renewable investments are sequenced around Ore without forgetting secondary resources\nPASS all twelve civilizations purchase actionable research ingredients at normal trade prices\nPASS a population-blocked trading recovery funds real housing before optional research\nPASS a five-worker opening funds actual remote Ore collection before speculative technology\n"
+  },
+  {
+    "name": "ai-operations-repair",
+    "status": 0,
+    "signal": null,
+    "output": "PASS All twelve civilizations evaluate aircraft counters using actual air and aa fields\nPASS Counter purchases diminish once queued and fielded counters cover the threat\nPASS Reinforcements never steal either raid or the secondary attack\nPASS Secondary attacks continue toward remembered objectives instead of cancelling outside vision\nPASS A secondary attack requires a reachable, weakly guarded separate target\nPASS Successful defense opens a counterattack window without bypassing normal force checks\nPASS Two economic raids use disjoint soldiers and distinct observed targets\nPASS Choke detection uses discovered bends and never reads actual hidden navigation\nTOTAL 8 operational repair groups passed\n"
+  },
+  {
+    "name": "ai-sustainability",
+    "status": 1,
+    "signal": null,
+    "output": "PASS complete paid prerequisite budgets for all twelve civilizations\nD:\\TheFracture\\src\\simulation.js:261\r\n hostile(a,b){return a!==undefined&&b!==undefined&&this.players[a].team!==this.players[b].team;}\r\n                                                                                          ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'team')\r\n    at Game.hostile (D:\\TheFracture\\src\\simulation.js:261:91)\r\n    at Object.findChokePoints (D:\\TheFracture\\src\\ai-economy.js:45:52)\r\n    at fortify (D:\\TheFracture\\src\\ai-logistics.js:99:22)\r\n    at Object.step (D:\\TheFracture\\src\\ai-logistics.js:257:42)\r\n    at Object.<anonymous> (D:\\TheFracture\\tests\\ai-sustainability.test.cjs:19:165)\r\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n\r\nNode.js v24.14.0\r\n"
+  },
+  {
+    "name": "ai-trade-reserve",
+    "status": 0,
+    "signal": null,
+    "output": "PASS all twelve civilizations can recruit from surplus while preserving the full trading/drilling reserve\n"
+  },
+  {
+    "name": "ai-naval-trade",
+    "status": 0,
+    "signal": null,
+    "output": "PASS AI paid for dock merchants and completed profitable physical naval trades\n"
+  },
+  {
+    "name": "ai-coastal-operations",
+    "status": 0,
+    "signal": null,
+    "output": "PASS all twelve factions physically bombard coast targets with unchanged weapons\nPASS Relaxed controller remains unchanged\nPASS hidden coastal buildings cannot create bombardment missions\nPASS disconnected waterways cannot produce a false bombardment route\n"
+  },
+  {
+    "name": "ai-invasion-defense",
+    "status": 0,
+    "signal": null,
+    "output": "PASS 25-soldier invasion recalls the army, gathers scattered defenders and then engages\nPASS island invasion response counts only troops that can physically join the defense\n{\"scenario\":\"25 attackers against 20 defenders and two towers with normal stats\",\"attackersRemaining\":0,\"hqHp\":2400}\n"
+  },
+  {
+    "name": "ai-firing-discipline",
+    "status": 0,
+    "signal": null,
+    "output": "PASS all tiers above Standard fire at reachable targets without bonuses\nPASS volley allocation avoids saturated targets and never leaves an empty fallback\nPASS Standard retains its existing target selection\nPASS Expert avoids unsupported pursuit but still fires when already in range\nPASS unseen enemies do not change tactical decisions\nPASS Master uses reload time to gain distance without losing the next shot\nPASS an unsupported ranged advance waits for a screen and resumes when contact is lost\n"
+  },
+  {
+    "name": "ai-surplus-counters",
+    "status": 0,
+    "signal": null,
+    "output": "PASS observed counter recruitment, stale-intelligence expiry, unchanged earlier-tier decisions, normal costs and production time\n"
+  },
+  {
+    "name": "ai-renewable-prerequisite",
+    "status": 0,
+    "signal": null,
+    "output": "PASS renewable prerequisite funding: humans\nPASS renewable prerequisite funding: reptilians\nPASS renewable prerequisite funding: machines\nPASS renewable prerequisite funding: insects\nPASS renewable prerequisite funding: primates\nPASS renewable prerequisite funding: wizards\nPASS renewable prerequisite funding: elders\nPASS renewable prerequisite funding: myth\nPASS renewable prerequisite funding: dragons\nPASS renewable prerequisite funding: night\nPASS renewable prerequisite funding: infernal\nPASS renewable prerequisite funding: symbiotes\n"
+  }
+]

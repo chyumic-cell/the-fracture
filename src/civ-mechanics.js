@@ -146,19 +146,19 @@ const FAVOR={
  machines:{name:'Charge',color:'#8fd3ff',how:'Each Charge Node in your power network generates Charge.'},
  insects:{name:'Royal Jelly',color:'#c9e07a',how:'The hive secretes Royal Jelly as it breeds: every warrior hatched adds 1.5, every worker 0.5.'},
  primates:{name:'Renown',color:'#e3c48f',how:'Earned in battle: every kill, and more for every rank a warrior gains.'},
- wizards:{name:'Mana',color:'#c8a8ff',how:'Academies hum with Mana; idle Apprentices standing beside an academy study and earn far more.'},
+ wizards:{name:'Mana',color:'#c8a8ff',how:'Assign Apprentices to academies to study and generate Mana. Idle workers generate none.'},
  elders:{name:'Accord',color:'#9fc7e8',how:'The Accord between the elder races grows with the number of different races whose halls you hold: a full Alliance earns fastest.'},
  myth:{name:'Offerings',color:'#f0d58a',how:'Your people bring Offerings to temples and sacred sites (Oracle Temple, Stone Circle, sacred buildings).'},
  dragons:{name:'Dread',color:'#ffb36b',how:'Fire spreads Dread: every blow from a Kobold Slinger or dragon adds it, burning buildings adds twice as much, and every living dragon radiates it.'},
  night:{name:'Blood',color:'#ff6a8a',how:'Every blow a vampire lands draws Blood, and each of your own fallen gives its blood back to the Kingdom.'},
- infernal:{name:'Souls',color:'#ff7a4a',how:'Every death, friend or foe, near your forces yields Souls; deaths beside the Soul Furnace and sacrifices yield more.'},
+ infernal:{name:'Souls',color:'#ff7a4a',how:'Workers assigned to temples generate Souls without being consumed. Nearby deaths also yield Souls.'},
  symbiotes:{name:'Biomass',color:'#b8e08f',how:'Earned from living enemies that die near your organisms.'}
 };
 // Slowing fields (tuned by the balance round-robin). base: slow from the first building in the field;
 // the total approaches 2x base. attack: share of the slow also applied to attack speed.
 const FIELDS={
  machines:{sources:['machines_b9'],r:7,base:.16,attack:.5,color:'#7fd0ff',name:'Force field',dome:true,grow:3},
- insects:{sources:['insects_b0','insects_b2','insects_b6'],r:12,base:.12,attack:0,color:'#c9e07a',name:'Pheromone ground',ground:true,grow:30,texture:'honeycomb'},
+ insects:{sources:['insects_b0','insects_b2','insects_b6'],r:12,base:.12,attack:0,color:'#c9e07a',name:'Pheromone ground',ground:true,grow:1200,texture:'honeycomb'},
  // Wards do not slow: they burn. burn: damage per second from the first building, approaching twice that.
  wizards:{sources:['wizards_b9'],r:7,base:0,burn:5,attack:0,color:'#b48cff',name:'Arcane ward',grow:3,dome:true}
 };
@@ -168,18 +168,22 @@ function applyPatrons(D){for(const [fid,list] of Object.entries(PATRONS)){const 
    const r={id,name:'Patron: '+name,building:hq.id,kind:'patron',role,cost:[60,0,0,0],time:10,requires:[],patron:effects,description:passive+' Offers the '+role+' power '+pname+', researched after the choice. Only one patron may be chosen.'};f.research.push(r);D.research[id]=r;
    // One power per patron, researched on its own after the choice.
    if(type==='summon'){const u=f.units.find(x=>x.name===params.unit);if(!u)throw Error(fid+': patron summon '+params.unit+' not found');params.unitId=u.id;}
-   const rid=id+'_power',cd=role==='economy'?PATRON_COOLDOWN*1.5:PATRON_COOLDOWN;
+   const rid=id+'_power',favor=type==='dot'||type==='forge'?20:PATRON_FAVOR,cd=type==='dot'?50:type==='forge'?75:role==='economy'?PATRON_COOLDOWN*1.5:PATRON_COOLDOWN;
+   if(type==='dot'){params.dps=params.dps===12?22:18;pdesc=pdesc.replace(/(?:10|12) damage per second/,params.dps+' damage per second');}
+   if(type==='forge'){params.dur=30;pdesc=pdesc.replace('20 seconds','30 seconds');}
    const pr={id:rid,name:pname,building:hq.id,kind:'power',role,cost:role==='economy'?[80,40,40,0]:[120,60,40,0],time:40,requires:[id],description:name+' ('+role+'): '+pdesc};f.research.push(pr);D.research[rid]=pr;
-   (hq.powers||=[]).push({key:'patron_'+(i+1),name:pname,role,description:pdesc+' Costs '+price+'; '+cd+' s recharge.',requires:rid,patron:{type,...params,cooldown:cd}});});
+   (hq.powers||=[]).push({key:'patron_'+(i+1),name:pname,role,description:pdesc+' Costs '+favor+' '+fv.name+'; '+cd+' s recharge.',requires:rid,patron:{type,...params,cooldown:cd,favor}});});
   for(const id of ids)D.research[id].excludes=ids.filter(x=>x!==id);}}
 // Balance: one price lever per civilization on army units (not workers, merchants or ships), set from the
 // 12-civilization round-robin (tests/civ-balance.cjs, docs/CIV-BALANCE-2026-12-09.md). Below 1 makes the army
 // cheaper. Change these only with a new round-robin behind them.
-const ARMY_PRICE={humans:.88,reptilians:1.07,machines:1.07,insects:1,primates:.82,wizards:.88,elders:1,myth:1.08,dragons:.75,night:.9,infernal:.92,symbiotes:.88};
+const ARMY_PRICE={humans:.84,reptilians:1.12,machines:1.07,insects:1,primates:.78,wizards:.93,elders:.94,myth:1.08,dragons:.75,night:.9,infernal:.85,symbiotes:.88};
 function applyBalance(D){for(const [fid,k] of Object.entries(ARMY_PRICE)){const f=D.factions[fid];if(!f||k===1)continue;for(const u of f.units){if(u.worker||u.role==='merchant'||u.naval||u.transport)continue;u.cost=u.cost.map(v=>Math.max(0,Math.round(v*k)));}}}
 // Army strength levers per civilization (health and damage of army units), set from the round-robin.
-const ARMY_STATS={humans:{hp:1,dmg:.97},reptilians:{hp:1,dmg:1},machines:{hp:.88,dmg:1},insects:{hp:1.12,dmg:1},primates:{hp:1,dmg:1},wizards:{hp:1,dmg:1},elders:{hp:1,dmg:1},myth:{hp:1.05,dmg:1},dragons:{hp:1,dmg:1},night:{hp:1,dmg:1},infernal:{hp:1,dmg:1},symbiotes:{hp:1.12,dmg:1.05}};
-function applyStats(D){for(const [fid,s] of Object.entries(ARMY_STATS)){const f=D.factions[fid];if(!f)continue;for(const u of f.units){if(u.worker||u.role==='merchant'||u.transport||!(u.damage>0))continue;if(s.hp!==1)u.hp=Math.max(1,Math.round(u.hp*s.hp));if(s.dmg!==1)u.damage=Math.round(u.damage*s.dmg*10)/10;}}}
+const ARMY_STATS={humans:{hp:1,dmg:.97,range:1.05},reptilians:{hp:.95,dmg:1},machines:{hp:.88,dmg:1},insects:{hp:1.12,dmg:1},primates:{hp:1.05,dmg:1},wizards:{hp:1,dmg:1,range:.95},elders:{hp:1,dmg:1.05},myth:{hp:1.05,dmg:1},dragons:{hp:1,dmg:.97},night:{hp:1,dmg:1},infernal:{hp:1.05,dmg:1,time:.85},symbiotes:{hp:1.12,dmg:1.05}};
+// range: ranged army units only (range above 1.5 tiles); time: production time of army units. Every lever applies
+// to a civilization's whole army alike, so its internal shape (few-and-strong or many-and-cheap) is kept.
+function applyStats(D){for(const [fid,s] of Object.entries(ARMY_STATS)){const f=D.factions[fid];if(!f)continue;for(const u of f.units){if(u.worker||u.role==='merchant'||u.transport||!(u.damage>0))continue;if(s.hp!==1)u.hp=Math.max(1,Math.round(u.hp*s.hp));if(s.dmg!==1)u.damage=Math.round(u.damage*s.dmg*10)/10;if(s.range&&s.range!==1&&u.range>1.5)u.range=Math.round(u.range*s.range*100)/100;if(s.time&&s.time!==1&&u.time)u.time=Math.max(3,Math.round(u.time*s.time));}}}
 // Signature powers: one per civilization, researched at a fitting building, with a long recharge and a
 // resource cost. Delayed and spread effects (missiles, lightning) are visible before they land.
 const SIGNATURE={
@@ -243,10 +247,13 @@ function applyUpgrades(D){for(const f of Object.values(D.factions)){const W=UP_W
   let kind=['inf','armor','air','elite','counter','support'].includes(b.kind)?(trains.length?'prod':'lab'):b.kind;const lines=UP_LINES[kind];if(!lines)continue;
   // Mines are concealed and run no research of their own: their upgrades are studied at the guard tower.
   const host=b.kind==='trap'?(f.buildings.find(x=>x.kind==='defense')||f.buildings.find(x=>x.kind==='hq')):b;
-  const prefix=kind==='trap'?b.name+' ':kind==='prod'?trains[0].name.split(' ')[0]+' ':b.resource!==undefined&&['extractor','deepMine'].includes(b.kind)?RES_NAME[b.resource]+' '+(b.kind==='deepMine'?'Deep ':''):'';const resName=b.resource!==undefined?RES_NAME[b.resource]:null;
+  // A production building's upgrades are named for the units it trains; when another of this civilization's
+  // production buildings would share that word (e.g. two Goblin halls), the building's own name is used instead.
+  const unitWord=kind==='prod'?trains[0].name.split(' ')[0]:null,shared=unitWord&&f.buildings.some(x=>x!==b&&['inf','armor','air','elite','counter','support'].includes(x.kind)&&f.units.find(u=>u.building===x.id&&!u.worker)?.name.split(' ')[0]===unitWord);
+  const prefix=kind==='trap'?b.name+' ':kind==='prod'?(shared?b.name:unitWord)+' ':b.resource!==undefined&&['extractor','deepMine'].includes(b.kind)?RES_NAME[b.resource]+' '+(b.kind==='deepMine'?'Deep ':''):'';const resName=b.resource!==undefined?RES_NAME[b.resource]:null;
   for(const [word,scope,stat,amount,tiers,text,startTier=1] of lines){let prev=null;
    for(let t=0;t<tiers;t++){const tier=startTier+t,id=b.id+'_up_'+word+'_'+(t+1);if(D.research[id])continue;
-    const name=prefix+W[word]+(tiers>1?' '+ROMAN[t]:'');
+    const name=(prefix||b.name+' ')+W[word]+(tiers>1?' '+ROMAN[t]:'');
     const requires=prev?[prev]:startTier>1?[b.id+'_up_'+lines[0][0]+'_1']:kind==='trap'?[b.id]:[];
     const r={id,name,building:host.id,kind:'upgrade',tier,cost:[...UP_COST[Math.min(2,tier-1)]],time:30+tier*10,requires,mods:[{scope,stat,amount,resource:b.resource,building:b.id}],description:text+(resName&&scope==='resource'?' ('+resName+')':'')+'.'+(prev?' Requires '+D.research[prev].name+'.':'')};
     f.research.push(r);D.research[id]=r;prev=id;}}}}}
@@ -386,7 +393,7 @@ function install(Game,D){
  // Slowing fields: Machine force-field domes and Insect pheromone ground. Hostile units inside move (and,
  // under a dome, attack) more slowly. Each of the owner's buildings standing in the field adds half as much
  // as the one before it (1, 1/2, 1/4, ...), so the slow approaches 2x the base and never stops a unit.
- {const ce=P.civilEconomy;if(ce)P.civilEconomy=function(u,t){const v=ce.call(this,u,t);const p=this.players[u.owner];if(v&&p?.harvestUntil>this.time)v.rate=(v.rate||1)*(p.harvestMul||1);if(v){const wb=D.units[u.type]?.workBonus?.gather,key0=typeof t?.resource==='number'?D.resources[t.resource]:t?.resource;if(wb&&wb[key0])v.rate=(v.rate||1)*wb[key0];}if(v){const um=upMods(this,u.owner);if(um){const key=typeof t?.resource==='number'?D.resources[t.resource]:t?.resource;const k=1+um.workers.gather+(um.res[key]||0);if(k!==1)v.rate=(v.rate||1)*k;}}return v;};}
+ {const ce=P.civilEconomy;if(ce)P.civilEconomy=function(u,t){const v=ce.call(this,u,t);const p=this.players[u.owner];if(v&&D.units[u.type]?.gatherRate)v.rate=(v.rate||1)*D.units[u.type].gatherRate;if(v&&p?.harvestUntil>this.time)v.rate=(v.rate||1)*(p.harvestMul||1);if(v){const wb=D.units[u.type]?.workBonus?.gather,key0=typeof t?.resource==='number'?D.resources[t.resource]:t?.resource;if(wb&&wb[key0])v.rate=(v.rate||1)*wb[key0];}if(v){const um=upMods(this,u.owner);if(um){const key=typeof t?.resource==='number'?D.resources[t.resource]:t?.resource;const k=1+um.workers.gather+(um.res[key]||0);if(k!==1)v.rate=(v.rate||1)*k;}}return v;};}
  // Building upgrade lines: the effects of 'upgrade' research, cached per player until its tech list changes.
  const upCache=new WeakMap();
  function upMods(g,owner){const p=g.players[owner];if(!p)return null;const c=upCache.get(p);if(c&&c.n===p.tech.length)return c;const m={n:p.tech.length,unit:{},bld:{},army:{dmg:0,hp:0,regen:0},workers:{gather:0,speed:0},res:{},allBld:0};
@@ -401,7 +408,7 @@ function install(Game,D){
   if(e.kind==='unit')mul+=(m.unit[e.type]?.hp||0)+(d&&!d.worker?m.army.hp:0);else if(e.kind==='building')mul+=(m.bld[e.type]?.hp||0)+m.allBld;
   const old=e.upHpMul||1;if(Math.abs(mul-old)<1e-9)return;const base=e.maxHp/old;e.maxHp=Math.round(base*mul);e.hp=Math.min(e.maxHp,e.hp*mul/old);e.upHpMul=mul;};
  P.applyUpgradeHealth=function(owner){for(const e of this.entities)if(e.owner===owner&&(e.kind==='unit'||e.kind==='building'))upHp(this,e);};
- {const su=P.spawnUnit,sb=P.spawnBuilding;P.spawnUnit=function(...a){const e=su.apply(this,a);upHp(this,e);return e;};P.spawnBuilding=function(...a){const e=sb.apply(this,a);upHp(this,e);return e;};}
+ {const su=P.spawnUnit,sb=P.spawnBuilding;P.spawnUnit=function(...a){const e=su.apply(this,a);upHp(this,e);return e;};P.spawnBuilding=function(...a){const e=sb.apply(this,a);if(e.progress>=1)e.fieldBorn=this.time;upHp(this,e);return e;};}
  // Exclusive choices (patrons, decrees): once one is queued, its rivals cannot be queued too.
  {const q0=P.queue;P.queue=function(bid,type,kind,...rest){const r=D.research[type];if(r?.excludes?.length){const b=this.entity(bid),owner=b?.owner;const rival=r.excludes.find(x=>this.entities.some(e=>e.owner===owner&&e.queue?.some(q=>q.type===x)));if(rival)return{ok:false,reason:'Already choosing '+D.research[rival].name.replace('Patron: ','')+'. Only one may be chosen.'};}return q0.call(this,bid,type,kind,...rest);};}
  // Infernal Empire: buildings are summoned, not built. Any site within reach of a demon or an Infernal building can
@@ -448,23 +455,44 @@ function install(Game,D){
  P.takeRoot=function(bid){const b=this.entity(bid);if(!b?.crawling)return{ok:false,reason:'Not crawling.'};const err=this.placement(b.type,b.owner,b.x,b.y,true,b.id,true);if(err&&!/^Requires/.test(err))return{ok:false,reason:'Cannot take root here: '+err};b.crawling=false;b.crawlPath=[];b.rootingUntil=this.time+6;this.clearConstructionTrees?.(b.x,b.y,def(b).size);this.rebuildNav();this.updateVision();H.float(this,b,'Taking root','#b8e08f',{force:true});return{ok:true};};
  function tickCrawlers(g,step){for(const b of buildings(g)){if(!b.crawling||b.hp<=0)continue;let left=.7*step;while(left>0&&b.crawlPath?.length){const q=b.crawlPath[0],d=Math.hypot(q.x-b.x,q.y-b.y);if(d<=left){b.x=q.x;b.y=q.y;b.crawlPath.shift();left-=d;}else{b.x+=(q.x-b.x)/d*left;b.y+=(q.y-b.y)/d*left;left=0;}}
    if(b.crawlGoal&&!b.crawlPath?.length){const r=g.takeRoot(b.id);if(!r.ok){b.crawlGoal=null;H.float(g,b,'Find open ground to root','#ffb36b',{gap:3});}else b.crawlGoal=null;}}}
+ // The AI's Ore reserve (set by the economy planner until its first Ore collector stands) is honoured by every AI
+ // purchase, whichever module makes it: only the Ore collector, a dock or a transport may draw on it.
+ const reserveExempt=(p,d)=>d&&(d.kind==='extractor'&&d.resource==='ore'||d.kind==='deepMine'||d.upgradeTo||d.kind==='deep'||p.aiOreCrossing&&(d.kind==='dock'||d.transport));
+ const optionalSpend=(p,d)=>d&&!(p.aiSustainability?.ids||[]).includes(d.id)&&(['wall','trap','defense'].includes(d.kind)||['power','upgrade','trait'].includes(d.kind)||/_(weapons|armor)\d/.test(d.id||'')||/_power$/.test(d.id||''));
+// Workers stay exempt only while the workforce is small: with the Ore spent, more workers have nothing to mine.
+const deepPath=(p,d,g)=>(p.aiSustainability?.ids||[]).includes(d.id)||['extractor','deepMine','house','deep','economy'].includes(d.kind)||d.upgradeTo||d.worker&&g.entities.filter(u=>u.owner===p.id&&u.kind==='unit'&&u.hp>0&&D.units[u.type]?.worker).length<12;
+// Last 400 Ore under the collectors: the deep mine's price is held from all other spending, soldiers included.
+// A base under attack always pays for defenders: no Ore reserve outranks surviving the attack.
+const underAttack=(g,owner)=>{const own=g.entities.filter(b=>b.owner===owner&&b.kind==='building'&&b.hp>0),power=u=>(u.hp||1)*((D.units[u.type]?.damage)||0);const foes=g.entities.filter(e=>e.kind==='unit'&&e.hp>0&&e.owner!==owner&&e.owner>=0&&g.players[e.owner]?.team!==g.players[owner].team&&(D.units[e.type]?.damage||0)>0&&own.some(b=>Math.abs(b.x-e.x)<15&&Math.abs(b.y-e.y)<15));if(!foes.length)return false;
+ // Only an attack stronger than the defenders nearby outranks the reserve; a few raiders do not.
+ const guards=g.entities.filter(u=>u.kind==='unit'&&u.owner===owner&&u.hp>0&&!D.units[u.type]?.worker&&(D.units[u.type]?.damage||0)>0&&foes.some(e=>Math.abs(u.x-e.x)<14&&Math.abs(u.y-e.y)<14));return guards.length<4||guards.reduce((n,u)=>n+power(u),0)<foes.reduce((n,e)=>n+power(e),0)*1.3;};
+const defender=d=>D.units[d.id]&&d.damage>0&&!d.worker&&!d.transport;
+const keepsDeepReserve=(g,owner,d)=>{const p=g.players[owner];if(!p?.ai||!(p.aiDeepReserve>0)||!d?.cost||deepPath(p,d,g)||!(p.aiDeepHard||optionalSpend(p,d)))return true;if((defender(d)||d.kind==='defense')&&underAttack(g,owner))return true;return p.stock[0]-(d.cost[0]||0)>=p.aiDeepReserve;};
+const keepsOreReserve=(g,owner,d)=>{const p=g.players[owner];if(!keepsDeepReserve(g,owner,d))return false;if(!p?.ai||!(p.aiOreReserve>0)||!d?.cost||reserveExempt(p,d)||defender(d)&&underAttack(g,owner))return true;if(!p.aiOreCrossing&&(d.kind==='dock'||d.transport))return false;return p.stock[0]-(d.cost[0]||0)>=p.aiOreReserve;};
+ {const b0=P.build;P.build=function(type,owner,...r){if(!keepsOreReserve(this,owner,D.buildings[type]))return{ok:false,reason:'Ore held for the first collector.'};return b0.call(this,type,owner,...r);};
+  const q0=P.queue;P.queue=function(id,type,...r){const b=this.entity(id),d=D.units[type]||D.research[type];if(b&&!keepsOreReserve(this,b.owner,d))return{ok:false,reason:'Ore held for the first collector.'};return q0.call(this,id,type,...r);};}
  const SUMMON_R=9;
- {const b0=P.build;P.build=function(type,owner,x,y,ids=[]){if(this.players[owner]?.faction!=='infernal')return b0.call(this,type,owner,x,y,ids);const d=D.buildings[type];if(!d)return{ok:false,reason:'Unknown building.'};
+ {const b0=P.build;P.build=function(type,owner,x,y,ids=[]){if(this.players[owner]?.faction!=='infernal')return b0.call(this,type,owner,x,y,ids);const d=D.buildings[type];if(!d)return{ok:false,reason:'Unknown building.'};if(!keepsOreReserve(this,owner,d))return{ok:false,reason:'Ore held for the first collector.'};
   if(this.campaign)return b0.call(this,type,owner,x,y,ids);
   {const site=this.collectorSite?.(type,owner,x,y);if(site){x=site.x;y=site.y;}}
-  if(!this.entities.some(e=>e.owner===owner&&e.hp>0&&(e.kind==='building'||e.kind==='unit')&&!e.embarkedBy&&Math.hypot(e.x-x,e.y-y)<=SUMMON_R))return{ok:false,reason:'Summon within '+SUMMON_R+' tiles of one of your demons or buildings.'};
+  if(!this.entities.some(e=>e.owner===owner&&e.hp>0&&(e.kind==='building'||e.kind==='unit')&&!e.embarkedBy&&Math.hypot(e.x-x,e.y-y)<=SUMMON_R)){
+   // Out of reach: a named demon walks toward the site so the summoning can be made when it arrives.
+   const walker=ids.map(id=>this.entity(id)).find(u=>u?.owner===owner&&u.kind==='unit'&&u.hp>0&&!u.embarkedBy);if(walker)this.order([walker.id],{kind:'move',x,y});
+   return{ok:false,approaching:!!walker,reason:'Summon within '+SUMMON_R+' tiles of one of your demons or buildings.'};}
   const err=this.placement(type,owner,x,y,true);if(err)return{ok:false,reason:err};if(!this.pay(owner,d.cost))return{ok:false,reason:'Insufficient resources'};
   const b=this.spawnBuilding(type,owner,x,y);b.summoning=true;this.clearConstructionTrees(x,y,d.size);this.rebuildNav();this.updateVision();H.cast(this,b,'#ff6a3a',1.4,'portal',Math.max(1.2,d.size));this.say(d.name+' is being summoned.',owner);return{ok:true,building:b,pending:false};};}
  {const tw=P.tickWorker;P.tickWorker=function(u,dt){const before=u.order?.kind==='build'?this.entity(u.order.target):null,p0=before?.progress;const r=tw.call(this,u,dt);const b=D.units[u.type]?.workBonus?.build;
   if(b&&before&&before.progress<1&&p0!==undefined&&before.progress>p0){const inc=(before.progress-p0)*(b-1);before.progress=Math.min(1,before.progress+inc);before.hp=Math.min(before.maxHp,before.hp+before.maxHp*.85*inc);}return r;};}
- P.slowFields=function(){if(this._fieldsAt===this.time&&this._fields)return this._fields;const out=[];
-  for(const b of this.entitiesByKind('building')){if(b.hp<=0||b.progress<1)continue;const F=FIELDS[this.players[b.owner]?.faction];if(F&&F.sources.includes(b.type)){b.fieldBorn??=this.time;const r=F.r*Math.min(1,Math.max(.05,(this.time-b.fieldBorn)/(F.grow||1)));out.push({x:b.x,y:b.y,r,full:F.r,owner:b.owner,color:F.color,base:F.base,burn:F.burn||0,attack:F.attack,name:F.name,id:b.id,dome:!!F.dome,ground:!!F.ground,texture:F.texture,h:this.tile(b.x,b.y)?.height||0});}}
-  // Temporary fields from powers (Spore Bloom, Rain of Fire) last until they expire.
+ P.slowFields=function(){if(this._fieldsAt===this.time&&this._fields)return this._fields;const out=[],live=new Set();this.pheromoneSources??={};
+  for(const b of this.entitiesByKind('building')){if(b.hp<=0||b.progress<1)continue;const F=FIELDS[this.players[b.owner]?.faction];if(!F||!F.sources.includes(b.type))continue;b.fieldBorn??=this.time;
+   const age=Math.max(0,this.time-b.fieldBorn),r=F.r*Math.min(1,age/(F.grow||1)),f={x:b.x,y:b.y,r,full:F.r,owner:b.owner,color:F.color,base:F.base,burn:F.burn||0,attack:F.attack,name:F.name,id:b.id,dome:!!F.dome,ground:!!F.ground,texture:F.texture,h:this.tile(b.x,b.y)?.height||0};
+   if(F.ground){live.add(String(b.id));this.pheromoneSources[b.id]={...f,born:b.fieldBorn};}out.push(f);}
+  for(const [id,f] of Object.entries(this.pheromoneSources)){if(live.has(id))continue;if(f.deadAt===undefined){f.deadAt=this.time;f.ageAtDeath=Math.min(1200,Math.max(0,this.time-f.born));}const remaining=f.ageAtDeath-(this.time-f.deadAt);if(remaining<=0){delete this.pheromoneSources[id];continue;}out.push({...f,r:f.full*remaining/1200,decaying:true});}
   if(this.tempFields?.length){this.tempFields=this.tempFields.filter(f=>f.until>this.time);out.push(...this.tempFields);}
   this._fieldsAt=this.time;this._fields=out;this._fieldCount=new Map();return out;};
  const DOME_LEVEL=2.5;// tiles of dome height per terrain level
- const fieldReach=(g,f,e)=>{const d=Math.hypot(e.x-f.x,e.y-f.y);if(d>f.r)return false;if(f.temp)return true;const air=e.kind==='unit'&&D.units[e.type]?.air;if(f.ground&&air)return false;
-  if(!f.dome)return true;const dh=Math.abs((g.tile(e.x,e.y)?.height||0)+(air?2:0)-f.h)*DOME_LEVEL;return d*d+dh*dh<=f.r*f.r;};
+ const fieldReach=(g,f,e)=>{const d=Math.hypot(e.x-f.x,e.y-f.y);if(f.temp)return d<=f.r;const air=e.kind==='unit'&&D.units[e.type]?.air;if(f.ground&&air)return false;
+  if(!f.dome)return d<=f.r;const height=(g.tile(e.x,e.y)?.height||0)+(air?2:0);return d<=g.elevationReach(f.r,f.h,height);};
  P.fieldReaches=function(f,e){return fieldReach(this,f,e);};
  P.fieldSlow=function(u){const fields=this.slowFields();if(!fields.length||u.kind!=='unit')return null;let best=null;
   for(const f of fields)if(f.temp&&(f.fixed||f.burnFixed)&&this.hostile(f.owner,u.owner)&&Math.hypot(u.x-f.x,u.y-f.y)<=f.r){best??={slow:0,attack:0,burn:0};if((f.fixed||0)>best.slow){best.slow=f.fixed;best.name=f.name;best.color=f.color;}if((f.burnFixed||0)>best.burn){best.burn=f.burnFixed;best.burnBy=f.owner;best.burnName=f.name;best.burnColor=f.color;}}
@@ -475,9 +503,9 @@ function install(Game,D){
   return best;};
  P.go=function(u,v,dt,...rest){const f=u.fx;{const bp=this.players[u.owner];if(bp?.buffUntil>this.time&&bp.buff.move)dt*=1+bp.buff.move;}const fs=this.fieldSlow(u);if(fs?.slow>0){dt*=1-fs.slow;H.float(this,u,fs.name+' -'+Math.round(fs.slow*100)+'%',fs.color,{gap:7});}if(f){if(f.deployed||f.deployingUntil>this.time||f.stunUntil>this.time||f.polyUntil>this.time||f.stoneUntil>this.time)return false;if(f.slowUntil>this.time)dt*=1-f.slow;if(f.hasteUntil>this.time)dt*=1+(f.moveHaste||0);}
   const m=mod(this,u);if(m?.speedMul)dt*=m.speedMul(this,u,H)||1;if(u.kind==='unit'){const um=upMods(this,u.owner);if(um)dt*=1+(um.unit[u.type]?.speed||0)+(def(u)?.worker?um.workers.speed:0);}const pa=patronOf(this,u.owner);if(pa?.speed&&u.kind==='unit')dt*=pa.speed;return base.go.call(this,u,v,dt,...rest);};
- P.tickUnit=function(u,dt){const f=u.fx;
-  if(f&&(f.stunUntil>this.time||f.polyUntil>this.time||f.stoneUntil>this.time)){u.action='idle';u.cooldown=Math.max(u.cooldown||0,.1);return;}
-  if(f?.deployingUntil>this.time){u.action='idle';return;}
+ P.tickCivilUnitStatus=function(u,dt){const f=u.fx;
+  if(f&&(f.stunUntil>this.time||f.polyUntil>this.time||f.stoneUntil>this.time)){u.action='idle';u.cooldown=Math.max(u.cooldown||0,.1);return true;}
+  if(f?.deployingUntil>this.time){u.action='idle';return true;}
   if(f?.burrowed&&(u.order&&u.order.kind!=='hold'))this.civBurrow(u,false);
   if(f?.deployed&&u.order?.kind==='move'){f.deployed=false;f.deployingUntil=this.time+3;}
   if(u.castQueue){const q=u.castQueue,t=q.id!==undefined?this.entity(q.id):q,a=abilityOf(this,u);
@@ -486,9 +514,10 @@ function install(Game,D){
    else if(dist(u,t)<=(a.range||8)){u.castQueue=null;u.order=null;u.path=[];u.destination=null;this.ability([u.id],q.id!==undefined?{id:q.id,x:t.x,y:t.y}:{x:q.x,y:q.y});}}
   const m=mod(this,u);let as=m?.attackSpeed?.(this,u,H)||1;if(f?.hasteUntil>this.time)as*=1+(f.haste||0);{const fs=this.fieldSlow(u);if(fs?.attack)as*=1-fs.attack;
    // Wards burn intruders: damage builds up and lands in 5-point pulses, so armor applies as to any blow.
-   if(fs?.burn>0){u.wardBurn=(u.wardBurn||0)+fs.burn*dt;if(u.wardBurn>=5){u.wardBurn-=5;H.hurt(this,u,5,fs.burnBy);H.float(this,u,fs.burnName,fs.burnColor,{gap:4});if(u.hp<=0)return;}}}if(as!==1)u.cooldown=Math.max(0,(u.cooldown||0)-dt*(as-1));
-  return base.tickUnit.call(this,u,dt);};
- P.tickBuilding=function(b,dt){if(b.crawling||b.rootingUntil>this.time)return;const m=mod(this,b);let mul=b.queue?.length&&m?.productionMul?m.productionMul(this,b,H):1;const bp=this.players[b.owner];if(b.queue?.length&&b.queue[0].kind==='unit'){const pa=patronOf(this,b.owner);if(pa?.train)mul*=pa.train;if(bp?.rushUntil>this.time)mul*=bp.rushMul||1;mul*=1+(upMods(this,b.owner)?.bld[b.type]?.train||0);}
+   if(fs?.burn>0){u.wardBurn=(u.wardBurn||0)+fs.burn*dt;if(u.wardBurn>=5){u.wardBurn-=5;H.hurt(this,u,5,fs.burnBy);H.float(this,u,fs.burnName,fs.burnColor,{gap:4});if(u.hp<=0)return true;}}}if(as!==1)u.cooldown=Math.max(0,(u.cooldown||0)-dt*(as-1));
+  return false;};
+ P.tickUnit=function(u,dt){if(this.tickCivilUnitStatus(u,dt))return;return base.tickUnit.call(this,u,dt);};
+ P.tickBuilding=function(b,dt){if(b.progress>=1)b.fieldBorn??=this.time;if(b.crawling||b.rootingUntil>this.time)return;const m=mod(this,b);let mul=b.queue?.length&&m?.productionMul?m.productionMul(this,b,H):1;const bp=this.players[b.owner];if(b.queue?.length&&b.queue[0].kind==='unit'){const pa=patronOf(this,b.owner);if(pa?.train)mul*=pa.train;if(bp?.rushUntil>this.time)mul*=bp.rushMul||1;mul*=1+(upMods(this,b.owner)?.bld[b.type]?.train||0);}
   // Overload Grid: armed structures reload twice as fast.
   if(bp?.gridUntil>this.time&&b.progress>=1&&(D.buildings[b.type]?.armed||D.buildings[b.type]?.kind==='defense'))b.attackTimer=(b.attackTimer||0)-dt;return base.tickBuilding.call(this,b,dt*mul);};
  P.canTarget=function(u,t){const f=t.fx;if(f){if(f.phaseUntil>this.time)return false;if((f.burrowed||f.cloakUntil>this.time)&&!H.near(this,t,8,v=>this.hostile(v.owner,t.owner)&&D.units[v.type]?.detector).length)return false;}return base.canTarget.call(this,u,t);};
@@ -536,7 +565,7 @@ function install(Game,D){
   // Defense
   case'heal':{const own=H.near(g,pt,r,e=>e.owner===b.owner&&e.hp<e.maxHp);if(!own.length)return false;for(const e of own)H.heal(g,e,S.amount);return;}
   case'ward':{const own=H.near(g,pt,r,e=>e.owner===b.owner);if(!own.length)return false;for(const e of own)H.fx(e).invulnUntil=g.time+S.dur;return;}
-  case'shield':{const own=H.near(g,pt,r,e=>e.owner===b.owner&&e.kind==='unit');if(!own.length)return false;for(const e of own){const f=H.fx(e);f.shield=(f.shield||0)+S.amount/(def(e)?.brood||1);f.shieldName||=label;g.effects.push({kind:'heal',x:e.x,y:e.y,owner:b.owner,time:.7,max:.7});}H.ring(g,pt,r,'#8fd3ff',b.owner);return;}
+  case'shield':{const own=H.near(g,pt,r,e=>e.owner===b.owner&&e.kind==='unit');if(!own.length)return false;for(const e of own){const f=H.fx(e);f.shield=Math.max(f.shield||0,S.amount/(def(e)?.brood||1));f.shieldName||=label;g.effects.push({kind:'heal',x:e.x,y:e.y,owner:b.owner,time:.7,max:.7});}H.ring(g,pt,r,'#8fd3ff',b.owner);return;}
   case'summon':{for(let i=0;i<S.n;i++){const a=i/S.n*Math.PI*2;H.spawn(g,S.unitId,b.owner,pt.x+Math.cos(a)*1.2,pt.y+Math.sin(a)*1.2);}return;}
   case'restore':{const own=buildings(g).filter(e=>e.owner===b.owner&&e.hp>0&&e.hp<e.maxHp);if(!own.length)return false;for(const e of own){e.hp=Math.min(e.maxHp,e.hp+e.maxHp*S.pct);g.effects.push({kind:'heal',x:e.x,y:e.y,owner:b.owner,time:1,max:1});}return;}
   case'bloom':tempField(g,pt,r,b.owner,S,label,{color:S.color||'#b8e08f',fixed:S.slow});return;
@@ -556,14 +585,14 @@ function install(Game,D){
    case'haste':case'ward':case'shield':return crowd(g,b,e=>mine(e)&&g.time-(e.hitAt??-99)<4,(S.type==='ward'?3:2)-rich,r);
    case'summon':{const target=crowd(g,b,foe,3,6);if(!target)return null;const near=H.near(g,target,8,e=>e.owner===b.owner&&!def(e)?.worker);return near.length>=2?{x:near[0].x,y:near[0].y}:null;}
    case'tribute':return p.stock[0]<150||rich?true:null;
-   case'harvest':return own.filter(u=>u.order?.kind==='gather').length>=8||null;
+   case'harvest':return own.filter(u=>['gather','extract'].includes(u.order?.kind)).length>=8||null;
    case'forge':case'rush':return buildings(g).filter(x=>x.owner===p.id&&x.queue?.length&&x.queue[0].kind==='unit').length>=(S.type==='rush'?3:2)||null;
    case'restore':return buildings(g).some(x=>x.owner===p.id&&x.hp>0&&x.progress>=1&&x.hp<x.maxHp*.6)||null;
    case'grid':return buildings(g).some(x=>x.owner===p.id&&def(x)?.armed&&H.enemies(g,x,def(x).range||6).length>=3)||null;
    case'buff':case'reveal':return army.filter(u=>g.time-(u.hitAt??-99)<4).length>=6||null;}return null;}
- function patronPower(pd){const S=pd.patron;
-  const h={target:GLOBAL_POWERS.includes(S.type)?'none':'point',cooldown:S.cooldown||PATRON_COOLDOWN,radius:S.r||3,needs:(g,b)=>{if(!has(g,b.owner,pd.requires))return 'Research '+pd.name+' first.';const p=g.players[b.owner],fv=FAVOR[p.faction];if((p.special||0)<PATRON_FAVOR)return 'Needs '+PATRON_FAVOR+' '+fv.name+' ('+Math.floor(p.special||0)+' now).';if(S.type==='summon'&&g.population(b.owner)+S.n*(D.units[S.unitId]?.pop||1)>g.capacity(b.owner))return 'Not enough population room.';return null;}};
-  h.use=(g,b,pt)=>{const r=runPower(g,b,pt,S,pd.name);if(r!==false)g.players[b.owner].special-=PATRON_FAVOR;return r;};
+ function patronPower(pd){const S=pd.patron,cost=S.favor??PATRON_FAVOR;
+  const h={target:GLOBAL_POWERS.includes(S.type)?'none':'point',cooldown:S.cooldown||PATRON_COOLDOWN,radius:S.r||3,needs:(g,b)=>{if(!has(g,b.owner,pd.requires))return 'Research '+pd.name+' first.';const p=g.players[b.owner],fv=FAVOR[p.faction];if((p.special||0)<cost+(p.ai?(g.powerResourceReserve?.(p.id)??g.captiveReserve?.(p.id)??0):0))return 'Needs '+cost+' '+fv.name+' ('+Math.floor(p.special||0)+' now).';if(S.type==='summon'&&g.population(b.owner)+S.n*(D.units[S.unitId]?.pop||1)>g.capacity(b.owner))return 'Not enough population room.';return null;}};
+  h.use=(g,b,pt)=>{const r=runPower(g,b,pt,S,pd.name);if(r!==false)g.players[b.owner].special-=cost;return r;};
   h.ai=(g,b)=>aiPower(g,b,S,(g.players[b.owner].special||0)>=100?1:0,3);h.themed=true;return h;}
  function signaturePower(pd){const S=pd.signature;
   const h={target:GLOBAL_POWERS.includes(S.type)?'none':'point',cooldown:S.cooldown,cost:S.cost,radius:S.r||3,needs:(g,b)=>has(g,b.owner,pd.requires)?null:'Research '+pd.name+' first.'};
@@ -577,7 +606,7 @@ function install(Game,D){
   if(a.cost)this.pay(b.owner,a.cost);(b.powerReady||={})[key]=this.time+(a.cooldownFor?a.cooldownFor(this,b,point,H):a.cooldown||0);this.say(D.buildings[b.type].powers.find(p=>p.key===key).name+'.',b.owner);return{ok:true};};
 
  // Periodic rules: damage over time, status expiry, civilization auras, and AI use of abilities and powers.
- P.tick=function(dt){const r=base.tick.call(this,dt);if(this.paused||this.winner!==null)return r;
+ P.tick=function(dt){this.slowFields();const r=base.tick.call(this,dt);this.slowFields();if(this.paused||this.winner!==null)return r;
   // Oracle's Sight: the whole map is visible for its duration.
   for(const p of this.players)if(p.revealUntil>this.time){p.visible?.fill?.(1);p.explored?.fill?.(1);}
   this.civClock=(this.civClock||0)+dt;if(this.civClock<.25)return r;const step=this.civClock;this.civClock=0;
@@ -592,7 +621,7 @@ function install(Game,D){
   // Automatic special attacks.
   for(const u of units(this)){const d=def(u),A=d?.auto;if(!A||u.hp<=0||u.embarkedBy||(u.autoReady||0)>this.time)continue;if(u.fx&&(u.fx.stunUntil>this.time||u.fx.polyUntil>this.time||u.fx.stoneUntil>this.time))continue;
    // Only units actually in a fight look for a target, which keeps big armies cheap.
-   if(u.action!=='attack'&&this.time-(u.hitAt??-99)>3){u.autoReady=this.time+.75;continue;}
+   if(u.action!=='attack'&&this.time-(u.hitAt??-99)>3){u.autoCooldownUntil??=0;u.autoReady=this.time+.75;continue;}
    const range=Math.max(1.2,this.range?this.range(u):(d.range||1)),foes=r=>H.enemies(this,u,r).filter(e=>this.visible(u.owner,e)).sort((a,b)=>dist(u,a)-dist(u,b)),dmg=d.damage||8,col=this.players[u.owner]?.faction==='infernal'?'#ff6a3a':'#ffd479';let fired=false;
    switch(A.kind){
     case'volley':{const t=foes(range+.3).slice(0,4);if(t.length<2)break;for(const e of t){this.damage(e,dmg*.8,u);this.effects.push({kind:'tracer',x:u.x,y:u.y,dx:e.x-u.x,dy:e.y-u.y,owner:u.owner,color:col,time:.5,max:.5});}fired=true;break;}
@@ -614,7 +643,7 @@ function install(Game,D){
     case'chain':{const t=foes(range+.3).find(e=>e.kind==='unit');if(!t)break;this.damage(t,dmg*1.4,u);this.effects.push({kind:'bolt',x:t.x,y:t.y,owner:u.owner,time:.45,max:.45,color:'#b48cff'});let from=t;const hitSet=new Set([t]);
      for(let i=0;i<3;i++){const n=H.enemies(this,from,3,e=>!hitSet.has(e)&&e.kind==='unit')[0];if(!n)break;hitSet.add(n);this.damage(n,dmg*.8,u);this.effects.push({kind:'tracer',x:from.x,y:from.y,dx:n.x-from.x,dy:n.y-from.y,owner:u.owner,color:'#b48cff',time:.45,max:.45});from=n;}fired=true;break;}
     case'sprint':{if(!foes(6).length)break;const fx=H.fx(u);fx.hasteUntil=this.time+4;fx.haste=0;fx.moveHaste=.6;H.cast(this,u,'#ffd479',1,'speedlines');fired=true;break;}}
-   if(fired){u.autoReady=this.time+A.cd;H.float(this,u,A.name+'!','#ffd479',{force:true,big:true});H.cast(this,u,col,.8);}else u.autoReady=this.time+1;}
+   if(fired){u.autoReady=this.time+A.cd;u.autoCooldownUntil=u.autoReady;H.float(this,u,A.name+'!','#ffd479',{force:true,big:true});H.cast(this,u,col,.8);}else{u.autoCooldownUntil??=0;u.autoReady=this.time+1;}}
   // Fire breath.
   for(const u of units(this)){const d=def(u),B=d?.breath;if(!B||u.hp<=0||u.embarkedBy||(u.breathReady||0)>this.time)continue;if(u.fx&&(u.fx.stunUntil>this.time||u.fx.polyUntil>this.time))continue;
    if(u.action!=='attack'&&this.time-(u.hitAt??-99)>3){u.breathReady=this.time+.75;continue;}
@@ -644,15 +673,12 @@ function earnFavor(g,p,step){const own=buildings(g).filter(b=>b.owner===p.id&&b.
   case'humans':{const n=own.filter(b=>MILITARY.includes(kind(b))).length;if(n)H.favor(g,p,.06*n*step,hq);break;}
   case'machines':{const n=Math.min(10,own.filter(b=>kind(b)==='house').length);if(n)H.favor(g,p,.09*n*step,hq);break;}
   case'insects':{const t=p.matchStats?.trained||{};let total=0;for(const [id,n] of Object.entries(t))total+=n*(D.units[id]?.worker?.5:1.5);const last=p.jellyMark??0;p.jellyMark=total;if(total>last)H.favor(g,p,total-last,hq);break;}
-  case'wizards':{const academies=own.filter(b=>MILITARY.includes(kind(b))||kind(b)==='lab');if(!academies.length)break;let studying=0;for(const u of units(g)){if(u.owner!==p.id||u.hp<=0||!def(u)?.worker||u.order||u.embarkedBy)continue;const a=academies.find(b=>dist(b,u)<=3.5+(def(b).size||1));if(a&&studying<6){studying++;H.float(g,u,'Studying','#c8a8ff',{gap:8});}}H.favor(g,p,(.02*academies.length+.12*studying)*step,academies[0]);break;}
+  case'wizards':break; // Mana now requires an explicit academy assignment.
   case'elders':{const RACE={elders_b3:'goblin',elders_b4:'dwarf',elders_b5:'elf',elders_b6:'orc',elders_b7:'goblin',elders_b8:'troll',elders_b9:'dwarf'},races=new Set(own.map(b=>RACE[b.type]).filter(Boolean)).size;if(races)H.favor(g,p,.012*races*races*step,hq);break;}
   case'dragons':{let n=0;for(const u of units(g))if(u.owner===p.id&&u.hp>0&&/Drake|Dragon|Wyvern|Whelp/.test(def(u)?.name||'')&&def(u).name!=='Dragon Sage')n++;if(n)H.favor(g,p,.04*Math.min(8,n)*step,hq);break;}
   case'myth':{const n=own.filter(b=>['myth_b5','myth_b8','myth_b10','myth_b11'].includes(b.type)).length;if(n)H.favor(g,p,.08*n*step,own.find(b=>['myth_b5','myth_b8','myth_b10','myth_b11'].includes(b.type)));break;}
  }}
-// Wizard AI: once the economy is running, two Apprentices study beside an academy.
-function aiStudy(g,p){if(p.faction!=='wizards'||g.time<150)return;const ws=units(g).filter(u=>u.owner===p.id&&u.hp>0&&def(u)?.worker&&!u.embarkedBy);if(ws.length<10)return;const academies=buildings(g).filter(b=>b.owner===p.id&&b.hp>0&&b.progress>=1&&(MILITARY.includes(def(b)?.kind)||def(b)?.kind==='lab'));if(!academies.length)return;
- const near=u=>academies.find(b=>dist(b,u)<=3.5+(def(b).size||1));const studying=ws.filter(u=>!u.order&&near(u)).length;if(studying>=2)return;const w=ws.filter(u=>u.order?.kind==='gather').sort((a,b)=>dist(a,academies[0])-dist(b,academies[0]))[0];if(!w)return;const a=academies[0],ang=(w.id%6)*1.05;g.order([w.id],{kind:'move',x:a.x+Math.cos(ang)*((def(a).size||1)+1.5),y:a.y+Math.sin(ang)*((def(a).size||1)+1.5)});w.aiLogistics='study';}
-function aiAct(g,p,m){aiStudy(g,p);const cfg=H.config(g,p),skill=cfg.abilities?1:(cfg.grade??0)>=2?.75:.4;if(Math.random()>skill)return;
+function aiAct(g,p,m){const cfg=H.config(g,p),skill=cfg.abilities?1:(cfg.grade??0)>=2?.75:.4;if(Math.random()>skill)return;
   if(m.abilities)for(const u of units(g)){if(u.owner!==p.id||u.hp<=0||u.embarkedBy)continue;const d=D.units[u.type],a=d?.ability&&m.abilities[d.ability];if(!a||!a.ai)continue;if(u.abilityCooldown>0&&a.target!=='toggle')continue;const t=a.ai(g,u,H);if(t)g.ability([u.id],t===true?undefined:t);}
   // Pledge to a patron early: varied by seed and seat, so the same civilization does not always choose alike.
   if(g.time>25&&!p.tech.some(id=>D.research[id]?.kind==='patron')){const hq=buildings(g).find(b=>b.owner===p.id&&b.hp>0&&b.progress>=1&&def(b)?.kind==='hq');const ids=PATRONS[p.faction]?.map((_,i)=>p.faction+'_patron_'+(i+1))||[];const pick=ids[((g.options?.seed||0)*7+p.id*5+Math.floor(g.time/600))%Math.max(1,ids.length)];if(hq&&pick&&!hq.queue?.some(q=>q.type===pick)&&g.affordable(p.id,D.research[pick].cost))g.queue(hq.id,pick,'research');}

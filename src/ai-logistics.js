@@ -2,6 +2,8 @@
 (function(root){
 const FAI=()=>root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+// Field sources that are not the civilization's tower (Insects: the Nutrient Extractor lays pheromone ground).
+const FIELD_SOURCE={insects:'insects_b2'};
 function defenseBudget(p,d,E){
  if(E.protectedSpend(p,d))return true;
  const plan=p.aiSustainability;
@@ -20,7 +22,7 @@ function fortify(g,p,ctx){
  for(const plan of plans)for(const q of plan.gates){const mid=at(q);if(mid&&!mid.gateId&&g.gatePlan(mid.id,p.id).ok)g.convertWallToGate(mid.id,p.id);}
  if(g.time<(s.defenseAt||180))return;s.defenseAt=g.time+8;
  const unsafe=q=>ctx.enemy.some(e=>g.def(e)?.damage>0&&!g.def(e).worker&&dist(e,q)<(g.def(e).range||1)+5);
- const w=workers.find(u=>!['build','repair','extract'].includes(u.order?.kind)&&!(u.aiScoutUntil>g.time)&&!u.carry&&!unsafe(u));
+ let w=workers.find(u=>!['build','repair','extract'].includes(u.order?.kind)&&!(u.aiScoutUntil>g.time)&&!u.carry&&!unsafe(u));
  if(!w||workers.length<3||p.aiSustainability?.bootstrap||p.aiSustainability?.relocation||p.aiSustainability?.tradeFirst||p.aiState?.recovery?.stalled)return;
  const snap=q=>({x:Math.floor(q.x)+.5,y:Math.floor(q.y)+.5}),known=q=>q.x>1&&q.y>1&&q.x<g.n-2&&q.y<g.n-2&&g.known(p.id,q);
  const viable=q=>known(q)&&!unsafe(q)&&(at(q)||!g.placement(wall.id,p.id,q.x,q.y))&&!Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.amount>0&&Math.max(Math.abs(n.x-q.x),Math.abs(n.y-q.y))<2);
@@ -30,12 +32,29 @@ function fortify(g,p,ctx){
   const goal=g.approach(w,b,1.3);if(dist(g.path(w,goal).at(-1)||w,goal)<1.5){g.order([w.id],{kind:'build',target:b.id});return;}
  }
  const hq=buildings.filter(b=>g.def(b).kind==='hq'&&b.progress>=1).sort((a,b)=>dist(a,p.home)-dist(b,p.home))[0];
+ // The ring is the outline of the square plus a bulge around every deposit on or near the line: deposits stay
+ // inside with two clear tiles for a collector (the line stays 2+ tiles away), and no wall is placed over or beside them.
+ const ringCells=(c,r)=>{const deposits=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>0&&Math.max(Math.abs(n.x-c.x),Math.abs(n.y-c.y))<=r+2);
+  const allowed=(x,y)=>Math.max(Math.abs(x-c.x),Math.abs(y-c.y))<=r+.01||deposits.some(n=>Math.max(Math.abs(x-n.x),Math.abs(y-n.y))<=3.1);
+  // Cliffs (2+ levels), water and rock are natural wall: the line follows the land that can really be walked from the
+  // headquarters, and only steps that lead out of it on foot need a wall. Unknown ground is treated as open.
+  const tileAt=(x,y)=>{if(x<0||y<0||x>=g.n||y>=g.n)return null;const i=Math.floor(y)*g.n+Math.floor(x);return p.explored[i]?{water:!!(p.knownTiles[i]&128),h:p.knownTiles[i]&127}:{water:false,h:null};};
+  const walk=(x,y)=>{const t=tileAt(x,y);return!!t&&!t.water&&!(t.h!==null&&g.rockTerrain(t.h));},step=(ax,ay,bx,by)=>{const a=tileAt(ax,ay),b=tileAt(bx,by);return walk(bx,by)&&(a.h===null||b.h===null||Math.abs(a.h-b.h)<2);};
+  const key=(x,y)=>Math.floor(y)*g.n+Math.floor(x),region=new Set(),queue=[{x:Math.floor(c.x)+.5,y:Math.floor(c.y)+.5}];region.add(key(queue[0].x,queue[0].y));
+  for(let i=0;i<queue.length;i++){const q=queue[i];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const v={x:q.x+dx,y:q.y+dy};if(region.has(key(v.x,v.y))||!allowed(v.x,v.y)||!step(q.x,q.y,v.x,v.y))continue;if(dx&&dy&&(!step(q.x,q.y,q.x+dx,q.y)||!step(q.x,q.y,q.x,q.y+dy)))continue;region.add(key(v.x,v.y));queue.push(v);}}
+  const cells=[];for(const q of queue){let exit=false;for(let dy=-1;dy<=1&&!exit;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const v={x:q.x+dx,y:q.y+dy};if(!region.has(key(v.x,v.y))&&step(q.x,q.y,v.x,v.y)){exit=true;break;}}if(exit)cells.push(q);}
+  return cells;};
+ // A deposit discovered after the ring was planned and lying on an unbuilt part of it: reshape only that section
+ // (same centre and size, same gates where they still lie on the line), so no second ring or extra gates appear.
+ for(const plan of plans){if(plan.kind!=='town'||plan.r==null)continue;const deps=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>0);
+  if(!plan.cells.some(q=>!at(q)&&deps.some(n=>Math.max(Math.abs(n.x-q.x),Math.abs(n.y-q.y))<2)))continue;
+  plan.cells=ringCells(plan,plan.r);const on=q=>plan.cells.some(v=>dist(v,q)<.1);plan.gates=plan.gates.filter(on);plan.gateCells=plan.gateCells.filter(on);}
  if(hq&&!plans.some(a=>a.kind==='town'&&dist(a,hq)<10)){
   const c=snap(hq),base=rank===1?7:9;
   // Choose a perimeter that can actually close; a resource/building gap is not a defense.
   // Known water and cliff faces can replace sections of the line.
   let r=base,best=Infinity;
-  for(const radius of [base,base+2,base+4,base+6]){
+  for(let radius=base;radius<=base+12;radius++){
    let gaps=0,unknown=0;const height=p.knownTiles[Math.floor(c.y)*g.n+Math.floor(c.x)]&127;
    for(let k=-radius;k<=radius;k++)for(const q of [{x:c.x+k,y:c.y-radius},{x:c.x+k,y:c.y+radius},{x:c.x-radius,y:c.y+k},{x:c.x+radius,y:c.y+k}]){
     if(!known(q)){unknown++;continue;}const tile=p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)];
@@ -43,44 +62,74 @@ function fortify(g,p,ctx){
    }
    const score=gaps*8+unknown*12+radius*.1;if(score<best){best=score;r=radius;}
   }
-  const cells=[],gates=[],gateCells=[];
+  const cells=ringCells(c,r),gates=[],gateCells=[];
+  // One gate per side at most (four in all): on each side, the wall cell nearest the middle of that side whose two
+  // neighbours along the line are wall cells too gets the three-piece gate.
   for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){
-   // A river can split one side into several land crossings: each needs its own gate.
-   const runs=[];let run=[];
-   for(let k=-r;k<=r;k++){
-    const q={x:c.x+dx*r-dy*k,y:c.y+dy*r+dx*k};
-    if(!viable(q)||run.length&&g.height(q.x,q.y)!==g.height(run.at(-1).x,run.at(-1).y)){if(run.length)runs.push(run);run=[];}
-    if(viable(q))run.push(q);
-   }if(run.length)runs.push(run);
-   for(const strip of runs){
-    const candidates=strip.slice(1,-1).sort((a,b)=>dist(a,c)-dist(b,c));
-    for(const q of candidates){if(gates.some(v=>dist(v,q)<3))continue;const goal=g.approach(w,{...q,size:wall.size},1.3);if(dist(g.path(w,goal).at(-1)||w,goal)>1.5)continue;
-     gates.push(q);for(let k=-1;k<=1;k++)gateCells.push({x:q.x-dy*k,y:q.y+dx*k});break;
-    }
-   }
+   const side={x:c.x+dx*r,y:c.y+dy*r},facing=cells.filter(q=>(q.x-c.x)*dx+(q.y-c.y)*dy>=Math.abs((q.x-c.x)*-dy+(q.y-c.y)*dx)).sort((a,b)=>dist(a,side)-dist(b,side));
+   for(const q of facing){if(gates.some(v=>dist(v,q)<3)||!viable(q))continue;const parts=[-1,0,1].map(k=>({x:q.x-dy*k,y:q.y+dx*k}));if(!parts.every(v=>cells.some(u=>dist(u,v)<.1)&&viable(v)))continue;const goal=g.approach(w,{...q,size:wall.size},1.3);if(dist(g.path(w,goal).at(-1)||w,goal)>1.5)continue;
+    gates.push(q);gateCells.push(...parts);break;}
   }
-  for(let k=-r;k<=r;k++)for(const q of [{x:c.x+k,y:c.y-r},{x:c.x+k,y:c.y+r},{x:c.x-r,y:c.y+k},{x:c.x+r,y:c.y+k}])if(!cells.some(v=>dist(v,q)<.1))cells.push(q);
-  plans.push({...c,kind:'town',gates,gateCells,cells,towers:[{x:c.x+r-3,y:c.y},{x:c.x-r+3,y:c.y},{x:c.x,y:c.y+r-3},{x:c.x,y:c.y-r+3}].slice(0,Math.min(4,rank+1)),mines:gates.flatMap(q=>{const horizontal=Math.abs(q.x-c.x)>Math.abs(q.y-c.y),dx=horizontal?Math.sign(q.x-c.x):0,dy=horizontal?0:Math.sign(q.y-c.y);return[-2,0,2].slice(0,rank===1?1:3).map(k=>({x:q.x+dx*3-dy*k,y:q.y+dy*3+dx*k}));})});
+  plans.push({...c,r,kind:'town',gates,gateCells,cells,towers:[{x:c.x+r-3,y:c.y},{x:c.x-r+3,y:c.y},{x:c.x,y:c.y+r-3},{x:c.x,y:c.y-r+3}].slice(0,Math.min(4,rank+1)),mines:gates.flatMap(q=>{const horizontal=Math.abs(q.x-c.x)>Math.abs(q.y-c.y),dx=horizontal?Math.sign(q.x-c.x):0,dy=horizontal?0:Math.sign(q.y-c.y);return[-2,0,2].slice(0,rank===1?1:3).map(k=>({x:q.x+dx*3-dy*k,y:q.y+dy*3+dx*k}));})});
  }
- if(book.chokepoints&&g.time>=(s.chokeDefenseAt||0)){
-  s.chokeDefenseAt=g.time+45;
-  for(const cp of E.findChokePoints(g,p,ctx.config)){
-   if(plans.filter(a=>a.kind==='choke').length>=(rank===4?3:1)||plans.some(a=>dist(a,cp)<14))continue;
+ // Choke points, toward the most dangerous enemy first: a short wall with a gate, a tower behind it and mines in front
+ // on a bottleneck (a narrow pass or a ramp between heights) of that enemy's walking route. There is no fixed number:
+ // the first needs no army (it is the weak player's best defence); each later one is planned once every earlier
+ // one is complete and the army has grown (6 soldiers, plus 3 per choke beyond the first), and each is bought whole only when the bank covers all of it. They start near home and move
+ // outward, because a new one must lie clear of the existing ones. Open ground with no bottleneck gets an outpost:
+ // the same wall, tower and mines across the route, which an enemy can walk around but not without a fight.
+ const chokeDone=plan=>plan.cells.every(q=>at(q)||nearDeposit(q))&&(plan.fields||[]).every(q=>buildings.some(b=>b.type===q.type&&dist(b,q)<3))&&plan.towers.every(q=>buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5));
+ // A deposit (and the two tiles around it, kept clear for a collector) cannot carry wall: a line stops short of it.
+ const nearDeposit=q=>Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.amount>0&&Math.max(Math.abs(n.x-q.x),Math.abs(n.y-q.y))<2);
+ const chokeLine=(cp,outpost)=>{if(nearDeposit(cp))return null;
    const angle=(cp.approach||0)+Math.PI/2,dx=Math.round(Math.cos(angle)),dy=Math.round(Math.sin(angle)),cells=[];let sealed=0;
-   for(const sign of [-1,1]){for(let k=1;k<=8;k++){const q=snap({x:cp.x+dx*k*sign,y:cp.y+dy*k*sign});if(!known(q))break;if(g.blocked(q.x,q.y,false,p.id)||Math.abs((p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)]&127)-(p.knownTiles[Math.floor(cp.y)*g.n+Math.floor(cp.x)]&127))>=2){sealed++;break;}cells.push(q);}}
+   for(const sign of [-1,1]){for(let k=1;k<=(outpost?3:8);k++){const q=snap({x:cp.x+dx*k*sign,y:cp.y+dy*k*sign});if(!known(q))break;if(g.blocked(q.x,q.y,false,p.id)||Math.abs((p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)]&127)-(p.knownTiles[Math.floor(cp.y)*g.n+Math.floor(cp.x)]&127))>=2){sealed++;break;}if(nearDeposit(q))break;cells.push(q);}}
    cells.push(snap(cp));cells.sort((a,b)=>(a.x-b.x)*dx+(a.y-b.y)*dy);
-   if(sealed!==2||cells.length<5||cells.length>13)continue;
+   if(!outpost&&(sealed!==2||cells.length<5||cells.length>13))return null;if(outpost&&cells.length<5)return null;
    const mid=cells[Math.floor(cells.length/2)],gateCells=[-1,0,1].map(k=>({x:mid.x+dx*k,y:mid.y+dy*k}));
-   if(gateCells.some(q=>!cells.some(v=>dist(v,q)<.1)||!viable(q)))continue;
+   const walls=D.factions[p.faction].buildings.some(b=>b.kind==='wall');
+   if(walls&&gateCells.some(q=>!cells.some(v=>dist(v,q)<.1)||!viable(q)))return null;
    const towardHome={x:-dy,y:dx},sign=(p.home.x-mid.x)*towardHome.x+(p.home.y-mid.y)*towardHome.y>=0?1:-1;
-   plans.unshift({...mid,kind:'choke',gates:[mid],gateCells,cells,towers:[{x:mid.x+towardHome.x*sign*4,y:mid.y+towardHome.y*sign*4}],mines:[-1,1].map(k=>({x:mid.x-towardHome.x*sign*4+dx*k,y:mid.y-towardHome.y*sign*4+dy*k}))});
+   return {...mid,kind:'choke',outpost:!!outpost,ramp:!!cp.ramp,danger:cp.danger,from:cp.owner,gates:[mid],gateCells,cells,towers:[{x:mid.x+towardHome.x*sign*4,y:mid.y+towardHome.y*sign*4}],mines:[-1,1].map(k=>({x:mid.x-towardHome.x*sign*4+dx*k,y:mid.y-towardHome.y*sign*4+dy*k}))};};
+ if(book.fortifications&&g.time>=(s.chokeDefenseAt||0)){
+  s.chokeDefenseAt=g.time+30;
+  const chokes=plans.filter(a=>a.kind==='choke'),soldiers=ctx.military.filter(u=>!g.def(u).worker).length;
+  if(!chokes.some(a=>!chokeDone(a))&&(!chokes.length||soldiers>=6+3*(chokes.length-1))){
+   let added=null;
+   for(const cp of E.findChokePoints(g,p,ctx.config)){if(plans.some(a=>dist(a,cp)<14))continue;added=chokeLine(cp,false);if(added)break;}
+   // Open ground: an outpost on each danger route in turn (most dangerous first). On a route, the first outpost
+   // stands about 18 tiles out and each further one 8 tiles beyond the last.
+   for(const route of (p.aiState?.dangerRoutes||[]).slice().sort((a,b)=>b.danger-a.danger)){if(added)break;if(!route.points?.length)continue;
+    const held=plans.filter(a=>a.kind==='choke'&&route.points.some(q=>dist(q,a)<6)).length,want=18+8*held;
+    for(let i=1;i<route.points.length-1&&!added;i++){const q=route.points[i],d=dist(q,p.home);if(d<want||plans.some(a=>dist(a,q)<14))continue;if(Object.values(p.knowledge||{}).some(e=>e.kind==='building'&&g.hostile(p.id,e.owner)&&dist(e,q)<16))break;
+     const a=route.points[i-1],b=route.points[i+1];added=chokeLine({x:Math.floor(q.x)+.5,y:Math.floor(q.y)+.5,approach:Math.atan2(b.y-a.y,b.x-a.x),danger:route.danger,owner:route.owner},true);}}
+   if(added){plans.unshift(added);g.recordMatchEvent?.('chokePlanned',{owner:p.id,x:added.x,y:added.y,outpost:added.outpost,ramp:added.ramp,count:chokes.length+1});}
   }
  }
+ // Several builders close a line at once: up to four free workers (keeping two at work) each place one piece per
+ // round, so a town ring closes in minutes instead of most of the game. Traps wait until the line is sealed.
+ // Machines, Insects and Wizards have no walls: force fields, pheromone ground and arcane wards are their perimeter.
+ // Their plans keep only the towers (all four sides, since the tower is what slows or burns intruders) and mines.
+ // On a choke the field itself is the wall: Machines and Wizards put a projector or sanctum at both ends and the middle
+ // of the line; Insects put a Nutrient Extractor (pheromone ground) at both ends and an Acid Spire in the middle.
+ // It does not stop an enemy, but slows or burns everything that crosses, and the towers fire on it.
+ if(!D.factions[p.faction].buildings.some(b=>b.kind==='wall'))for(const plan of plans){
+  if(plan.kind==='choke'&&plan.cells.length&&!plan.fieldLine){plan.fieldLine=true;const ends=[plan.cells[0],plan.cells[plan.cells.length-1]],source=FIELD_SOURCE[p.faction];
+   if(source){const fit=end=>{let best=null;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const q=snap({x:end.x+dx,y:end.y+dy});if(dist(q,plan)<2||g.placement(source,p.id,q.x,q.y))continue;if(!best||dist(q,end)<dist(best,end))best=q;}return best||end;};plan.fields=[fit(ends[0]),fit(ends[1])].map(q=>({x:q.x,y:q.y,type:source}));plan.towers=[{x:plan.x,y:plan.y}];}else plan.towers=[ends[0],{x:plan.x,y:plan.y},ends[1]].map(q=>({x:q.x,y:q.y}));}
+  plan.cells=[];plan.gates=[];plan.gateCells=[];
+  if(plan.kind==='town'&&plan.r!=null&&plan.towers.length<4){const d=plan.r-3;plan.towers=[{x:plan.x+d,y:plan.y},{x:plan.x-d,y:plan.y},{x:plan.x,y:plan.y+d},{x:plan.x,y:plan.y-d}];}
+  // Mines on the approach just outside each tower, where intruders enter the field or ward.
+  if(!plan.mines.length)plan.mines=plan.towers.flatMap(t=>{const vx=Math.sign(Math.round(t.x-plan.x)),vy=Math.sign(Math.round(t.y-plan.y));return[-1.5,1.5].map(k=>({x:Math.floor(t.x+vx*4-vy*k)+.5,y:Math.floor(t.y+vy*4+vx*k)+.5}));});}
+ let lead=true;
+ const round=()=>{
  const goals=[...workers.filter(u=>u.id!==w.id).slice(0,6),...buildings.filter(b=>b.progress>=1&&['hq','extractor','deepMine','market'].includes(g.def(b).kind)).map(b=>g.approach(w,b,1))];
  // Preserve the discovered approaches outside the perimeter, not only indoor jobs.
- for(const plan of plans){const radius=Math.max(...plan.cells.map(q=>Math.max(Math.abs(q.x-plan.x),Math.abs(q.y-plan.y))))+8;for(let k=0;k<16;k++){const q=snap({x:plan.x+Math.cos(k*Math.PI/8)*radius,y:plan.y+Math.sin(k*Math.PI/8)*radius});if(known(q)&&!g.blocked(q.x,q.y,false,p.id))goals.push(q);}}
+ for(const plan of plans){if(!plan.cells.length)continue;const radius=Math.max(...plan.cells.map(q=>Math.max(Math.abs(q.x-plan.x),Math.abs(q.y-plan.y))))+8;for(let k=0;k<16;k++){const q=snap({x:plan.x+Math.cos(k*Math.PI/8)*radius,y:plan.y+Math.sin(k*Math.PI/8)*radius});if(known(q)&&!g.blocked(q.x,q.y,false,p.id))goals.push(q);}}
  const baseRoutes=new Map();
  const buy=(d,q)=>{
+  // Housing comes before more fortification: walls bought while capped at the population limit leave nothing to
+  // man them (unless the bank covers both). Deep-mine Ore is protected separately (civ-mechanics). A started line is always finished.
+  if(!ctx.enemy.some(e=>g.def(e)?.damage>0&&!g.def(e).worker&&dist(e,p.home)<20)&&g.capacity(p.id)-g.population(p.id)<3&&g.capacity(p.id)<200&&p.stock[0]<d.cost[0]+300)return false;
   q=snap(q);if(!d||!known(q)||unsafe(q)||!defenseBudget(p,d,E)||!g.affordable(p.id,d.cost)||p.stock[0]-d.cost[0]<100||g.placement(d.id,p.id,q.x,q.y))return false;
   if(Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.amount>0&&(d.kind==='wall'?Math.max(Math.abs(n.x-q.x),Math.abs(n.y-q.y))<2:dist(n,q)<3)))return false;
   if(d.kind!=='wall'&&plans.some(plan=>plan.cells.some(c=>Math.max(Math.abs(c.x-q.x),Math.abs(c.y-q.y))<d.size*(22*1.6/48)+.6)))return false;
@@ -89,25 +138,45 @@ function fortify(g,p,ctx){
   if(d.kind!=='trap'&&!futureGate&&!E.keepsRoutes(g,p,d,q,w,goals,baseRoutes))return false;
   if(g.build(d.id,p.id,q.x,q.y,[w.id]).ok){s.defenseBuiltAt=g.time;s.defensePurchases=(s.defensePurchases||0)+1;p.plan='Building paid defenses with gates for friendly passage';return true;}return false;
  };
+ const chokeCost=plan=>{const c=[0,0,0,0],add=(d,n)=>d&&d.cost.forEach((v,i)=>c[i]+=v*n);add(wall,plan.cells.filter(q=>!at(q)).length);add(tower,plan.towers.filter(q=>!buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5)).length);add(trap,plan.mines.filter(q=>!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)).length);for(const q of plan.fields||[])if(!buildings.some(b=>b.type===q.type&&dist(b,q)<3))add(D.buildings[q.type],1);return c;};
  for(const plan of plans){
-  for(const q of plan.towers)if(!buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5))for(const [dx,dy]of [[0,0],[2,0],[-2,0],[0,2],[0,-2]])if(buy(tower,{x:q.x+dx,y:q.y+dy}))return;
-  if((s.defensePurchases||0)%3===2)for(const q of plan.mines)if(!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return;
+  if(plan.kind==='choke'&&!plan.started){const c=chokeCost(plan);if(!c.every((v,i)=>p.stock[i]>=v+(i===0?150:0)))continue;plan.started=true;}
+  // Extra builders in the same round only lay wall: one tower or trap purchase per round at most.
+  if(lead)for(const q of plan.fields||[])if(!buildings.some(b=>b.type===q.type&&dist(b,q)<3)&&buy(D.buildings[q.type],q))return true;
+  if(lead)for(const q of plan.towers)if(!buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5))for(const [dx,dy]of [[0,0],[2,0],[-2,0],[0,2],[0,-2]])if(buy(tower,{x:q.x+dx,y:q.y+dy}))return true;
+  const sealed=plan.cells.every(q=>at(q)||g.blocked(q.x,q.y,false,p.id===0?1:0,true));
+  // Mines go in front of a finished gate, or anywhere once the ring is sealed.
+  if(lead&&(s.defensePurchases||0)%3===2)for(const q of plan.mines)if((sealed||buildings.some(b=>b.gateId===b.id&&b.progress>=1&&dist(b,q)<4))&&!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return true;
   // A missing/unbuildable gate leaves that sector open instead of trapping workers.
   for(const gate of plan.gates){
    const parts=plan.gateCells.filter(q=>dist(q,gate)<1.5);
    if(!parts.every(viable))continue;
-   for(const q of parts)if(!at(q)&&buy(wall,q))return;
+   for(const q of parts)if(!at(q)&&buy(wall,q))return true;
   }
   const anchored=q=>buildings.some(b=>g.def(b).kind==='wall'&&Math.max(Math.abs(b.x-q.x),Math.abs(b.y-q.y))<=1.05)||[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const v={x:q.x+dx,y:q.y+dy};if(!known(v))return false;const a=p.knownTiles[Math.floor(q.y)*g.n+Math.floor(q.x)],b=p.knownTiles[Math.floor(v.y)*g.n+Math.floor(v.x)];return(b&128)||Math.abs((a&127)-(b&127))>=2;});
+  // The full town ring waits while a choke point is unfinished, unless the bank can already pay for both.
+  if(plan.kind==='town'&&p.stock[0]<900&&plans.some(a=>a.kind==='choke'&&!chokeDone(a)))continue;
   const connected=plan.cells.filter(q=>!at(q)&&anchored(q)).sort((a,b)=>dist(a,w)-dist(b,w));
-  for(const q of connected){const gate=plan.gates.filter(v=>at(v)?.gateId).sort((a,b)=>dist(a,q)-dist(b,q))[0];if(gate&&!at(q)&&buy(wall,q))return;}
-  for(const q of plan.mines)if(!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return;
- }
+  for(const q of connected){const gate=plan.gates.filter(v=>at(v)?.gateId).sort((a,b)=>dist(a,q)-dist(b,q))[0];if(gate&&!at(q)&&buy(wall,q))return true;}
+  // Some rivers divide a perimeter into more access corridors than its four sides.
+  // If closing the remaining strip would trap friendly traffic, provide another
+  // real three-piece gate instead of leaving a permanent unguarded opening.
+  if(plan.gates.length<4)for(const q of plan.cells){if(at(q)||!viable(q)||plan.gates.some(v=>dist(v,q)<3))continue;
+   for(const [dx,dy]of [[1,0],[0,1]]){const parts=[-1,0,1].map(k=>({x:q.x+dx*k,y:q.y+dy*k}));
+    if(!parts.every(v=>plan.cells.some(c=>dist(c,v)<.1)&&viable(v)&&!at(v)))continue;
+    const goal=g.approach(w,{...q,size:wall.size},1.3);if(dist(g.path(w,goal).at(-1)||w,goal)>1.5)continue;
+    plan.gates.push(q);plan.gateCells.push(...parts);g.recordMatchEvent?.('defenseGateAdded',{owner:p.id,kind:plan.kind,x:q.x,y:q.y,reason:'Preserve a separate friendly access corridor'});return true;
+   }
+  }
+  if(sealed)for(const q of plan.mines)if(!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return true;
+ } return false;};
+ const crew=[w,...workers.filter(u=>u!==w&&!['build','repair','extract'].includes(u.order?.kind)&&!(u.aiScoutUntil>g.time)&&!u.carry&&!unsafe(u))].slice(0,Math.max(1,Math.min(4,workers.length-2)));
+ for(const v of crew){w=v;if(!round())break;lead=false;}
 }
 function step(g,p,ctx){
- const D=root.FD||(typeof require!=='undefined'?require('./data.js'):null),s=(p.aiLogistics||={next:0}),own=g.entities.filter(e=>e.owner===p.id&&e.hp>0),ready=own.filter(e=>e.kind==='building'&&e.progress>=1),workers=own.filter(e=>e.kind==='unit'&&g.def(e).worker&&!e.embarkedBy),unsafe=q=>ctx.enemy.some(e=>g.def(e)?.damage>0&&dist(e,q)<(g.def(e).range||1)+5);
+ const D=root.FD||(typeof require!=='undefined'?require('./data.js'):null),s=(p.aiLogistics||={next:0}),own=g.entities.filter(e=>e.owner===p.id&&e.hp>0),ready=own.filter(e=>e.kind==='building'&&e.progress>=1),workers=(ctx.workers||own.filter(e=>e.kind==='unit'&&(g.def(e).worker||g.def(e).builder))).filter(e=>!e.embarkedBy),unsafe=q=>ctx.enemy.some(e=>g.def(e)?.damage>0&&dist(e,q)<(g.def(e).range||1)+5);
  const domainCombat=root.FractureAIDomainCombat||(typeof require!=='undefined'?require('./ai-domain-combat.js'):null);domainCombat?.step(g,p,ctx);
- const E=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),canBuy=d=>!(ctx.config.macroForecast&&(d.kind==='dock'||d.transport)&&(p.aiSustainability?.remaining[0]||0)>1800&&own.filter(u=>u.kind==='unit'&&!g.def(u).worker&&!g.def(u).naval&&g.def(u).damage>0&&g.def(u).role!=='scout').length<2)&&E.protectedSpend(p,d);
+ const E=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),canBuy=d=>p.aiOreReserve>0&&d.kind==='extractor'&&d.resource==='ore'||!(ctx.config.macroForecast&&(d.kind==='dock'||d.transport)&&(p.aiSustainability?.remaining[0]||0)>1800&&own.filter(u=>u.kind==='unit'&&!g.def(u).worker&&!g.def(u).naval&&g.def(u).damage>0&&g.def(u).role!=='scout').length<2)&&E.protectedSpend(p,d);
  // Do not embark the defenders while visible raiders are killing their workers.
  const protectIncome=ctx.config.macroForecast&&ctx.enemy.some(e=>g.def(e)?.damage>0&&[...workers,...ready.filter(b=>['hq','extractor'].includes(g.def(b).kind))].some(a=>dist(e,a)<(g.def(e).range||1)+6));
  if(protectIncome&&s.sortie?.phase==='load'){
@@ -139,7 +208,7 @@ function step(g,p,ctx){
    if(op.ferry&&op.phase==='cross'&&!t.returning&&!g.transportLoad(t).length){op.phase='gather';op.phaseAt=g.time;g.order([t.id],{kind:'hold'});for(const u of party)g.order([u.id],{kind:'gather',target:node.id});}
    // Gathering needs our own finished collector on the deposit: build or finish it first, and once it
    // stands the landing is a working outpost, so the party stays and the ship goes home.
-   if(op.ferry&&op.phase==='gather'&&node){const name=D.resources[node.resource],site=g.entitiesByKind('building').find(b=>b.owner===p.id&&b.hp>0&&g.def(b).kind==='extractor'&&g.def(b).resource===name&&Math.max(Math.abs(b.x-node.x),Math.abs(b.y-node.y))<1.05),builders=party.filter(u=>g.def(u).worker&&!u.embarkedBy);
+   if(op.ferry&&op.phase==='gather'&&node){const name=D.resources[node.resource],site=g.entitiesByKind('building').find(b=>b.owner===p.id&&b.hp>0&&g.def(b).kind==='extractor'&&g.def(b).resource===name&&Math.max(Math.abs(b.x-node.x),Math.abs(b.y-node.y))<1.05),builders=party.filter(u=>(g.def(u).worker||g.def(u).builder)&&!u.embarkedBy);
     if(site&&site.progress>=1){for(const u of party){u.aiLogistics=false;g.order([u.id],{kind:'gather',target:node.id});}op.phase='settled';s.lastExpansion={x:op.landing.x,y:op.landing.y,node:op.node,depot:op.depot,at:g.time,naval:!!g.def(t).naval};s.expansion=null;g.order([t.id],{kind:'move',...op.pickup});}
     else if(site){for(const u of builders)if(u.order?.kind!=='build')g.order([u.id],{kind:'build',target:site.id});op.phaseAt=g.time;}
     else{const depot=D.factions[p.faction].buildings.find(b=>b.kind==='extractor'&&b.resource===name);if(builders.length&&depot&&canBuy(depot))g.aiBuild(p,depot,builders,node,ctx.config.macroForecast?10:4.2);}}
@@ -147,7 +216,11 @@ function step(g,p,ctx){
    if(op.ferry&&op.phase==='collect'){op.collectAt??=g.time;if(ctx.config.macroForecast&&g.time-op.collectAt>25&&party.some(u=>u.embarkedBy===t.id)){for(const u of party)if(!u.embarkedBy){u.aiLogistics=false;g.order([u.id],{kind:'stop'});}op.ids=party.filter(u=>u.embarkedBy===t.id).map(u=>u.id);op.phase='return';g.order([t.id],{kind:'unload',...op.returnLanding});}for(const u of party)if(op.phase==='collect'&&!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],t.id,p.id);if(op.phase==='collect'&&party.every(u=>u.embarkedBy===t.id)){op.phase='return';g.order([t.id],{kind:'unload',...op.returnLanding});}}
    if(op.ferry&&op.phase==='return'&&!t.returning){if(!g.transportLoad(t).length){op.phase='deliver';for(const u of party)g.order([u.id],{kind:'returnCargo'});}else if(!t.order)g.order([t.id],{kind:'unload',...op.returnLanding});}
    if(op.ferry&&op.phase==='deliver'&&party.every(u=>!u.carry)){for(const u of party){u.aiLogistics=false;g.order([u.id],{kind:'stop'});}s.expansion=null;s.nextExpansion=g.time+2;}
-   if(op.phase==='cross'&&!t.returning){if(!g.transportLoad(t).length){const builders=party.filter(u=>g.def(u).worker),depot=D.factions[p.faction].buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[node.resource]);if(builders.length&&depot&&canBuy(depot))g.aiBuild(p,depot,builders,node,ctx.config.macroForecast?10:4.2);for(const u of party){u.aiLogistics=false;if(!g.def(u).worker)g.order([u.id],{kind:'attackMove',...op.landing});else if(u.order?.kind!=='build'&&g.visible(p.id,node))g.order([u.id],{kind:'gather',target:node.id});}s.lastExpansion={x:op.landing.x,y:op.landing.y,node:op.node,depot:op.depot,at:g.time,naval:!!g.def(t).naval};s.expansion=null;g.order([t.id],{kind:'move',...op.pickup});}else if(!t.order)g.order([t.id],{kind:'unload',...op.landing});}
+   if(op.phase==='cross'&&!t.returning){if(!g.transportLoad(t).length){const builders=party.filter(u=>g.def(u).worker||g.def(u).builder),depot=D.factions[p.faction].buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[node.resource]);if(builders.length&&depot&&canBuy(depot))g.aiBuild(p,depot,builders,node,ctx.config.macroForecast?10:4.2);
+    // Landed builders keep trying until the collector is actually placed (or the budget runs out): one failed
+    // attempt must not strand the party on the far shore with the expedition forgotten.
+    const placed=!builders.length||!depot||g.entitiesByKind('building').some(b=>b.owner===p.id&&b.hp>0&&g.def(b).kind==='extractor'&&Math.max(Math.abs(b.x-node.x),Math.abs(b.y-node.y))<1.05);
+    if(placed||g.time-op.started>op.budget-2)for(const u of party){u.aiLogistics=false;if(!g.def(u).worker&&!g.def(u).builder)g.order([u.id],{kind:'attackMove',...op.landing});else if(g.def(u).worker&&u.order?.kind!=='build'&&g.visible(p.id,node))g.order([u.id],{kind:'gather',target:node.id});}if(placed||g.time-op.started>op.budget-2){s.lastExpansion={x:op.landing.x,y:op.landing.y,node:op.node,depot:op.depot,at:g.time,naval:!!g.def(t).naval};s.expansion=null;g.order([t.id],{kind:'move',...op.pickup});}}else if(!t.order)g.order([t.id],{kind:'unload',...op.landing});}
   }
  }
  // Scout from charted water toward the fog frontier. Unknown geography and hidden
@@ -217,7 +290,12 @@ function step(g,p,ctx){
  s.needsTransport=!!target||maritime&&!ctx.targets.length||!!p.aiSustainability?.relocation;
  // Fund the crossing before speculative technology. A new ship is not a failed
  // naval plan merely because the global match clock is already several minutes old.
- s.transportWanted=(target||maritime&&g.time>100||p.aiSustainability?.relocation)&&workers.length>=4? p.faction+(maritime&&!s.needAirTransport?'_transport_ship':'_air_transport'):null;
+ s.transportWanted=(target||maritime&&g.time>100||p.aiSustainability?.relocation)&&workers.length>=(D.factions[p.faction].autonomousEconomy?2:4)? p.faction+(maritime&&!s.needAirTransport?'_transport_ship':'_air_transport'):null;
+ // A ship needs a dock on a known shore. If no dock stands two and a half minutes after a ship is wanted (no shore
+ // found, no site that can be placed), fly instead: the air transport's hive or aviary and research are planned
+ // like any other unlock.
+ {const ship=p.faction+'_transport_ship',dock=D.factions[p.faction].buildings.find(b=>b.kind==='dock');
+  if(s.transportWanted===ship&&D.units[p.faction+'_air_transport']){if(dock&&g.entities.some(b=>b.owner===p.id&&b.type===dock.id&&b.hp>0))s.shipWantedAt=null;else{s.shipWantedAt??=g.time;if(g.time-s.shipWantedAt>150){s.needAirTransport=true;s.transportWanted=p.faction+'_air_transport';g.recordMatchEvent?.('transportSwitch',{owner:p.id,to:'air',reason:'no dock'});}}}}
  // Compare paid replacements at infrastructure that actually exists, rather
  // than letting the map name decide between a ship and an aircraft.
  if(target&&probe&&s.transportWanted){const plans=[];
@@ -271,16 +349,16 @@ function step(g,p,ctx){
   }
  }
  const assaultReady=target&&ctx.military.filter(u=>!g.def(u).air&&!g.def(u).naval&&g.def(u).damage>0&&!u.embarkedBy).length>=6;
- if(!s.expansion&&!s.sortie&&(!(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)||urgentRelocation||!assaultReady)&&g.time>(s.nextExpansion||100)&&workers.length>=(p.aiSustainability?.relocation?4:8)){
+ if(!s.expansion&&!s.sortie&&(!(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)||urgentRelocation||!assaultReady)&&g.time>(s.nextExpansion||100)&&workers.length>=(D.factions[p.faction].autonomousEconomy?3:p.aiOreReserve>0?2:p.aiSustainability?.relocation?4:8)){
   s.nextExpansion=g.time+30;const w=workers.find(u=>!u.aiLogistics&&!['extract','build','repair'].includes(u.order?.kind));
-  const nodes=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>180&&!unsafe(n)&&dist(n,p.home)>20&&(!ctx.config.macroForecast||n.resource===0||p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80)).sort((a,b)=>(p.aiSustainability?.relocation?Number(b.resource===0)-Number(a.resource===0):0)||(p.stock[a.resource]-(p.aiSustainability?.cost[a.resource]||0))-(p.stock[b.resource]-(p.aiSustainability?.cost[b.resource]||0))||b.amount-a.amount).slice(0,8);
+  const nodes=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>180&&!unsafe(n)&&dist(n,p.home)>20&&(!(p.aiOreReserve>0)||n.resource===0)&&(!ctx.config.macroForecast||n.resource===0||p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80)).sort((a,b)=>(p.aiSustainability?.relocation||p.aiOreReserve>0?Number(b.resource===0)-Number(a.resource===0):0)||(p.stock[a.resource]-(p.aiSustainability?.cost[a.resource]||0))-(p.stock[b.resource]-(p.aiSustainability?.cost[b.resource]||0))||b.amount-a.amount).slice(0,8);
   if(w)for(const node of nodes){const goal=g.approach(w,node,2);if(g.knownRoute(w,goal))continue;
    const docks=ready.filter(b=>g.def(b).kind==='dock'),departures=[{x:w.x,y:w.y},...docks.map(b=>g.approach(w,b,1))];let best=null;
    for(const departure of departures){if(dist(g.path(w,departure).at(-1)||w,departure)>2)continue;for(const radius of (ctx.config.macroForecast?[4,8,12,16].slice(0,2+Math.floor((ctx.config.grade-4)/3)):[4]))for(let k=0;k<12;k++){const a=k*Math.PI/6,q={x:node.x+Math.cos(a)*radius,y:node.y+Math.sin(a)*radius},i=Math.floor(q.y)*g.n+Math.floor(q.x);if(!p.explored[i]||g.blocked(q.x,q.y,false,p.id)||unsafe(q))continue;
     if(ctx.config.macroForecast){const landed={...w,...q,gatherPosition:null},access=g.gatherSpot(landed,node);if(!access)continue;const route=g.path(landed,access);if(dist(route.at(-1)||landed,access)>.75||route.some(v=>!g.known(p.id,v)))continue;}
     for(const choice of g.transportChoices({...w,...departure},q,ctx.enemy)){if(!choice.carrier||choice.carrier===s.sortie?.carrier)continue;if(ctx.config.macroForecast){const ship=g.entity(choice.carrier),water=g.def(ship).naval?g.coastApproach(ship,q):q,cells=[];if(g.def(ship).naval){const pickup=g.coastApproach(ship,departure),first=g.path(ship,pickup,true),second=g.path({...ship,...pickup},water,true);if(dist(first.at(-1)||ship,pickup)>1||dist(second.at(-1)||pickup,water)>1)continue;}for(let yy=Math.floor(q.y)-3;yy<=q.y+3;yy++)for(let xx=Math.floor(q.x)-3;xx<=q.x+3;xx++){const cell={x:xx+.5,y:yy+.5};if(dist(cell,water)<=3.6&&g.known(p.id,cell)&&!g.blocked(cell.x,cell.y,false,p.id)&&Math.abs(g.height(cell.x,cell.y)-g.height(q.x,q.y))<1)cells.push(cell);}cells.sort((a,b)=>dist(a,q)-dist(b,q));if(cells.length<2||cells.slice(0,2).some(cell=>!g.gatherSpot({...w,...cell,gatherPosition:null},node)))continue;}const score=choice.score+dist(w,departure)/g.def(w).speed;if(!best||score<best.score)best={...choice,score,departure,landing:q};}
    }}
-   if(!best)continue;const t=g.entity(best.carrier),depot=D.factions[p.faction].buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[node.resource]);const ferry=!!(recoveryEnabled&&node.resource===0&&!g.affordable(p.id,depot?.cost||[Infinity,0,0,0]));if(!depot||!ferry&&!g.affordable(p.id,depot.cost))continue;const party=workers.filter(u=>!u.aiLogistics&&!['extract','build','repair'].includes(u.order?.kind)&&dist(u,w)<12).slice(0,ferry?3:2);if(party.length<2)continue;
+   if(!best)continue;const t=g.entity(best.carrier),depot=D.factions[p.faction].buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[node.resource]);const ferry=!!(!D.factions[p.faction].autonomousEconomy&&recoveryEnabled&&node.resource===0&&!g.affordable(p.id,depot?.cost||[Infinity,0,0,0]));if(!depot||!ferry&&!g.affordable(p.id,depot.cost))continue;const party=workers.filter(u=>!u.aiLogistics&&!['extract','build','repair'].includes(u.order?.kind)&&dist(u,w)<12).slice(0,ferry?3:2);if(party.length<2)continue;
    const guards=ctx.military.filter(u=>!protectIncome&&!g.def(u).air&&!g.def(u).naval&&!u.aiLogistics&&dist(u,w)<14).slice(0,2);if(!ferry)party.push(...guards);
    const pickup=g.def(t).naval?g.coastApproach(t,best.departure):best.departure;if(!pickup)continue;
    s.expansion={depot:depot.id,carrier:t.id,ids:party.map(u=>u.id),node:node.id,pickup,landing:best.landing,phase:'load',started:g.time,budget:(ferry?240:120)+best.score*(ferry?7:3),...(ferry?{ferry:true,returnLanding:best.departure}:{})};party.forEach(u=>u.aiLogistics=true);g.order([t.id],{kind:'move',...pickup});p.plan='Transporting workers and guards to an observed resource island';break;
@@ -369,14 +447,14 @@ function step(g,p,ctx){
  // A secured expansion can support a paid forward aviation facility. It is
  // considered only with a working economy and uses ordinary worker construction.
  if(s.lastExpansion&&ctx.config.grade>=7&&g.time-s.lastExpansion.at>30&&!unsafe(s.lastExpansion)){
-  const air=D.factions[p.faction].buildings.find(b=>b.kind==='air'),near=own.filter(u=>g.def(u)?.worker&&dist(u,s.lastExpansion)<18&&!['build','repair'].includes(u.order?.kind));
+  const air=D.factions[p.faction].buildings.find(b=>b.kind==='air'),near=own.filter(u=>(g.def(u)?.worker||g.def(u)?.builder)&&dist(u,s.lastExpansion)<18&&!['build','repair'].includes(u.order?.kind));
   if(air&&near.length&&!own.some(b=>b.type===air.id&&dist(b,s.lastExpansion)<25)&&!g.missing(p.id,air).length&&air.cost.every((v,i)=>p.stock[i]-v>=(p.aiReserve?.[i]||0)+40))g.aiBuild(p,air,near,s.lastExpansion);
  }
  // A rally move is not a trade route. Reassign only genuinely stalled merchants,
  // preserving cargo and progress while a long voyage is moving normally.
  function merchantNeedsRoute(u){
   if(!(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled))return !u.order;
-  const old=u.aiTradeProgress,earned=u.tradeEarned||0;
+  const old=u.aiTradeProgress,earned=(u.tradeEarned||0)+(u.settlementEarned||0);
   if(!old||dist(old,u)>.6||old.earned!==earned)u.aiTradeProgress={x:u.x,y:u.y,earned,at:g.time};
   const stalled=g.time-(u.aiTradeProgress?.at||g.time)>35;
   if(stalled)u.aiTradeProgress.at=g.time;
@@ -407,9 +485,9 @@ function step(g,p,ctx){
    // Protect builders and genuinely scarce materials; do not leave workers on
    // surplus Aetherite while the only Ore source is understaffed.
    const protectedCrew=workers.filter(w=>w.aiLogistics||['build','repair'].includes(w.order?.kind)||w.order?.kind==='gather'&&(()=>{const n=g.entity(w.order.target)||p.knowledge?.[w.order.target];return n?.resource>0&&p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80;})()).length;
-   const workforceCap=recoveryEnabled?16*mines.length:16;const neededTotal=r===0?usable?Math.min(4,Math.floor(workers.length*.15)):urgentOre?Math.min(workforceCap,Math.max(0,workers.length-Math.max(2,protectedCrew))):Math.min(workforceCap,Math.max(4,Math.floor(workers.length*.55))):p.stock[r]<160?4:0;const needed=Math.min(g.constructor.MINE_WORKERS||6,Math.floor(neededTotal/mines.length)+(mineIndex<neededTotal%mines.length?1:0));
+   const workforceCap=recoveryEnabled?16*mines.length:16;const neededTotal=r===0?usable?Math.min(4,Math.floor(workers.length*.15)):urgentOre?Math.min(workforceCap,Math.max(0,workers.length-Math.max(2,protectedCrew))):Math.min(workforceCap,Math.max(4,Math.floor(workers.length*.55))):p.stock[r]<160?4:0;const needed=Math.min(g.mineWorkerCapacity(p.id),Math.floor(neededTotal/mines.length)+(mineIndex<neededTotal%mines.length?1:0));
    for(const w of assigned.slice(needed))if(!w.carry)g.order([w.id],{kind:'stop'});
-   for(const w of workers.filter(w=>!['extract','build','repair'].includes(w.order?.kind)&&!w.aiLogistics&&!(urgentOre&&w.order?.kind==='gather'&&(()=>{const n=g.entity(w.order.target)||p.knowledge?.[w.order.target];return n?.resource>0&&p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80;})())).sort((a,c)=>dist(a,b)-dist(c,b)).filter(w=>{const q=g.approach(w,b,1);return dist(g.path(w,q).at(-1)||w,q)<2;}).slice(0,Math.max(0,needed-assigned.length)))g.order([w.id],{kind:'extract',target:b.id});
+   for(const w of workers.filter(w=>g.def(w).worker&&!['extract','build','repair'].includes(w.order?.kind)&&!w.aiLogistics&&!(urgentOre&&w.order?.kind==='gather'&&(()=>{const n=g.entity(w.order.target)||p.knowledge?.[w.order.target];return n?.resource>0&&p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80;})())).sort((a,c)=>dist(a,b)-dist(c,b)).filter(w=>{const q=g.approach(w,b,1);return dist(g.path(w,q).at(-1)||w,q)<2;}).slice(0,Math.max(0,needed-assigned.length)))g.order([w.id],{kind:'extract',target:b.id});
   }
   }
   if(!unsafe(p.home)&&(g.time>360&&p.stock[0]>300||p.aiSustainability?.tradeRecovery||(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)&&own.some(e=>g.def(e)?.kind==='market'))){const id=p.faction+'_market',markets=ready.filter(b=>b.type===id);if(!markets.length)ensure(id);else if(markets.length<2&&!own.some(b=>b.type===id&&b.progress<1)){const w=workers.find(w=>!['extract','build','repair'].includes(w.order?.kind));if(w&&canBuy(D.buildings[id])&&(!ctx.config.operationalPriorities||p.stock[0]>=D.buildings[id].cost[0]+D.units[p.faction+'_merchant'].cost[0])){if((ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)){const d=D.buildings[id],first=markets[0],merchant={kind:'unit',type:p.faction+'_merchant',owner:p.id,...g.approach(w,first,1)};let built=false;for(const radius of [8,10,12,14,18,24,30,38]){for(let k=0;k<32;k++){const q={x:first.x+Math.cos(k*Math.PI/16)*radius,y:first.y+Math.sin(k*Math.PI/16)*radius};if(!g.known(p.id,q)||unsafe(q)||g.placement(id,p.id,q.x,q.y)||Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.resource<2&&n.amount<=0&&dist(n,q)<d.size+1.8))continue;const port={kind:'building',type:id,owner:p.id,size:d.size,...q},approach=g.approach(w,port,1),route=g.path(w,approach);if(dist(route.at(-1)||w,approach)>1.5||!g.tradeLeg(merchant,port))continue;if(g.build(id,p.id,q.x,q.y,[w.id]).ok){built=true;break;}}if(built)break;}}else g.aiBuild(p,D.buildings[id],[w],{x:p.home.x+16,y:p.home.y});}}else if(markets.length>=2){const merchants=own.filter(u=>g.def(u).role==='merchant');if(canBuy(D.units[p.faction+'_merchant'])&&merchants.length<2&&!own.some(b=>b.queue?.some(q=>q.type===p.faction+'_merchant')))g.queue(markets[0].id,p.faction+'_merchant');for(const u of merchants)if(merchantNeedsRoute(u))g.order([u.id],{kind:'trade',target:markets[1].id});}}

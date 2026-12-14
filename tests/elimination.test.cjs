@@ -3,7 +3,9 @@ const assert=require('node:assert/strict'),{Game}=require('../src/simulation');
 function arena(teams=[0,1]){const g=new Game({size:48,seed:42,factions:teams.map(()=> 'humans'),teams});g.entities=[];g.players.forEach(p=>p.ai=false);g.map.forEach(t=>{t.water=false;t.height=0;});g.spawnBuilding('humans_b0',0,8,8,true);g.rebuildNav();g.time=10;return g;}
 function audit(g){g.time+=2;g.tick(.1);}
 {
- const g=arena(),wall=g.spawnBuilding('humans_wall',1,30,30,true);audit(g);assert.equal(g.winner,null,'even a last wall keeps a civilization alive');g.damage(wall,1e6,{owner:0});audit(g);assert.equal(g.winner,0);
+ // Walls, traps, resource collectors and deep mines do not keep a civilization alive; any other building does.
+ for(const type of ['humans_wall','humans_trap','humans_orewell','humans_deep_ore']){const g=arena();g.spawnBuilding(type,1,30,30,true);audit(g);assert.equal(g.winner,0,type+' alone cannot prevent defeat');}
+ const g=arena(),tower=g.spawnBuilding('humans_b7',1,30,30,true);g.spawnBuilding('humans_wall',1,34,30,true);audit(g);assert.equal(g.winner,null,'a last tower keeps a civilization alive');g.damage(tower,1e6,{owner:0});audit(g);assert.equal(g.winner,0,'walls left behind do not');
 }
 {
  const g=arena(),site=g.spawnBuilding('humans_b0',1,30,30,false);site.pendingSite=true;audit(g);assert.equal(g.winner,0,'unstarted blueprint alone cannot prevent defeat');

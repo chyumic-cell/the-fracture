@@ -12,8 +12,8 @@ for(const f of Object.values(D.factions)){
  const {g}=arena();g.players[0].faction=f.id;
  for(const d of f.units.filter(d=>d.air)){
   g.players[0].tech=[];const u=g.spawnUnit(d.id,0,20,20);assert.equal(u.flight,31.5,d.id);
-  g.players[0].tech=[d.building+'_specialization'];assert.equal(g.flightEndurance(u),47.25);
-  const upgraded=g.spawnUnit(d.id,0,20,20);assert.equal(upgraded.flight,47.25);
+  g.players[0].tech=[d.building+'_specialization'];const expected=D.research[d.building+'_specialization']?.kind==='endurance'?47.25:31.5;assert.equal(g.flightEndurance(u),expected);
+  const upgraded=g.spawnUnit(d.id,0,20,20);assert.equal(upgraded.flight,expected);
  }
 }
 ({g,type}=arena());a=g.spawnBuilding(type,0,10,20,true);u=g.spawnUnit('humans_air_transport',0,15,20);u.refuelOrigin={x:a.x,y:a.y,id:a.id};u.flight=40;u.enduranceVersion=1;step(g,u,1);assert(Math.abs(u.flight-19.9)<1e-8);step(g,u,1);assert(Math.abs(u.flight-19.8)<1e-8,'migration runs only once');

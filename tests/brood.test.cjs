@@ -11,7 +11,7 @@ function hatch(g,f,n){const u=unit(f,n),b=g.entities.find(e=>e.type===u.building
  for(const r of u.requires||[])if(D.buildings[r]&&!g.entities.some(e=>e.type===r))g.spawnBuilding(r,0,30,30,true);if(u.research&&!g.players[0].tech.includes(u.research))g.players[0].tech.push(u.research);
  const r=g.queue(b.id,u.id);assert(r.ok,n+': '+r.reason);for(let i=0;i<600&&b.queue.length;i++)g.tick(.25);return g.entities.filter(e=>e.type===u.id&&e.owner===0&&e.hp>0);}
 test('Exactly these soldiers hatch in broods, of varied sizes',()=>{
- const found=Object.values(D.units).filter(u=>u.brood).map(u=>u.faction+':'+u.name+':'+u.brood).sort();
+ const found=Object.values(D.units).filter(u=>u.brood>1).map(u=>u.faction+':'+u.name+':'+u.brood).sort();
  assert.deepEqual(found,Object.entries(BROODS).flatMap(([f,ns])=>Object.entries(ns).map(([n,k])=>f+':'+n+':'+k)).sort());
  for(const [f,ns] of Object.entries(BROODS))for(const [n,k] of Object.entries(ns)){const u=unit(f,n);assert(Math.abs(u.pop*k-(u.pop*k|0||1))<1e-9||Math.abs(u.pop*k-Math.round(u.pop*k))<1e-9);assert(u.hp<=120,n+' bodies must be fragile');}});
 test('One order hatches the whole brood; a queued brood reserves its population',()=>{

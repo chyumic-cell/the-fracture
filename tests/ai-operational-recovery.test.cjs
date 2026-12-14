@@ -67,7 +67,7 @@ console.log('PASS mechanical healing retreats require real repair funds');
 
 {
  const g=arena('nightmare'),p=g.players[0];g.time=30;p.stock=[500,60,60,10];for(let i=0;i<5;i++)g.spawnUnit('humans_u0',0,18+i*.2,14);const n=g.add({kind:'resource',resource:0,x:20,y:16,hp:1,amount:300,maxAmount:300,size:.85});chart(g);p.knowledge[n.id]={...n};
- let plan=E.sustainability(g,p,A.context(g,p));assert(plan.tradeFirst,'recognize an unfundable drilling chain before spending the last deposit');assert(!E.protectedSpend(p,D.research.humans_economy));assert(!E.protectedSpend(p,D.buildings.humans_b3));assert(E.protectedSpend(p,D.buildings.humans_b2),'allow the real market prerequisite');assert(E.protectedSpend(p,D.buildings.humans_market));assert(E.protectedSpend(p,D.units.humans_merchant));
+ let plan=E.sustainability(g,p,A.context(g,p));assert(plan.tradeFirst,'recognize an unfundable drilling chain before spending the last deposit');assert(!E.protectedSpend(p,D.research.humans_economy));assert(!E.protectedSpend(p,D.buildings.humans_b3));for(const id of D.buildings.humans_market.requires)assert(E.protectedSpend(p,D.buildings[id]||D.research[id]),'allow the real market prerequisite');assert(E.protectedSpend(p,D.buildings.humans_market));assert(E.protectedSpend(p,D.units.humans_merchant));
  g.spawnBuilding('humans_market',0,12,28,true);g.spawnBuilding('humans_market',0,30,28,true);g.spawnUnit('humans_merchant',0,16,28);chart(g);plan=E.sustainability(g,p,A.context(g,p));assert(!plan.tradeFirst,'release the investment deferral once the paid trading fallback exists');
 }
 console.log('PASS poor openings finance a complete trading fallback before consuming capital on drilling research');

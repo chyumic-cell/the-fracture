@@ -21,7 +21,7 @@ for(const p of g.players){p.ai=true;p.aiDifficulty=p.id?'challenging':'relaxed';
  g.spawnBuilding(p.faction+'_b0',p.id,p.home.x,p.home.y,true);
  const mine=g.spawnBuilding(p.faction+'_deep_ore',p.id,p.home.x+7,p.home.y,true);
  p.tech.push(p.faction+'_economy',p.faction+'_advanced',p.faction+'_deep_extraction');
- for(let i=0;i<6;i++){const w=g.spawnUnit(D.factions[p.faction].units.find(u=>u.worker).id,p.id,mine.x-2,mine.y-2+i*.4);g.order([w.id],{kind:'extract',target:mine.id});}
+ const faction=D.factions[p.faction];if(faction.autonomousEconomy){for(const [i,type]of faction.startUnits.entries())g.spawnUnit(type,p.id,mine.x-2,mine.y-2+i*.4);}else for(let i=0;i<6;i++){const w=g.spawnUnit(faction.units.find(u=>u.worker).id,p.id,mine.x-2,mine.y-2+i*.4);g.order([w.id],{kind:'extract',target:mine.id});}
 }
 g.rebuildNav();g.updateVision();
 const samples=[];let mark=600;

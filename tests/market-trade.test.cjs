@@ -23,3 +23,13 @@ test('Market prices are not capped in either direction',()=>{
  const before=g.sellPrice(1);for(let i=0;i<40;i++)assert(g.sellResource(0,1).ok);assert(g.marketPrices()[1]<g.basePrice(1)*.35,'selling keeps lowering the price past the old floor');assert(g.sellPrice(1)>=1&&g.sellPrice(1)<before);
 });
 console.log('TOTAL '+count+' market-trade groups passed');
+
+test('Merchant cap combines living land and sea units with queues at different ports',()=>{
+ const g=game(),D=require('../src/data'),p=g.players[0];p.stock=[99999,99999,99999,99999];p.tech=Object.keys(D.research);
+ const m=g.spawnBuilding('humans_market',0,20,20,true),dock=g.spawnBuilding('humans_dock',0,30,30,true),ship=D.factions.humans.units.find(d=>d.navalRole==='merchant');assert(ship);
+ for(let i=0;i<6;i++)g.spawnUnit('humans_merchant',0,20+i,22);
+ for(let i=0;i<2;i++)g.spawnUnit(ship.id,0,30+i,32);
+ assert(g.queue(m.id,'humans_merchant').ok);assert(g.queue(dock.id,ship.id).ok);assert.equal(g.merchantCount(0),10);
+ assert(!g.queue(m.id,'humans_merchant').ok);assert(!g.queue(dock.id,ship.id).ok);
+ g.entities.find(e=>e.type==='humans_merchant'&&e.kind==='unit').hp=0;assert.equal(g.merchantCount(0),9);assert(g.queue(dock.id,ship.id).ok);assert.equal(g.merchantCount(0),10);
+});

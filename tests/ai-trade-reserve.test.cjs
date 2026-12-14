@@ -3,9 +3,9 @@ const assert=require('node:assert/strict'),D=require('../src/data'),{Game}=requi
 for(const f of Object.values(D.factions)){
  const g=new Game({size:64,seed:42,factions:[f.id,f.id],difficulty:'apocalypse'});g.entities=[];g.players.forEach(p=>p.ai=false);g.map.forEach(t=>Object.assign(t,{height:0,water:false}));
  const p=g.players[0];p.home={x:10,y:10};p.stock=[5000,1000,1000,0];p.aiRenewableTargets=[0];p.knowledge={};
- g.spawnBuilding(f.buildings.find(b=>b.kind==='hq').id,0,10,10,true);const inf=g.spawnBuilding(f.buildings.find(b=>b.kind==='inf').id,0,18,10,true);g.spawnBuilding(f.id+'_market',0,10,25,true);
- for(let i=0;i<4;i++)g.spawnBuilding(f.buildings.find(b=>b.kind==='house').id,0,8+i*6,45,true);
- for(let i=0;i<8;i++)g.spawnUnit(f.units.find(u=>u.worker).id,0,14+i*.3,15);
+ g.spawnBuilding(f.buildings.find(b=>b.kind==='hq').id,0,10,10,true);const inf=g.spawnBuilding((f.buildings.find(b=>b.kind==='inf'&&f.units.some(u=>u.building===b.id&&u.damage>0&&!u.worker&&u.role!=='scout'&&u.cost.slice(1).every(v=>!v)))||f.buildings.find(b=>b.kind==='inf')).id,0,18,10,true);g.spawnBuilding(f.id+'_market',0,10,25,true);
+ for(let i=0;i<4;i++)g.spawnBuilding((f.buildings.find(b=>b.kind==='house')||f.buildings.find(b=>b.kind==='hq')).id,0,8+i*6,45,true);
+ for(let i=0;i<8;i++)g.spawnUnit(f.units.find(u=>u.worker||u.builder).id,0,14+i*.3,15);
  g.time=500;g.rebuildNav();g.updateVision();p.explored.fill(1);p.knownNav.set(g.nav);p.knownTiles.fill(0);
  const context=A.context(g,p),plan=E.sustainability(g,p,context);assert(plan.tradeFirst,f.id+' missing recovery precondition');
  const before=[...p.stock];E.step(g,p,context);

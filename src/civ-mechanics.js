@@ -414,12 +414,13 @@ function install(Game,D){
  // Infernal Empire: buildings are summoned, not built. Any site within reach of a demon or an Infernal building can
  // be chosen with no worker selected; a portal opens and the building forms over its build time. With every
  // building lost, a surviving demon can still summon a new one.
- // Population without houses. Dragons: the hoard is the population, each 18 points of stored treasure (30 until round 12, which left the Dragon AI over its cap for eight minutes) (Ore 1,
+ // Population without houses. Dragons: each Treasure Vault stores 15 (added in round 14: across rounds 10-14 every
+ // purchase shrank the cap and the Dragon AI sat at it for most of the match), and the hoard itself, each 18 points of stored treasure (30 until round 12, which left the Dragon AI over its cap for eight minutes) (Ore 1,
  // Oil 1, Aetherite 1.5, Rift 3) houses one more. Primates: each war hall adds 8, and every point of Renown the
  // tribe has ever earned adds one.
  {const c0=P.capacity;P.capacity=function(owner){const p=this.players[owner];const f=p?.faction;if(f!=='dragons'&&f!=='primates')return c0.call(this,owner);
   const own=this.entitiesByKind('building').filter(e=>e.owner===owner&&e.hp>0&&e.progress>=1);let cap=own.filter(e=>def(e)?.kind==='hq').length*20;
-  if(f==='dragons')cap+=Math.floor((p.stock[0]+p.stock[1]+p.stock[2]*1.5+p.stock[3]*3)/18);
+  if(f==='dragons')cap+=own.filter(e=>e.type==='dragons_b7').length*15+Math.floor((p.stock[0]+p.stock[1]+p.stock[2]*1.5+p.stock[3]*3)/18);
   else cap+=own.filter(e=>['inf','armor','air','elite','counter','support'].includes(def(e)?.kind)).length*8+Math.floor(p.renownEarned||0);
   return Math.min(200,cap);};}
  // Night Kingdom: its buildings stand in mist. An enemy sees (and can target) one only with a unit or building of
@@ -680,11 +681,14 @@ function earnFavor(g,p,step){const own=buildings(g).filter(b=>b.owner===p.id&&b.
  }}
 function aiAct(g,p,m){const cfg=H.config(g,p),skill=cfg.abilities?1:(cfg.grade??0)>=2?.75:.4;if(Math.random()>skill)return;
   if(m.abilities)for(const u of units(g)){if(u.owner!==p.id||u.hp<=0||u.embarkedBy)continue;const d=D.units[u.type],a=d?.ability&&m.abilities[d.ability];if(!a||!a.ai)continue;if(u.abilityCooldown>0&&a.target!=='toggle')continue;const t=a.ai(g,u,H);if(t)g.ability([u.id],t===true?undefined:t);}
+  // Patron purchases wait for Ore income (or five minutes for the cheap pledge): on maps without starting deposits
+  // round-14 AIs spent 60 Ore, then 80 Ore 40 Oil 40 Aetherite on patrons before any collector stood.
+  const oreIncome=buildings(g).some(b=>b.owner===p.id&&b.hp>0&&b.progress>=1&&['extractor','deepMine'].includes(def(b)?.kind)&&def(b)?.resource==='ore');
   // Pledge to a patron early: varied by seed and seat, so the same civilization does not always choose alike.
-  if(g.time>25&&!p.tech.some(id=>D.research[id]?.kind==='patron')){const hq=buildings(g).find(b=>b.owner===p.id&&b.hp>0&&b.progress>=1&&def(b)?.kind==='hq');const ids=PATRONS[p.faction]?.map((_,i)=>p.faction+'_patron_'+(i+1))||[];const pick=ids[((g.options?.seed||0)*7+p.id*5+Math.floor(g.time/600))%Math.max(1,ids.length)];if(hq&&pick&&!hq.queue?.some(q=>q.type===pick)&&g.affordable(p.id,D.research[pick].cost))g.queue(hq.id,pick,'research');}
+  if(g.time>25&&(oreIncome||g.time>300)&&!p.tech.some(id=>D.research[id]?.kind==='patron')){const hq=buildings(g).find(b=>b.owner===p.id&&b.hp>0&&b.progress>=1&&def(b)?.kind==='hq');const ids=PATRONS[p.faction]?.map((_,i)=>p.faction+'_patron_'+(i+1))||[];const pick=ids[((g.options?.seed||0)*7+p.id*5+Math.floor(g.time/600))%Math.max(1,ids.length)];if(hq&&pick&&!hq.queue?.some(q=>q.type===pick)&&g.affordable(p.id,D.research[pick].cost))g.queue(hq.id,pick,'research');}
   // Research powers once the economy can spare it: the patron's power first, then the civilization's
   // signature power, then building powers. Keeps a reserve so the army is not starved.
-  if(g.time>150&&!(p.powerStudyAt>g.time)){const queued=new Set(buildings(g).flatMap(b=>b.owner===p.id?(b.queue||[]).map(q=>q.type):[]));
+  if(g.time>150&&oreIncome&&!(p.powerStudyAt>g.time)){const queued=new Set(buildings(g).flatMap(b=>b.owner===p.id?(b.queue||[]).map(q=>q.type):[]));
    const order=r=>r.role==='attack'?0:r.role==='economy'?1:r.id.endsWith('_signature')?2:r.role==='defense'?3:4;
    const want=D.factions[p.faction].research.filter(r=>r.kind==='power'&&!p.tech.includes(r.id)&&!queued.has(r.id)).sort((a,b)=>order(a)-order(b));
    for(const r of want){const host=buildings(g).find(b=>b.owner===p.id&&b.type===r.building&&b.hp>0&&b.progress>=1&&!(b.queue?.length));if(!host||g.missing(p.id,r,host).length)continue;if(!p.stock.every((v,i)=>v>=r.cost[i]*1.25+(i===0?80:0)))continue;if(g.queue(host.id,r.id,'research').ok){p.powerStudyAt=g.time+90;}break;}}

@@ -368,7 +368,7 @@ Tested in tests/brood.test.cjs.
 | Civilization | Rule |
 |---|---|
 | Infernal Empire | Buildings are summoned, not built: choose one from the Build menu with no worker selected and place it within 9 tiles of any demon or Infernal building; a portal opens and it forms over its build time. With every building lost, a surviving demon can still summon. (tests/infernal-summon.test.cjs) |
-| Draconic Civilization | No houses: the hoard is the population. Each 18 points of stored treasure (Ore and Oil 1, Aetherite 1.5, Rift 3) houses one more, so spending the hoard shrinks the army cap. |
+| Draconic Civilization | No houses: the hoard is the population. Each Hoard Throne houses 20 and each Treasure Vault 15; beyond that, each 18 points of stored treasure (Ore and Oil 1, Aetherite 1.5, Rift 3) houses one more, so spending the hoard shrinks the army cap. |
 | Primates | No houses: each war hall adds 8 population and every point of Renown the tribe has ever earned adds one. |
 | Night Kingdom | Buildings stand in mist: an enemy sees or targets one only with a unit or building of its own within 4.5 tiles, a scanning detector within 13, or for 4 s after the building attacks. (tests/night-mist.test.cjs) |
 | Reptilians | Every structure is armed with venom spitters. |

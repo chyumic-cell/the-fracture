@@ -136,7 +136,10 @@ function sustainability(g,p,ctx={}){
  if(needsDepot)for(const req of depot.requires||[])add(req);
  const tradeMarket=D.buildings[f.id+'_market'],tradeUnit=D.units[f.id+'_merchant'];
  const missingRare=(config.recoveryCoordination&&g.time<=120?[0]:config.recoveryCoordination?[0,1,2,3]:[1,2,3]).some(r=>[...need.values()].reduce((sum,d)=>sum+d.cost[r],0)>p.stock[r]+remaining[r]);
- const tradeRecovery=!!(!firstIncome&&(config.recoveryCoordination||p.aiState?.recovery?.stalled)&&g.time>(config.recoveryCoordination?20:120)&&workers.length>=1&&(missingRare||tradeInstead)&&tradeMarket&&tradeUnit);let extraMarket=null;
+// A missing resource on a map still mostly unexplored is not yet a shortage: round-14 Colony Insects bought two
+ // markets and a merchant at minute 2 while already mining Ore, and fell to the first raid. Before five minutes the
+ // trade route is only for a player with no income at all.
+ const tradeRecovery=!!(!firstIncome&&(config.recoveryCoordination||p.aiState?.recovery?.stalled)&&(g.time>(config.recoveryCoordination?20:120)&&(missingRare&&(p.gathered?.[0]||0)<1||g.time>300)||tradeInstead&&g.time>(config.recoveryCoordination?20:120))&&workers.length>=1&&(missingRare||tradeInstead)&&tradeMarket&&tradeUnit);let extraMarket=null;
  if(tradeRecovery){const markets=own.filter(e=>e.type===tradeMarket.id);if(markets.length<2){add(tradeMarket.id);need.set(tradeMarket.id,tradeMarket);if(!markets.length)extraMarket=tradeMarket;}if(!own.some(e=>e.type===tradeUnit.id)&&!pending(tradeUnit.id))add(tradeUnit.id);}
  // Ore-starved with a surplus elsewhere: every unit is paid mostly in Ore, so Oil, Aetherite or Rift Crystals
  // pile up while the army stalls. The market (the Ore lifeline sells surplus there) used to wait for 300 banked
@@ -389,8 +392,9 @@ function step(g,p,ctx={}){
  const wavePopulation=config.macroForecast?Math.min(22,ready.filter(b=>['inf','counter','armor','air','elite'].includes(definition(b)?.kind)).length*3+(workers.length<workerLimit?3:0)):0;
  if(capacity<200&&capacity-population<Math.max(wavePopulation,5,Math.min(12,armySize*.25+3))&&!pendingHouse){
    // Civilizations without houses raise their cap their own way: Primates with another war hall (+8),
-   // Dragons by keeping a larger hoard (nothing to build).
-   const supply=house||(f.id==='primates'?inf:null),pendingHall=!house&&supply&&buildings.some(b=>b.type===supply.id&&b.progress<1);
+   // Dragons with a Treasure Vault (+15, beside the hoard itself).
+   const vault=f.id==='dragons'?D.buildings.dragons_b7:null;
+   const supply=house||(f.id==='primates'?inf:vault),pendingHall=!house&&supply&&buildings.some(b=>b.type===supply.id&&b.progress<1);
    if(supply&&!pendingHall)plan({kind:'build',def:supply,priority:capacity-population<2?125:105,key:'house'});}
  const oilNodes=nodes.filter(n=>n.resource===1&&!dangerous(n,5)),needOil=!(config.recoveryCoordination&&sustainable.bootstrap)&&stock[1]<100&&(armySize>=3||strategyTime>65)&&!buildings.some(b=>definition(b)?.resource==='oil'&&oilNodes.some(n=>distance(b,n)<6));
  // Oil waits for the first Ore collector: Ore pays for everything, including the next worker.
@@ -532,6 +536,9 @@ function step(g,p,ctx={}){
   }
  }
 
+ // The surplus market was reserved in the plan but no rule ever ordered it: a round-14 Elder AI starved on 30 Ore for
+ // twelve minutes beside 588 Oil and 697 Aetherite. Order it (and its prerequisite) ahead of soldiers.
+ if(p.aiSustainability?.oreTrade&&!g.hasMarket?.(p.id)){const m=D.buildings[f.id+'_market'];if(m&&!existingType(m.id).length){const a=(m.requires||[]).every(r=>D.buildings[r]?hasReady(r):tech.includes(r))?buildingAction(m.id,124,'surplus market'):(()=>{const r=(m.requires||[]).find(r=>D.buildings[r]&&!hasReady(r));return r?buildingAction(r,118,m.name):null;})();if(a)plan({...a,key:'ore-market'});}}
  // Ore-starved with a large idle surplus of something else (e.g. Machines banking 1,000 Oil): sell the surplus down to
  // 300 for Ore at the market, at the same prices a player gets, rather than leave production starved.
  if(p.stock[0]<150&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){

@@ -372,7 +372,7 @@ function step(g,p,ctx){
    if(embark)group=available.filter(u=>{const q=g.approach(u,{...embark,size:.4},1),route=g.path(u,q);return dist(route.at(-1)||u,embark)<2.8;});
    const reconnaissance=target.recon&&ctx.config.macroForecast;
    // Idle ships of the same kind sail together so an assault lands as one force, not a trickle.
-   const fleet=[carrier];if(!target.recon)for(const c of carriers)if(fleet.length<3&&c!==carrier&&!!g.def(c).naval===!!g.def(carrier).naval&&!g.def(c).air&&!c.returning&&!g.transportLoad(c).length)fleet.push(c);
+   const fleet=[carrier];if(!target.recon)for(const c of carriers)if(fleet.length<(ctx.military.length>=60?6:3)&&c!==carrier&&!!g.def(c).naval===!!g.def(carrier).naval&&!g.def(c).air&&!c.returning&&!g.transportLoad(c).length)fleet.push(c);
    const troops=group.sort((a,b)=>reconnaissance?(g.def(a).role==='scout'?-20:0)-(g.def(b).role==='scout'?-20:0)||g.def(b).speed-g.def(a).speed:(['siege','tank'].includes(g.def(a).role)?-3:0)-(['siege','tank'].includes(g.def(b).role)?-3:0)||dist(a,carrier)-dist(b,carrier)).slice(0,reconnaissance?(group.some(u=>g.def(u).role==='scout')?1:2):10*fleet.length),minimumLanding=target.recon?1:g.time-(s.assaultWaitSince??=g.time)>60?3:6;
    let landing=null;const candidates=[];if(target.recon)candidates.push({q:target,water:waterBeside(target),score:-1});
    for(let r=9;r<=31;r+=2)for(let k=0;k<16;k++){const a=k*Math.PI/8,q={x:target.x+Math.cos(a)*r,y:target.y+Math.sin(a)*r},i=Math.floor(q.y)*g.n+Math.floor(q.x);if(!p.explored[i]||g.blocked(q.x,q.y,false,p.id)||unsafe(q))continue;const water=g.def(carrier).naval?waterBeside(q):q;if(!water||g.def(carrier).naval&&dist(water,q)>2.8)continue;

@@ -3,6 +3,8 @@
 const D=root.FD||(typeof require!=='undefined'?require('./data.js'):null),C=root.FractureCombat||(typeof require!=='undefined'?require('./combat.js'):null);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), alive=e=>e&&e.hp>0;
 const sumCost=(a,b,k=1)=>a.map((v,i)=>v+(b?.[i]||0)*k);
+// A reachable open tile beside a site on the site's own level: from below a cliff the top stays unexplored.
+function sameLevelSpot(g,p,w,n){const h=g.height(n.x,n.y);let best=null;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const x=Math.floor(n.x)+dx+.5,y=Math.floor(n.y)+dy+.5;if(Math.hypot(dx,dy)<1.4||x<1||y<1||x>g.n-2||y>g.n-2||g.height(x,y)!==h||g.blocked(x,y,false,p.id))continue;const path=g.path(w,{x,y}),end=path.at(-1)||w;if(Math.hypot(end.x-x,end.y-y)>.6)continue;if(!best||path.length<best.c)best={x,y,c:path.length};}return best||(g.approach?g.approach(w,n,1.2):n);}
 const definition=e=>e?.kind==='unit'?D.units[e.type]:D.buildings[e?.type];
 const queueOf=b=>b.queue||[];
 // Identify narrow passages on the map between the AI's base and known enemy positions.
@@ -276,7 +278,11 @@ function step(g,p,ctx={}){
  const fortCount=foes.filter(e=>e.kind==='building'&&definition(e)?.kind==='defense').length,stealthSeen=foeUnits.some(d=>d.stealth);
  const existingType=id=>buildings.filter(b=>b.type===id),hasReady=id=>ready.some(b=>b.type===id),queuedType=id=>buildings.some(b=>queueOf(b).some(q=>q.type===id));
  const islandWar=!!p.aiLogistics?.needsTransport;
- const roles={rifle:3+armySize*.29,melee:1+armySize*.13,aa:Math.max(armySize>=5?1:0,airCount*.75+armorCount*.35,armySize*.10),heavy:armySize>=5?1+armySize*.11:0,tank:armySize>=8?1+armySize*.10:0,siege:armySize>=7?Math.max(1,armySize*.12,fortCount*.8):0,support:armySize>=6?Math.max(1,armySize*.10):0,scout:Math.min(config.scouts||1,Math.max(1,Math.floor(armySize/12))),fighter:airCount?Math.min(4,airCount*.5):armySize>=20?1:0,gunship:armySize>=14?armySize*.09:0,elite:armySize>=16?armySize*.09:0,giant:armySize>=30?1:0,stealth:armySize>=15?1:0};
+ // While an opponent's base is still unfound after the opening, keep two dedicated scouts (three on maps of 300 tiles
+ // and more) and replace losses at once: round-13 Wizards and Dragons searched a 300-tile map for 50 minutes with one
+ // rifleman each and never met.
+ const AIx=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),huntingScouts=strategyTime>120&&AIx?.unfoundEnemies?.(g,p)?(g.n>=300?3:2):0;
+ const roles={rifle:3+armySize*.29,melee:1+armySize*.13,aa:Math.max(armySize>=5?1:0,airCount*.75+armorCount*.35,armySize*.10),heavy:armySize>=5?1+armySize*.11:0,tank:armySize>=8?1+armySize*.10:0,siege:armySize>=7?Math.max(1,armySize*.12,fortCount*.8):0,support:armySize>=6?Math.max(1,armySize*.10):0,scout:huntingScouts||Math.min(config.scouts||1,Math.max(1,Math.floor(armySize/12))),fighter:airCount?Math.min(4,airCount*.5):armySize>=20?1:0,gunship:armySize>=14?armySize*.09:0,elite:armySize>=16?armySize*.09:0,giant:armySize>=30?1:0,stealth:armySize>=15?1:0};
  if(islandWar){roles.gunship=Math.max(roles.gunship,8);roles.siege=Math.max(roles.siege,3);roles.fighter=Math.max(roles.fighter,airCount?4:0);}
  // Marginal composition value falls as a role is filled, including reserved queues.
  function evaluateUnit(u){
@@ -300,6 +306,7 @@ function step(g,p,ctx={}){
   // Units that spend a surplus of Oil, Aetherite or Rift Crystal turn idle stock into strength.
   if(u.damage>0&&[1,2,3].some(i=>u.cost[i]>0)&&[1,2,3].every(i=>!u.cost[i]||p.stock[i]>=Math.max(250,u.cost[i]*2)))value+=12;
   if(u.role==='scout'&&count>=roles.scout)value-=35;
+  else if(u.role==='scout'&&!u.naval&&huntingScouts&&own.filter(e=>e.kind==='unit'&&definition(e)?.role==='scout'&&!definition(e)?.naval).length<huntingScouts)value+=40;
   if(u.role==='support'&&count>=roles.support)value-=30;
   if(u.range>=3&&u.damage>0&&!u.airOnly)value+=2;
   if(config.counterWeight&&foeUnits.length&&u.damage>0){const compatible=foeUnits.filter(t=>(!t.air||u.aa)&&(!u.airOnly||t.air));const matchup=compatible.reduce((n,t)=>n+C.multiplier(u,t),0)/foeUnits.length;value+=Math.max(-14,Math.min(18,(matchup-1)*18))*config.counterWeight;}
@@ -386,7 +393,8 @@ function step(g,p,ctx={}){
    const supply=house||(f.id==='primates'?inf:null),pendingHall=!house&&supply&&buildings.some(b=>b.type===supply.id&&b.progress<1);
    if(supply&&!pendingHall)plan({kind:'build',def:supply,priority:capacity-population<2?125:105,key:'house'});}
  const oilNodes=nodes.filter(n=>n.resource===1&&!dangerous(n,5)),needOil=!(config.recoveryCoordination&&sustainable.bootstrap)&&stock[1]<100&&(armySize>=3||strategyTime>65)&&!buildings.some(b=>definition(b)?.resource==='oil'&&oilNodes.some(n=>distance(b,n)<6));
- if(needOil){const oil=oilNodes.filter(n=>!buildings.some(b=>definition(b)?.resource==='oil'&&distance(b,n)<6)).sort((a,b)=>distance(a,home)-distance(b,home))[0];if(oil)plan({kind:'build',def:f.buildings.find(b=>b.resource==='oil'),near:oil,priority:sustainable.ids.includes(f.buildings.find(b=>b.resource==='oil')?.id)?132:stock[1]<60?119:70,key:'oil:'+oil.id});}
+ // Oil waits for the first Ore collector: Ore pays for everything, including the next worker.
+ if(needOil&&buildings.some(b=>b.progress>=1&&serves(b,0))){const oil=oilNodes.filter(n=>!buildings.some(b=>definition(b)?.resource==='oil'&&distance(b,n)<6)).sort((a,b)=>distance(a,home)-distance(b,home))[0];if(oil)plan({kind:'build',def:f.buildings.find(b=>b.resource==='oil'),near:oil,priority:sustainable.ids.includes(f.buildings.find(b=>b.resource==='oil')?.id)?132:stock[1]<60?119:70,key:'oil:'+oil.id});}
  // Insurance: once the charted Ore near the drops runs low, renewable extraction must be paid for while
  // Ore is still in the bank; afterwards the research can never be afforded again.
  {const deep=f.id+'_deep_extraction',left=nodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((n,e)=>n+e.amount,0);
@@ -416,7 +424,9 @@ function step(g,p,ctx={}){
  // economy can move on rather than spend its last Ore and stall with idle workers.
  const oreCollectorDef=f.buildings.find(b=>b.kind==='extractor'&&b.resource==='ore'),firstSite=oreBuilt&&!oreRunningOut||!oreCollectorDef?null:nodes.filter(n=>n.resource===0&&n.amount>150&&!dangerous(n,5)&&!g.entities.some(b=>b.kind==='building'&&b.owner!==p.id&&b.hp>0&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).sort((a,b)=>distance(a,home)-distance(b,home)).slice(0,3).find(n=>safeRoute(home,n));
  // No usable known Ore while it runs out: workers go looking (see scout in ai.js) instead of standing idle.
- p.aiOreSearch=!!oreCollectorDef&&(!oreBuilt||oreRunningOut)&&!firstSite;
+ // A first site that cannot be built until more of it is seen (on a plateau above the workers) also calls for searching:
+ // the scouts chart the way up to it.
+ p.aiOreSearch=!!oreCollectorDef&&(!oreBuilt||oreRunningOut)&&(!firstSite||!oreBuilt&&(state.failedSites['first-income:'+firstSite.id]||0)>time);
  if(firstSite)plan({kind:'build',def:oreCollectorDef,near:firstSite,priority:150,key:'first-income:'+firstSite.id,income:true});
  const dockDef=f.buildings.find(b=>b.kind==='dock'),shipDef=D.units[f.id+'_transport_ship'],crossingOre=(dockDef&&!buildings.some(b=>definition(b)?.kind==='dock')?dockDef.cost[0]:0)+(shipDef&&!own.some(u=>definition(u)?.transport)?shipDef.cost[0]:0);
  // A sea crossing is reserved for only when Ore is known across water; once deep extraction is researched, a deep
@@ -428,8 +438,9 @@ function step(g,p,ctx={}){
   p.aiDeepReserve=!want?0:!deepReady?(deep?.cost[0]||0):(up?.cost[0]||0);p.aiDeepHard=want&&collectorOreLeft<400;}
  if(p.aiLogistics?.transportWanted&&!firstSite&&!(landOre&&!oreBuilt)){
   const u=D.units[p.aiLogistics.transportWanted],transportPriority=crossingNeeded?138:sustainable.relocation?131:114;
-  // A large army waiting to cross gets a convoy, so it lands together rather than in small groups.
-  const ships=u?own.filter(e=>e.type===u.id).length:0,fleetTarget=u&&u.naval&&p.aiLogistics.needsTransport?Math.min(config.grade>=10?3:2,1+Math.floor(armySize/12)):1;
+  // A large army waiting to cross gets a convoy, so it lands together rather than in small groups: up to six ships once
+  // sixty troops wait and Ore is plentiful (round-13 Night Kingdom landed 20 at a time from 150 troops and 30,000 Ore).
+  const ships=u?own.filter(e=>e.type===u.id).length:0,fleetTarget=u&&u.naval&&p.aiLogistics.needsTransport?Math.min(armySize>=60&&stock[0]>600?6:config.grade>=10?3:2,1+Math.floor(armySize/12)):1;
   if(u&&ships<fleetTarget&&!queuedType(u.id)){
    const next=unlockAction(u,transportPriority);if(next)plan({...next,transportPreparation:true});
    else if(hasReady(u.building)&&!g.missing(p.id,u,ready.find(b=>b.type===u.building)).length)plan({kind:'unit',def:u,priority:ships?transportPriority-6:transportPriority,key:'transport:'+u.id,transportPreparation:true});
@@ -537,7 +548,8 @@ function step(g,p,ctx={}){
   // more collection sites per resource and can hold several foundations in flight at once.
   // Each resource is delivered only to its own collector, so the first collector for Oil, Aetherite and
   // Rift Crystals is a basic requirement, not an expansion: claim the nearest safe deposit of each.
-  for(let r=1;r<4;r++){if(buildings.some(b=>serves(b,r)))continue;const n=safeNodes.filter(n=>n.resource===r&&n.amount>0).sort((a,b)=>distance(a,home)-distance(b,home))[0],d=n&&f.buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[r]);if(d)plan({kind:'build',def:d,near:n,priority:r===1?103:r===2?102:101,key:'collector:'+r,income:true});}
+  // They come after the first Ore collector stands: Ore pays for the next worker and every collector.
+  if(buildings.some(b=>b.progress>=1&&serves(b,0)))for(let r=1;r<4;r++){if(buildings.some(b=>serves(b,r)))continue;const n=safeNodes.filter(n=>n.resource===r&&n.amount>0).sort((a,b)=>distance(a,home)-distance(b,home))[0],d=n&&f.buildings.find(b=>b.kind==='extractor'&&b.resource===D.resources[r]);if(d)plan({kind:'build',def:d,near:n,priority:r===1?103:r===2?102:101,key:'collector:'+r,income:true});}
   const siteCap=config.expansionLimit??3,inFlight=config.expansionSites??1;
   // Ore collectors on live deposits; with fewer than one per four workers, a new one restores income.
   const liveOre=buildings.filter(b=>serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)).length,oreShort=liveOre<Math.ceil((workers.length+1)/4);
@@ -632,7 +644,7 @@ function step(g,p,ctx={}){
   const anchors=a.near?[a.near]:[near,...drops.filter(b=>distance(b,near)>10&&safeRoute(near,b))];
   const routeGoals=[],baseRoutes=new Map();if(config.recoveryCoordination){for(const radius of [8,14,22])for(let k=0;k<8;k++){const q={x:Math.floor(home.x+Math.cos(k*Math.PI/4)*radius)+.5,y:Math.floor(home.y+Math.sin(k*Math.PI/4)*radius)+.5};if(g.known(p.id,q)&&!g.blocked(q.x,q.y,false,p.id))routeGoals.push(q);}routeGoals.push(...workers.filter(v=>v.id!==w.id).slice(0,6),...nodes.slice(0,8).map(n=>g.approach(w,n,.7)));}
   const scans=state.buildScans||(state.buildScans={}),signature=[a.def.id,w.id,Math.floor(near.x),Math.floor(near.y),anchors.length].join(':');
-  let scan=scans[a.key];if(!scan||scan.signature!==signature)scan=scans[a.key]={signature,cursor:0,phase:Math.floor(time/20)%4};let index=0;
+  let unexplored=null;let scan=scans[a.key];if(!scan||scan.signature!==signature)scan=scans[a.key]={signature,cursor:0,phase:Math.floor(time/20)%4};let index=0;
   for(const center of anchors){
    const seed=(p.id*.63+(a.def.id.length%5)*.37),radii=a.exact||a.near&&a.def.kind==='extractor'?[0]:a.near?(config.macroForecast?[3.3,4.1,6,8,10]:[3.3,4.1]):[5,7.5,10,12.5,15,18,21,25,30];
    for(const r of radii)for(let i=0;i<18;i++){
@@ -640,7 +652,7 @@ function step(g,p,ctx={}){
     if(placementChecks>=256||placementPaths>=3){scan.cursor=current;a.deferred=true;return false;}placementChecks++;scan.cursor=current+1;
     const angle=seed+i*Math.PI/9+scan.phase*Math.PI/36,point={x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r};
     if(a.def.kind!=='extractor'&&Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.resource<2&&n.amount<=0&&distance(n,point)<a.def.size+1.8))continue;
-    if(dangerous(point,4)||!safeRoute(w,point)||g.placement(a.def.id,p.id,point.x,point.y))continue;
+    if(dangerous(point,4)||!safeRoute(w,point))continue;{const why=g.placement(a.def.id,p.id,point.x,point.y);if(why){if(/^Explore/.test(why))unexplored=point;continue;}}
     // A foundation must never trap a friendly unit in its newly blocked nav cells.
     {const inWay=own.filter(u=>u.kind==='unit'&&!definition(u)?.air&&Math.hypot(Math.floor(u.x)+.5-point.x,Math.floor(u.y)+.5-point.y)<a.def.size+.5);
      // A collector has exactly one place (on its deposit): units standing there are asked to step aside and the
@@ -652,6 +664,10 @@ function step(g,p,ctx={}){
     const urgent=a.priority>=100&&['house','inf','hq','air'].includes(a.def.kind),crew=urgent&&workers.length>=10?workers.filter(v=>v.id!==w.id&&freeWorker(v)&&!v.carry&&safeRoute(v,point)).sort((a,b)=>distance(a,point)-distance(b,point)).slice(0,(config.constructionCrew||1)-1):[];if(config.recoveryCoordination&&!keepsRoutes(g,p,a.def,point,w,routeGoals,baseRoutes))continue;if(g.build(a.def.id,p.id,point.x,point.y,[w.id,...crew.map(v=>v.id)]).ok){state.lastBuild=time;delete scans[a.key];return true;}
    }
   }
+  // A site rejected only because part of it is unexplored is not a failure: walk the builder over to look (the first
+  // Ore collector of a round-13 Primates AI waited 50 s on a half-seen deposit until a fallback built an Oil well).
+  if(unexplored&&!dangerous(unexplored,4)){delete scans[a.key];const walks=state.siteWalks||(state.siteWalks={}),wk=walks[a.key];if(!wk||wk.worker!==w.id)walks[a.key]={worker:w.id,since:time,best:distance(w,unexplored)};else{wk.best=Math.min(wk.best,distance(w,unexplored));if(time-wk.since>20&&wk.best>=distance(w,unexplored)-.5&&distance(w,unexplored)>3){delete walks[a.key];state.failedSites[a.key]=time+60;return false;}if(distance(w,unexplored)<wk.best-1)wk.since=time;}
+   const q=sameLevelSpot(g,p,w,unexplored);if(q&&distance(w,q)>.8&&!(w.order?.kind==='move'&&distance(w.order,q)<.5))g.order([w.id],{kind:'move',x:q.x,y:q.y});a.looking=true;return false;}
   delete scans[a.key];state.failedSites[a.key]=time+10;return false;
  }
  // Rescue abandoned projects and repair vulnerable key structures with bounded labor.
@@ -702,7 +718,10 @@ function step(g,p,ctx={}){
  else if(mayBuy&&!action.looking&&!action.deferred&&g.affordable(p.id,action.def.cost))state.failedSites[action.key]=Math.max(state.failedSites[action.key]||0,time+6);
  // A top choice that cannot be carried out right now (its site is being inspected, or it failed)
  // must not freeze the essential plans below it, such as housing, collectors and barracks.
- if(!bought&&mayBuy&&!action.deferred&&(action.looking||g.affordable(p.id,action.def.cost)))for(const alt of priorities.filter(a=>a!==action&&a.priority>=100&&!((state.failedSites[a.key]||0)>time)).slice(0,4))if(keepsFloor(alt)&&g.affordable(p.id,alt.def.cost)&&attempt(alt)){bought=true;state.lastInvestment=time;break;}
+ // Without a working Ore collector no fallback spends Ore on an Oil, Aetherite or Rift extractor: a round-13 Primates AI
+ // bought an Oil well while its first Ore collector waited, then could not afford the collector or a worker again.
+ const noOreYet=!buildings.some(b=>b.progress>=1&&serves(b,0)&&definition(b)?.kind!=='hq');
+ if(!bought&&mayBuy&&!action.deferred&&(action.looking||g.affordable(p.id,action.def.cost)))for(const alt of priorities.filter(a=>a!==action&&a.priority>=100&&!((state.failedSites[a.key]||0)>time)&&!(noOreYet&&['extractor','deepMine'].includes(a.def?.kind)&&a.def.resource!=='ore')).slice(0,4))if(keepsFloor(alt)&&g.affordable(p.id,alt.def.cost)&&attempt(alt)){bought=true;state.lastInvestment=time;break;}
  // Civilization technologies cost mostly Oil and Aetherite. While the top plan waits for other resources,
  // buy a due one if that leaves enough of every resource for the plan it is waiting on.
  if(!bought&&civTechDue){const t=priorities.find(a=>a.kind==='research'&&a.def.kind==='trait'&&!((state.failedSites[a.key]||0)>time));

@@ -11,7 +11,14 @@ const round=Number(arg('round',1)),workers=Number(arg('workers',4)),seconds=Numb
 const out=path.resolve(arg('out',path.join('docs','qualitative',`round-${String(round).padStart(2,'0')}`)));fs.mkdirSync(out,{recursive:true});
 let x=(round*2654435761>>>0)||1;const rnd=k=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x%k;};
 const LAYOUTS=['natural','mountain-passes','steppes','labyrinth','rivers','narrows','mediterranean','continental','coastal','small-islands','large-islands','kareth-lochs','kareth-canyons','kareth-fjords','elyndra-wildwood','elyndra-terraces','elyndra-lakes','morvane-rifts','morvane-craters','morvane-spires'];
-const civs=Object.keys(D.factions);for(let i=civs.length-1;i>0;i--){const j=rnd(i+1);[civs[i],civs[j]]=[civs[j],civs[i]];}
+// Opponents rotate: every earlier round in docs/qualitative is read, and of 4,000 random pairings the one with the
+// fewest rematches wins (a rematch from the last round costs most, older ones less), so each civilization keeps
+// meeting new opponents instead of the same few.
+const met={},key=(a,b)=>[a,b].sort().join('|');
+{const base=path.join('docs','qualitative');if(fs.existsSync(base))for(const dir of fs.readdirSync(base)){const r=Number((dir.match(/^round-(\d+)$/)||[])[1]);if(!r||r>=round)continue;
+ try{const j=JSON.parse(fs.readFileSync(path.join(base,dir,'round.json'),'utf8'));for(const sp of j.specs||[]){const k=key(...sp.factions);met[k]=(met[k]||0)+Math.pow(.6,round-1-r)*10+1;}}catch{}}}
+const all=Object.keys(D.factions);let civs=null,best=Infinity;
+for(let t=0;t<4000;t++){const c=[...all];for(let i=c.length-1;i>0;i--){const j=rnd(i+1);[c[i],c[j]]=[c[j],c[i]];}let cost=0;for(let k=0;k<6;k++)cost+=met[key(c[2*k],c[2*k+1])]||0;if(cost<best){best=cost;civs=c;if(!cost)break;}}
 // Any map size from 100 to 700 tiles. Every game stops at 50 minutes of game time: the review reads what
 // happened up to then, so a long map does not hold the round up.
 const specs=[];for(let k=0;k<6;k++){const layout=LAYOUTS[rnd(LAYOUTS.length)],size=[100,150,200,300,400,500,700][rnd(7)];

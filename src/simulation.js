@@ -117,6 +117,16 @@ class Game{
   if(center&&add(r,center.x,center.y,r===3?300:1200)){districts.push({...center,resource:r});for(let j=1;j<3+r%2;j++)add(r,center.x+this.rng.between(-2,2),center.y+this.rng.between(-2,2),r===3?300:1200);}
  }
 
+ // No start may be left far from Ore while another has it close: a Night Kingdom start on a 150 labyrinth with
+ // starting deposits off had its nearest Ore 61 tiles away against 23 for its opponent and lost its whole opening
+ // searching (round 14). A start more than 15 tiles worse than the best (and over 26 away) gets one Ore district
+ // on the nearest valid site from 14 tiles out (every cell is tried: labyrinth corridors are too narrow for sampling).
+ {const oreDist=h=>Math.min(Infinity,...this.entities.filter(e=>e.kind==='resource'&&e.resource===0).map(e=>dist(h,e))),near=this.starts.map(oreDist),bestNear=Math.min(...near);
+  this.starts.forEach((h,i)=>{if(!(near[i]>Math.max(26,bestNear+15)))return;const limit=near[i]-4,fair=Math.max(26,bestNear+10);
+   const sites=[];for(let y=Math.max(4,Math.floor(h.y-limit));y<=Math.min(this.n-5,h.y+limit);y++)for(let x=Math.max(4,Math.floor(h.x-limit));x<=Math.min(this.n-5,h.x+limit);x++){const p={x:x+.5,y:y+.5},d=dist(h,p);if(d>=14&&d<=limit&&!this.starts.some((o,j)=>j!==i&&dist(o,p)<d))sites.push({p,d});}
+   // Nearest valid site first; past the fair distance it still beats what the start has (tight layouts have little room).
+   for(const {p} of sites.sort((a,b)=>a.d-b.d))if(add(0,p.x,p.y,1200)){districts.push({...p,resource:0});for(let j=1;j<3;j++)add(0,p.x+this.rng.between(-2,2),p.y+this.rng.between(-2,2),1200);break;}});}
+
  // Narrow layouts can defeat random district sampling. Search valid off-route sites for
  // missing resources before scenery; never flatten cliffs or obstruct corridors.
  const missingResources=[0,1,2,3].filter(r=>!this.entities.some(e=>e.kind==='resource'&&e.resource===r));

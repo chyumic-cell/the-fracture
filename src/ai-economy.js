@@ -408,7 +408,11 @@ function step(g,p,ctx={}){
  // Insurance: once the charted Ore near the drops runs low, renewable extraction must be paid for while
  // Ore is still in the bank; afterwards the research can never be afforded again.
  {const deep=f.id+'_deep_extraction',left=nodes.filter(n=>n.resource===0&&drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((n,e)=>n+e.amount,0);
-  if(D.research[deep]&&!tech.includes(deep)&&left<1500&&strategyTime>150&&(p.gathered?.[0]||0)>1000)plan(researchAction(deep,left<700?129:112));}
+  // A fresh Ore field takes a 65-Ore collector; deep extraction costs 280 Ore and rare resources. While a safe uncovered field
+  // is known, it waits below that collector: a Night Kingdom saved for it from minute 7 to 9 with Ore never above 170, a free
+  // field beside it and 600 Oil idle, and lost its army meanwhile.
+  const freshField=nodes.some(n=>n.resource===0&&n.amount>300&&!dangerous(n,5)&&!drops.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)&&safeRoute(home,n));
+  if(D.research[deep]&&!tech.includes(deep)&&left<1500&&strategyTime>150&&(p.gathered?.[0]||0)>1000)plan(researchAction(deep,freshField?(left<400?110:96):left<700?129:112));}
  // Every deposit, Ore included, is mined and delivered only at its own collector. The first Ore collector is the first income investment; more follow while the Ore
  // deposits already covered cannot seat the workforce.
  {const d=f.buildings.find(b=>b.resource==='ore'&&b.kind==='extractor'),covered=n=>buildings.some(b=>['extractor','deepMine'].includes(definition(b)?.kind)&&definition(b)?.resource==='ore'&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05),ore=nodes.filter(n=>n.resource===0&&n.amount>150&&!dangerous(n,5)&&safeRoute(home,n)),seats=ore.filter(covered).length*g.resourceWorkerCapacity(p.id),field=ore.filter(n=>!covered(n)&&!((state.failedSites['ore-drop:'+n.id]||0)>time)).sort((a,b)=>distance(a,home)-distance(b,home)).slice(0,4).find(n=>!g.placement(d?.id,p.id,n.x,n.y,false,null,true));
@@ -765,13 +769,17 @@ function step(g,p,ctx={}){
  if(armySize<armyLimit&&!sustainable.bootstrap&&!crossingReserve){
   const production=ready.filter(b=>queueOf(b).length<1).map(b=>({b,options:unitOrder.filter(({u})=>u.building===b.type&&!g.missing(p.id,u,b).length)})).filter(v=>v.options.length);
   production.sort((a,b)=>(b.options[0]?.value||0)-(a.options[0]?.value||0));
+  // The best-available fallback is for when no factory can make a wanted unit. A factory whose only units fill an
+  // overfull role stays idle while another can train what is missing: a Night Kingdom with two Lycan compounds
+  // (melee only) fielded 72 melee and 9 Marksmen at the 200 cap (round 13), and melee trades worst in the field.
+  const wantedElsewhere=b=>ready.some(o=>o!==b&&f.units.some(u=>u.building===o.type&&u.damage>0&&!u.worker&&unitValue(u)>0&&!g.missing(p.id,u,o).length&&u.cost.every((v,i)=>!v||stock[i]>=v||queueOf(o).length)));
   for(const {b,options:originalOptions}of production){
    // Re-evaluate after every paid queue so simultaneous factories fill missing roles.
    const options=config.macroForecast?originalOptions.map(({u})=>({u,value:unitValue(u)})).sort((a,b)=>b.value-a.value||a.u.cost[0]-b.u.cost[0]):originalOptions;
    const emergency=threatened||armySize<4||!(action?.priority>=110)&&time-(state.lastBasic||0)>24&&(!config.macroForecast||armySize<12||!action||!fundable(action.def));
    // Every level keeps training its best available fighter when no unit scores well, and a base under
    // attack pays for basic defenders before any savings goal: an army that cannot grow is never right.
-   const choice=options.find(({u,value})=>value>0&&spendable(u.cost))||options.find(({u,value})=>value>0&&emergency&&!u.special&&u.cost.slice(1).every(v=>v===0)&&(spendable(u.cost,true)||(emergencyDefense||threatened)&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<2?workerDef.cost[0]:0)+(liveOre===0?oreFloor:0)))||(armySize===0&&!config.macroForecast?options.find(({u})=>u.damage>0&&!u.special&&u.cost.slice(1).every(v=>v===0)&&u.cost[0]<=stock[0]):null)||options.find(({u,value})=>value>-90&&u.damage>0&&!u.airOnly&&!u.special&&!u.transport&&C.category(u)!=='breacher'&&u.role!=='scout'&&spendable(u.cost));
+   const choice=options.find(({u,value})=>value>0&&spendable(u.cost))||options.find(({u,value})=>value>0&&emergency&&!u.special&&u.cost.slice(1).every(v=>v===0)&&(spendable(u.cost,true)||(emergencyDefense||threatened)&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<2?workerDef.cost[0]:0)+(liveOre===0?oreFloor:0)))||(armySize===0&&!config.macroForecast?options.find(({u})=>u.damage>0&&!u.special&&u.cost.slice(1).every(v=>v===0)&&u.cost[0]<=stock[0]):null)||(wantedElsewhere(b)?null:options.find(({u,value})=>value>-90&&u.damage>0&&!u.airOnly&&!u.special&&!u.transport&&C.category(u)!=='breacher'&&u.role!=='scout'&&spendable(u.cost)));
    if(choice&&g.queue(b.id,choice.u.id).ok){armyDefs.push(choice.u);state.lastBasic=time;}
   }
  }

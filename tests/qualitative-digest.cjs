@@ -10,7 +10,7 @@ for(const file of fs.readdirSync(dir).filter(f=>/^game-\d+\.analysis\.json$/.tes
  const a=JSON.parse(fs.readFileSync(path.join(dir,file),'utf8')),spec=a.currentConfiguration,res=JSON.parse(fs.readFileSync(path.join(dir,file.replace('analysis','result')),'utf8'));
  console.log(`\n######## ${file}: ${spec.factions.map(f=>D.factions[f].name).join(' v ')} | ${spec.layout} ${spec.size} res x${spec.resourceAmount} deposits ${spec.startingResources?'on':'off'} settlements ${spec.settlements?'on':'off'} placement ${spec.resourcePlacement}`);
  console.log(`result: ${res.winner==null?'time limit':D.factions[res.factions[res.winner]].name+' wins'} at ${Math.round(res.seconds/60)} min, values ${res.values}${res.early?' (early stop)':''}`);
- for(const o of [0,1]){const prev={};let last=-1e9;console.log(`--- ${D.factions[spec.factions[o]].name} (player ${o})`);
+ for(const o of spec.factions.map((_,i)=>i)){const prev={};let last=-1e9;console.log(`--- ${D.factions[spec.factions[o]].name} (player ${o})`);
   for(const s of a.snapshots){if(s.at-last<every&&s!==a.snapshots.at(-1))continue;last=s.at;const p=s.players[o];if(!p)continue;
    const bt={};for(const b of p.buildings)bt[nm(b.type)]=(bt[nm(b.type)]||0)+1;const added=Object.entries(bt).filter(([k,v])=>v>(prev[k]||0)).map(([k,v])=>`${k}+${v-(prev[k]||0)}`);for(const k of Object.keys(prev))delete prev[k];Object.assign(prev,bt);
    const ar={};for(const [t,n] of Object.entries(p.army||{}))ar[role(t)]=(ar[role(t)]||0)+n;

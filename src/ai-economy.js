@@ -144,7 +144,7 @@ function sustainability(g,p,ctx={}){
  // Ore-starved with a surplus elsewhere: every unit is paid mostly in Ore, so Oil, Aetherite or Rift Crystals
  // pile up while the army stalls. The market (the Ore lifeline sells surplus there) used to wait for 300 banked
  // Ore, which an Ore-starved economy never holds. Reserve the market's own price instead so it is bought next.
- const oreTrade=!!(tradeMarket&&g.time>240&&p.stock[0]<300&&[1,2,3].some(r=>p.stock[r]>=400)&&!own.some(e=>e.type===tradeMarket.id)&&!pending(tradeMarket.id));if(oreTrade)add(tradeMarket.id);
+ const oreTrade=!!(tradeMarket&&g.time>240&&p.stock[0]<300&&[1,2,3].some(r=>p.stock[r]>=350)&&!own.some(e=>e.type===tradeMarket.id)&&!pending(tradeMarket.id));if(oreTrade)add(tradeMarket.id);
  // Reptilian slaves are trained only at Capture Pens, not at the seat of power. Without pens the workforce can never
  // grow or be replaced, so the pens (and the barracks they need) are part of the survival plan and are paid for
  // before soldiers and towers, once an Ore collector stands (the first Ore always goes to income). A round-10 Reptilian AI never built them and kept its 8 starting slaves for 50 minutes.
@@ -547,7 +547,8 @@ function step(g,p,ctx={}){
  // 300 for Ore at the market, at the same prices a player gets, rather than leave production starved.
  if(p.stock[0]<150&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){
   if((p.tradeCredits||0)>=g.buyPrice(0)){if(!g.exchange(p.id,0).ok)break;continue;}
-  const spare=[1,2,3].filter(i=>p.stock[i]-(sustainable.cost?.[i]||0)>500).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;}}
+  // Sell down to 250 above the plan (500 until round 17: Wizards with two markets held 471 Oil beside 32 Ore).
+  const spare=[1,2,3].filter(i=>p.stock[i]-Math.min(300,sustainable.cost?.[i]||0)>250).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;}}
  // Ore pays for collectors, workers and soldiers. With no working Ore collector, convert idle surplus
  // at a market or dock (the same prices a player gets) so the economy can restart.
  if(p.stock[0]<200&&g.hasMarket?.(p.id)&&!buildings.some(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)))for(let k=0;k<6;k++){

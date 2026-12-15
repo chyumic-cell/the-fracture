@@ -248,6 +248,17 @@ function step(g,p,ctx){
  const carriers=own.filter(e=>e.kind==='unit'&&g.def(e).transport&&e.id!==s.expansion?.carrier);let carrier=carriers.find(e=>e.id===s.sortie?.carrier)||(s.needAirTransport?carriers.find(e=>g.def(e).air):null)||carriers.find(e=>g.def(e).naval)||carriers[0];
  function waterBeside(q){let best=null,value=Infinity;for(let y=Math.floor(q.y)-4;y<=q.y+4;y++)for(let x=Math.floor(q.x)-4;x<=q.x+4;x++){const t={x:x+.5,y:y+.5},i=y*g.n+x;if(x<0||y<0||x>=g.n||y>=g.n||!p.explored[i]||g.blocked(t.x,t.y,'water',p.id))continue;const score=dist(t,q);if(score<value){value=score;best=t;}}return best;}
  function pickup(t){if(!g.def(t).naval)return{x:p.home.x+3,y:p.home.y+3};const dock=ready.find(b=>g.def(b).kind==='dock');return dock?waterBeside(dock):null;}
+ // Round 21: two Human warships sank six loaded Legion Transports at the Reptilian dock (31 units, nothing killed):
+ // the fleet kept loading under fire. A transport under fire from armed ships its escorts cannot match puts its
+ // troops ashore (or turns back if nearer home) and the sortie waits a minute.
+ if(s.sortie&&carrier){const op=s.sortie,fleet=[carrier,...(op.fleet||[]).slice(1).map(id=>g.entity(id)).filter(t=>t&&t.hp>0)],
+  raiders=ctx.enemy.filter(e=>g.def(e)?.naval&&(g.def(e).damage||0)>0&&fleet.some(t=>dist(e,t)<(g.range(e)||5)+3)),
+  guard=ctx.military.filter(u=>g.def(u).naval&&(g.def(u).damage||0)>0&&raiders.some(e=>dist(u,e)<14));
+  if(raiders.length&&guard.reduce((n,u)=>n+(g.def(u).damage||0)*u.hp,0)<raiders.reduce((n,e)=>n+(g.def(e).damage||0)*e.hp,0)*1.2&&(op.phase!=='cross'||dist(carrier,op.pickup)<dist(carrier,op.landing))){
+   for(const t of fleet)if(g.transportLoad(t).length)g.order([t.id],{kind:'unload',...op.pickup});else g.order([t.id],{kind:'move',...op.pickup});
+   for(const id of op.ids){const u=g.entity(id);if(u){u.aiLogistics=false;if(!u.embarkedBy)g.order([u.id],{kind:'move',x:p.home.x,y:p.home.y});}}
+   s.sortie=null;s.nextSortie=g.time+60;g.recordMatchEvent?.('sortieAborted',{owner:p.id,raiders:raiders.length,phase:op.phase});p.plan='Holding the landing until enemy warships are driven off';
+  }}
  if(carrier){carrier.aiLogistics=true;if(!s.sortie&&carrier.order&&(carrier.stuck>2||g.def(carrier).naval&&Number.isFinite(carrier.order.x)&&g.blocked(carrier.order.x,carrier.order.y,'water',p.id)))g.order([carrier.id],{kind:'stop'});if(s.sortie){const op=s.sortie,units=op.ids.map(id=>g.entity(id)).filter(Boolean);units.forEach(u=>u.aiLogistics=op.phase==='load'||!!u.embarkedBy);const escorts=(op.fleet||[]).slice(1).map(id=>g.entity(id)).filter(t=>t&&t.hp>0),groupOf=t=>op.loads?units.filter(u=>op.loads[t.id]?.includes(u.id)):units,fleetLoad=()=>[carrier,...escorts].flatMap(t=>g.transportLoad(t));for(const t of escorts){t.aiLogistics=true;if(t.returning)continue;if(op.phase==='load'){if(dist(t,op.pickup)>3){if(!t.order)g.order([t.id],{kind:'move',...op.pickup});}else for(const u of groupOf(t))if(!u.embarkedBy&&u.order?.kind!=='board')g.board([u.id],t.id,p.id);}else if(op.phase==='cross'&&g.transportLoad(t).length&&!t.order)g.order([t.id],{kind:'unload',...op.landing});}if(op.phase==='cross'){op.landedIds||=[];for(const u of units)if(!u.embarkedBy&&!op.landedIds.includes(u.id)){op.landedIds.push(u.id);if(op.target.recon)u.aiReconUntil=g.time+150;g.order([u.id],{kind:'attackMove',x:op.target.x,y:op.target.y});}}if(op.phase==='load'){
    // Start the passengers' approach while the ship approaches the beach. The
    // normal boarding controller still checks real reach, capacity and cliffs;

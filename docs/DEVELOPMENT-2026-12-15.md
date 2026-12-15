@@ -118,3 +118,35 @@ Checked by replaying the round 20 openings with the fixes:
 - Mana and Souls:
   - Wizards and Infernal workers' cards say how the civilization's counter is earned.
   - Right-clicking a finished Academy (or altar, circle or gate) with workers selected sets them studying or worshipping there, as the Orders buttons already did.
+
+## Round 21 (three four-player free-for-alls, 50-minute limit)
+
+- Game 1 (small islands 200: Dragons, Infernal, Humans, Reptilians). Reptilians won at 30 minutes. Infernal fell at 12 minutes, worn down by Dragon Kobold Slingers and Human Riflemen at once.
+- Game 2 (coastal 200: Symbiotes, Night, Elders, Insects). Went to the time limit. Symbiotes were wiped out by minute 5 and never trained a soldier. Elders (peak army 76) beat Insects in the field at minute 34.
+- Game 3 (elyndra-terraces 400, no starting deposits: Myth, Primates, Wizards, Machines). Went to the time limit. Myth fell at 25 minutes to Wizards. Primates, Wizards and Machines (peak army 96, 62 and 79) kept fighting to the end with little idle army. Machines are no longer stuck at single figures.
+
+The round 20 fixes held: no false last stand, no island stalemate at full population, and no Ore deadlocks beside unsold stock.
+
+### Review
+
+(A) As a player:
+- Symbiotes opened with Oil, Aetherite and Rift collectors and buildings, leaving 20 Ore as their Growth Pool finished. They then lost the Ore field at 1:35 to five Insect Acid Spitters. Insects' early rush is a sound tactic and goes in the playbook.
+- In game 3, every side held five workers for three to four minutes beside 200-330 Ore.
+- In game 1 at minute 24, two Human warships (a Coastal Gunboat and a Flak Frigate) killed 31 Reptilian units at the Reptilian dock without loss. Six loaded Legion Transports were sunk while still loading.
+
+(B) Evidence:
+- Symbiotes' AI held a 1,020 Ore reserve for its long-term mine plan at minute 3. The basic-soldier rule needed Ore above that reserve unless the base was already under attack.
+- With no starting deposits, workers were capped at five until 500 Ore had been gathered. On a 400 map with Ore far away, that took every side about four minutes.
+- Myth: the first ten workers also had to clear the long-term reserve, and its emergency test fails where deposits are sparse.
+
+(C) As the great generals. Sun Tzu: first make yourself invincible, then wait for the enemy's weakness. Three soldiers at home come before any savings plan. Napoleon: the economy of a campaign starts with men in the field; a treasury that waits trains nothing. Yi Sun-sin: never embark under the guns of an enemy fleet. Clear the water, or keep the troops ashore.
+
+(D) Fixes:
+- Until a side has three soldiers, purchases other than Ore income leave the price of the cheapest basic soldier it can train. Up to three basic soldiers are trained from any spare Ore, whatever the reserve.
+- The first ten workers need only their own price, not the long-term reserve.
+- The five-worker cap without starting deposits ends as soon as an Ore collector works.
+- A sortie whose transports are within reach of armed enemy ships that its warships cannot match unloads at the pickup point (or turns back if nearer home), and waits a minute.
+
+Checked by replaying round 21 openings with the fixes:
+- Game 2: Symbiotes field 3-8 soldiers by minute 5 (none before).
+- Game 3: all four sides have 9 workers by minute 2 (5 before).

@@ -1,4 +1,4 @@
-# Decisive battles, rounds 10-20 — 15 December 2026
+# Decisive battles, rounds 10-21 — 15 December 2026
 
 Source: `node tests/decisive-battles.cjs docs/qualitative/round-1*` (57 game files, AI against AI only; a battle counts as decisive at a value of at least 1,200 and an exchange of at least 3), then `tests/battle-review.cjs` fact sheets for the cited battles. Player games were read as supporting evidence only. Rounds 10-18 logs lost their early events once the 30,000-event log filled, so battles before minute 25-30 of long games are under-represented; round 20 onward keeps routine events last.
 
@@ -7,6 +7,8 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 63 decisive battles. Tags (a battle can carry several): outranged 26, outnumbered 22, economy raid 22, other 13, towers 12, high ground 5, no response 3. Losses cluster on Insects (15), Symbiotes (12) and Elders (7).
 
 ## Tactics kept in the playbook
+
+- Early rush on an exposed Ore field (round 21 game 2): Insects reached the Symbiote Ore field at 1:35 with five Acid Spitters, then Elders finished the base. A side whose income sits beside the enemy road must have soldiers before its second round of collectors.
 
 | Pattern | Example | Lesson | AI status |
 | --- | --- | --- | --- |
@@ -28,6 +30,8 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 | Piecemeal landings | Round 19 game 3: Reptilians landed 20 of 53 units, exchange 0.71. | Under review; the island survey and full ferries change the island game first. |
 | Melee on the beach under a ship's fire | Round 20 game 2, minutes 34-39: one Primates Outrigger Scout killed 58 Reptilian Ironhand Frontiersmen (60 sent in two waves) without loss. | Land units with under 2.5 reach no longer target ships and step out of their reach (`src/ai-combat.js`). |
 | Last stand called at minute 2 | Round 20, all games: eleven of twelve sides sent every unit, workers included, to attack after spending their opening stock. | `hopeless()` keeps a side alive while it has a builder or anything in production (`src/simulation.js`). |
+| Loading troops under enemy warships | Round 21 game 1, minute 24: two Human warships sank six loaded Legion Transports at the Reptilian dock (31 units, nothing killed). | A sortie under fire from ships its escorts cannot match unloads at the pickup point and waits (`src/ai-logistics.js`). |
+| No soldier before the first rush | Round 21 game 2: Symbiotes held a 1,020 Ore reserve, trained no soldier and lost every Harvester at minute 3-4. | Up to three basic soldiers come before any savings goal (`src/ai-economy.js`). |
 
 ## Not faults
 

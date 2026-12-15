@@ -304,7 +304,9 @@ function step(g,p,ctx={}){
  if(!own.some(e=>e.kind==='unit'&&(definition(e)?.worker||definition(e)?.builder))&&!buildings.some(b=>(b.queue||[]).some(q=>(D.units[q.type]?.worker||D.units[q.type]?.builder)))){const worker=f.units.find(u=>u.worker||u.builder&&u.role!=='scout'),base=ready.find(b=>b.type===worker?.building&&!(b.queue||[]).length);if(worker&&base&&g.affordable(p.id,worker.cost)&&g.queue(base.id,worker.id).ok){p.plan='Replacing the last lost worker to restart the economy';return;}}
  const sustainable=sustainability(g,p,ctx);
  const deepWorkers=own.filter(e=>e.kind==='unit'&&definition(e)?.worker&&e.order?.kind==='extract').length;
- const firstIncomeDefense=config.secureFirstIncome&&g.options.startingResources===false&&(p.gathered?.[0]||0)<500;
+ // Round 21 terraces (no starting deposits, Ore far away): all four sides held 5 workers for 3-4 minutes beside 200-330
+ // Ore waiting for 500 gathered. The cap protects the first income only until an Ore collector works.
+ const firstIncomeDefense=config.secureFirstIncome&&g.options.startingResources===false&&(p.gathered?.[0]||0)<500&&!g.entities.some(b=>b.owner===p.id&&b.kind==='building'&&b.hp>0&&(b.progress??1)>=1&&D.buildings[b.type]?.kind==='extractor'&&D.buildings[b.type]?.resource==='ore');
  const workerLimit=f.autonomousEconomy?3:firstIncomeDefense?5:config.workerTarget??config.workers??(difficulty==='hard'?16:difficulty==='easy'?9:13),armyLimit=config.maxMilitary??config.armyLimit??(difficulty==='hard'?64:difficulty==='easy'?30:48);
  const state=(p.aiState||(p.aiState={})).economy||((p.aiState).economy={});state.workers=state.workers||{};state.failedSites=state.failedSites||{};
  for(const id of Object.keys(state.workers))if(!workers.some(w=>w.id===Number(id)))delete state.workers[id];
@@ -800,7 +802,12 @@ function step(g,p,ctx={}){
  // With at most one working Ore collector and no attack under way, keep the price of the next one:
  // spending the last Ore on anything else can leave no way to restart income on a map without a market.
  const oreCollector=f.buildings.find(b=>b.kind==='extractor'&&b.resource==='ore'),liveOre=buildings.filter(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)).length,oreFloor=oreCollector&&(liveOre===0||!threatened&&liveOre<=1)?oreCollector.cost[0]+20:0,
-  keepsFloor=a=>!oreFloor||a.income||['extractor','deepMine'].includes(a.def.kind)||a.def.upgradeTo||sustainable.ids.includes(a.def.id)||stock[0]-(a.def.cost[0]||0)>=oreFloor;
+  // Round 21: Symbiotes spent their opening Ore on Oil, Aetherite and Rift collectors and buildings down to 20 Ore just
+  // as their Growth Pool finished, so it never trained a 40-Ore Prowler before six Insects arrived. Until three soldiers
+  // stand, anything but Ore income leaves the price of the cheapest basic soldier a finished building can train.
+  garrisonFloor=armySize<3?Math.min(Infinity,...f.units.filter(u=>u.damage>0&&!u.worker&&!u.special&&u.cost.slice(1).every(v=>!v)&&ready.some(b=>b.type===u.building)).map(u=>u.cost[0])):Infinity,
+  keepsGarrison=a=>!Number.isFinite(garrisonFloor)||a.key?.startsWith('first-income:')||['extractor','deepMine'].includes(a.def.kind)&&a.def.resource==='ore'||D.units[a.def.id]&&D.units[a.def.id].damage>0||stock[0]-(a.def.cost[0]||0)>=garrisonFloor,
+  keepsFloor=a=>keepsGarrison(a)&&(!oreFloor||a.income||['extractor','deepMine'].includes(a.def.kind)||a.def.upgradeTo||sustainable.ids.includes(a.def.id)||stock[0]-(a.def.cost[0]||0)>=oreFloor);
  // The first collector is the income every reserve depends on, so no reserve may veto it.
  const mayBuy=action&&keepsFloor(action)&&(action.key?.startsWith('first-income:')||oreReserve&&!firstSite&&(action.def.kind==='dock'||D.units[action.def.id]?.transport)||missionCritical(action)||!config.macroForecast||firstCrossing||protectedSpend(p,action.def)||fundedHousing||!sustainable.bootstrap&&['hq','inf'].includes(action.def.kind));
  function attempt(a){
@@ -842,7 +849,9 @@ function step(g,p,ctx={}){
  const escortFirst=config.macroForecast&&armyDefs.filter(d=>d.damage>0&&d.role!=='scout').length<2&&nodes.some(n=>n.resource===0)&&!nodes.some(n=>n.resource===0&&distance(n,home)<14)&&memories.some(e=>time-(e.seenAt??-999)<120&&(definition(e)?.damage||0)>0&&!definition(e)?.worker);
  // Workers are the income that funds every savings goal; below the target, and while the existing
  // workforce has work, they need only their own price.
- if(hq&&!escortFirst&&!(incomeThreatened&&armySize<3)&&!sustainable.bootstrap&&workers.length+deepWorkers+queuedWorkers<targetWorkers&&(!threatened||workers.length<6)&&(spendable(workerDef.cost,workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)||!threatened&&workers.filter(w=>!w.order||w.order.kind==='idle').length<2&&stock[0]-workerDef.cost[0]>=oreFloor&&workerDef.cost.every((v,i)=>stock[i]>=v))&&capacity-g.population(p.id)>1)g.queue(hq.id,workerDef.id);
+ // Round 21: Myth held 300+ Ore and five workers for two minutes; the long-term reserve and its emergency test (which
+ // fails where deposits are sparse) blocked every worker. The first ten workers only need their own price.
+ if(hq&&!escortFirst&&!(incomeThreatened&&armySize<3)&&!sustainable.bootstrap&&workers.length+deepWorkers+queuedWorkers<targetWorkers&&(!threatened||workers.length<6)&&((workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)&&workerDef.cost.every((v,i)=>stock[i]>=v)&&stock[0]-workerDef.cost[0]>=Math.min(oreFloor,(garrisonFloor<Infinity?garrisonFloor:0))||spendable(workerDef.cost,workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)||!threatened&&workers.filter(w=>!w.order||w.order.kind==='idle').length<2&&stock[0]-workerDef.cost[0]>=oreFloor&&workerDef.cost.every((v,i)=>stock[i]>=v))&&capacity-g.population(p.id)>1)g.queue(hq.id,workerDef.id);
  // Across water an army that cannot sail is not a threat. With a standing force and no transport,
  // fund the crossing before more troops.
  const crossingDef=p.aiLogistics?.needsTransport&&p.aiLogistics?.transportWanted?D.units[p.aiLogistics.transportWanted]:null,crossingReserve=crossingDef&&armySize>=8&&!threatened&&!own.some(e=>e.type===crossingDef.id)&&!queuedType(crossingDef.id)&&crossingDef.cost.some((v,i)=>v&&stock[i]<v+40);
@@ -857,9 +866,11 @@ function step(g,p,ctx={}){
    // Re-evaluate after every paid queue so simultaneous factories fill missing roles.
    const options=config.macroForecast?originalOptions.map(({u})=>({u,value:unitValue(u)})).sort((a,b)=>b.value-a.value||a.u.cost[0]-b.u.cost[0]):originalOptions;
    const emergency=threatened||armySize<4||!(action?.priority>=110)&&time-(state.lastBasic||0)>24&&(!config.macroForecast||armySize<12||!action||!fundable(action.def));
+   // Round 21: Symbiotes held a 1,020 Ore reserve for later buildings, trained no soldier in four minutes and lost every
+   // Harvester to six Insects at minute 3. Up to three basic soldiers come before any savings goal.
    // Every level keeps training its best available fighter when no unit scores well, and a base under
    // attack pays for basic defenders before any savings goal: an army that cannot grow is never right.
-   const choice=options.find(({u,value})=>value>0&&spendable(u.cost))||options.find(({u,value})=>value>0&&emergency&&!u.special&&u.cost.slice(1).every(v=>v===0)&&(spendable(u.cost,true)||(emergencyDefense||threatened)&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<2?workerDef.cost[0]:0)+(liveOre===0?oreFloor:0)))||(armySize===0&&!config.macroForecast?options.find(({u})=>u.damage>0&&!u.special&&u.cost.slice(1).every(v=>v===0)&&u.cost[0]<=stock[0]):null)||(wantedElsewhere(b)?null:options.find(({u,value})=>value>-90&&u.damage>0&&!u.airOnly&&!u.special&&!u.transport&&C.category(u)!=='breacher'&&u.role!=='scout'&&spendable(u.cost)));
+   const choice=options.find(({u,value})=>value>0&&spendable(u.cost))||options.find(({u,value})=>value>0&&emergency&&!u.special&&u.cost.slice(1).every(v=>v===0)&&(spendable(u.cost,true)||(emergencyDefense||threatened)&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<2?workerDef.cost[0]:0)+(liveOre===0?oreFloor:0)||armySize<3&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<6?workerDef.cost[0]:0)))||(armySize===0&&!config.macroForecast?options.find(({u})=>u.damage>0&&!u.special&&u.cost.slice(1).every(v=>v===0)&&u.cost[0]<=stock[0]):null)||(wantedElsewhere(b)?null:options.find(({u,value})=>value>-90&&u.damage>0&&!u.airOnly&&!u.special&&!u.transport&&C.category(u)!=='breacher'&&u.role!=='scout'&&spendable(u.cost)));
    if(choice&&g.queue(b.id,choice.u.id).ok){armyDefs.push(choice.u);state.lastBasic=time;}
   }
  }

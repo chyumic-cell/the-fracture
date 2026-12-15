@@ -5,6 +5,17 @@ const teams=root.FractureAITeams||(typeof require!=='undefined'?require('./ai-te
 const config=(g,p)=>(root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null)).configuration(g,p);
 const def=e=>e.kind==='unit'?D.units[e.type]:D.buildings[e.type];
 function expectedHit(g,u,t){const d=def(u),td=def(t),weapons=g.researchLevels(u.owner,'weapons',d),damage=d.damage*(1+weapons*.12)*(u.focusUntil>g.time?1.18:1)*C.multiplier(d,td,t.kind==='building')*(g.height(u.x,u.y)>g.height(t.x,t.y)?1.1:1);return Math.max(1,damage-(td.armor||0)-g.researchLevels(t.owner,'armor',td)*2-(g.branchUpgrade(t.owner,td,'protection')?2:0)-(t.bracedUntil>g.time?5:0));}
+// Walls are not the objective: while a unit can still walk to its goal (the operation target, or where its attack-move
+// leads), enemy wall in reach is ignored, so a breach wide enough to pass is used at once and the army hits what stands
+// behind it. A wall is attacked when it truly closes the way, or when there is no goal left (the enemy is beaten).
+// Cached 4 s per unit.
+function wallOpen(g,p,u){if(u.order?.kind==='attackMove'&&Number.isFinite(u.order.x))u.aiMoveGoal={x:u.order.x,y:u.order.y};else if(u.order&&u.order.kind!=='attack')u.aiMoveGoal=null;// an attack order on a wall keeps the goal it interrupted
+ const op=p.operation,inOp=op&&op.ids?.includes(u.id)&&op.target,goal=inOp?op.target:u.aiMoveGoal;if(!goal)return false;
+ const c=u.aiWallOpen;if(c&&c.until>g.time&&Math.abs(c.x-goal.x)<1&&Math.abs(c.y-goal.y)<1)return c.ok;
+ const t=inOp?g.entity(op.target.id):null,q=g.approach(u,t||{...goal,size:2.5},1),route=g.path(u,q),end=route.at(-1)||u,ok=dist(end,q)<2.5&&detourOk(u,route,q);u.aiWallOpen={until:g.time+4,x:goal.x,y:goal.y,ok};return ok;}
+// A gap is worth using only when the way through it is at most 12 tiles (about one side of a fort) longer than the
+// straight line: an opening on the far side of the fort means breaking a new hole here, a second point of attack.
+function detourOk(from,route,goal){let len=0,last=from;for(const q of route){len+=dist(last,q);last=q;}return len<=dist(from,goal)+12;}
 function detachedIds(p){return new Set([...(p.aiRaid?.ids||[]),...(p.aiRaidExtra?.ids||[]),...(p.aiSecondary?.ids||[])]);}
 function exploitBreach(g,p,ctx){
  const op=p.operation;if(!op||op.phase!=='advance'||g.time<(op.breachReviewAt||0))return;op.breachReviewAt=g.time+5;
@@ -14,7 +25,7 @@ function exploitBreach(g,p,ctx){
  const candidates=(wallTarget?ctx.targets:[op.target,...ctx.targets]).filter(t=>t.type&&D.buildings[t.type]?.kind!=='wall');
  for(const target of candidates.slice(0,4)){
   const probe=force[0],goal=g.approach(probe,target,1),route=g.path(probe,goal);
-  if(dist(route.at(-1)||probe,goal)>2.5)continue;
+  if(dist(route.at(-1)||probe,goal)>2.5||!detourOk(probe,route,goal))continue;
   if(wallTarget){op.target={id:target.id,type:target.type,kind:target.kind,x:target.x,y:target.y};op.changed=g.time;op.flank=[];}
   for(const u of force){u.aiBypassWallsUntil=g.time+7;const current=g.entity(u.order?.target);if((wallTarget||current&&def(current)?.kind==='wall')&&!u.windup)g.order([u.id],{kind:'attackMove',x:target.x,y:target.y,formation:'column'});}
   p.plan='Exploiting an open breach to attack the position behind the walls';return;
@@ -217,7 +228,7 @@ function micro(g,p,ctx){const committed=new Map();for(const shot of g.projectile
   if(d.heal){const wounded=(ctx.own||ctx.military).filter(v=>v.kind==='unit'&&!def(v).worker&&!v.embarkedBy&&v!==u&&v.hp>0&&v.hp<v.maxHp*.9&&!(v.aiScoutUntil>g.time)).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];if(wounded&&dist(u,wounded)>4.3){const away=Math.atan2(p.home.y-wounded.y,p.home.x-wounded.x),q={x:wounded.x+Math.cos(away)*2.4,y:wounded.y+Math.sin(away)*2.4};order(g,u,{kind:'move',...q},2);}else if(!wounded&&dist(u,frontCenter)>7)order(g,u,{kind:'move',x:frontCenter.x+(p.home.x-frontCenter.x)*.12,y:frontCenter.y+(p.home.y-frontCenter.y)*.12},3);if(wounded&&ctx.military.filter(v=>v.hp<v.maxHp*.7&&dist(u,v)<5).length>=2)g.ability([u.id]);continue;}
   if(d.damage<=0)continue;
   if(ctx.config.grade>=9&&!u.windup&&u.cooldown>.2){const danger=g.projectiles.find(shot=>shot.splash>0&&g.hostile(p.id,shot.owner)&&g.visible(p.id,shot)&&shot.target!==u.id&&g.entity(shot.target)&&dist(u,g.entity(shot.target))<shot.splash+.2&&(()=>{const remaining=(shot.flight||0)-(shot.elapsed||0),escape=(shot.splash+.3-dist(u,g.entity(shot.target)))/Math.max(.1,d.speed);return remaining<1.4&&remaining>escape+.1&&u.cooldown>escape+.2;})());if(danger){const impact=g.entity(danger.target),a=Math.atan2(u.y-impact.y,u.x-impact.x),step=Math.max(.6,danger.splash+.4-dist(u,impact)),q=safePoint(g,p,u,{x:u.x+Math.cos(a)*step,y:u.y+Math.sin(a)*step},ctx.enemy),travel=q?dist(u,q)/Math.max(.1,d.speed):Infinity,remaining=(danger.flight||0)-(danger.elapsed||0);if(q&&dist(q,impact)>danger.splash+.1&&travel+.1<Math.min(remaining,u.cooldown)&&order(g,u,{kind:'move',...q},travel)){u.aiMoveUntil=g.time+travel;continue;}}}
-  const targets=ctx.enemy.filter(e=>!(u.aiBypassWallsUntil>g.time&&def(e).kind==='wall')&&g.canTarget(u,e)&&dist(u,e)<=Math.max(6.5,g.range(u)+1)+(e.size||.35));if(!targets.length){if(u.aiPursuitHeld){const resume=u.aiPursuitResume;u.aiPursuitHeld=false;u.aiPursuitResume=null;if(u.order?.kind==='hold'&&resume)order(g,u,resume,1);}continue;}
+  const targets=ctx.enemy.filter(e=>!((u.aiBypassWallsUntil>g.time||wallOpen(g,p,u))&&def(e).kind==='wall')&&g.canTarget(u,e)&&dist(u,e)<=Math.max(6.5,g.range(u)+1)+(e.size||.35));if(!targets.length){if(u.aiPursuitHeld){const resume=u.aiPursuitResume;u.aiPursuitHeld=false;u.aiPursuitResume=null;if(u.order?.kind==='hold'&&resume)order(g,u,resume,1);}continue;}
   if(u.windup){if(!ctx.config.forecastFire&&!u.windup.fired)committed.set(u.windup.target,(committed.get(u.windup.target)||0)+d.damage);continue;}
   if(ctx.config.screenArtillery&&d.minRange){const close=targets.filter(e=>e.kind==='unit'&&!def(e).air&&dist(u,e)<d.minRange+(e.size||.35)+.8).sort((a,b)=>dist(a,u)-dist(b,u))[0];if(close){const a=Math.atan2(u.y-close.y,u.x-close.x),q=safePoint(g,p,u,{x:u.x+Math.cos(a)*2.5,y:u.y+Math.sin(a)*2.5},ctx.enemy);if(q&&dist(q,close)>dist(u,close)+.5){order(g,u,{kind:'move',...q},.8);u.aiMoveUntil=g.time+.8;continue;}}}
   // Spread ranged troops during weapon cooldown before a visible artillery

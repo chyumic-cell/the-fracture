@@ -140,13 +140,19 @@ function fortify(g,p,ctx){
  };
  const chokeCost=plan=>{const c=[0,0,0,0],add=(d,n)=>d&&d.cost.forEach((v,i)=>c[i]+=v*n);add(wall,plan.cells.filter(q=>!at(q)).length);add(tower,plan.towers.filter(q=>!buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5)).length);add(trap,plan.mines.filter(q=>!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)).length);for(const q of plan.fields||[])if(!buildings.some(b=>b.type===q.type&&dist(b,q)<3))add(D.buildings[q.type],1);return c;};
  for(const plan of plans){
-  if(plan.kind==='choke'&&!plan.started){const c=chokeCost(plan);if(!c.every((v,i)=>p.stock[i]>=v+(i===0?150:0)))continue;plan.started=true;}
+  // Towers, mines and field buildings are bought one at a time as soon as they are affordable. Wall goes up in chunks:
+  // a purchase round needs the bank for five segments (or the whole opening when it is narrower, three with a gate),
+  // so no line is left as a single post, and no plan waits for the price of everything at once.
+  const openCells=plan.cells.filter(q=>!at(q)).length,chunk=Math.min(openCells,5),wallOk=!!wall&&openCells>0&&wall.cost.every((v,i)=>p.stock[i]>=v*chunk+(i===0?100:0));
+  if(wallOk)plan.started=true;
   // Extra builders in the same round only lay wall: one tower or trap purchase per round at most.
   if(lead)for(const q of plan.fields||[])if(!buildings.some(b=>b.type===q.type&&dist(b,q)<3)&&buy(D.buildings[q.type],q))return true;
   if(lead)for(const q of plan.towers)if(!buildings.some(b=>g.def(b).kind==='defense'&&dist(b,q)<5))for(const [dx,dy]of [[0,0],[2,0],[-2,0],[0,2],[0,-2]])if(buy(tower,{x:q.x+dx,y:q.y+dy}))return true;
   const sealed=plan.cells.every(q=>at(q)||g.blocked(q.x,q.y,false,p.id===0?1:0,true));
   // Mines go in front of a finished gate, or anywhere once the ring is sealed.
-  if(lead&&(s.defensePurchases||0)%3===2)for(const q of plan.mines)if((sealed||buildings.some(b=>b.gateId===b.id&&b.progress>=1&&dist(b,q)<4))&&!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3)&&buy(trap,q))return true;
+  // Mines go down once the bank covers the set still missing (three at most per set).
+  {const open=plan.mines.filter(q=>!buildings.some(b=>g.def(b).kind==='trap'&&dist(b,q)<1.3));if(lead&&trap&&open.length&&trap.cost.every((v,i)=>p.stock[i]>=v*Math.min(3,open.length)+(i===0?100:0)))for(const q of open)if(buy(trap,q))return true;}
+  if(!wallOk)continue;
   // A missing/unbuildable gate leaves that sector open instead of trapping workers.
   for(const gate of plan.gates){
    const parts=plan.gateCells.filter(q=>dist(q,gate)<1.5);

@@ -21,6 +21,55 @@ function counterDemand(u,known,army,time,adaptive=false){
  }
  return Math.max(-24,Math.min(adaptive?36:24,score/Math.max(1,total)*(adaptive?1.5:1)));
 }
+// Intelligence on every opponent, kept per owner from what this player has actually seen (no hidden knowledge):
+//  - each enemy fighter seen, with when and where; it fades over five minutes once out of sight, and is struck off when
+//    it is seen to die or its last position is in view and empty;
+//  - enemy production buildings seen: an aerie or a foundry announces the units it can train before they appear;
+//  - the trend: roles that grew since the sighting three minutes earlier weigh more, so a rival switching to air or
+//    armor is answered while it switches, not after its new army arrives;
+//  - how much each opponent matters now: armies seen near our base, the target of our own operation, the biggest
+//    army. In a free-for-all the nearest danger shapes production most, the others still count.
+// The result is an expected enemy army that unit choice counters. Everyone does this, so counters meet counters
+// and armies keep shifting: that is intended.
+function updateIntel(g,p,ctx,time){
+ const I=p.aiIntel||(p.aiIntel={foes:{},at:time}),home=p.home||{x:0,y:0};
+ const visible=(ctx.enemy||[]).filter(e=>e.hp>0&&e.owner!=null&&e.owner>=0&&e.owner!==p.id);
+ const foe=o=>I.foes[o]||(I.foes[o]={units:{},buildings:{},near:-1e9,past:null,pastAt:time});
+ for(const e of visible){const F=foe(e.owner);
+  if(e.kind==='unit'){const d=D.units[e.type];if(!d||d.worker||!(d.damage>0)||d.transport||d.role==='merchant')continue;F.units[e.id]={type:e.type,at:time,x:e.x,y:e.y};if(distance(e,home)<26)F.near=time;}
+  else if(e.kind==='building'){const d=D.buildings[e.type];if(d&&['inf','counter','armor','air','elite','dock'].includes(d.kind))F.buildings[e.id]={type:e.type,at:time,x:e.x,y:e.y};else if(d?.kind==='hq')F.base={x:e.x,y:e.y,at:time};}}
+ const seen=q=>typeof g.visible==='function'&&g.visible(p.id,{x:q.x,y:q.y});
+ for(const F of Object.values(I.foes)){
+  // A unit not updated this pass whose last position is in view has gone (moved off or died): struck off.
+  for(const [id,r] of Object.entries(F.units))if(time-r.at>420||r.at<time&&seen(r))delete F.units[id];
+  for(const [id,r] of Object.entries(F.buildings))if(r.at<time&&seen(r))delete F.buildings[id];
+  if(time-F.pastAt>=180){F.past=roleCount(F,time);F.pastAt=time;}}
+ I.at=time;return I;
+}
+function roleCount(F,time){const r={};for(const u of Object.values(F.units)){const d=D.units[u.type];if(!d)continue;r[d.role]=(r[d.role]||0)+Math.max(.2,1-Math.max(0,time-u.at-30)/300);}return r;}
+// Expected enemy army as a list of entries ({kind,type,seenAt}) the counter logic reads, most 48.
+function intelArmy(g,p,time,targetOwner){
+ const I=p.aiIntel||{foes:{}};const owners=Object.keys(I.foes).map(Number).filter(o=>g.players?.[o]&&g.players[o].defeatedAt==null&&(!g.hostile||g.hostile(p.id,o)));
+ const size=o=>Object.keys(I.foes[o].units).length,biggest=Math.max(1,...owners.map(size),1);
+ const weights=new Map();
+ for(const o of owners){const F=I.foes[o];let threat=1+(time-F.near<150?1.2:0)+(o===targetOwner?.6:0)+size(o)/biggest*.4;
+  const now=roleCount(F,time),past=F.past||{};
+  for(const u of Object.values(F.units)){const d=D.units[u.type];if(!d)continue;const fade=Math.max(.2,1-Math.max(0,time-u.at-30)/300),grow=(now[d.role]||0)>(past[d.role]||0)*1.3+2?1.5:1;weights.set(u.type,(weights.get(u.type)||0)+fade*grow*threat);}
+  // Production seen: each building stands for two of the combat units it can train.
+  for(const b of Object.values(F.buildings)){if(time-b.at>600)continue;const can=Object.values(D.units).filter(u=>u.building===b.type&&u.damage>0&&!u.worker&&!u.transport&&u.role!=='scout'&&u.role!=='merchant');for(const u of can)weights.set(u.id,(weights.get(u.id)||0)+2*threat/can.length);}}
+ // Before much is seen (rivals unfound, or a dozen fighters sighted at most), the likeliest army fills the picture: each
+ // rival civilization's fighters that are plausible by now (basic infantry first, heavier units from six minutes, elites
+ // and giants from fifteen). Civilizations are known from the match setup; sightings replace the guess as they come in.
+ const sightedTotal=owners.reduce((n,o)=>n+size(o),0),allRivals=(g.players||[]).filter(o=>o.id!==p.id&&o.defeatedAt==null&&(!g.hostile||g.hostile(p.id,o.id)));
+ if(sightedTotal<12)for(const r of allRivals){const f=D.factions[r.faction];if(!f)continue;const rare=u=>u.cost[1]+u.cost[2]+u.cost[3]*2,plausible=f.units.filter(u=>u.damage>0&&!u.worker&&!u.naval&&!u.transport&&!u.summonOnly&&!(u.special>0)&&!['scout','merchant','navalMerchant'].includes(u.role)&&(rare(u)===0||time>360&&rare(u)<120||time>900));
+  const share=(12-sightedTotal)/Math.max(1,allRivals.length)/Math.max(1,plausible.length);for(const u of plausible)weights.set(u.id,(weights.get(u.id)||0)+share*(rare(u)===0&&time<900?3:1));}
+ const total=[...weights.values()].reduce((a,b)=>a+b,0);if(!total)return[];const scale=Math.min(1,48/total),out=[];
+ // Largest-remainder rounding keeps the proportions when many types each carry a small weight.
+ const want=Math.max(1,Math.round(total*scale)),rows=[...weights.entries()].map(([type,w])=>({type,exact:w*scale,n:Math.floor(w*scale)}));let left=want-rows.reduce((n,r)=>n+r.n,0);
+ for(const r of [...rows].sort((a,b)=>(b.exact-b.n)-(a.exact-a.n)))if(left-->0)r.n++;
+ for(const r of rows.sort((a,b)=>b.exact-a.exact))for(let i=0;i<r.n&&out.length<48;i++)out.push({kind:'unit',type:r.type,seenAt:time,intel:true});
+ return out;
+}
 function findChokePoints(g,p,config){
  const state=p.aiState||(p.aiState={});
  if(g.time<(state.chokeReviewAt||0))return state.chokePoints||[];
@@ -278,7 +327,8 @@ function step(g,p,ctx={}){
  const queued=buildings.flatMap(b=>queueOf(b).filter(q=>q.kind==='unit').map(q=>D.units[q.type]).filter(Boolean));
  const armyDefs=[...military.map(definition),...queued.filter(d=>!d.worker&&!d.naval&&!d.transport&&d.role!=='merchant')].filter(Boolean),countRole=role=>armyDefs.filter(d=>d.role===role).length;
  const armySize=armyDefs.reduce((n,d)=>n+1/(d.brood||1),0),detectors=armyDefs.filter(d=>d.detector).length;
- const foes=[...observed.values()],foeUnits=foes.filter(e=>e.kind==='unit').map(definition).filter(d=>d&&!d.worker);
+ updateIntel(g,p,ctx,time);const intelUnits=intelArmy(g,p,time,g.entity?.(p.operation?.target?.id)?.owner);
+ const foes=[...observed.values()],seenUnits=foes.filter(e=>e.kind==='unit'&&!definition(e)?.worker),foeUnits=(intelUnits.length?intelUnits:seenUnits).map(definition).filter(d=>d&&!d.worker);
  const airCount=foeUnits.filter(d=>d.air).length,armorCount=foeUnits.filter(d=>d.armored||d.armor>=3).length,meleeCount=foeUnits.filter(d=>d.range<1.6).length;
  const fortCount=foes.filter(e=>e.kind==='building'&&definition(e)?.kind==='defense').length,stealthSeen=foeUnits.some(d=>d.stealth);
  const existingType=id=>buildings.filter(b=>b.type===id),hasReady=id=>ready.some(b=>b.type===id),queuedType=id=>buildings.some(b=>queueOf(b).some(q=>q.type===id));
@@ -289,7 +339,9 @@ function step(g,p,ctx={}){
  const AIx=root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null),huntingScouts=strategyTime>120&&!threatened&&armySize>=6&&AIx?.unfoundEnemies?.(g,p)?Math.min(g.n>=300?3:2,Math.floor(armySize/4)):0;
  // Hunting scouts are limited by the army they serve and paused under threat: in round 15 a Machine AI with five
  // soldiers kept replacing dead scouts and bought 24 Command Relays (1,155 Ore, a third of its income).
- const roles={rifle:3+armySize*.29,melee:1+armySize*.13,aa:Math.max(armySize>=5?1:0,airCount*.75+armorCount*.35,armySize*.10),heavy:armySize>=5?1+armySize*.11:0,tank:armySize>=8?1+armySize*.10:0,siege:armySize>=7?Math.max(1,armySize*.12,fortCount*.8):0,support:armySize>=6?Math.max(1,armySize*.10):0,scout:huntingScouts||Math.min(config.scouts||1,Math.max(1,Math.floor(armySize/12))),fighter:airCount?Math.min(4,airCount*.5):armySize>=20?1:0,gunship:armySize>=14?armySize*.09:0,elite:armySize>=16?armySize*.09:0,giant:armySize>=30?1:0,stealth:armySize>=15?1:0};
+ // With two or more rivals alive one scout cannot keep every army's picture current: a second one from 12 soldiers.
+ const rivals=(g.players||[]).filter(o=>o.id!==p.id&&o.defeatedAt==null&&(!g.hostile||g.hostile(p.id,o.id))).length;
+ const roles={rifle:3+armySize*.29,melee:1+armySize*.13,aa:Math.max(armySize>=5?1:0,airCount*.75+armorCount*.35,armySize*.10),heavy:armySize>=5?1+armySize*.11:0,tank:armySize>=8?1+armySize*.10:0,siege:armySize>=7?Math.max(1,armySize*.12,fortCount*.8):0,support:armySize>=6?Math.max(1,armySize*.10):0,scout:huntingScouts||Math.min(config.scouts||1,Math.max(1+(rivals>=2&&armySize>=12?1:0),Math.floor(armySize/12))),fighter:airCount?Math.min(4,airCount*.5):armySize>=20?1:0,gunship:armySize>=14?armySize*.09:0,elite:armySize>=16?armySize*.09:0,giant:armySize>=30?1:0,stealth:armySize>=15?1:0};
  if(islandWar){roles.gunship=Math.max(roles.gunship,8);roles.siege=Math.max(roles.siege,3);roles.fighter=Math.max(roles.fighter,airCount?4:0);}
  // Marginal composition value falls as a role is filled, including reserved queues.
  function evaluateUnit(u){
@@ -307,8 +359,8 @@ function step(g,p,ctx={}){
   if(config.adaptiveEconomy&&C.category(u)==='breacher'){if(armySize<12)value-=35;else if(armyDefs.filter(d=>C.category(d)==='breacher').length>=Math.max(1,fortCount))value-=25;}
   // Match the real unit schema and combat multipliers, and discount counters
   // already recruited/queued. No invented antiAir/antiArmor role names.
-  if(config.counterProduction&&ctx.knownEnemies?.length&&u.damage>0){
-   value+=counterDemand(u,ctx.knownEnemies,armyDefs,time,config.adaptiveComposition);
+  if(config.counterProduction&&(ctx.knownEnemies?.length||intelUnits.length)&&u.damage>0){
+   value+=counterDemand(u,intelUnits.length?intelUnits:ctx.knownEnemies,armyDefs,time,config.adaptiveComposition);
   }
   // Units that spend a surplus of Oil, Aetherite or Rift Crystal turn idle stock into strength.
   if(u.damage>0&&[1,2,3].some(i=>u.cost[i]>0)&&[1,2,3].every(i=>!u.cost[i]||p.stock[i]>=Math.max(250,u.cost[i]*2)))value+=12;
@@ -872,5 +924,5 @@ function step(g,p,ctx={}){
  state.activeWorkers=assigned;state.lastStep=time;
  return{workers:workers.length,army:armySize,threatened,goal:state.goal,nodes:nodeById.size};
 }
-const api={counterDemand,findChokePoints,recover,evacuate,keepsRoutes,step,knownResources,sustainability,protectedSpend,upgradePriority};root.FractureAIEconomy=api;if(typeof module!=='undefined')module.exports=api;
+const api={counterDemand,intelArmy,findChokePoints,recover,evacuate,keepsRoutes,step,knownResources,sustainability,protectedSpend,upgradePriority};root.FractureAIEconomy=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

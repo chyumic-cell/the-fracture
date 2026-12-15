@@ -269,7 +269,8 @@ class Game{
  // mines do not keep it alive: they cannot rebuild an army, and hunting them across the map only stalls the match.
  countsForElimination(e){return e.hp>0&&!!this.players[e.owner]&&!e.pendingSite&&(e.kind==='unit'||e.kind==='building'&&!['trap','wall','extractor','deepMine'].includes(this.def(e)?.kind)&&!this.def(e)?.concealedTrap);}
  hostile(a,b){return a!==undefined&&b!==undefined&&this.players[a].team!==this.players[b].team;}
- updateVision(){for(const p of this.players){const signature=this.players.filter(a=>a.id!==p.id&&a.team===p.team).map(a=>a.id).join(',');if(p.sharedRouteTeam!==signature){for(const a of this.players)if(a.id!==p.id&&a.team===p.team)for(let i=0;i<this.n*this.n;i++)if(a.explored[i]&&!p.explored[i]){p.explored[i]=1;this.noteExplored(p,i);p.knownNav[i]=a.knownNav[i];p.knownTiles[i]=a.knownTiles[i];p.navigationRevision=(p.navigationRevision||0)+1;}p.sharedRouteTeam=signature;}}this.visionRevision=(this.visionRevision||0)+1;const sightBonus=this.players.map(p=>this.hasResearchKind(p.id,'vision')?2:0);for(const p of this.players){p.visible.fill(0);p.visibleCells=[];}for(const e of this.entities){if(e.hp<=0||e.embarkedBy||e.insideMine||e.owner===undefined||e.owner===this.campaign?.neutralOwner||e.kind==='building'&&e.progress<1)continue;const d=this.def(e),r=(e.scanUntil>this.time?13:(d.vision??(d.kind==='hq'?10:d.kind==='defense'?11:6)))+(sightBonus[e.owner]||0),p=this.players[e.owner],cx=Math.floor(e.x),cy=Math.floor(e.y);if(r<=0)continue;
+ updateVision(){for(const p of this.players){const signature=this.players.filter(a=>a.id!==p.id&&a.team===p.team).map(a=>a.id).join(',');if(p.sharedRouteTeam!==signature){for(const a of this.players)if(a.id!==p.id&&a.team===p.team)for(let i=0;i<this.n*this.n;i++)if(a.explored[i]&&!p.explored[i]){p.explored[i]=1;this.noteExplored(p,i);p.knownNav[i]=a.knownNav[i];p.knownTiles[i]=a.knownTiles[i];p.navigationRevision=(p.navigationRevision||0)+1;}p.sharedRouteTeam=signature;}}this.visionRevision=(this.visionRevision||0)+1;const sightBonus=this.players.map(p=>this.hasResearchKind(p.id,'vision')?2:0);for(const p of this.players){p.visible.fill(0);p.visibleCells=[];}for(const e of this.entities){if(e.hp<=0||e.embarkedBy||e.insideMine||e.owner===undefined||e.owner===this.campaign?.neutralOwner||e.kind==='building'&&e.progress<1)continue;const d=this.def(e);if(e.kind==='building'&&(d.kind==='wall'||d.kind==='trap')&&!(e.scanUntil>this.time))continue;// walls, gates and mines see nothing
+  const r=(e.scanUntil>this.time?13:(d.vision??(d.kind==='hq'?10:d.kind==='defense'?11:6)))+(sightBonus[e.owner]||0),p=this.players[e.owner],cx=Math.floor(e.x),cy=Math.floor(e.y);if(r<=0)continue;
   // Same disc and same high-ground rule as before, with squared distances and direct tile reads: this
   // scan runs for every unit and building several times a second.
   const n=this.n,map=this.map,vis=p.visible,cells=p.visibleCells,rr=r*r,air=!!d.air,h0=this.height(e.x,e.y)+2;for(let y=Math.max(0,cy-r);y<=Math.min(n-1,cy+r);y++){const dy=y-cy,row=y*n;for(let x=Math.max(0,cx-r);x<=Math.min(n-1,cx+r);x++){const dx=x-cx,d2=dx*dx+dy*dy;if(d2>rr)continue;const i=row+x;if(!air&&d2>9&&(map[i].height||0)>h0)continue;if(!vis[i]){vis[i]=1;cells.push(i);}}}}
@@ -469,6 +470,11 @@ class Game{
  }
  // Same winner as a full scan: the lowest score, ties broken by the entity's position in the list,
  // so the result does not depend on the order the buckets are visited.
+ // A computer player's unit on an attack-move ignores walls while it can still walk to its destination: once a breach is
+ // wide enough it goes through to the town instead of chewing on the rest of the wall. A wall that really blocks the
+ // way is still attacked, and so is a wall whose only gap means a detour of more than 12 tiles. Checked every 4 s.
+ wallPassable(u){const p=this.players[u.owner],o=u.order;if(!p?.ai||!o||o.kind!=='attackMove'||!Number.isFinite(o.x))return false;const c=u.aiWallPass;if(c&&c.until>this.time&&Math.abs(c.x-o.x)<1&&Math.abs(c.y-o.y)<1)return c.ok;
+  const spot={x:o.x,y:o.y},goal=this.blocked(o.x,o.y,!!this.def(u)?.air,u.owner)?this.approach(u,{...spot,size:2.5},1):spot,route=this.path(u,goal),end=route.at(-1)||u;let len=0,last=u;for(const q of route){len+=dist(last,q);last=q;}const ok=dist(end,goal)<2.5&&len<=dist(u,goal)+12;u.aiWallPass={until:this.time+4,x:o.x,y:o.y,ok};return ok;}
  nearestEnemy(u,r){
   const {cell,map,list}=this.combatGrid();let best=null,bv=Infinity,bi=Infinity;
   const reach=r+10,x0=Math.floor((u.x-reach)/cell),x1=Math.floor((u.x+reach)/cell),y0=Math.floor((u.y-reach)/cell),y1=Math.floor((u.y+reach)/cell);
@@ -476,7 +482,7 @@ class Game{
    const bucket=map.get(cx+','+cy);if(!bucket)continue;
    for(const i of bucket){const e=list[i];
     if(e.kind!=='unit'&&e.kind!=='building')continue;
-    if(e.hp<=0||u.aiBypassWallsUntil>this.time&&this.def(e)?.kind==='wall')continue;
+    if(e.hp<=0||u.aiBypassWallsUntil>this.time&&this.def(e)?.kind==='wall'||this.def(e)?.kind==='wall'&&this.wallPassable(u))continue;
     const dd=dist(u,e);if(dd>r+(e.size||0)||((u.order?.kind==='hold'||u.stance==='hold')&&dd>this.attackReach(u,e)))continue;
     const v=dd+(e.kind==='building'?3:0);if(v>bv||(v===bv&&i>bi))continue;
     if(!this.canTarget(u,e))continue;

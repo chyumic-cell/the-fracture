@@ -102,6 +102,37 @@ function forwardAttackBase(g,p,ctx,s){
  s.forwardBases=(s.forwardBases||0)+1;s.forwardSite={x:site.x,y:site.y};g.recordMatchEvent?.('forwardAttackBase',{owner:p.id,x:site.x,y:site.y,target:{x:Math.round(enemy.x),y:Math.round(enemy.y)},escort:escort.length,count:s.forwardBases});p.plan='Building a forward attack base near the enemy';
 }
 function forwardLost(g,p,s){if(!s.forwardSite)return;if(!g.entitiesByKind('building').some(b=>b.owner===p.id&&b.hp>0&&b.aiForward)){s.forwardLostAt=g.time;s.forwardSite=null;const plans=p.aiLogistics.defensePlans||[];for(let i=plans.length-1;i>=0;i--)if(plans[i].kind==='forward')plans.splice(i,1);}}
-function step(g,p,ctx){if(!p.aiLogistics)return;const s=p.aiLogistics;forwardLost(g,p,s);forwardAttackBase(g,p,ctx,s);forwardAirBase(g,p,ctx,s);backupFort(g,p,ctx,s);}
+
+// Search outposts: no rival base found by the deadline (5 minutes plus 1.2 s per map tile: 9 minutes on 200 tiles,
+// 19 on 700) and the hunt goes on, but the army also stakes out ground. A second town (headquarters plus an infantry
+// building) goes up as far toward the map centre as the known ground reaches; the idle army moves there. Each later
+// one (three minutes apart) heads for the nearest unvisited corner, then the middle of each side, until any rival base
+// is found. Rivals who cannot find each other do the same, so they meet over the centre and corners.
+function searchOutposts(g,p,ctx,s){
+ const F=D(),f=F.factions[p.faction],hq=f.buildings.find(b=>b.kind==='hq'),inf=f.buildings.filter(b=>b.kind==='inf').sort((a,b)=>a.cost[0]-b.cost[0])[0];
+ if(!hq||g.n<150||g.time<300+g.n*1.2||g.time<(s.outpostAt||0))return;s.outpostAt=g.time+20;
+ const kinds=['hq','inf','armor','counter','air','elite','house','research'];
+ if(Object.values(p.knowledge||{}).some(e=>e.kind==='building'&&e.owner!=null&&e.owner>=0&&e.owner!==p.id&&g.hostile(p.id,e.owner)&&g.players[e.owner]?.defeatedAt==null&&kinds.includes(F.buildings[e.type]?.kind)))return;
+ const mine=g.entitiesByKind('building').filter(b=>b.owner===p.id&&b.hp>0),posts=mine.filter(b=>b.aiOutpost);
+ // An outpost town gets its infantry building once the headquarters stands, and the idle army comes over.
+ for(const b of posts.filter(b=>g.def(b).kind==='hq'&&b.progress>=1)){if(inf&&!mine.some(x=>g.def(x).kind==='inf'&&dist(x,b)<12)&&!g.missing(p.id,inf).length&&inf.cost.every((v,i)=>p.stock[i]>=v+(i===0?60:0))){const u=(ctx.workers?.length?ctx.workers:(ctx.economicUnits||[])).filter(w=>!w.embarkedBy&&!w.aiLogistics&&!['build','repair'].includes(w.order?.kind)&&!w.carry).sort((a,c)=>dist(a,b)-dist(c,b))[0],q=u&&place(g,p,inf.id,{x:b.x+3,y:b.y+3},5);if(q&&g.build(inf.id,p.id,q.x,q.y,[u.id]).ok){const nb=g.entities.find(e=>e.owner===p.id&&e.type===inf.id&&dist(e,q)<1.5);if(nb)nb.aiOutpost=true;}}
+  if(!b.aiRallied){b.aiRallied=true;const idle=(ctx.military||[]).filter(u=>!g.def(u).air&&!g.def(u).naval&&!g.def(u).worker&&!u.embarkedBy&&!u.aiLogistics&&!(u.aiScoutUntil>g.time)&&!p.defenseIds?.includes(u.id)&&(!u.order||['hold','stop','idle'].includes(u.order.kind))).map(u=>u.id);if(idle.length)g.order(idle,{kind:'attackMove',x:b.x+2,y:b.y+2});}}
+ if(posts.some(b=>b.progress<1)||s.outpostDone&&g.time-s.outpostDone<180)return;
+ const n=g.n,m=8,c=(n-1)/2,done=s.outpostGoals||(s.outpostGoals={}),from=posts.at(-1)||p.home;
+ const corners=[{x:m,y:m},{x:n-m,y:m},{x:m,y:n-m},{x:n-m,y:n-m}].sort((a,b)=>dist(a,from)-dist(b,from)),sides=[{x:c,y:m},{x:c,y:n-m},{x:m,y:c},{x:n-m,y:c}].sort((a,b)=>dist(a,from)-dist(b,from));
+ const goal=[{x:c,y:c},...corners,...sides].find(q=>done[Math.round(q.x)+':'+Math.round(q.y)]!==true&&dist(q,p.home)>n*.18&&!mine.some(b=>g.def(b).kind==='hq'&&dist(b,q)<n*.18));if(!goal)return;
+ const key=Math.round(goal.x)+':'+Math.round(goal.y),spare=hq.cost.map((v,i)=>v+(inf?inf.cost[i]:0)+(i===0?150:0));if(!spare.every((v,i)=>p.stock[i]>=v))return;
+ if((ctx.military||[]).filter(u=>!g.def(u).worker).length<6)return;
+ const builders=(ctx.workers?.length?ctx.workers:(ctx.economicUnits||[])).filter(u=>!u.embarkedBy&&!u.aiLogistics&&!['build','repair'].includes(u.order?.kind)&&!u.carry&&!(u.aiScoutUntil>g.time)).sort((a,b)=>dist(a,from)-dist(b,from)).slice(0,2);if(!builders.length)return;
+ const target=g.approach(builders[0],{...goal,size:1},2),route=g.path(builders[0],target);let site=null;
+ for(let i=route.length-1;i>=0&&!site;i--){const q=route[i];if(!known(g,p,q))continue;if(dist(q,p.home)<n*.15||mine.some(b=>g.def(b).kind==='hq'&&dist(b,q)<n*.15))break;site=place(g,p,hq.id,q,5);}
+ if(!site||!reachable(g,builders[0],site)){const k=(done[key]||0)+1;done[key]=k>=3?true:k;return;}// three failed tries: next goal
+ const r=g.build(hq.id,p.id,site.x,site.y,builders.map(u=>u.id));if(!r.ok)return;
+ const b=g.entities.find(e=>e.owner===p.id&&e.type===hq.id&&dist(e,site)<1.5&&e.progress<1);if(b)b.aiOutpost=true;
+ done[key]=true;s.outposts=(s.outposts||0)+1;s.outpostDone=g.time;
+ const escort=(ctx.military||[]).filter(u=>!g.def(u).air&&!g.def(u).naval&&!g.def(u).worker&&!u.embarkedBy&&!u.aiLogistics&&!(u.aiScoutUntil>g.time)&&(!u.order||['hold','stop','idle'].includes(u.order.kind))).slice(0,8).map(u=>u.id);if(escort.length)g.order(escort,{kind:'attackMove',x:site.x,y:site.y});
+ g.recordMatchEvent?.('searchOutpost',{owner:p.id,x:Math.round(site.x),y:Math.round(site.y),goal:key,count:s.outposts});p.plan='No rival found yet: building an outpost town toward '+(s.outposts===1?'the map centre':'unexplored ground');
+}
+function step(g,p,ctx){if(!p.aiLogistics)return;const s=p.aiLogistics;forwardLost(g,p,s);searchOutposts(g,p,ctx,s);forwardAttackBase(g,p,ctx,s);forwardAirBase(g,p,ctx,s);backupFort(g,p,ctx,s);}
 root.FractureAIBases={step,pocket,clusters};if(typeof module!=='undefined')module.exports=root.FractureAIBases;
 })(globalThis);

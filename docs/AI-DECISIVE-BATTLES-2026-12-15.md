@@ -1,4 +1,4 @@
-# Decisive battles, rounds 10-23 — 15 December 2026
+# Decisive battles, rounds 10-24 — 15 December 2026
 
 Source: `node tests/decisive-battles.cjs docs/qualitative/round-1*` (57 game files, AI against AI only; a battle counts as decisive at a value of at least 1,200 and an exchange of at least 3), then `tests/battle-review.cjs` fact sheets for the cited battles. Player games were read as supporting evidence only. Rounds 10-18 logs lost their early events once the 30,000-event log filled, so battles before minute 25-30 of long games are under-represented; round 20 onward keeps routine events last.
 
@@ -37,6 +37,9 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 | Unable to rebuild after losing the town | Round 22 game 2: Reptilians kept their Capture Pens and 833 Ore for 25 minutes with no builder. | One builder may always be trained when none is left, beyond housing and any Ore reserve (`src/simulation.js`, `src/civ-mechanics.js`, `src/ai-economy.js`). |
 | Raiding a side with no soldiers | Round 23 game 2, minutes 2-4: Human and Dragon raiders killed every Elder worker; the Elders had two Goblin Scouts and no fighter. | Playbook: early raids on an undefended economy decide four-player games on small maps. Fix: the first barracks trains fighters and the three-soldier rule ignores scouts (`src/ai-economy.js`, `src/ai-bases.js`). |
 | A game that cannot end | Round 23 game 2, minutes 18-50: four Human Riflemen hid near their ruins while 200 Dragons knew no target. | Stale ground is revisited while a rival lives, its last-seen buildings first (`src/ai.js`). |
+| Spending the last Ore on an unfinished plan | Round 24 game 1, minute 6: Myth paid 280 of 310 Ore for deep extraction, then could not pay the 180-Ore deep mine or a 65-Ore collector and stalled for 20 minutes. | Deep extraction is bought only with the deep mine's price left over (`src/civ-mechanics.js`). |
+| A side that cannot earn but is not beaten | Round 24 games 2 and 3: an Infernal and a Symbiote builder with 25 and 28 Ore and no collector stood for 13 and 30 minutes. | A side with no way to bank resources and an unchanged stock for 90 s counts as beaten, so its soldiers make a last attack (`src/simulation.js`). |
+| Waves into a tower line | Round 24 game 1, minute 19: Night attacked the Human towers in three waves and lost 35 units to 2. | Playbook: a standing tower line is not taken by repeated waves. Not changed in code. |
 
 ## Not faults
 

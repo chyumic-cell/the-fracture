@@ -617,7 +617,11 @@ class Game{
  hopeless(o){const own=this.entities.filter(e=>e.owner===o&&e.hp>0&&!e.pendingSite),f=D.factions[this.players[o].faction],stock=this.players[o].stock,can=c=>c.every((v,i)=>stock[i]>=v);
   // A builder can always gather toward the next building, and anything already in production will finish: being
   // short of money right after spending it (every side at minute 2) is not being beaten.
-  const builders=own.filter(e=>e.kind==='unit'&&(D.units[e.type]?.worker||D.units[e.type]?.builder));if(builders.length)return false;
+  const builders=own.filter(e=>e.kind==='unit'&&(D.units[e.type]?.worker||D.units[e.type]?.builder));
+  // Round 24: a lone Symbiote Harvester with 28 Ore, no collector and no headquarters gathered nothing for 30 minutes.
+  // A builder is a way back only if something can bank its work (a collector, or the price of one), or the stock still
+  // changes (settlement or civilization income).
+  if(builders.length){const p=this.players[o],sum=stock.reduce((a,b)=>a+b,0),w=p.hopelessWatch;if(!w||Math.abs(w.sum-sum)>.5)p.hopelessWatch={sum,at:this.time};const canBank=own.some(b=>[0,1,2,3].some(r=>this.acceptsResource(b,r)))||f.buildings.some(b=>b.kind==='extractor'&&can(b.cost));if(canBank||this.time-p.hopelessWatch.at<90||f.autonomousEconomy)return false;}
   if(own.some(b=>b.kind==='building'&&b.queue?.length))return false;
   for(const b of own){if(b.kind!=='building'||(b.progress??1)<1)continue;if(f.units.some(u=>u.building===b.type&&u.cost&&can(u.cost)&&!(this.missing?.(o,u,b)||[]).length))return false;}return true;}
  defectorCheck(){const me=this.players[0];if(!me||me.ai||this.options?.spectate||this.winner!==null)return;

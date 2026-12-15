@@ -45,3 +45,14 @@ function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.ex
 // Round 22: search points from a home on the map edge stay on the map and reach its far side.
 {const g=new Game({size:400,seed:1,factions:['humans','primates','symbiotes','machines'],spectate:true}),p=g.players[2];p.home={x:382,y:206};p.explored=new Uint8Array(400*400);
  const l=A.likelyEnemyAreas(g,p);assert(l.length>=16);assert(!l.some(q=>q.x>393.5),'no point clamped onto the home edge');assert(l.some(q=>q.x<40),'the far edge is searched');assert(l.some(q=>Math.hypot(q.x-110,q.y-288)<30),'the south-west quarter is searched');console.log('PASS edge-home search ring covers the far side of the map');}
+
+// Round 24: deep extraction is bought only with the deep mine's Ore left over.
+{const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['myth','humans']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));const p=g.players[0];p.ai=true;p.tech.push('myth_economy','myth_b8');
+ const b=g.spawnBuilding('myth_b6',0,30,30,true);g.spawnBuilding('myth_b8',0,40,30,true);g.rebuildNav();p.stock=[310,500,500,100];const low=g.queue(b.id,'myth_deep_extraction','research');assert(!low.ok,'310 Ore leaves less than the 180-Ore deep mine');
+ p.stock=[470,500,500,100];b.queue=[];const ok=g.queue(b.id,'myth_deep_extraction','research');assert(ok.ok!==false,'470 Ore pays for both: '+(ok.reason||''));console.log('PASS deep extraction waits until the deep mine is affordable too');}
+
+// Round 24: a lone builder with nothing to bank its work (no collector, no collector's price) and an unchanging stock is beaten.
+{const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['symbiotes','humans']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));const p=g.players[0];
+ const w=Object.values(require('../src/data.js').units).find(u=>u.faction==='symbiotes'&&u.worker);g.spawnUnit(w.id,0,30,30);p.stock=[28,0,3,1];g.time=1000;
+ assert.equal(g.hopeless(0),false,'not yet: the stock may still change');g.time=1100;assert.equal(g.hopeless(0),true,'90 s with no way to bank anything');
+ p.stock=[90,0,3,1];assert.equal(g.hopeless(0),false,'the price of a collector is a way back');console.log('PASS a lone builder with no way to bank its work is beaten');}

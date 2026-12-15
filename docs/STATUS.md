@@ -1,3 +1,7 @@
+# Round 24 review - 15 December 2026
+
+Round 24 found Myth stalled for 20 minutes after spending its last Ore on deep extraction it could not use, and two sides that could never earn again but were not counted as beaten. Both are fixed. The game also runs smoother (60 frames a second at minute 12 of a four-player game, from 20), and flying aircraft are drawn above buildings. Still open: Night's ferry relocation beside a renewable Ore source, and AI waves into tower lines. See [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md).
+
 # Round 23 review - 15 December 2026
 
 Round 23 found a game that could not end (hidden survivors never searched for), Elders whose first barracks trains only scouts, and Night workers idle beside spent deposits. These are fixed; Night's ferry relocation beside a renewable Ore source is still open. Clicks that drift a few pixels, and clicks on small units, now register. See [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md).

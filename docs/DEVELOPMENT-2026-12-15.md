@@ -229,3 +229,32 @@ Measured in a headless browser at minute 12 of a four-player 400-tile game (abou
 After the changes: median frames 16.7 ms (60 per second) and the simulation reached minute 12 about 20% faster. Occasional stalls of 80-160 ms remain (AI planning steps). These numbers were taken while a qualitative round was running in the background on the same four cores, which makes the game stutter by itself.
 
 Aircraft were depth-sorted by their ground position, so a bomber drawn high above its shadow passed behind buildings standing in front of it. Aircraft in flight are now drawn after everything on the ground; landed aircraft keep the normal order.
+
+## Round 24 (three four-player free-for-alls, 50-minute limit)
+
+- Game 1 (mountain-passes 150, single deposits: Myth, Humans, Night, Insects). Humans won at minute 28. Insects lost every worker by minute 11; Myth stalled from minute 6.
+- Game 2 (morvane-craters 300, quadruple deposits, no settlements: Infernal, Reptilians, Machines, Elders). Elders won at minute 43 after reaching 200/200 by minute 30. From minute 30 the Infernal Empire was one Imp Worker with 25 Ore, walls and mines.
+- Game 3 (mountain-passes 200, quadruple deposits: Symbiotes, Dragons, Wizards, Primates). Wizards won at minute 45. From minute 15 the Symbiotes were one Harvester and ten soldiers with 28 Ore and no collector.
+
+### Review
+
+(A) As a player:
+- Myth's home Ore (two small deposits, 290 Ore together) ran out at minute 6. It then spent 280 of its last 310 Ore on Chthonic Delving Rites (deep extraction). The deep mine itself costs 180 Ore and an Ore collector 65, so it sat on 32 Ore beside 565 Oil and 595 Aetherite for 20 minutes with 15 workers, two thirds of them idle.
+- The Symbiotes and the Infernal Empire each kept one builder and a little Ore (28 and 25), below the 65 Ore of any collector, with no collector standing. Nothing could ever change, yet the side was not counted as beaten, so its soldiers never made a last attack and the game ran on.
+- Night attacked the Human tower line at minute 19 in three waves and lost 35 units to 2.
+
+(B) Evidence:
+- The Ore reserve exempts deep extraction from holding the price of the next collector, because that research is the way back to income. Nothing checked that the deep mine it unlocks could still be paid for.
+- A side with a builder was never "hopeless", even with no collector and no money for one.
+- Round 23's tower-line battles show the same pattern (towers tag 12 in rounds 10-23).
+
+(C) As the great generals. Frederick: never spend the last reserve on a plan you cannot finish. Clausewitz: an army that can no longer act should make its last effort while it still has soldiers, not wait. Vauban: a fortified line is taken by siege, not by repeated assaults.
+
+(D) Fixes:
+- The AI buys deep extraction only with the deep mine's Ore price left over (`src/civ-mechanics.js`).
+- A side with builders counts as beaten when nothing it owns can bank resources (no collector and no money for one) and its stock has not changed for 90 seconds. Settlement and civilization income change the stock, so they keep a side in the game. The beaten side's soldiers then make their last attack (`src/simulation.js`).
+- Playbook: repeated waves into a standing tower line lose. Not changed in code this round.
+
+Checked: both fixes have tests in `tests/ai-endgame-recovery.test.cjs`. 26/26 suites pass. Replays on new code diverge from the original games, so the fixes were not re-checked by replay.
+
+Still open: Night's ferry relocation beside a renewable Ore source; Machines' low Ore income on some maps; AI waves into tower lines.

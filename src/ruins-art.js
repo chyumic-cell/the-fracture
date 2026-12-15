@@ -42,6 +42,38 @@ function render(ctx,d,f,variant=0){
    if(['dragon','demon','night'].includes(style)){M.material(style==='dragon'?'bone':'stone');M.loft([[22,13,1,5,4],[27,16,7,3,2],[33,15,10,.2,.2]],light,6);}
   }
  }
+ // Six kinds of ruin (variant 0-5), like a bombed-out street: what is left standing differs from building to building.
+ const kind=variant%6,sc=wall?.45:small?.7:1;
+ if(kind===1&&!wall){
+  // A standing facade with an empty window: the front wall survived while everything behind it fell.
+  M.material(mat);const y=-l+6,x0=-w*.85,x1=w*.25,top=[30,36,24,33,19].map(v=>v*sc),win=[x0+(x1-x0)*.38,x0+(x1-x0)*.66],wz=[10*sc,22*sc];
+  const xs=[x0,x0+(x1-x0)*.25,x0+(x1-x0)*.5,x0+(x1-x0)*.75,x1];
+  for(let i=0;i<4;i++){const a0=xs[i],a1=xs[i+1],lo=Math.max(a0,win[0]),hi=Math.min(a1,win[1]);
+   if(hi>lo){if(lo>a0)M.face([[a0,y,1],[lo,y,1],[lo,y,top[i]],[a0,y,top[i]]],i%2?base:light);M.face([[lo,y,1],[hi,y,1],[hi,y,wz[0]],[lo,y,wz[0]]],base);M.face([[lo,y,wz[1]],[hi,y,wz[1]],[hi,y,Math.min(top[i],top[i+1])],[lo,y,Math.min(top[i],top[i+1])]],light);if(hi<a1)M.face([[hi,y,1],[a1,y,1],[a1,y,top[i+1]],[hi,y,top[i+1]]],i%2?light:base);}
+   else M.face([[a0,y,1],[a1,y,1],[a1,y,top[i+1]],[a0,y,top[i]]],i%2?base:light);
+   M.seg([a0,y,top[i]],[a1,y,top[i+1]],tint(light,8),3.2);M.seg([a0,y-3,top[i]-.5],[a1,y-3,top[i+1]-.5],dark,2.4);}
+  for(const xx of [x0,x1])M.face([[xx,y,1],[xx,y-3,1],[xx,y-3,top[xx===x0?0:4]],[xx,y,top[xx===x0?0:4]]],dark);
+  M.seg([win[0],y,wz[0]],[win[1],y,wz[0]],dark,1.4);M.seg([win[0],y,wz[1]],[win[1],y,wz[1]],dark,1);M.seg([win[0],y,wz[0]],[win[0],y,wz[1]],dark,1);M.seg([win[1],y,wz[0]],[win[1],y,wz[1]],dark,1);
+  for(let i=0;i<5;i++)chunk(x0+i*10,y+6,1,4,3,4+rand(i,201)*4,220+i,tint(base,-10));
+ }else if(kind===2){
+  // A blast crater: scorched ground, a dark pit and debris thrown outward; nothing left standing.
+  M.material('stone');const n=11,pit=[],rim=[];for(let j=0;j<n;j++){const a=j*2*Math.PI/n,r=.85+rand(j,210)*.3;pit.push([Math.cos(a)*w*.42*r*sc,Math.sin(a)*l*.42*r*sc,.3]);rim.push([Math.cos(a)*w*.75*r*sc,Math.sin(a)*l*.75*r*sc,.2]);}
+  M.face(rim,tint(dark,-25));M.face(pit,tint(dark,-45));
+  for(let i=0;i<14;i++){const a=i*2.7,r=.8+rand(i,211)*.5;chunk(Math.cos(a)*w*r*sc,Math.sin(a)*l*r*sc,.3,2+rand(i,212)*4,2+rand(i,213)*3,1+rand(i,214)*3,240+i,i%2?base:dark);}
+ }else if(kind===3&&!wall){
+  // A roof or floor slab collapsed at an angle across the heap.
+  M.material(mat);const s3=sc,P=[[-w*.6*s3,-l*.1,3],[w*.35*s3,-l*.55*s3,17*s3],[w*.6*s3,l*.2,12*s3],[-w*.3*s3,l*.55*s3,2]];
+  for(let i=0;i<4;i++){const p=P[i],q=P[(i+1)%4];M.face([p,q,[q[0],q[1],q[2]-3],[p[0],p[1],p[2]-3]],tint(dark,i*6));}M.face(P,tint(base,6));
+  for(let i=0;i<3;i++){const t=.25+i*.25;M.seg([P[0][0]+(P[1][0]-P[0][0])*t,P[0][1]+(P[1][1]-P[0][1])*t,P[0][2]+(P[1][2]-P[0][2])*t+.3],[P[3][0]+(P[2][0]-P[3][0])*t*1.1,P[3][1]+(P[2][1]-P[3][1])*t,P[3][2]+(P[2][2]-P[3][2])*t+.3],dark,.8);}
+  M.seg([-w*.6*s3,-l*.1,3],[w*.35*s3,-l*.55*s3,17*s3],dark,1.4);M.seg([w*.35*s3,-l*.55*s3,17*s3],[w*.6*s3,l*.2,12*s3],tint(dark,10),1.1);
+  for(let i=0;i<4;i++)M.seg([-w*.4*s3+i*9,-l*.1+i*2,4+i*2],[-w*.35*s3+i*9,-l*.15+i*2,9+i*3],tint(dark,-10),.7);
+ }else if(kind===4){
+  // Twisted beams and bars sticking out of the rubble.
+  M.material('metal');for(let i=0;i<7;i++){const x=(rand(i,230)-.5)*w*1.2,y=(rand(i,231)-.5)*l*1.1,h=(16+rand(i,232)*18)*sc,bx=x+(rand(i,233)-.5)*14,by=y+(rand(i,234)-.5)*10;M.seg([x,y,2],[x+(bx-x)*.4,y+(by-y)*.4,h*.7],i%2?dark:tint(dark,15),2.6);M.seg([x+(bx-x)*.4,y+(by-y)*.4,h*.7],[bx,by,h],tint(accent,-10),2);M.seg([x+(bx-x)*.4,y+(by-y)*.4,h*.7+.4],[bx,by,h+.4],tint(light,-5),.6);}
+ }else if(kind===5&&!wall){
+  // A chimney or corner pillar left standing alone.
+  M.material(mat);const x=w*.45,y=-l*.35;M.cylinder(x,y,1,4.5*sc,30*sc,base,6,4);M.face([[x-4,y-3,30*sc],[x+1,y-5,34*sc],[x+5,y+1,29*sc],[x-1,y+4,31*sc]],light);for(let z=6;z<28*sc;z+=5)M.seg([x-4.4,y+1,z],[x+4.4,y+1,z+.4],tint(dark,8),.5);
+ }
  // Fine rubble and localized char marks make contact with the terrain without a blanket shadow.
  M.material('stone');for(let i=0;i<25;i++){const a=i*2.4,r=.65+rand(i,60)*.55;chunk(Math.cos(a)*w*r,Math.sin(a)*l*r,.1,1+rand(i,61)*2.2,1+rand(i,62)*1.7,1+rand(i,63)*1.4,i+160,i%3?base:dark);}
  M.finish();

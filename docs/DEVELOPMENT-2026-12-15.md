@@ -326,3 +326,13 @@ When the home is falling, the last builders escape to the place an enemy would l
 Old ground: the faded ghost of a spent deposit, its collector long destroyed, takes a brand-new collector once deep extraction is known, and the economy then upgrades it into a deep mine. Live deposits are preferred. Spent ones are found from what the side has seen; the usual deposit list leaves them out.
 
 Checked: three tests in `tests/ai-endgame-recovery.test.cjs`. On old ground, with no money for a headquarters, the builders put a collector on a spent deposit in the far corner, and the economy queued its deep-mine upgrade. On land, three workers walk from a falling base to the far corner and found a Command Center there within a minute. Across water, they walk to the shore, board a transport ship, sail to the farthest island and found a Command Center there within 85 seconds.
+
+## Rubble of destroyed buildings (16 December 2026)
+
+Asked for by the player: a destroyed building leaves rubble that stays, for the look of a fought-over town, and building on the spot clears it, as with trees.
+- Scenery only: units walk through rubble, it gives no cover, and it never blocks building, clicking or the AI (`addRuin` in `src/simulation.js`; drawn in `src/app.js`).
+- It stays until something is built over it (`clearConstructionTrees` now clears rubble too). It is kept in saved games, shows wherever the ground has been explored, and fades in over two seconds. At most 600 ruins are kept, oldest dropped first. Hidden mines and sites under 30% built leave none.
+- Six kinds per building, in its civilization's own materials (`src/ruins-art.js`): low surviving back walls, a standing facade with an empty window, a blast crater with scorched ground, a slab collapsed at an angle, twisted beams out of the heap, and a lone chimney or corner pillar. See [ruins-variants.png](ruins-variants.png).
+- The ruin picture cache grew from 64 to 160 so a battlefield full of rubble is not redrawn while panning.
+
+Checked: a test in `tests/simulation.test.cjs` covers rubble that stays a minute, does not block movement, survives save and load, and is cleared by building over it. Also seen in a browser match (facade ruin beside the headquarters, no errors).

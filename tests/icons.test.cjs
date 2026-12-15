@@ -1,0 +1,22 @@
+'use strict';
+// Command icons: every unit and building a civilization can field has its own icon (no two alike within the
+// civilization), every glyph and badge exists, and every fixed order button maps to an icon of its own.
+const assert=require('node:assert/strict'),D=require('../src/data.js'),I=require('../src/icons.js');
+let count=0;function test(name,fn){fn();count++;console.log('PASS '+name);}
+test('Each civilization has one distinct icon per unit and building',()=>{
+ for(const f of Object.values(D.factions)){const seen=new Map();for(const d of [...f.units,...f.buildings]){const c=I.choose(d);
+  assert(I.glyphs[c.glyph],`${d.name}: glyph ${c.glyph} missing`);if(c.badge)assert(I.badges[c.badge],`${d.name}: badge ${c.badge} missing`);
+  const k=I.signature(c);assert(!seen.has(k),`${f.id}: ${d.name} shares its icon with ${seen.get(k)}`);seen.set(k,d.name);}}
+});
+test('Signature units and buildings use the motif their name promises',()=>{
+ const expect={'Lycan Training Compound':'wolf','Vampire Military Academy':'bat','Rifleman':'rifle','Acid Spitter':'acid','Blade Drone':'blade','Barracks':'rifle','Soldier Ant':'antSolid','Hellhound':'wolf'};
+ const all=Object.values(D.factions).flatMap(f=>[...f.units,...f.buildings]);
+ for(const [name,glyph]of Object.entries(expect))assert.equal(I.choose(all.find(d=>d.name===name)).glyph,glyph,name);
+});
+test('Orders have their own icons, shared by every civilization',()=>{
+ const orders=['Move','Attack move','Hold position','Stop','Patrol','Field ability','Line','Column','Wedge','Circle','Scatter','Delete / demolish','Unload passengers','Release garrison','Take root','Uproot','Convert to gate','Clear mines','Select all miners','Assign workers','Trade for Credits','Auto-explore','Cancel foundation'];
+ const glyphs=new Map();for(const o of orders){const g=I.forOrder(o).glyph;assert(I.glyphs[g],o+': '+g);glyphs.set(o,g);}
+ const core=['Move','Attack move','Hold position','Stop','Patrol','Line','Column','Wedge','Circle','Scatter','Delete / demolish'];
+ assert.equal(new Set(core.map(o=>glyphs.get(o))).size,core.length,'core orders must not share an icon');
+});
+console.log(count+' icon tests passed');

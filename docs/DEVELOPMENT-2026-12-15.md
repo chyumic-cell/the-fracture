@@ -53,3 +53,21 @@ Test tools:
 - Machines' housing cap and Wizards' Ore allocation in games 1 and 2 are to be checked again in round 20.
 - `maps.test.cjs` ("Worker failed to finish route" on a 700 map), `ai-ladder-behavior` and `ai-challenging-calibration` already failed on the previous commit and still fail.
 - No all-matchup balance is claimed.
+
+## Command interface (during round 20)
+
+- The full-height black command panel is gone. A small translucent selection card, tab pills (Orders, Build, Train, Tech), a Details toggle and round icon buttons float over the battlefield in the lower right. The rules of the menus are unchanged.
+- Icons (`src/icons.js`, drawn in code, no imported art):
+  - Each icon is a black silhouette on a light glossy disc, with a rim in the civilization's colour.
+  - Every unit and building has its own motif from its name: a howling wolf for the Lycan Training Compound, a bat for the Vampire Military Academy, a rifle for Barracks and Riflemen, an acid flask for Acid Spitters, a blade for Blade Drones.
+  - A small corner badge appears only where it is needed to tell buttons apart: the unit's role, the civilization's emblem on shared civic buildings (headquarters, houses, walls, towers), or rank pips (1-3) on tiered research.
+  - Orders (move, attack-move, hold, stop, patrol, formations, demolish and others) share one icon set across civilizations.
+  - Research, powers and spells get an icon from what their name describes.
+- No duplicate icons:
+  - `tests/icons.test.cjs` checks that no two units or buildings of a civilization share an icon, and that the core orders all differ.
+  - When a panel is drawn, a button whose icon matches one already shown gets a distinguishing badge.
+- Hover tips:
+  - Always show the name, the cost and anything blocking the button ("Requires: Black Armory").
+  - With Details on (saved between sessions), they add one sentence (the civilization's shared flavour line is skipped), the "Trains:" line for buildings and the stats line for units.
+- Shared across civilizations by design: resource collectors and their deep mines, merchants, transports, and warship hulls by naval role. These differ only by rim colour.
+- Not yet done: individual glyphs can still be refined (some smaller creatures read simply at 50 pixels).

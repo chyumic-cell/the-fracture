@@ -329,3 +329,34 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 
 /* Defeated or resigned civilizations stand out on the scoreboard. */
 .score-row.out{opacity:.75}.score-row.out small:last-of-type{color:#ff7a6a;font-weight:600}.score-row.out span{text-decoration:line-through;text-decoration-color:#ff7a6a80}
+
+/* Floating command layout (15 December 2026): no full-height panel. The selection card, tab pills and round icon
+   buttons float over the battlefield in the lower right; labels stay in the markup for screen readers and tests. */
+#command{top:auto;bottom:34px;right:12px;width:auto;max-width:404px;max-height:calc(100% - 110px);background:none;border:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+#command>*{pointer-events:auto}
+#command::before{display:none}
+#command .factionline{background:rgba(12,14,17,.72);border:1px solid #c8a95f40;border-radius:999px;padding:2px 10px;font-size:10px;margin:0}
+#selection{background:rgba(12,14,17,.74);border:1px solid #c8a95f45;border-radius:10px;padding:8px 10px;width:384px;max-height:190px;overflow:auto;backdrop-filter:blur(3px);box-shadow:0 4px 14px #0006}
+#tabs{display:flex;gap:4px;background:none;border:0;padding:0;margin:0}
+#tabs button{border-radius:999px;background:rgba(12,14,17,.78);border:1px solid #c8a95f55;padding:3px 11px;font-size:10px;letter-spacing:.06em;min-height:0}
+#tabs button.active{background:rgba(200,169,95,.88);color:#16140f;border-color:#f0d48a}
+.tip-toggle{align-self:flex-end;border-radius:999px;background:rgba(12,14,17,.72);border:1px solid #c8a95f45;color:#cfc3a2;padding:2px 10px;font-size:10px;min-height:0}
+.tip-toggle.active{background:rgba(200,169,95,.88);color:#16140f}
+#actions{display:grid;grid-template-columns:repeat(6,58px);gap:6px;padding:2px;background:none;overflow:visible;max-height:none;min-height:0;flex:none;justify-content:end}
+.action,.action:not(:disabled),.action:disabled{width:58px;height:58px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;opacity:1;filter:none}
+.action>div{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.action canvas.icon{width:54px;height:54px;image-rendering:auto;transition:transform .08s,filter .08s}
+.action:not(:disabled):hover canvas.icon{transform:translateY(-1px) scale(1.06);filter:drop-shadow(0 0 5px #ffd98acc)}
+.action.active canvas.icon{filter:drop-shadow(0 0 6px #ffd98a)}
+.action:disabled canvas.icon{opacity:.5;filter:grayscale(1) brightness(.85)}
+#actions .hint{grid-column:1/-1;background:rgba(12,14,17,.72);border-radius:8px;padding:6px 8px;font-size:10px}
+#queue{background:none;border:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+#queue>*{background:rgba(12,14,17,.74);border-radius:8px}
+#command .objective{position:fixed;top:56px;left:50%;transform:translateX(-50%);background:rgba(12,14,17,.6);border:0;border-radius:999px;padding:2px 12px;font-size:10px;pointer-events:none;margin:0}
+#tooltip.command-tip{max-width:300px;font-size:11px;line-height:1.45;padding:6px 9px;border-radius:6px;background:rgba(12,14,17,.94);border:1px solid #c8a95f66}
+#command .command-bar{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+#command .command-bar .tip-toggle{align-self:center}
+#actions{max-height:calc(100vh - 360px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;grid-template-columns:repeat(6,54px);gap:5px}
+.action,.action:not(:disabled),.action:disabled{width:54px;height:54px}
+.action canvas.icon{width:50px;height:50px}
+#actions .build-heading{grid-column:1/-1;justify-self:end;background:rgba(12,14,17,.7);border-radius:999px;padding:1px 9px;font-size:9px;letter-spacing:.1em;color:#d8c48e;margin:4px 0 0;border:0}

@@ -10,7 +10,8 @@ Round 19 (three four-player free-for-alls, all to the 50-minute limit) and 63 de
 - no repeat of a repulsed assault;
 - last units attack once a player cannot rebuild.
 
-Player-facing: Sandbox and Standard (strongest) are the only levels; a Scatter formation; flashing minimap attack
+Player-facing: floating command buttons replace the black side panel, with a unique silhouette icon per unit, building
+and order and cost-first hover tips (explanations opt-in via Details); Sandbox and Standard (strongest) are the only levels; a Scatter formation; flashing minimap attack
 markers; a spy defector reveals a last enemy once every opponent can no longer rebuild. NOT done: small-island maps
 still leave many workers idle; maps, ai-ladder-behavior and ai-challenging-calibration tests already failed before this
 change. See [the development report](DEVELOPMENT-2026-12-15.md).

@@ -299,3 +299,30 @@ Changes (`src/ai-combat.js`):
 Checked: two tests in `tests/ai-endgame-recovery.test.cjs` that fail on the previous code (odds of 0.76 to 1: the AI waits below the cap and attacks at it). 26/26 suites pass. Not yet checked in a full island game.
 
 Still open: ground armies on island maps that wait for a transport landing that never comes.
+
+## The player's strategy in the AI playbook (16 December 2026)
+
+How the player won as the Wizards on small islands (from the match log's snapshots):
+- Economy first, no army: 16 workers by minute 3, four Ore collectors at once, 2,600 Ore banked at minute 7, and no soldier until minute 15.
+- A tower ring from minute 4: 6 Warding Sanctums (110 Ore, range 8, hits aircraft) at minute 4, 22 at minute 20, 49 at minute 30, over 130 by the end, mostly along the shore.
+- Deep extraction early: all four Ore collectors were Deep Delving Halls by minute 15, every resource by minute 20; research reached 17 by minute 20 and 43 by minute 30.
+- Aircraft as the army: 157 Levitating Carriage Bombers trained (126 lost), striking across the water. From minute 30 they, with the towers, did almost all the killing; ground troops were a token garrison.
+
+Added to the AI as the `airFortress` playbook entry (Standard and above, `src/ai.js`). It applies when the AI's home is cut off by water from every rival (it needs transports to reach them):
+- Towers: the tower limit grows with banked Ore, from 8 up to 24, towers may stand 9 tiles apart instead of 14, and shore sites count (`src/ai-logistics.js`).
+- Production: aircraft that strike ground targets score higher, and ground troops beyond a home garrison of eight score lower (`src/ai-economy.js`).
+- Fast deep extraction was already part of the AI.
+
+Checked: tests in `tests/ai-fortifications.test.cjs`. An isolated island with 6,000 Ore builds 15 towers, against 8 with little Ore and 6 on the mainland. With money for one fighter it trains a Broom Rider instead of a Duelist; the mainland choice is unchanged.
+
+## Doomsday plan (the player's idea, 16 December 2026)
+
+When the home is falling, the last builders escape to the place an enemy would least expect and start again from scratch (`doomsday` in `src/ai-logistics.js`).
+- When: after minute 5, with 1-4 builders left, and either the headquarters below 40% health with more attackers than defenders near it, or no headquarters and enemies near the builders. A walking evacuation already under way goes first.
+- Where: known open ground farthest from every enemy seen and from the falling home, sampled every 10 tiles. Ground near a known Ore deposit counts extra, and so does a spent deposit once deep extraction is known.
+- How: on foot whenever the ground connects, on any map. Across water the builders walk to the nearest shore and a ship meets them there, or an air transport lands beside them. With no transport, one is trained at a dock or airfield out of the fight.
+- Then: a new headquarters if it can be paid for; otherwise an Ore collector on a deposit there (a spent one too, once deep extraction is known), which the economy later deepens into a deep mine; otherwise a market. The new headquarters becomes home, and the normal AI rebuilds from there.
+
+Old ground: the faded ghost of a spent deposit, its collector long destroyed, takes a brand-new collector once deep extraction is known, and the economy then upgrades it into a deep mine. Live deposits are preferred. Spent ones are found from what the side has seen; the usual deposit list leaves them out.
+
+Checked: three tests in `tests/ai-endgame-recovery.test.cjs`. On old ground, with no money for a headquarters, the builders put a collector on a spent deposit in the far corner, and the economy queued its deep-mine upgrade. On land, three workers walk from a falling base to the far corner and found a Command Center there within a minute. Across water, they walk to the shore, board a transport ship, sail to the farthest island and found a Command Center there within 85 seconds.

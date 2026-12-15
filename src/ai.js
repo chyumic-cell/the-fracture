@@ -158,7 +158,10 @@ const levels=[
   threatEfficiency:grade>=15,screenedAdvance:grade>=16}:{};
  // Tactical repertoire is cumulative. It adds choices, never economic or combat multipliers.
  const rank=id==='gentle'?0:id==='relaxed'?1:id==='easy'?2:id==='standard'?3:4;
- const playbook=Object.freeze({rank,fortifications:rank>=1,chokepoints:rank>=3,raids:rank>=1,flanking:rank>=2,ambushes:rank>=2,economicDenial:rank>=3,attrition:rank>=3,feints:rank>=4,multiProng:rank>=4,concurrentRaids:rank>=4});
+ const playbook=Object.freeze({rank,fortifications:rank>=1,chokepoints:rank>=3,raids:rank>=1,flanking:rank>=2,ambushes:rank>=2,economicDenial:rank>=3,attrition:rank>=3,feints:rank>=4,multiProng:rank>=4,concurrentRaids:rank>=4,
+  /* Learned from a player (Wizards, small islands, 16 December 2026): on an island cut off from every rival, hold the
+     shore with a dense ring of towers, put the economy on deep extraction, and fight with aircraft, not ground troops
+     that need ferries. */airFortress:rank>=3});
  return Object.freeze({...profile,playbook,...(tuning[id]||{}),...skills,...(id==='challenging'?{volleyAllocation:true,cooldownManeuver:true,threatEfficiency:true}:{})});
 });
 const configs=Object.fromEntries(levels.map(c=>[c.id,c]));

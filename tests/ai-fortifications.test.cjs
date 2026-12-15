@@ -77,4 +77,22 @@ console.log('PASS real worker movement and paid construction produce completed w
  const worker=g.entities.find(e=>e.owner===0&&g.def(e)?.worker),exit={x:40,y:20},out=g.path(worker,exit);assert(Math.hypot((out.at(-1)||worker).x-exit.x,(out.at(-1)||worker).y-exit.y)<2,'coastal town retains a usable exit');
  console.log('PASS coastline replaces part of the wall while the town remains closed to enemies and open to allies');
 }
-
+
+// airFortress playbook (learned from a player's Wizards on small islands, 16 December 2026).
+{const E=require('../src/ai-economy');
+ function islandGame(island){const g=new Game({size:120,seed:42,difficulty:'challenging',factions:['wizards','humans']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));
+  if(island)for(let y=0;y<120;y++)for(let x=0;x<120;x++)if(Math.hypot(x-30,y-30)>24&&Math.hypot(x-95,y-95)>18)g.tile(x,y).water=true;
+  g.players.forEach(p=>{p.ai=false;p.knowledge={};});const p=g.players[0];p.ai=true;p.home={x:30,y:30};g.time=900;
+  g.spawnBuilding('wizards_b0',0,30,30,true);g.spawnBuilding('wizards_b3',0,22,24,true);for(let i=0;i<10;i++)g.spawnUnit('wizards_u0',0,24+i%5,38+Math.floor(i/5));const foe=g.spawnBuilding('humans_b0',1,95,95,true);
+  g.rebuildNav();g.updateVision();for(const q of g.players){q.explored.fill(1);q.knownNav.set(g.nav);q.knownTiles.fill(0);for(let i=0;i<120*120;i++)if(g.map[i].water)q.knownTiles[i]=128;}g.pathCache?.clear();p.knowledge[foe.id]={...foe,seenAt:g.time};return g;}
+ const towers=(island,ore)=>{const g=islandGame(island),p=g.players[0];for(let i=0;i<40;i++){p.stock=[ore,500,500,200];g.time+=46;L.step(g,p,A.context(g,p));for(const b of g.entities.filter(e=>e.kind==='building')){if(b.pendingSite)g.startConstructionSite(b);b.progress=1;b.hp=b.maxHp;}for(const u of g.entities)if(u.kind==='unit')u.order=null;}return g.entities.filter(e=>e.owner===0&&g.def(e)?.kind==='defense').length;};
+ const poor=towers(true,400),rich=towers(true,6000),land=towers(false,6000);
+ assert(poor<=8&&land<=8,'the usual limit of eight without an isolated island and a bank: '+poor+', '+land);assert(rich>=12,'an isolated island with banked Ore rings its shore with towers: '+rich);
+ console.log('PASS airFortress: an isolated island with banked Ore builds a shore ring of towers ('+rich+'; '+poor+' poor, '+land+' mainland)');
+ // Production: with money for one fighter, an isolated island picks an aircraft over a ninth ground soldier.
+ const pick=island=>{const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['wizards','humans']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));g.players.forEach(p=>{p.ai=false;p.knowledge={};});const p=g.players[0];p.ai=true;p.home={x:20,y:20};g.time=1500;
+  for(const [i,b] of D.factions.wizards.buildings.entries())if(['hq','inf','house','air','lab'].includes(b.kind))g.spawnBuilding(b.id,0,10+(i%6)*7,10+Math.floor(i/6)*7,true);
+  p.tech.push(...Object.keys(D.research).filter(k=>k.startsWith('wizards')));for(let i=0;i<20;i++)g.spawnUnit('wizards_u0',0,30+i%5,40+Math.floor(i/5));for(let i=0;i<10;i++)g.spawnUnit('wizards_u2',0,40+i%5,30+Math.floor(i/5));
+  g.rebuildNav();g.updateVision();if(island)p.aiLogistics={needsTransport:true};p.stock=[400,120,80,20];E.step(g,p,A.context(g,p));return g.entities.filter(e=>e.owner===0&&e.kind==='building').flatMap(b=>b.queue.map(x=>D.units[x.type])).filter(Boolean);};
+ assert(!pick(false).some(u=>u.air),'on the mainland the ground army is trained as before');assert(pick(true).some(u=>u.air&&u.damage>0),'an isolated island trains an aircraft');
+ console.log('PASS airFortress: an isolated island trains strike aircraft instead of more ground troops');}

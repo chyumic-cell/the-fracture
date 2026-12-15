@@ -366,6 +366,10 @@ function step(g,p,ctx={}){
   if(u.bonus==='armor'&&armorCount)value+=Math.min(12,armorCount*2)/(1+count*.3);
   if((u.splash||u.role==='heavy')&&meleeCount)value+=Math.min(9,meleeCount*1.5)/(1+count*.25);
   if(u.airOnly&&!airCount)value-=20;
+  // airFortress playbook: from an island cut off from every rival, aircraft that strike the ground carry the war.
+  if(islandWar&&(config.playbook||ctx.config?.playbook)?.airFortress&&u.air&&u.damage>0&&!u.transport&&!u.airOnly){const have=armyDefs.filter(x=>x.air&&x.damage>0&&!x.transport).length;value+=34/(1+have*.04);}
+  // ... and ground troops past a home garrison of eight cannot reach anyone without ferries.
+  else if(islandWar&&(config.playbook||ctx.config?.playbook)?.airFortress&&!u.air&&u.damage>0&&armyDefs.filter(x=>!x.air&&!x.worker&&x.damage>0).length>=8)value-=24;
   // Signature units carry their civilization's abilities: keep a few in every army.
   if(u.ability&&!u.summonOnly){const have=armyDefs.filter(d=>d.id===u.id).length,kinds=armyDefs.filter(d=>d.ability).length;value+=have===0?(armySize>=4?48:30):have<3?24:12/(1+have*.4);if(kinds===0&&armySize>=6)value+=15;}
   if(config.adaptiveEconomy&&C.category(u)==='breacher'){if(armySize<12)value-=35;else if(armyDefs.filter(d=>C.category(d)==='breacher').length>=Math.max(1,fortCount))value-=25;}

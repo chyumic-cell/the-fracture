@@ -86,3 +86,37 @@ function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.ex
  p.stock=[maxed?5000:500,500,500,500];g.capacity=()=>200;g.population=()=>maxed?198:120;
  C.chooseAttack(g,p,ctx);return{go:!!p.operation};};
  const a=run(false),b=run(true);assert(!a.go,'below the cap the AI waits for better odds (about 0.76 to 1)');assert(b.go,'at the cap it attacks at about 0.76 to 1');console.log('PASS at the population cap the AI accepts a harder fight');}
+
+// Doomsday plan (the player's idea, 16 December 2026): the last builders of a falling home escape to the far corner
+// of the map and start again; on foot where the ground connects, by ship across water.
+{const L=require('../src/ai-logistics'),D=require('../src/data.js'),E2=require('../src/ai-economy');
+ const scenario=water=>{const g=new Game({size:120,seed:42,difficulty:'challenging',factions:['humans','machines']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));
+  if(water)for(let y=0;y<120;y++)for(let x=0;x<120;x++)if(Math.hypot(x-25,y-25)>20&&Math.hypot(x-100,y-100)>16)g.tile(x,y).water=true;
+  g.players.forEach(p=>{p.ai=false;p.knowledge={};});const p=g.players[0];p.home={x:25,y:25};g.time=1200;
+  const hq=g.spawnBuilding('humans_b0',0,25,25,true);hq.hp=hq.maxHp*.3;const crew=[0,1,2].map(i=>g.spawnUnit('humans_u0',0,30+i,34));
+  if(water){g.spawnBuilding('humans_dock',0,25,6,true);g.spawnUnit('humans_transport_ship',0,25,3);}
+  const foes=[0,1,2,3,4,5].map(i=>g.spawnUnit('machines_u2',1,22+i,21));g.spawnBuilding('machines_b0',1,water?40:60,water?6:60,true);
+  g.rebuildNav();g.updateVision();for(const q of g.players){q.explored.fill(1);q.knownNav.set(g.nav);q.knownTiles.fill(0);for(let i=0;i<120*120;i++)if(g.map[i].water)q.knownTiles[i]=128;}g.pathCache?.clear();
+  for(const e of g.entities)if(e.owner===1)p.knowledge[e.id]={...e,seenAt:g.time};p.stock=[400,100,100,20];const phases=new Set();
+  for(let k=0;k<4000;k++){for(const e of foes)e.order=null;g.tick(.15);if(k%7===0){hq.hp=Math.min(hq.hp,hq.maxHp*.3);L.doomsday(g,p,A.context(g,p),D,E2);if(p.aiState?.doomsday)phases.add(p.aiState.doomsday.phase);}
+   if(g.entities.some(e=>e.owner===0&&e.kind==='building'&&D.buildings[e.type].kind==='hq'&&e.progress>=1&&Math.hypot(e.x-25,e.y-25)>60))break;}
+  const town=g.entities.find(e=>e.owner===0&&e.kind==='building'&&D.buildings[e.type].kind==='hq'&&Math.hypot(e.x-25,e.y-25)>60);return{town,phases:[...phases],home:p.home};};
+ const land=scenario(false);assert(land.town&&land.town.progress>=1,'a new headquarters far away on land: '+JSON.stringify(land.phases));assert(land.phases.includes('walk'));assert(Math.hypot(land.town.x-60,land.town.y-60)>40,'far from the enemy');
+ console.log('PASS doomsday plan: the last builders walk to the far corner and found a new headquarters');
+ const sea=scenario(true);assert(sea.town&&sea.town.progress>=1,'a new headquarters across the water: '+JSON.stringify(sea.phases));assert(sea.phases.includes('sail'));assert.equal(Math.round(sea.home.x),Math.round(sea.town.x));
+ console.log('PASS doomsday plan: the last builders sail to the farthest island and found a new headquarters');}
+
+// Doomsday plan on old ground: with no money for a headquarters, the builders put a new collector on the faded ghost of a
+// spent deposit far away, and the economy then deepens it into a deep mine.
+{const L=require('../src/ai-logistics'),D=require('../src/data.js'),E2=require('../src/ai-economy');
+ const g=new Game({size:120,seed:42,difficulty:'challenging',factions:['humans','machines']});g.entities=[];g.map.forEach(t=>Object.assign(t,{water:false,height:0}));
+ g.players.forEach(p=>{p.ai=false;p.knowledge={};});const p=g.players[0];p.home={x:25,y:25};g.time=1200;p.tech.push('humans_economy','humans_deep_extraction');
+ const hq=g.spawnBuilding('humans_b0',0,25,25,true);hq.hp=hq.maxHp*.3;[0,1,2].forEach(i=>g.spawnUnit('humans_u0',0,30+i,34));
+ const foes=[0,1,2,3,4,5].map(i=>g.spawnUnit('machines_u2',1,22+i,21));g.spawnBuilding('machines_b0',1,60,60,true);
+ const ghost=g.add({kind:'resource',resource:0,x:104.5,y:12.5,hp:1,amount:0,maxAmount:1200,size:1});
+ g.rebuildNav();g.updateVision();for(const q of g.players){q.explored.fill(1);q.knownNav.set(g.nav);q.knownTiles.fill(0);}g.pathCache?.clear();
+ for(const e of g.entities)if(e.owner===1||e.kind==='resource')p.knowledge[e.id]={...e,seenAt:g.time};p.stock=[120,40,40,0];
+ let site=null;for(let k=0;k<4000&&!site;k++){for(const e of foes)e.order=null;g.tick(.15);if(k%7===0){hq.hp=Math.min(hq.hp,hq.maxHp*.3);L.doomsday(g,p,A.context(g,p),D,E2);}site=g.entities.find(e=>e.owner===0&&e.kind==='building'&&D.buildings[e.type].kind==='extractor'&&e.progress>=1);}
+ assert(site&&Math.max(Math.abs(site.x-ghost.x),Math.abs(site.y-ghost.y))<1.05,'a new collector on the spent deposit');
+ for(const e of [hq,...foes])e.hp=0;g.entities=g.entities.filter(e=>e.hp>0);p.ai=true;p.stock=[600,200,200,50];for(let i=0;i<40&&!site.queue.length&&!site.extension;i++){g.tick(.15);E2.step(g,p,A.context(g,p));}
+ assert(site.queue.some(q=>/deepen/.test(q.type))||site.extension,'the economy deepens it');console.log('PASS doomsday plan: a new collector on a spent deposit far away, then deepened');}

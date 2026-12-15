@@ -40,6 +40,8 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 | Spending the last Ore on an unfinished plan | Round 24 game 1, minute 6: Myth paid 280 of 310 Ore for deep extraction, then could not pay the 180-Ore deep mine or a 65-Ore collector and stalled for 20 minutes. | Deep extraction is bought only with the deep mine's price left over (`src/civ-mechanics.js`). |
 | A side that cannot earn but is not beaten | Round 24 games 2 and 3: an Infernal and a Symbiote builder with 25 and 28 Ore and no collector stood for 13 and 30 minutes. | A side with no way to bank resources and an unchanged stock for 90 s counts as beaten, so its soldiers make a last attack (`src/simulation.js`). |
 | Waves into a tower line | Round 24 game 1, minute 19: Night attacked the Human towers in three waves and lost 35 units to 2. | Playbook: a standing tower line is not taken by repeated waves. Not changed in code. |
+| Island fortress with air power (player) | Player game 16 December 2026, Wizards on small islands: no army until minute 15, towers along the shore from minute 4, deep extraction by minute 15, then 157 bombers across the water. Won at minute 151. | Playbook `airFortress` (`src/ai.js`): a shore ring of towers paid from banked Ore, and strike aircraft instead of ground troops on an isolated island. |
+| Doomsday plan (player's idea) | A falling home with 1-4 builders left. | The builders flee to the known ground farthest from every enemy, on foot or by ship or air transport, and start again: a headquarters, else a collector (a spent deposit too, later deepened), else a market (`doomsday` in `src/ai-logistics.js`). |
 
 ## Not faults
 

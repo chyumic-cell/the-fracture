@@ -218,3 +218,14 @@ Clicks needed two or three tries. Two causes, both fixed in `src/app.js`:
 - A unit's clickable area shrank with zoom (about 8 pixels either side when zoomed out). Units and deposits now keep a hit area of at least 17 by 21 screen pixels.
 
 Checked in the game: a click released 7 pixels away selects the headquarters, and one released 12 pixels away selects the Aetherite deposit.
+
+## Choppy play and aircraft drawn through buildings (during round 24)
+
+Measured in a headless browser at minute 12 of a four-player 400-tile game (about 170 units, 4,500 entities): frames took 50 ms (20 per second) with stalls of 180-330 ms. Drawing was cheap; the simulation was not:
+- Every mine and trap scanned every unit on the map every tick. Now each checks ten times a second (a unit needs half a second to cross one).
+- An armed building (tower, headquarters) with nothing in reach rescanned every unit and building every tick. It now looks again after a quarter second, and skips anything clearly out of reach before the exact range test.
+- Workers asked, every tick, which collector stands on their deposit and how far its edge reaches; each question scanned every building. Both answers are cached per deposit for half a second or until buildings change, and the caches stay out of saved games.
+
+After the changes: median frames 16.7 ms (60 per second) and the simulation reached minute 12 about 20% faster. Occasional stalls of 80-160 ms remain (AI planning steps). These numbers were taken while a qualitative round was running in the background on the same four cores, which makes the game stutter by itself.
+
+Aircraft were depth-sorted by their ground position, so a bomber drawn high above its shadow passed behind buildings standing in front of it. Aircraft in flight are now drawn after everything on the ground; landed aircraft keep the normal order.

@@ -38,6 +38,9 @@ center(game.starts[0]);
 function isVisible(e){if(e.embarkedBy||e.insideMine||e.insideAcademy)return false;if(e.pendingSite)return e.owner===0||game.options.spectate;return game.options.spectate||(game.visible(0,e)&&game.detectable(0,e));}function isKnown(e){return game.options.spectate||game.known(0,e);}
 
 let visibleStaticCache=null;
+// Aircraft in flight are drawn high above their ground point: sorting them with the ground made bombers pass
+// behind buildings in front of them. Flying aircraft come after everything on the ground.
+function depthKey(e){return e.x+e.y+(e.kind==='unit'&&D.units[e.type]?.air&&e.action!=='land'&&!e.embarkedBy?1e6:0);}
 function visibleDrawList(){
  const c=visibleStaticCache;if(!c||c.game!==game||c.source!==game.entities||c.count!==game.entities.length||c.vision!==game.visionRevision||c.nav!==game.navVersion||c.spectate!==game.options.spectate){
   const objects=game.entities.filter(e=>e.kind!=='unit'&&e.hp>0&&isVisible(e)),memory=game.options.spectate?[]:Object.values(game.players[0].knowledge).filter(e=>!isVisible(e));
@@ -47,7 +50,7 @@ function visibleDrawList(){
   visibleStaticCache={game,source:game.entities,count:game.entities.length,vision:game.visionRevision,nav:game.navVersion,spectate:game.options.spectate,objects:shown};
  }
  const v=viewport(),left=cam.x-v.w/(2*zoom)-180/zoom,right=cam.x+v.w/(2*zoom)+180/zoom,top=cam.y-v.h/(2*zoom)-200/zoom,bottom=cam.y+v.h/(2*zoom)+200/zoom+192;
- return [...visibleStaticCache.objects,...game.entitiesByKind('unit').filter(e=>e.hp>0&&isVisible(e))].filter(e=>{const x=(e.x-e.y)*24,y=(e.x+e.y)*12;return x>=left&&x<=right&&y>=top&&y<=bottom;}).sort((a,b)=>a.x+a.y-b.x-b.y);
+ return [...visibleStaticCache.objects,...game.entitiesByKind('unit').filter(e=>e.hp>0&&isVisible(e))].filter(e=>{const x=(e.x-e.y)*24,y=(e.x+e.y)*12;return x>=left&&x<=right&&y>=top&&y<=bottom;}).sort((a,b)=>depthKey(a)-depthKey(b));
 }
 
 function selected(){return selection.map(id=>game.entity(id)).filter(Boolean);}function ownUnits(){if(game.options.spectate)return [];return selected().filter(e=>e.kind==='unit'&&e.owner===0&&!e.embarkedBy);}function workers(){return ownUnits().filter(e=>D.units[e.type].worker||D.units[e.type].builder);}

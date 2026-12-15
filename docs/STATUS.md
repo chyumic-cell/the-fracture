@@ -1,3 +1,20 @@
+# Round 19 review, decisive-battle fixes, two difficulty levels - 15 December 2026
+
+Round 19 (three four-player free-for-alls, all to the 50-minute limit) and 63 decisive AI-against-AI battles from rounds
+10-19 were reviewed. Fixes:
+- island survey ships, full ferries, per-anchor builders;
+- spending while waiting, surplus selling for Ore;
+- a two-minute situation assessment;
+- a response to stealthed attackers;
+- open order against splash and area powers;
+- no repeat of a repulsed assault;
+- last units attack once a player cannot rebuild.
+
+Player-facing: Sandbox and Standard (strongest) are the only levels; a Scatter formation; flashing minimap attack
+markers; a spy defector reveals a last enemy once every opponent can no longer rebuild. NOT done: small-island maps
+still leave many workers idle; maps, ai-ladder-behavior and ai-challenging-calibration tests already failed before this
+change. See [the development report](DEVELOPMENT-2026-12-15.md).
+
 # Qualitative rounds 10-18: AI economy, scouting and unit fixes - 15 December 2026
 
 Nine qualitative rounds of six games each (random maps, sizes and resources, rotating opponents from round 14)

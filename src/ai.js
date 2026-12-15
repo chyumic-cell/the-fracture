@@ -13,7 +13,7 @@ const levels=[
  ['relaxed','Relaxed',2,3.2,9,24,11,1.6,40,1,1.5,1],
  ['easy','Easy',4,2.4,10,32,9,1.4,45,1,1.25,2],
  ['standard','Standard',10,.3,32,136,6,1.0,180,3,.8,4],
- ['challenging','Hard',11,.3,32,136,6,1.0,180,3,.8,4],
+ ['challenging','Standard',11,.3,32,136,6,1.0,180,3,.8,4],
  ['veteran','Veteran',12,.3,32,136,6,1.0,180,3,.8,4],
  ['expert','Expert',13,.3,32,136,6,1.0,180,3,.8,4],
  ['master','Master',14,.3,32,136,6,1.0,180,3,.8,4],
@@ -165,10 +165,16 @@ const configs=Object.fromEntries(levels.map(c=>[c.id,c]));
 const routerConfig=Object.freeze({...configs.apocalypse,id:'openrouter',name:'OpenRouter Strategist',externalStrategy:true});
 // Original save IDs remain valid; only the ten named levels appear in setup.
 // Players choose Sandbox through Hard. Stronger profiles remain for tests and calibration only.
-const playableIds=['gentle','relaxed','easy','standard','challenging'];
-function playable(value){if(value==='openrouter'||playableIds.includes(value))return value;if(value==='normal')return'standard';return value==='hard'||configs[value]?'challenging':'standard';}
-function configFor(value){if(value==='openrouter')return routerConfig;return configs[value==='normal'?'standard':value==='hard'?'expert':value]||configs.standard;}
-function configuration(g,p){return configFor(p?.aiDifficulty||g.options.difficulty);}
+// One opponent for now (2026-12-15): Sandbox, deliberately weak for free play, and Standard, the strongest AI we have
+// (the 'challenging' profile). Easier and harder levels will be drawn from it later; old saves and setups naming
+// relaxed, easy, standard or hard all play the full-strength AI meanwhile.
+const playableIds=['gentle','challenging'];
+function playable(value){if(value==='openrouter'||value==='gentle')return value;return 'challenging';}
+// configFor still returns each named profile (tests and calibration read them); a game plays only what playable() allows.
+function configFor(value){if(value==='openrouter')return routerConfig;return configs[value==='normal'?'standard':value==='hard'?'expert':value]||configs.challenging;}
+// Old menu names in saves or settings (relaxed, easy, standard, normal, hard, none) play the Standard menu level, the calibrated
+// Challenging profile. Named upper profiles stay available to tests and calibration only; the menu offers Sandbox and Standard.
+function configuration(g,p){const v=p?.aiDifficulty||g.options.difficulty;return configFor(['relaxed','easy','standard','normal','hard',undefined,null,''].includes(v)?'challenging':v);}
 
 function state(p){if(!p.aiState)p.aiState={};const s=p.aiState;s.contacts=s.contacts||{};s.scoutVisited=s.scoutVisited||{};s.metrics=s.metrics||{decisions:0,observations:0,scoutOrders:0,targetChanges:0};return s;}
 function observe(g,p,enemy,config){const s=state(p),seen=new Set();for(const e of enemy){seen.add(e.id);if(!s.contacts[e.id])s.metrics.observations++;s.contacts[e.id]={id:e.id,kind:e.kind,type:e.type,owner:e.owner,x:e.x,y:e.y,hp:e.hp,maxHp:e.maxHp,size:e.size||0,seenAt:g.time};}
@@ -179,6 +185,11 @@ function targetList(g,p,ctx){const s=state(p),byId=new Map(),live=o=>g.players[o
  const targets=[...byId.values()].map(e=>{const d=D.buildings[e.type],guard=ctx.knownEnemies.reduce((n,v)=>{if(v.id===e.id||dist(v,e)>10)return n;const vd=v.kind==='unit'?D.units[v.type]:D.buildings[v.type],fresh=Math.max(.15,1-(g.time-v.seenAt)/ctx.config.memory);return n+fresh*(vd.kind==='defense'?25:vd.damage>0?Math.min(20,Math.sqrt(v.hp)*vd.damage/(vd.cooldown||1.25)/55):0);},0);return{...e,score:(values[d.kind]||45)+(g.time>360&&['hq','inf','armor','air','elite'].includes(d.kind)?45:0)-dist(anchor,e)*1.25-guard+(e.hp<e.maxHp*.4?18:0),guard};});targets.sort((a,b)=>b.score-a.score||a.id-b.id);
  // Penalize remembered unreachable strongholds, without inspecting unrevealed ground.
  if(g.time>=(s.routeReviewAt||0)){s.routeReviewAt=g.time+8;s.routePenalty={};const probe=force.find(u=>!D.units[u.type].air&&!D.units[u.type].naval&&!u.embarkedBy)||ctx.workers[0];if(probe)for(const t of targets.slice(0,4)){const dest=g.approach(probe,t,1),route=g.path(probe,dest),end=route.at(-1)||probe;if(dist(end,dest)>3)s.routePenalty[t.id]=90;}}
+ // A position that threw back an attack in the last six minutes is not struck again the same way: it scores lower
+ // (more per failure) until the army is 1.6 times the force that failed there. With other rivals in the game the next
+ // blow falls where the enemy is weaker (round 19: Insects lost 30-50 units three times at the same Dragon towers).
+ const repulses=(s.attackHistory||[]).filter(h=>h.result!=='success'&&g.time-h.time<360&&h.x!=null);
+ if(repulses.length)for(const t of targets){const near=repulses.filter(h=>Math.hypot(h.x-t.x,h.y-t.y)<16);if(!near.length)continue;const sent=Math.max(...near.map(h=>h.sent||0));if(force.length<sent*1.6)t.score-=40*near.length;}
  for(const t of targets){t.score-=s.routePenalty?.[t.id]||0;
  if(ctx.config.precisionStrike)t.score+=Math.min(25,(1-t.hp/Math.max(1,t.maxHp))*30)-t.guard*.45;
   // The top controller records failed approaches. It changes objectives after a
@@ -479,6 +490,32 @@ function oreLifeline(g,p){if(!g.hasMarket||!g.hasMarket(p.id)||p.stock[0]>=160)r
 // stuck behind a plan that cannot happen (a dock with no known shore, a site that cannot be placed, a reserve for
 // a goal it never reaches). It drops its goals, reserves, operation and transport plan and plans again from where
 // it stands. Built walls, buildings and units are untouched.
+// Situation assessment every two minutes, as a commander re-reads the map: income per resource, idle workers,
+// population against capacity, bank, operation progress, known rivals. Remembered failures (sites, routes) are cleared
+// so nothing stays ruled out on old information, an operation that has not gained ground in four minutes is called
+// off, and idle workers are put back to work. Every assessment is logged so the play-by-play shows what the AI saw.
+function assess(g,p,ctx,s){if(g.time<120||g.time<(s.assessAt||0))return;s.assessAt=g.time+120;
+ const gathered=(p.gathered||[0,0,0,0]).map(Math.round),last=s.assessGathered||gathered,income=gathered.map((v,i)=>v-last[i]);s.assessGathered=gathered;
+ const workers=ctx.workers.filter(w=>!w.embarkedBy),idle=workers.filter(w=>!w.order||['idle','stop'].includes(w.order.kind)),pop=g.population(p.id),cap=g.capacity(p.id);
+ const op=p.operation,opStuck=op&&op.phase!=='retreat'&&g.time-Math.max(op.changed||0,op.progressAt||0)>240,found=Object.keys(p.aiIntel?.foes||{}).filter(o=>p.aiIntel.foes[o].base).length;
+ const actions=[];const e=s.economy;
+ if(e){const n=Object.keys(e.failedSites||{}).length;if(n){e.failedSites={};actions.push('cleared '+n+' failed plans');}e.buildScans={};e.siteWalks={};e.routes={};}
+ s.routePenalty={};
+ if(opStuck){const ids=(op.ids||[]).filter(id=>g.entity(id));if(ids.length)g.order(ids,{kind:'stop'});p.operation=null;actions.push('called off a stalled operation');}
+ // Idle workers with nothing gathered: send each to the nearest known deposit it can walk to.
+ if(idle.length>=3){const known=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>100);let sent=0;
+  for(const w of idle.slice(0,8)){const n=known.filter(n=>g.entity(n.id)?.amount>0).sort((a,b)=>dist(a,w)-dist(b,w)).find(n=>g.knownRoute?g.knownRoute(w,g.approach(w,n,.7)):true);if(n){g.order([w.id],{kind:'gather',target:n.id});sent++;}}
+  if(sent)actions.push('sent '+sent+' idle workers to deposits');else if(workers.length&&idle.length>=workers.length*.5)actions.push('workers idle with no deposit in reach');}
+ g.recordMatchEvent?.('situationAssessment',{owner:p.id,income,stock:p.stock.map(Math.round),workers:workers.length,idleWorkers:idle.length,population:pop,capacity:cap,army:ctx.military.length,rivalsFound:found,operation:op?{phase:op.phase,target:op.target?.id||null}:null,goal:e?.goal||null,actions});}
+// Last stand: a player that can no longer rebuild (no builder with the means to build, nothing it can train) throws its
+// remaining armed units, workers included, at the nearest enemy it knows of that they can walk to, instead of standing
+// idle (two fighters left alone on an island sat beside enemies until the time limit). Checked every 10 s.
+function lastStand(g,p,ctx,s){if(g.time<(s.lastStandAt||0)||!g.hopeless)return;s.lastStandAt=g.time+10;if(!g.hopeless(p.id))return;
+ const armed=ctx.own.filter(u=>u.kind==='unit'&&u.hp>0&&!u.embarkedBy&&D.units[u.type]?.damage>0&&!D.units[u.type].transport&&(!u.order||['idle','stop','move','gather','returnCargo'].includes(u.order.kind)));if(!armed.length)return;
+ const foes=[...ctx.enemy,...Object.values(p.knowledge||{}).filter(e=>(e.kind==='unit'||e.kind==='building')&&e.owner!=null&&g.hostile(p.id,e.owner))].filter(e=>{const x=g.entity(e.id);return x&&x.hp>0;});
+ for(const u of armed){const t=foes.filter(e=>!D.units[u.type].naval||g.map[Math.floor(e.y)*g.n+Math.floor(e.x)]?.water).sort((a,b)=>dist(a,u)-dist(b,u)).find(e=>!g.knownRoute||D.units[u.type].air||g.knownRoute(u,g.approach(u,e,1)));
+  if(t)g.order([u.id],{kind:'attackMove',x:t.x,y:t.y});}
+ p.plan='No way left to rebuild: every remaining unit attacks';}
 function watchdog(g,p,s){const spent=p.spentTotal||0,op=p.operation,progress=op?.progressAt||op?.changed||0;
  if(spent!==s.watchSpent||op&&progress>(s.watchProgress||0)||s.watchAt==null){s.watchSpent=spent;s.watchProgress=progress;s.watchAt=g.time;return;}
  if(g.time<300||g.time-s.watchAt<180||p.stock[0]<150)return;
@@ -489,6 +526,19 @@ function watchdog(g,p,s){const spent=p.spentTotal||0,op=p.operation,progress=op?
  const L=p.aiLogistics;if(L){delete L.transportWanted;L.needsTransport=false;L.next=0;L.defenseAt=0;L.chokeDefenseAt=0;}
  if(s.recovery){s.recovery.stalled=false;s.recovery.retryAt=0;}s.frontierPatrols=[];s.routePenalty={};s.chokePoints=null;s.chokeReviewAt=0;s.huntAt=0;
  g.recordMatchEvent?.('aiRestart',{owner:p.id,stock:p.stock.map(Math.round),resets:s.watchResets});p.plan='Nothing moved for three minutes: drawing up a new plan';}
-function step(g,p){const s=state(p),config=timingPlan(g,p,configuration(g,p));if(g.time<(s.nextThink||0))return;s.nextThink=g.time+config.think-.04;s.metrics.decisions++;const ctx=context(g,p);watchdog(g,p,s);if(config.externalStrategy)root.FractureOpenRouter?.request(g,p,ctx);const planner=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);planner.evacuate(g,p,ctx);planner.recover(g,p,ctx);if(g.time>=(s.nextEconomy||0))planner.sustainability(g,p,ctx);const logistics=root.FractureAILogistics||(typeof require!=='undefined'?require('./ai-logistics.js'):null);logistics?.step(g,p,ctx);(root.FractureAIBases||(typeof require!=='undefined'?require('./ai-bases.js'):null))?.step(g,p,ctx);ctx.military=ctx.military.filter(u=>!u.aiLogistics&&!u.embarkedBy&&!D.units[u.type].transport&&!D.units[u.type].naval&&D.units[u.type].role!=='merchant');ctx.workers=ctx.workers.filter(u=>!u.aiLogistics&&!u.embarkedBy&&u.order?.kind!=='extract');if((ctx.target?.id||null)!==(s.targetId||null)){s.targetId=ctx.target?.id||null;s.metrics.targetChanges++;}const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),combat=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);if(g.time>=(s.nextEconomy||0)){if(config.goalRealism)goalRealism(g,p,s);economy.step(g,p,{...ctx,config,military:ctx.own.filter(u=>u.kind==='unit'&&!D.units[u.type].worker&&!D.units[u.type].naval&&!D.units[u.type].transport&&D.units[u.type].role!=='merchant')});if(config.id!=='gentle')oreLifeline(g,p);if(config.spendDown)spendDown(g,p,ctx,config);if(config.productionGrowth)productionGrowth(g,p,ctx,config);s.nextEconomy=g.time+Math.max(.8,config.think)-.04;}scout(g,p,ctx);if(config.armyAware)armyAware(g,p,ctx,config);if(config.decoyFeint||config.playbook?.feints)decoyFeint(g,p,ctx,config);const held=new Set(p.aiFeint?.ids||[]);combat.step(g,p,held.size?{...ctx,config,military:ctx.military.filter(u=>!held.has(u.id)||p.defenseIds?.includes(u.id))}:{...ctx,config});if(config.fieldControl)fieldControl(g,p,ctx,config);if(config.homeTowers)homeTowers(g,p,ctx,config);picketLines(g,p,ctx,config);huntSweep(g,p,ctx,config);}
+// Units taking damage with no enemy in sight mean stealthed attackers (round 18: two Goblin Sappers killed 22 Wizards
+// workers over three minutes while 85 soldiers stood elsewhere). A human sees the same thing: pull the workers there back,
+// send the nearest detector with an escort, and plan for stealth in production for the next five minutes.
+function hiddenAttackers(g,p,ctx,s){if(g.time<(s.hiddenCheckAt||0))return;s.hiddenCheckAt=g.time+3;
+ const own=g.entities.filter(e=>e.owner===p.id&&e.hp>0&&e.hitAt>g.time-3.2&&!e.embarkedBy);if(!own.length)return;
+ const hit=own.find(e=>!ctx.enemy.some(v=>dist(v,e)<Math.max(9,(g.def(v)?.range||0)+3))&&!g.entities.some(v=>v.kind==='building'&&v.hp>0&&v.owner!=null&&g.hostile(p.id,v.owner)&&dist(v,e)<9));if(!hit)return;
+ const fresh=!s.hiddenThreat||g.time-s.hiddenThreat.time>20||dist(s.hiddenThreat,hit)>14;s.hiddenThreat={x:hit.x,y:hit.y,time:g.time};s.hiddenAt=g.time;if(!fresh)return;
+ const workers=ctx.workers.filter(w=>dist(w,hit)<12&&!w.embarkedBy);if(workers.length){g.order(workers.map(w=>w.id),{kind:'move',x:p.home.x,y:p.home.y});for(const w of workers)w.aiMoveUntil=g.time+40;}
+ const detector=ctx.military.filter(u=>D.units[u.type].detector&&u.hp>u.maxHp*.4).sort((a,b)=>dist(a,hit)-dist(b,hit))[0];
+ const escort=ctx.military.filter(u=>u!==detector&&D.units[u.type].damage>0&&!D.units[u.type].naval&&!u.embarkedBy&&dist(u,hit)<60&&!(p.operation?.ids||[]).includes(u.id)).sort((a,b)=>dist(a,hit)-dist(b,hit)).slice(0,8);
+ if(detector){g.order([detector.id],{kind:'move',x:hit.x,y:hit.y});detector.aiScoutUntil=g.time+45;}
+ if(escort.length)g.order(escort.map(u=>u.id),{kind:'attackMove',x:hit.x,y:hit.y});
+ p.plan='Hunting unseen attackers with a detector';g.recordMatchEvent?.('hiddenAttackers',{owner:p.id,x:Math.round(hit.x),y:Math.round(hit.y),workersPulled:workers.length,detector:detector?.id||null,escort:escort.length});}
+function step(g,p){const s=state(p),config=timingPlan(g,p,configuration(g,p));if(g.time<(s.nextThink||0))return;s.nextThink=g.time+config.think-.04;s.metrics.decisions++;const ctx=context(g,p);watchdog(g,p,s);assess(g,p,ctx,s);lastStand(g,p,ctx,s);hiddenAttackers(g,p,ctx,s);if(config.externalStrategy)root.FractureOpenRouter?.request(g,p,ctx);const planner=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null);planner.evacuate(g,p,ctx);planner.recover(g,p,ctx);if(g.time>=(s.nextEconomy||0))planner.sustainability(g,p,ctx);const logistics=root.FractureAILogistics||(typeof require!=='undefined'?require('./ai-logistics.js'):null);logistics?.step(g,p,ctx);(root.FractureAIBases||(typeof require!=='undefined'?require('./ai-bases.js'):null))?.step(g,p,ctx);ctx.military=ctx.military.filter(u=>!u.aiLogistics&&!u.embarkedBy&&!D.units[u.type].transport&&!D.units[u.type].naval&&D.units[u.type].role!=='merchant');ctx.workers=ctx.workers.filter(u=>!u.aiLogistics&&!u.embarkedBy&&u.order?.kind!=='extract');if((ctx.target?.id||null)!==(s.targetId||null)){s.targetId=ctx.target?.id||null;s.metrics.targetChanges++;}const economy=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),combat=root.FractureAICombat||(typeof require!=='undefined'?require('./ai-combat.js'):null);if(g.time>=(s.nextEconomy||0)){if(config.goalRealism)goalRealism(g,p,s);economy.step(g,p,{...ctx,config,military:ctx.own.filter(u=>u.kind==='unit'&&!D.units[u.type].worker&&!D.units[u.type].naval&&!D.units[u.type].transport&&D.units[u.type].role!=='merchant')});if(config.id!=='gentle')oreLifeline(g,p);if(config.spendDown)spendDown(g,p,ctx,config);if(config.productionGrowth)productionGrowth(g,p,ctx,config);s.nextEconomy=g.time+Math.max(.8,config.think)-.04;}scout(g,p,ctx);if(config.armyAware)armyAware(g,p,ctx,config);if(config.decoyFeint||config.playbook?.feints)decoyFeint(g,p,ctx,config);const held=new Set(p.aiFeint?.ids||[]);combat.step(g,p,held.size?{...ctx,config,military:ctx.military.filter(u=>!held.has(u.id)||p.defenseIds?.includes(u.id))}:{...ctx,config});if(config.fieldControl)fieldControl(g,p,ctx,config);if(config.homeTowers)homeTowers(g,p,ctx,config);picketLines(g,p,ctx,config);huntSweep(g,p,ctx,config);}
 root.FractureAI={step,context,observe,targetList,explorationGoal,likelyEnemyAreas,unfoundEnemies,scout,configs,levels,playableIds,playable,configFor,configuration,competences:{goalRealism,spendDown,huntSweep,armyAware,productionGrowth,fieldControl,homeTowers,decoyFeint}};if(typeof module!=='undefined')module.exports=root.FractureAI;
 })(globalThis);

@@ -95,12 +95,13 @@ function findChokePoints(g,p,config){
  const contacts=Object.values(p.aiState?.contacts||{}),armyOf=o=>contacts.filter(e=>e.owner===o&&e.kind==='unit').reduce((n,e)=>{const d=D.units[e.type];return n+(d?.damage>0&&!d.worker?Math.sqrt(Math.max(1,e.hp))*d.damage:0);},0);
  for(const t of targets)t.danger=t.guess?t.guess:t.owner!=null&&g.players[t.owner]&&g.hostile(p.id,t.owner)?(100+armyOf(t.owner))/Math.max(20,distance(t,p.home)):0;
  targets.sort((a,b)=>(b.danger||0)-(a.danger||0));
- const results=[],n=g.n;
+ const results=[],n=g.n;let landThreat=false;
  // Follow actual discovered walking routes, including bends and ramps. A straight
  // line across a cliff or sea is not a usable defensive approach.
  for(const t of targets.slice(0,targets.some(t=>t.guess)?10:4)){
   const goal=g.approach(probe,t,1),route=g.path(probe,goal);
   if(distance(route.at(-1)||probe,goal)>3)continue;
+  if(t.guess||t.owner!=null)landThreat=true;
   // Keep the walking route toward the most dangerous enemy: open ground with no bottleneck still gets an outpost on it.
   if(t.danger>0){const r={owner:t.owner,danger:t.danger,points:route.filter((q,i)=>i%2===0).map(q=>({x:q.x,y:q.y}))};state.dangerRoutes.push(r);if(!state.dangerRoute)state.dangerRoute=r;}
   for(let k=3;k<route.length;k+=3){const q=route[k],cx=Math.floor(q.x),cy=Math.floor(q.y);
@@ -123,6 +124,10 @@ function findChokePoints(g,p,config){
  // out, because a new one must be clear of the existing ones).
  results.sort((a,b)=>(b.danger-a.danger)||(a.narrow*40+a.home*.2)-(b.narrow*40+b.home*.2));const unique=[];
  for(const q of results)if(!unique.some(v=>distance(v,q)<10))unique.push(q);
+ // No known enemy town and none of the eight probe directions can be walked to: our land is an island no army can
+ // reach on foot, so walls across it only take the room houses and factories need (round 19: Primates walled their
+ // island with 31 segments and then had no site for a war hall). Sea defence is for towers and the fleet.
+ if(!landThreat)return state.chokePoints=[];
  return state.chokePoints=unique.slice(0,12);
 }
 function segmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t);}
@@ -330,7 +335,7 @@ function step(g,p,ctx={}){
  updateIntel(g,p,ctx,time);const intelUnits=intelArmy(g,p,time,g.entity?.(p.operation?.target?.id)?.owner);
  const foes=[...observed.values()],seenUnits=foes.filter(e=>e.kind==='unit'&&!definition(e)?.worker),foeUnits=(intelUnits.length?intelUnits:seenUnits).map(definition).filter(d=>d&&!d.worker);
  const airCount=foeUnits.filter(d=>d.air).length,armorCount=foeUnits.filter(d=>d.armored||d.armor>=3).length,meleeCount=foeUnits.filter(d=>d.range<1.6).length;
- const fortCount=foes.filter(e=>e.kind==='building'&&definition(e)?.kind==='defense').length,stealthSeen=foeUnits.some(d=>d.stealth);
+ const fortCount=foes.filter(e=>e.kind==='building'&&definition(e)?.kind==='defense').length,stealthSeen=foeUnits.some(d=>d.stealth)||g.time-(p.aiState?.hiddenAt??-1e9)<300;
  const existingType=id=>buildings.filter(b=>b.type===id),hasReady=id=>ready.some(b=>b.type===id),queuedType=id=>buildings.some(b=>queueOf(b).some(q=>q.type===id));
  const islandWar=!!p.aiLogistics?.needsTransport;
  // While an opponent's base is still unfound after the opening, keep two dedicated scouts (three on maps of 300 tiles
@@ -513,7 +518,7 @@ function step(g,p,ctx={}){
   const u=D.units[p.aiLogistics.transportWanted],transportPriority=crossingNeeded?138:sustainable.relocation?131:114;
   // A large army waiting to cross gets a convoy, so it lands together rather than in small groups: up to six ships once
   // sixty troops wait and Ore is plentiful (round-13 Night Kingdom landed 20 at a time from 150 troops and 30,000 Ore).
-  const ships=u?own.filter(e=>e.type===u.id).length:0,fleetTarget=u&&u.naval&&p.aiLogistics.needsTransport?Math.min(armySize>=60&&stock[0]>600?6:config.grade>=10?3:2,1+Math.floor(armySize/12)):1;
+  const ships=u?own.filter(e=>e.type===u.id).length:0,fleetTarget=u&&u.naval&&p.aiLogistics.needsTransport?Math.max(Math.min(armySize>=60&&stock[0]>600?6:config.grade>=10?3:2,1+Math.floor(armySize/12)),sustainable.relocation?Math.min(4,1+Math.floor(workers.filter(w=>!w.order||['idle','stop'].includes(w.order.kind)).length/10)):0):1;
   if(u&&ships<fleetTarget&&!queuedType(u.id)){
    const next=unlockAction(u,transportPriority);if(next)plan({...next,transportPreparation:true});
    else if(hasReady(u.building)&&!g.missing(p.id,u,ready.find(b=>b.type===u.building)).length)plan({kind:'unit',def:u,priority:ships?transportPriority-6:transportPriority,key:'transport:'+u.id,transportPreparation:true});
@@ -614,7 +619,9 @@ function step(g,p,ctx={}){
  if((p.aiSustainability?.oreTrade||oreDrying)&&!g.hasMarket?.(p.id)){const m=D.buildings[f.id+'_market'];if(m&&!existingType(m.id).length){const a=(m.requires||[]).every(r=>D.buildings[r]?hasReady(r):tech.includes(r))?buildingAction(m.id,oreDrying?132:124,'surplus market'):(()=>{const r=(m.requires||[]).find(r=>D.buildings[r]&&!hasReady(r));return r?buildingAction(r,oreDrying?130:118,m.name):null;})();if(a)plan({...a,key:'ore-market'});}}
  // Ore-starved with a large idle surplus of something else (e.g. Machines banking 1,000 Oil): sell the surplus down to
  // 300 for Ore at the market, at the same prices a player gets, rather than leave production starved.
- if(p.stock[0]<150&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){
+ // A large pile (over 900) is also sold while Ore is merely low: round 19 Machines held 100-160 Ore beside 1,600 Oil and
+ // 1,500 Aetherite at minute 16, the 150 trigger selling only enough for the next purchase.
+ if((p.stock[0]<150||p.stock[0]<600&&[1,2,3].some(i=>p.stock[i]>900))&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){
   if((p.tradeCredits||0)>=g.buyPrice(0)){if(!g.exchange(p.id,0).ok)break;continue;}
   // Sell down to 250 above the plan (500 until round 17: Wizards with two markets held 471 Oil beside 32 Ore).
   const spare=[1,2,3].filter(i=>p.stock[i]-Math.min(300,sustainable.cost?.[i]||0)>250).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;}}
@@ -727,22 +734,26 @@ function step(g,p,ctx={}){
   const scans=state.buildScans||(state.buildScans={}),signature=[a.def.id,w.id,Math.floor(near.x),Math.floor(near.y),anchors.length].join(':');
   let unexplored=null;let scan=scans[a.key];if(!scan||scan.signature!==signature)scan=scans[a.key]={signature,cursor:0,phase:Math.floor(time/20)%4};let index=0;
   for(const center of anchors){
+   // Each anchor gets its own builder: on an island map an Ore collector across the water is built around by a worker
+   // standing there, not by the one nearest home who cannot walk to it (round 19: Reptilians held 104 population with
+   // 21,000 Ore and collectors on four other islands, their home island full).
+   const bw=center===near?w:(workers.filter(freeWorker).filter(v=>distance(v,center)<18).sort((x,y)=>distance(x,center)-distance(y,center))[0]||w);
    const seed=(p.id*.63+(a.def.id.length%5)*.37),radii=a.exact||a.near&&a.def.kind==='extractor'?[0]:a.near?(config.macroForecast?[3.3,4.1,6,8,10]:[3.3,4.1]):[5,7.5,10,12.5,15,18,21,25,30];
    for(const r of radii)for(let i=0;i<18;i++){
     const current=index++;if(current<scan.cursor)continue;
     if(placementChecks>=256||placementPaths>=3){scan.cursor=current;a.deferred=true;return false;}placementChecks++;scan.cursor=current+1;
     const angle=seed+i*Math.PI/9+scan.phase*Math.PI/36,point={x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r};
     if(a.def.kind!=='extractor'&&Object.values(p.knowledge||{}).some(n=>n.kind==='resource'&&n.resource<2&&n.amount<=0&&distance(n,point)<a.def.size+1.8))continue;
-    if(dangerous(point,4)||!safeRoute(w,point))continue;{const why=g.placement(a.def.id,p.id,point.x,point.y);if(why){if(/^Explore/.test(why))unexplored=point;continue;}}
+    if(dangerous(point,4)||!safeRoute(bw,point))continue;{const why=g.placement(a.def.id,p.id,point.x,point.y);if(why){if(/^Explore/.test(why))unexplored=point;continue;}}
     // A foundation must never trap a friendly unit in its newly blocked nav cells.
     {const inWay=own.filter(u=>u.kind==='unit'&&!definition(u)?.air&&Math.hypot(Math.floor(u.x)+.5-point.x,Math.floor(u.y)+.5-point.y)<a.def.size+.5);
      // A collector has exactly one place (on its deposit): units standing there are asked to step aside and the
      // build is tried again shortly, instead of the site being skipped for ever.
      if(inWay.length){if(radii.length===1)for(const u of inWay)if(!['build','repair','extract'].includes(u.order?.kind)){const ang=Math.atan2(u.y-point.y,u.x-point.x)||0,r=a.def.size+1.8;g.order([u.id],{kind:'move',x:point.x+Math.cos(ang)*r,y:point.y+Math.sin(ang)*r});}continue;}}
-    placementPaths++;const approach=g.approach(w,{...point,size:a.def.size},1.3),route=g.path(w,approach),end=route.at(-1)||w;if(distance(end,point)>a.def.size+1.8&&!(route.length&&distance(end,approach)<=1.2))continue;
+    placementPaths++;const approach=g.approach(bw,{...point,size:a.def.size},1.3),route=g.path(bw,approach),end=route.at(-1)||bw;if(distance(end,point)>a.def.size+1.8&&!(route.length&&distance(end,approach)<=1.2))continue;
     // Leave the east side of every extension-capable building usable.
     if(f.extensions.some(ex=>ex.building===a.def.id&&!ex.upgradeTo)&&g.extensionFits&&!g.extensionFits({kind:'building',owner:p.id,type:a.def.id,x:point.x,y:point.y,size:a.def.size,id:-1}))continue;
-    const urgent=a.priority>=100&&['house','inf','hq','air'].includes(a.def.kind),crew=urgent&&workers.length>=10?workers.filter(v=>v.id!==w.id&&freeWorker(v)&&!v.carry&&safeRoute(v,point)).sort((a,b)=>distance(a,point)-distance(b,point)).slice(0,(config.constructionCrew||1)-1):[];if(config.recoveryCoordination&&!keepsRoutes(g,p,a.def,point,w,routeGoals,baseRoutes))continue;if(g.build(a.def.id,p.id,point.x,point.y,[w.id,...crew.map(v=>v.id)]).ok){state.lastBuild=time;delete scans[a.key];return true;}
+    const urgent=a.priority>=100&&['house','inf','hq','air'].includes(a.def.kind),crew=urgent&&workers.length>=10?workers.filter(v=>v.id!==bw.id&&freeWorker(v)&&!v.carry&&safeRoute(v,point)).sort((a,b)=>distance(a,point)-distance(b,point)).slice(0,(config.constructionCrew||1)-1):[];if(config.recoveryCoordination&&!keepsRoutes(g,p,a.def,point,bw,routeGoals,baseRoutes))continue;if(g.build(a.def.id,p.id,point.x,point.y,[bw.id,...crew.map(v=>v.id)]).ok){state.lastBuild=time;delete scans[a.key];return true;}
    }
   }
   // A site rejected only because part of it is unexplored is not a failure: walk the builder over to look (the first
@@ -807,6 +818,11 @@ function step(g,p,ctx={}){
  // buy a due one if that leaves enough of every resource for the plan it is waiting on.
  if(!bought&&civTechDue){const t=priorities.find(a=>a.kind==='research'&&a.def.kind==='trait'&&!((state.failedSites[a.key]||0)>time));
   if(t&&keepsFloor(t)&&t.def.cost.every((v,i)=>!v||stock[i]-v>=(action&&action!==t?action.def.cost[i]||0:0))&&attempt(t)){bought=true;state.lastInvestment=time;}}
+ // Doing something else while waiting: when the top plan is saving for resources it lacks, the next worthwhile plans
+ // that leave every resource it needs untouched go ahead now, as a player builds a house or a collector while saving
+ // for a factory. One per step, from the first few plans that are not failing.
+ if(!bought&&action&&!g.affordable(p.id,action.def.cost)&&!threatened){for(const alt of priorities.filter(a=>a!==action&&a.priority>=50&&a.def?.cost&&!((state.failedSites[a.key]||0)>time)).slice(0,5)){
+   if(keepsFloor(alt)&&alt.def.cost.every((v,i)=>!v||stock[i]-v>=(action.def.cost[i]||0)+(sustainable.cost[i]||0))&&attempt(alt)){bought=true;state.lastInvestment=time;g.recordMatchEvent?.('whileWaiting',{owner:p.id,waitingFor:action.key,bought:alt.key});break;}}}
  // Do not reserve an impossible resource forever. Stock accumulation still funds tech,
  // while a paced Ore-only replacement can keep the player alive during a shortage.
  const reserve=[...(!bought&&action&&action.priority>=45?state.goalCost:[0,0,0,0])];for(let i=0;i<4;i++){const survival=sustainable.cost[i]-(bought&&action&&sustainable.ids.includes(action.def.id)?action.def.cost[i]:0);reserve[i]=config.macroForecast&&!bought&&action&&action.priority>=45&&!sustainable.ids.includes(action.def.id)?reserve[i]+survival:Math.max(reserve[i],survival);}reserve[0]=Math.max(reserve[0]||0,oreFloor);p.aiReserve=reserve;
@@ -918,7 +934,9 @@ function step(g,p,ctx={}){
    }
    return travel+haul*(config.recoveryCoordination?1.5:.65)+(nodeUse.get(n.id)||0)*2.1+(n.observed?0:3);
   }
-  if(best&&!(best.resource!==0&&stock[best.resource]>Math.max(300,demand[best.resource]*2))){const changed=s.node!==best.id||!w.order||w.order.kind==='gather'&&w.order.target!==best.id||w.order.kind!=='gather'&&best.observed;s.node=best.id;assigned[best.resource]++;nodeUse.set(best.id,(nodeUse.get(best.id)||0)+1);if(changed){s.assignedAt=time;s.progressAt=time;if(best.observed)g.order([w.id],{kind:'gather',target:best.id});else{const point=g.approach?g.approach(w,best,.6):best;g.order([w.id],{kind:'move',x:point.x,y:point.y});}}}
+  // A surplus resource is still worth gathering when Ore has run out and a market turns it into Ore: round 19 Myth
+  // left 21 of 35 workers idle on its mined-out island beside a market and Oil and Rift Crystal deposits.
+  if(best&&!(best.resource!==0&&stock[best.resource]>Math.max(300,demand[best.resource]*2)&&!(stock[0]<300&&g.hasMarket?.(p.id)&&!nodes.some(n=>n.resource===0&&n.amount>0&&reachable(n))))){const changed=s.node!==best.id||!w.order||w.order.kind==='gather'&&w.order.target!==best.id||w.order.kind!=='gather'&&best.observed;s.node=best.id;assigned[best.resource]++;nodeUse.set(best.id,(nodeUse.get(best.id)||0)+1);if(changed){s.assignedAt=time;s.progressAt=time;if(best.observed)g.order([w.id],{kind:'gather',target:best.id});else{const point=g.approach?g.approach(w,best,.6):best;g.order([w.id],{kind:'move',x:point.x,y:point.y});}}}
   else if(['gather','move'].includes(w.order?.kind)&&!(w.aiScoutUntil>time)&&!(s.projectUntil>time)&&!(w.carry>0))g.order([w.id],{kind:'stop'});
  }
  state.activeWorkers=assigned;state.lastStep=time;

@@ -19,6 +19,6 @@ for(const label of panel.querySelectorAll('.setup-grid>label'))if(!label.querySe
 const picker=panel.querySelector('.faction-picker');$('randomFaction').textContent='Randomize my civilization';$('randomFaction').className='text-button';roster.append($('randomFaction'));picker.remove();panel.querySelector('h2').textContent='Set up your battle';
 panel.querySelector('.faction-preview').before(roster);roster.querySelector('.roster-head').before(count.closest('label'));
 function refresh(){const n=Number(count.value);rows.forEach((row,i)=>{row.hidden=i>=n;row.querySelectorAll('select').forEach(s=>s.hidden=false);});}
-count.addEventListener('change',refresh);$('spectate').addEventListener('change',()=>{const d=difficulties[0];d.disabled=!$('spectate').checked;d.value=d.disabled?'human':'standard';rows[0].querySelector('b').textContent=d.disabled?'You':'AI 0';});
+count.addEventListener('change',refresh);$('spectate').addEventListener('change',()=>{const d=difficulties[0];d.disabled=!$('spectate').checked;d.value=d.disabled?'human':'challenging';rows[0].querySelector('b').textContent=d.disabled?'You':'AI 0';});
 window.FractureRoster={read:()=>({teams:teams.slice(0,Number(count.value)).map(s=>Number(s.value)),difficulties:difficulties.slice(0,Number(count.value)).map(s=>s.value==='human'?'standard':s.value)})};refresh();
 })();

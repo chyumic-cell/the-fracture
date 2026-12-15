@@ -1,0 +1,35 @@
+# Decisive battles, rounds 10-19 — 15 December 2026
+
+Source: `node tests/decisive-battles.cjs docs/qualitative/round-1*` (57 game files, AI against AI only; a battle counts as decisive at a value of at least 1,200 and an exchange of at least 3), then `tests/battle-review.cjs` fact sheets for the cited battles. Player games were read as supporting evidence only. Rounds 10-18 logs lost their early events once the 30,000-event log filled, so battles before minute 25-30 of long games are under-represented; round 20 onward keeps routine events last.
+
+Each battle was reviewed in order: (A) as an expert player, (B) against what worked in other games, including the player's own, (C) against classic generalship (Alexander, Hannibal, Napoleon, Sun Tzu, Clausewitz, Lee), and then (D) whether the loser lost to a tactic, which goes in the playbook, or to a bug, which gets fixed.
+
+63 decisive battles. Tags (a battle can carry several): outranged 26, outnumbered 22, economy raid 22, other 13, towers 12, high ground 5, no response 3. Losses cluster on Insects (15), Symbiotes (12) and Elders (7).
+
+## Tactics kept in the playbook
+
+| Pattern | Example | Lesson | AI status |
+| --- | --- | --- | --- |
+| Area damage against a packed army | Round 10 game 3, minute 29: 24 Wizards with 12 Fireballs and two Quagmires killed 59 Symbiotes (32 Spore Darts, 21 Talons) for the loss of 2. 47 of the 82 Symbiote losses had no unit as killer. | Do not advance shoulder to shoulder into known splash or blast powers (Napoleon's skirmish order; Hannibal kept his line loose against elephants). | **New.** The AI advances in open order (Scatter) when it has seen splash units or buildings with damaging powers. Players get a Scatter formation button. |
+| Defended ground struck again the same way | Round 19: Insects lost 30-50 units three times at the same Dragon tower line. | Clausewitz's culminating point: an assault that failed should not be repeated without a stronger force or a different point of attack. | **New.** Targets within 16 tiles of an assault that failed in the last six minutes lose score for each failure, until the army is 1.6 times the force that failed. |
+| Stealthed raiders on remote mining | Round 18 game 3, minutes 32-35: two Goblin Sappers killed 22 Wizards workers and 2 Healers, 106 tiles from the Wizards home, while 85 Wizards soldiers stood elsewhere. | Sun Tzu: attack where the enemy is unprepared. The defender must answer losses it cannot see. | Attack side kept. Defence **fixed**, see below. |
+| Range and towers against melee | Round 12 game 3: Elders archers and spellweavers against Primates Club Warriors; round 18 game 5: Myth towers against Kobold Slingers (exchange 5.6 and 7.2). | Fight where the enemy cannot reply; meet range with cover, flanks or speed, not a frontal walk. | Existing combined-arms, tower-support and withdrawal logic. The unanswerable-fire escape added this round covers units that cannot target their attacker at all. |
+| Concentrated waves against a home army | Round 12 game 1, minutes 15-18: 37 Machines Blade Drones, with Pulse Sentries in support, killed 60 Soldier Ants for the loss of 2 (exchange 32.8). | Mass at the decisive point. Also a matchup note: Blade Drones' anti-light bonus one-shots 30 HP ants, so ant swarms trade badly against them. | Recorded as a matchup observation, not a balance claim. |
+
+## Losses caused by AI faults, and fixes
+
+| Fault | Evidence | Fix |
+| --- | --- | --- |
+| No reaction to attackers it cannot see | Round 18 game 3 (above): 3 minutes of losses with no detector sent and workers left in place. | `hiddenAttackers` in `src/ai.js`: when its own units are hit with no visible enemy in range, the AI pulls workers within 12 tiles back home, sends the nearest detector with up to 8 armed escorts, and production treats stealth as seen for 5 minutes (detectors are valued). |
+| Repeating a failed assault | Round 19 Insects (above). | Repulse memory in target selection (above). |
+| Packed advance into Fireballs | Round 10 game 3 (above). | Open order against known area damage (above). |
+| Ranged units that cannot answer a ship or flyer | Round 19 game 3: Myth Centaur Archers died to a Dreadnought without firing. | Unanswerable-fire escape in `src/ai-combat.js`. |
+| Defenders chasing uphill in separate groups | Round 19 game 1 (full-log replay), minutes 18-20: Symbiotes with twice the army fought Dragons on ground 2.5-3 levels higher, 25-46 tiles from home, in six overlapping groups, trading 0.16-0.32. | Height now counts in the strength estimate (20% more above, 10% less below), so defenders hold back from high ground they cannot win on. Engaging piecemeal is still open. |
+| Piecemeal landings | Round 19 game 3: Reptilians landed 20 of 53 units, exchange 0.71. | Under review; the island survey and full ferries change the island game first. |
+
+## Not faults
+
+- Round 18 game 4, minute 20: Primates killed 31 Night Ghoul Laborers with no defenders present. Night had been losing units every two minutes from minute 8 (17, 6, 14, 14, 20, 24, then 51). The raid was a finishing blow on an army already lost, not a missed response.
+- Round 18 game 5, minute 35: Dragons killed 7 Myth Satyr Workers with no response; Myth had 2 armed units left.
+
+These battle notes are qualitative. They do not establish balance across all matchups.

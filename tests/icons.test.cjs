@@ -19,4 +19,9 @@ test('Orders have their own icons, shared by every civilization',()=>{
  const core=['Move','Attack move','Hold position','Stop','Patrol','Line','Column','Wedge','Circle','Scatter','Delete / demolish'];
  assert.equal(new Set(core.map(o=>glyphs.get(o))).size,core.length,'core orders must not share an icon');
 });
+test('Every tech in a building has its own icon (what it does, whom it serves, its rank)',()=>{
+ const byB={};for(const r of Object.values(D.research))(byB[r.building]||=[]).push(r);
+ for(const [b,rs]of Object.entries(byB)){const seen=new Map();for(const r of rs){const c=I.forResearch(r,D);assert(I.glyphs[c.glyph],r.name+': '+c.glyph);if(c.sub)assert(I.glyphs[c.sub],r.name+': '+c.sub);
+  const k=I.signature(c);assert(!seen.has(k),`${b}: ${r.name} looks like ${seen.get(k)}`);seen.set(k,r.name);}}
+});
 console.log(count+' icon tests passed');

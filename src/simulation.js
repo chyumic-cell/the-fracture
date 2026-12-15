@@ -626,10 +626,15 @@ class Game{
   for(const b of own){if(b.kind!=='building'||(b.progress??1)<1)continue;if(f.units.some(u=>u.building===b.type&&u.cost&&can(u.cost)&&!(this.missing?.(o,u,b)||[]).length))return false;}return true;}
  defectorCheck(){const me=this.players[0];if(!me||me.ai||this.options?.spectate||this.winner!==null)return;
   const foes=this.players.filter(p=>p.id!==0&&this.hostile(0,p.id)&&p.defeatedAt==null);if(!foes.length)return;
-  const left=this.entities.filter(e=>e.kind==='unit'&&e.hp>0&&foes.some(p=>p.id===e.owner)&&this.countsForElimination(e));
-  if(left.length>=4||!foes.every(p=>this.hopeless(p.id))){this.defectorSince=null;return;}
+  // Player game 2026-12-16: one Reptilian Legionnaire stranded on an island kept that side alive for 48 minutes, but
+  // the spy only came once every rival was beaten, and the Humans were still strong. Any beaten rival's last few
+  // units are now revealed.
+  if(this.time<(this.defectorCheckAt||0))return;this.defectorCheckAt=this.time+2;
+  const beaten=foes.filter(p=>this.hopeless(p.id)&&this.entities.filter(e=>e.kind==='unit'&&e.hp>0&&e.owner===p.id&&this.countsForElimination(e)).length<4);
+  if(!beaten.length){this.defectorSince=null;return;}
+  const left=this.entities.filter(e=>e.kind==='unit'&&e.hp>0&&beaten.some(p=>p.id===e.owner)&&this.countsForElimination(e));
   this.defectorSince??=this.time;if(this.time-this.defectorSince<30||this.time<(this.nextDefector||0))return;
-  const pool=left.length?left:this.entities.filter(e=>e.kind==='building'&&e.hp>0&&foes.some(p=>p.id===e.owner)&&this.countsForElimination(e));if(!pool.length)return;
+  const pool=left.length?left:this.entities.filter(e=>e.kind==='building'&&e.hp>0&&beaten.some(p=>p.id===e.owner)&&this.countsForElimination(e));if(!pool.length)return;
   const t=pool[Math.floor(this.rng.next()*pool.length)%pool.length];this.nextDefector=this.time+90;this.reveals=(this.reveals||[]).filter(r=>r.until>this.time);this.reveals.push({viewer:0,id:t.id,until:this.time+45});
   (this.attackMarks||=[]).push({x:t.x,y:t.y,time:this.time,defector:true});this.defectorMark={id:t.id,until:this.time+45};
   this.say('A spy has defected: the last enemy '+(t.kind==='unit'?'forces':'stronghold')+' may be found where the map is marked.',0);this.recordMatchEvent?.('defector',{owner:0,target:t.id,x:t.x,y:t.y});}

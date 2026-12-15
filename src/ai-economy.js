@@ -637,6 +637,9 @@ function step(g,p,ctx={}){
   if((p.tradeCredits||0)>=g.buyPrice(0)){if(!g.exchange(p.id,0).ok)break;continue;}
   // Sell down to 250 above the plan (500 until round 17: Wizards with two markets held 471 Oil beside 32 Ore).
   const spare=[1,2,3].filter(i=>p.stock[i]-Math.min(300,sustainable.cost?.[i]||0)>250).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;}}
+ // Player game 2026-12-16: Humans banked 10,000-67,000 Ore beside 14-200 Oil for 100 minutes; the market only ever
+ // sold toward Ore. A large Ore pile now buys whatever is short, at the same prices a player gets.
+ if(p.stock[0]>3000&&g.hasMarket?.(p.id)&&time>=(state.oreSaleAt||0)){const want=[1,2,3].filter(i=>p.stock[i]<400).sort((x,y)=>p.stock[x]/g.basePrice(x)-p.stock[y]/g.basePrice(y))[0];if(want!==undefined){state.oreSaleAt=time+8;for(let k=0;k<8;k++){if((p.tradeCredits||0)>=g.buyPrice(want)){if(!g.exchange(p.id,want).ok)break;continue;}if(!g.sellResource(p.id,0).ok)break;}}}
  // Ore pays for collectors, workers and soldiers. With no working Ore collector, convert idle surplus
  // at a market or dock (the same prices a player gets) so the economy can restart.
  if(p.stock[0]<200&&g.hasMarket?.(p.id)&&!buildings.some(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)))for(let k=0;k<6;k++){

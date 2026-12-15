@@ -258,3 +258,32 @@ Aircraft were depth-sorted by their ground position, so a bomber drawn high abov
 Checked: both fixes have tests in `tests/ai-endgame-recovery.test.cjs`. 26/26 suites pass. Replays on new code diverge from the original games, so the fixes were not re-checked by replay.
 
 Still open: Night's ferry relocation beside a renewable Ore source; Machines' low Ore income on some maps; AI waves into tower lines.
+
+## Player game review (16 December 2026)
+
+A player game: Wizards (player) against Challenging Infernal, Human and Reptilian AIs on a 400-tile small-islands map, single deposits, no settlements. The player won at minute 151.
+
+- Infernal Empire fell by minute 45 to the Reptilians and the player.
+- Reptilians reached 200/200 by minute 20 with 131 melee units, then waited ("building counters before challenging the defended position") until the player destroyed their base at minutes 92-103.
+- Humans held 200/200 from minute 30 and waited the same way, attacking with gunships only late (minutes 130-140). They fell at minute 151.
+
+### Review
+
+(A) As a player:
+- From minute 103 to 151 the Reptilians were one Legionnaire stranded on an island at 185,116. It could reach nothing, and nothing pointed the player at it.
+- The Humans banked 10,000 Ore at minute 40 and 67,000 by minute 140, beside 14-200 Oil and under 400 Aetherite, with two Trading Posts.
+
+(B) Evidence:
+- The spy who reveals the last enemy units came only once every rival was beaten. The Humans were strong until minute 140, so the first reveal came at minute 149.
+- The AI's market rules only ever sold Oil, Aetherite and Rift Crystal for Ore, never the other way.
+- The AIs' waiting against a base with over 100 Warding Sanctums is a tactical choice; it is recorded, not changed.
+
+(C) As the great generals. Napoleon: an army that can no longer fight should be counted out, so the general can turn to the next foe. Frederick: money in the treasury wins no battles; turn it into what the army lacks.
+
+(D) Fixes:
+- Any beaten rival with fewer than four units left is revealed to the player, even while another rival is strong (`src/simulation.js`).
+- An AI holding over 3,000 Ore sells it at its market for whichever of Oil, Aetherite or Rift Crystal is below 400, at the same prices a player gets (`src/ai-economy.js`).
+
+Checked: tests for both in `tests/ai-endgame-recovery.test.cjs`; 26/26 suites pass. The match was not replayed (the analysis log is not a deterministic replay).
+
+Still open: AIs at 200/200 that wait for an hour against a heavily fortified player.

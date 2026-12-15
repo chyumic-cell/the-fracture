@@ -56,3 +56,14 @@ function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.ex
  const w=Object.values(require('../src/data.js').units).find(u=>u.faction==='symbiotes'&&u.worker);g.spawnUnit(w.id,0,30,30);p.stock=[28,0,3,1];g.time=1000;
  assert.equal(g.hopeless(0),false,'not yet: the stock may still change');g.time=1100;assert.equal(g.hopeless(0),true,'90 s with no way to bank anything');
  p.stock=[90,0,3,1];assert.equal(g.hopeless(0),false,'the price of a collector is a way back');console.log('PASS a lone builder with no way to bank its work is beaten');}
+
+// Player game 2026-12-16: a beaten rival's last units are revealed even while another rival is still strong.
+{const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['wizards','humans','reptilians']});const D=require('../src/data.js');
+ g.entities=g.entities.filter(e=>!(e.owner===2));const straggler=g.spawnUnit('reptilians_u2',2,80,80);g.players[2].stock=[534,21,229,97];g.players.forEach((p,i)=>{if(i)p.ai=true;});
+ assert.equal(g.hopeless(2),true);assert.equal(g.hopeless(1),false,'the Humans still have their base');
+ g.time=100;g.defectorCheck();g.time=135;g.defectorCheckAt=0;g.defectorCheck();assert((g.reveals||[]).some(r=>r.id===straggler.id),'the stranded Legionnaire is shown to the player');console.log('PASS a beaten rival\'s last unit is revealed while another rival is strong');}
+
+// Player game 2026-12-16: an AI with a huge Ore pile and no Oil sells Ore at its market for Oil.
+{const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['humans','machines']});const p=g.players[0];p.ai=true;
+ const hq=g.entities.find(e=>e.owner===0&&e.kind==='building');g.spawnBuilding('humans_market',0,hq.x+6,hq.y+6,true);p.stock=[20000,20,600,600];g.time=900;
+ E.step(g,p,{});assert(p.stock[1]>20,'Oil bought with Ore: '+p.stock.map(Math.round));assert(p.stock[0]<20000);console.log('PASS a large Ore pile buys the missing Oil at the market');}

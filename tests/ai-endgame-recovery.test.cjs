@@ -32,3 +32,16 @@ function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.ex
 }
 
 {const g=arena(),p=g.players[0];p.faction='machines';p.stock=[0,0,0,0];const drone=g.spawnUnit('machines_u2',0,30,30),foe=g.spawnUnit('humans_u0',1,34,30);chart(g);const ctx=A.context(g,p);assert(ctx.military.includes(drone),'stranded armed constructor remains available for combat');A.competences.huntSweep(g,p,ctx,ctx.config);assert.equal(drone.order?.kind,'attackMove');assert.equal(drone.order.x,foe.x);p.stock=[500,500,500,500];const rebuilding=A.context(g,p);assert(rebuilding.workers.includes(drone),'funded recovery reserves the constructor again');console.log('PASS workerless Machine survivor attacks while recovery is unfunded and returns to construction when affordable');}
+
+// Round 22: Reptilians train Mindjack Slaves at the Capture Pens. With the headquarters, the housing and every slave
+// gone, the pens must still train one builder (beyond the housing, past the Ore held for a collector).
+{const g=new Game({size:120,seed:5,factions:['reptilians','humans'],spectate:true});g.players.forEach(q=>{q.ai=true;q.aiDifficulty='challenging';});const p=g.players[0],D=require('../src/data.js');
+ const hq=g.entities.find(e=>e.owner===0&&g.def(e)?.kind==='hq'),pen=g.spawnBuilding('reptilians_b4',0,hq.x+6,hq.y+4,true);
+ for(const e of g.entities.filter(e=>e.owner===0&&(e.kind==='unit'||e===hq)))e.hp=0;g.entities=g.entities.filter(e=>e.hp>0);p.stock=[300,10,45,8];p.special=2;p.aiOreReserve=400;
+ assert.equal(g.capacity(0),0);assert(g.queue(pen.id,'reptilians_u0').ok,'one builder may be trained with no housing');assert(!g.queue(pen.id,'reptilians_u0').ok,'only the one');
+ pen.queue=[];p.stock=[300,10,45,8];for(let i=0;i<400;i++)g.tick(.15);
+ assert(g.entities.some(e=>e.owner===0&&e.hp>0&&D.units[e.type]?.worker),'the AI replaces its last builder at the pens');console.log('PASS a side with only its Capture Pens trains a new builder');}
+
+// Round 22: search points from a home on the map edge stay on the map and reach its far side.
+{const g=new Game({size:400,seed:1,factions:['humans','primates','symbiotes','machines'],spectate:true}),p=g.players[2];p.home={x:382,y:206};p.explored=new Uint8Array(400*400);
+ const l=A.likelyEnemyAreas(g,p);assert(l.length>=16);assert(!l.some(q=>q.x>393.5),'no point clamped onto the home edge');assert(l.some(q=>q.x<40),'the far edge is searched');assert(l.some(q=>Math.hypot(q.x-110,q.y-288)<30),'the south-west quarter is searched');console.log('PASS edge-home search ring covers the far side of the map');}

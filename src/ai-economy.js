@@ -298,7 +298,9 @@ function step(g,p,ctx={}){
  const time=g.time||0,own=(ctx.own||g.entities.filter(e=>e.owner===p.id)).filter(alive);
  const workers=(ctx.workers||own.filter(e=>e.kind==='unit'&&definition(e)?.worker)).filter(w=>!w.aiLogistics&&!w.embarkedBy&&w.order?.kind!=='extract'),military=ctx.military||own.filter(e=>e.kind==='unit'&&!definition(e)?.worker);
  const buildings=(ctx.buildings||own.filter(e=>e.kind==='building')).filter(alive),ready=buildings.filter(b=>b.progress>=1),stock=p.stock,tech=p.tech||[];
- if(!workers.length&&!ready.some(b=>definition(b)?.kind==='hq'))return;
+ // Round 22: Reptilians train their Mindjack Slaves at the Capture Pens. With the headquarters lost and every slave
+ // dead, the side sat on 800 Ore beside its pens for 25 minutes because this check gave up before the replacement rule.
+ if(!workers.length&&!ready.some(b=>definition(b)?.kind==='hq'||f.units.some(u=>(u.worker||u.builder&&u.role!=='scout')&&u.building===b.type)))return;
  const config=ctx.config||(root.FractureAI||(typeof require!=='undefined'?require('./ai.js'):null)).configuration(g,p),strategyTime=time/(config.techPace||1),difficulty=typeof ctx.difficulty==='string'?ctx.difficulty:g.options?.difficulty||'normal';
  // A wiped-out workforce must be replaced before reserving money for optional plans.
  if(!own.some(e=>e.kind==='unit'&&(definition(e)?.worker||definition(e)?.builder))&&!buildings.some(b=>(b.queue||[]).some(q=>(D.units[q.type]?.worker||D.units[q.type]?.builder)))){const worker=f.units.find(u=>u.worker||u.builder&&u.role!=='scout'),base=ready.find(b=>b.type===worker?.building&&!(b.queue||[]).length);if(worker&&base&&g.affordable(p.id,worker.cost)&&g.queue(base.id,worker.id).ok){p.plan='Replacing the last lost worker to restart the economy';return;}}
@@ -387,6 +389,9 @@ function step(g,p,ctx={}){
   }
   value+=g.collaborativeCompositionValue?.(p.id,u.id,armyDefs)||0;
   value-=Math.max(0,armyDefs.filter(d=>d.id===u.id).length-2)*.2;
+  // Round 22: the cost-efficiency bonus rated the 42-Ore Familiar (damage 5) as the best answer to Insect infantry, and
+  // Wizards trained 25 in seven minutes. Scouts above the wanted number are never an army.
+  if(u.role==='scout'&&count>=Math.max(roles.scout||0,huntingScouts||0)+1)return Math.min(value,-60);
   return value;
  }
  const unitValues=new Map();function unitValue(u){const key=u.id+':'+armyDefs.length+':'+p.special;if(!unitValues.has(key))unitValues.set(key,evaluateUnit(u));return unitValues.get(key);}

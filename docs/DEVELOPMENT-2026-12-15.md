@@ -150,3 +150,33 @@ The round 20 fixes held: no false last stand, no island stalemate at full popula
 Checked by replaying round 21 openings with the fixes:
 - Game 2: Symbiotes field 3-8 soldiers by minute 5 (none before).
 - Game 3: all four sides have 9 workers by minute 2 (5 before).
+
+## Round 22 (three four-player free-for-alls, 50-minute limit)
+
+- Game 1 (kareth-fjords 500: Insects, Elders, Wizards, Infernal). Went to the time limit. Insects reached 200/200 by minute 40 and levelled the Wizard town at minutes 37-42.
+- Game 2 (coastal 400, half deposits: Myth, Dragons, Night, Reptilians). Went to the time limit. Myth reached 198/200 with 13 gunships. Night and Reptilians lost their towns by minute 28.
+- Game 3 (morvane-spires 400: Humans, Primates, Symbiotes, Machines). Went to the time limit. Machines fell at 28 minutes and Humans at 40. Symbiotes held 200/200 from minute 26 and ended with 2,000 Ore banked, never finding the Primate base.
+
+### Review
+
+(A) As a player:
+- Reptilians kept their Capture Pens and banked 833 Ore for 25 minutes after losing the headquarters and every Mindjack Slave. A player would train a slave at once.
+- Symbiotes stood 120 units in the middle of the map for 16 minutes. Their scouts searched their own half; the Primates' 176 buildings in the south-west were never seen.
+- Wizards trained 25 Familiars (42 Ore scouts, 5 damage) in seven minutes while fighting Insect infantry.
+- Night Kingdom and Machines were destroyed outright (no headquarters, no builder): real defeats.
+
+(B) Evidence:
+- The economy step returned when no worker and no headquarters remained, before the "replace the last worker" rule. Reptilian workers come from the Capture Pens, not the headquarters. Behind it were two more walls: the Ore held for a first collector (which needs a builder to build it), and population capacity 0 with all housing lost.
+- With rivals on several sides, search points formed a ring of fixed radii around home. From a home on the east edge, half the ring fell off the map and was clamped onto the edge beside home, and the outer ring (260 tiles) stopped short of the Primate base 275 tiles away. Exploration stayed at 26-32% of the map.
+- The cost-efficiency bonus rated the cheap Familiar the best answer to Insect infantry, outweighing the cap on scouts.
+- Machines banked 1,500 Oil beside 60 Ore with a working market. Each sale is 10 units and moves the price 7%, so Oil fetched little Ore. This is the market as players also face it, not a stuck AI. The Machines' low Ore income remains open.
+
+(C) As the great generals. Caesar, cut off with a handful of men, rebuilt a camp before anything else: the first builder comes before every saving. Frederick: he who defends everything defends nothing; an army of 120 standing at the centre wins nothing. Search where the enemy can be, not where you already stand. Napoleon: an army needs scouts, not an army of scouts.
+
+(D) Fixes:
+- A side whose last builder is gone may always train one builder, beyond its housing (players too; the train button says so). Ore held for a collector never blocks that builder, and the economy no longer gives up while any building can train one.
+- With the headquarters lost, a transport carrying builders lands them on safe known ground beside known Ore to found a new town.
+- Search points are spaced along each direction's real distance to the map edge, 16 directions on the two outer rings, so a home on the edge searches the far side.
+- Scouts above the wanted number are never chosen as army units, whatever their cost-efficiency.
+
+Checked: the test suite (26 suites), the browser test, and two new regression tests (a side with only its Capture Pens trains a builder; the search ring from an edge home reaches the far side). A replay of game 3 on the new code went differently (Symbiotes came under attack and lost their workers), so it neither confirms nor refutes the search fix in that game.

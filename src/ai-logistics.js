@@ -358,7 +358,20 @@ function step(g,p,ctx){
     const route=g.path(t,water);if(dist(route.at(-1)||t,water)>1.5||d.air&&(dist(t,land)/d.speed+8>(t.flight||0)||!g.eligibleAirfields({...t,...land}).length))continue;
     s.expansion={rescue:true,ferry:true,carrier:t.id,ids:load.map(u=>u.id),pickup:{x:t.x,y:t.y},returnLanding:land,phase:'return',started:g.time,budget:240+route.length*5};
     load.forEach(u=>u.aiLogistics=true);g.order([t.id],{kind:'unload',...land});p.plan='Returning stranded passengers and cargo to a functioning collection route';break;
-   }if(s.expansion)break;
+   }
+   // Round 22: a Reptilian transport kept sailing for 25 minutes after its town fell. Builders aboard a transport with
+   // no headquarters and no port left are landed on safe known ground beside known Ore, so the economy can rebuild
+   // from wherever its survivors stand.
+   if(!s.expansion&&!ready.some(b=>g.def(b).kind==='hq')){
+    const E=root.FractureAIEconomy||(typeof require!=='undefined'?require('./ai-economy.js'):null),d=g.def(t);
+    const ore=(E?.knownResources(g,p)||[]).filter(n=>n.resource===0&&n.amount>0&&!unsafe(n)).sort((x,y)=>dist(t,x)-dist(t,y)).slice(0,6);
+    for(const n of ore){const land=g.approach(w,n,2);if(!g.known(p.id,land)||g.blocked(land.x,land.y,false,p.id)||unsafe(land))continue;
+     const water=d.naval?g.coastApproach(t,land):land;if(!water||d.naval&&dist(water,land)>4)continue;const route=g.path(t,water);if(dist(route.at(-1)||t,water)>1.5)continue;
+     if(d.air&&dist(t,land)/d.speed+8>(t.flight||0))continue;
+     s.expansion={rescue:true,ferry:true,carrier:t.id,ids:load.map(u=>u.id),pickup:{x:t.x,y:t.y},returnLanding:land,phase:'return',started:g.time,budget:240+route.length*5};
+     load.forEach(u=>u.aiLogistics=true);g.order([t.id],{kind:'unload',...land});p.plan='Landing the surviving builders beside known Ore to found a new town';g.recordMatchEvent?.('refound',{owner:p.id,x:Math.round(land.x),y:Math.round(land.y)});break;}
+   }
+   if(s.expansion)break;
   }
   const stranded=s.expansion?[]:workers.filter(w=>!w.aiLogistics&&w.carry>0&&!unsafe(w)&&!g.collectionPoint(w));
   function boardingShores(w){const result=[w];for(const r of [3,6,9,12])for(let k=0;k<12;k++){const a=k*Math.PI/6,q={x:Math.floor(w.x+Math.cos(a)*r)+.5,y:Math.floor(w.y+Math.sin(a)*r)+.5};if(!g.known(p.id,q)||g.blocked(q.x,q.y,false,p.id)||unsafe(q))continue;const route=g.path(w,q);if(dist(route.at(-1)||w,q)<.8)result.push(q);}return result;}

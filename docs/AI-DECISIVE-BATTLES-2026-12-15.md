@@ -1,4 +1,4 @@
-# Decisive battles, rounds 10-21 — 15 December 2026
+# Decisive battles, rounds 10-22 — 15 December 2026
 
 Source: `node tests/decisive-battles.cjs docs/qualitative/round-1*` (57 game files, AI against AI only; a battle counts as decisive at a value of at least 1,200 and an exchange of at least 3), then `tests/battle-review.cjs` fact sheets for the cited battles. Player games were read as supporting evidence only. Rounds 10-18 logs lost their early events once the 30,000-event log filled, so battles before minute 25-30 of long games are under-represented; round 20 onward keeps routine events last.
 
@@ -32,6 +32,9 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 | Last stand called at minute 2 | Round 20, all games: eleven of twelve sides sent every unit, workers included, to attack after spending their opening stock. | `hopeless()` keeps a side alive while it has a builder or anything in production (`src/simulation.js`). |
 | Loading troops under enemy warships | Round 21 game 1, minute 24: two Human warships sank six loaded Legion Transports at the Reptilian dock (31 units, nothing killed). | A sortie under fire from ships its escorts cannot match unloads at the pickup point and waits (`src/ai-logistics.js`). |
 | No soldier before the first rush | Round 21 game 2: Symbiotes held a 1,020 Ore reserve, trained no soldier and lost every Harvester at minute 3-4. | Up to three basic soldiers come before any savings goal (`src/ai-economy.js`). |
+| A massed army against a town without one | Round 22 game 1, minutes 37-42: Insects at 200/200 (40 melee, 26-32 siege) destroyed the Wizard town: 10 residences, 6 academies, the hall and every mine. | Playbook: a maxed army that moves together ends a rival whose army is spent. Wizards' 25 Familiars bought no fighting power; scouts above the wanted number are no longer trained as an army (`src/ai-economy.js`). |
+| Not finding the last rival | Round 22 game 3, minutes 34-50: Symbiotes (200/200, 2,000 Ore) never found the Primate base and the game ran out. | Search points follow each direction to the real map edge (`src/ai.js` likelyEnemyAreas). |
+| Unable to rebuild after losing the town | Round 22 game 2: Reptilians kept their Capture Pens and 833 Ore for 25 minutes with no builder. | One builder may always be trained when none is left, beyond housing and any Ore reserve (`src/simulation.js`, `src/civ-mechanics.js`, `src/ai-economy.js`). |
 
 ## Not faults
 

@@ -1,3 +1,7 @@
+# Round 22 review - 15 December 2026
+
+Round 22 found three ways a side could get stuck: a Reptilian side unable to retrain its last builder at the Capture Pens, Symbiotes never searching the far side of a map from an edge home, and Wizards training scouts as an army. All are fixed; see [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md). Low Ore income for Machines on some maps remains open.
+
 # Round 21 review - 15 December 2026
 
 Round 21 showed the round 20 fixes holding. It found openings starved by long-term reserves (no soldiers, too few workers) and transports loaded under enemy warships. All are fixed; see [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md).

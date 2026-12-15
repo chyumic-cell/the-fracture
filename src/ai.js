@@ -225,7 +225,11 @@ function likelyEnemyAreas(g,p){const n=g.n,h=p.home;if(!h)return[];const c=(n-1)
  // Draconian start near the centre sent every scout south while all three rivals lay north and east.
  const rivals=Array.isArray(g.players)?g.players.filter(o=>o.id!==p.id&&o.defeatedAt==null&&(!g.hostile||g.hostile(p.id,o.id))).length:1;
  let list=[{x:c,y:c},{x:c-dx,y:c-dy},...turns,...far];
- if(rivals>=2){const toC=Math.atan2(-dy,-dx)||0,ring=[];for(const r of [.28,.45,.65].map(v=>v*n))for(const k of [0,4,2,6,1,5,3,7]){const a=toC+k*Math.PI/4;ring.push({x:Math.max(6,Math.min(n-7,h.x+Math.cos(a)*r)),y:Math.max(6,Math.min(n-7,h.y+Math.sin(a)*r))});}list=ring;}
+ // Round 22: from a home on the map edge, fixed radii put half the ring off the map, clamped back onto the edge beside
+ // home, and the outer ring stopped short of the far corner. Symbiotes explored 32% of a 400-tile map in 30 minutes
+ // and never found the Primate base 275 tiles away. Each direction is now spaced along its own distance to the edge.
+ if(rivals>=2){const toC=Math.atan2(-dy,-dx)||0,ring=[],edge=a=>{const cx=Math.cos(a),cy=Math.sin(a);let t=Infinity;if(cx>1e-6)t=Math.min(t,(n-7-h.x)/cx);if(cx<-1e-6)t=Math.min(t,(6-h.x)/cx);if(cy>1e-6)t=Math.min(t,(n-7-h.y)/cy);if(cy<-1e-6)t=Math.min(t,(6-h.y)/cy);return Math.max(0,t);};
+  for(const v of [.35,.65,.95])for(const k of v<.5?[0,4,2,6,1,5,3,7]:[0,4,2,6,1,5,3,7,.5,4.5,2.5,6.5,1.5,5.5,3.5,7.5]){const a=toC+k*Math.PI/4,L=edge(a);if(L<n*.25)continue;ring.push({x:h.x+Math.cos(a)*L*v,y:h.y+Math.sin(a)*L*v});}list=ring;}
  return list.filter(q=>{const key=Math.round(q.x)+':'+Math.round(q.y);if(visited[key])return false;if(units.some(u=>Math.hypot(u.x-q.x,u.y-q.y)<22)){visited[key]=true;return false;}if(Object.values(p.knowledge||{}).some(e=>e.kind==='building'&&e.owner!=null&&e.owner!==p.id&&Math.hypot(e.x-q.x,e.y-q.y)<30))return false;
   return q.x>2&&q.y>2&&q.x<n-2&&q.y<n-2&&Math.hypot(q.x-h.x,q.y-h.y)>n*.2&&[[0,0],[7,0],[-7,0],[0,7],[0,-7]].filter(([ox,oy])=>!seen(q.x+ox,q.y+oy)).length>=2;});}
 // An area counts as searched once a unit has come within 22 tiles or most of it is seen: a centre that is water or

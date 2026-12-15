@@ -394,7 +394,14 @@ function step(g,p,ctx={}){
   // froze all spending (round-15 Humans and Symbiotes sat on 300 Ore with five workers for four minutes).
   if(field&&tower&&(tower.requires||[]).every(r=>D.buildings[r]?hasReady(r):tech.includes(r))&&!buildings.some(b=>definition(b)?.kind==='defense'&&distance(b,field)<12))plan({kind:'build',def:tower,near:field,priority:142,key:'income-guard:'+field.id});
  }
- const capacity=g.capacity(p.id),population=g.population(p.id),pendingHouse=buildings.some(b=>definition(b)?.kind==='house'&&b.progress<1);
+ // Abandoned foundations: a site nobody has worked on for 90 s is cancelled (its price comes back) instead of blocking
+ // its kind forever. One Nocturnal Residences left at 0% from minute 25 kept "a house is pending" true and held a Night
+ // Kingdom at 164 population with 1,500 Ore for the rest of the game (round 17). Wall lines are left to their own planner.
+ {const idle=state.idleSites||(state.idleSites={}),seen=new Set();for(const b of buildings){if(b.progress>=1||definition(b)?.kind==='wall')continue;seen.add(b.id);const r=idle[b.id];
+   if(!r||r.progress!==b.progress||own.some(u=>u.kind==='unit'&&u.order?.target===b.id)){idle[b.id]={progress:b.progress,since:time};continue;}
+   if(time-r.since>90&&g.cancelConstruction(b.id))delete idle[b.id];}
+  for(const id of Object.keys(idle))if(!seen.has(+id))delete idle[id];}
+ const capacity=g.capacity(p.id),population=g.population(p.id),pendingHouse=buildings.some(b=>b.hp>0&&definition(b)?.kind==='house'&&b.progress<1);
  const wavePopulation=config.macroForecast?Math.min(22,ready.filter(b=>['inf','counter','armor','air','elite'].includes(definition(b)?.kind)).length*3+(workers.length<workerLimit?3:0)):0;
  if(capacity<200&&capacity-population<Math.max(wavePopulation,5,Math.min(12,armySize*.25+3))&&!pendingHouse){
    // Civilizations without houses raise their cap their own way: Primates with another war hall (+8),

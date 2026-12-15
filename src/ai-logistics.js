@@ -344,6 +344,9 @@ function step(g,p,ctx){
  // secure a foothold instead. A real active expansion keeps its transport.
  if(ctx.config.operationalPriorities){
   if(urgentRelocation&&!s.expansion&&!s.sortie){s.relocationWaitSince??=g.time;
+   // Round 23: once the army took priority the relocation never became urgent again, and 25-33 Night workers stood
+   // idle for 20 minutes beside spent deposits. The expansion gets a one-minute window every three minutes.
+   if(g.time-s.relocationWaitSince>180)s.relocationWaitSince=g.time;
    if(g.time-s.relocationWaitSince>60&&ctx.military.filter(u=>g.def(u).damage>0&&!g.def(u).air&&!g.def(u).naval).length>=8)urgentRelocation=false;
   }else s.relocationWaitSince=null;
  }
@@ -387,7 +390,9 @@ function step(g,p,ctx){
   }
  }
  const assaultReady=target&&ctx.military.filter(u=>!g.def(u).air&&!g.def(u).naval&&g.def(u).damage>0&&!u.embarkedBy).length>=6;
- if(!s.expansion&&!s.sortie&&(!(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)||urgentRelocation||!assaultReady)&&g.time>(s.nextExpansion||100)&&workers.length>=(D.factions[p.faction].autonomousEconomy?3:p.aiOreReserve>0?2:p.aiSustainability?.relocation?4:8)){
+ // A spent home relocates even while a sortie is out: the sortie's own carrier is excluded below (round 23: a
+ // nine-minute coastal bombardment kept 27 Night workers idle).
+ if(!s.expansion&&(!s.sortie||p.aiSustainability?.relocation)&&(!(ctx.config.recoveryCoordination||p.aiState?.recovery?.stalled)||urgentRelocation||!assaultReady)&&g.time>(s.nextExpansion||100)&&workers.length>=(D.factions[p.faction].autonomousEconomy?3:p.aiOreReserve>0?2:p.aiSustainability?.relocation?4:8)){
   s.nextExpansion=g.time+30;const w=workers.find(u=>!u.aiLogistics&&!['extract','build','repair'].includes(u.order?.kind));
   const nodes=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>180&&!unsafe(n)&&dist(n,p.home)>20&&(!(p.aiOreReserve>0)||n.resource===0)&&(!ctx.config.macroForecast||n.resource===0||p.stock[n.resource]<(p.aiSustainability?.cost[n.resource]||0)+80)).sort((a,b)=>(p.aiSustainability?.relocation||p.aiOreReserve>0?Number(b.resource===0)-Number(a.resource===0):0)||(p.stock[a.resource]-(p.aiSustainability?.cost[a.resource]||0))-(p.stock[b.resource]-(p.aiSustainability?.cost[b.resource]||0))||b.amount-a.amount).slice(0,8);
   if(w)for(const node of nodes){const goal=g.approach(w,node,2);if(g.knownRoute(w,goal))continue;

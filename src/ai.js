@@ -280,10 +280,14 @@ function explorationGoal(g,p,u,ctx){const s=state(p),n=g.n,radius=Math.min(10,D.
  if(!best&&!routes.length&&!ctx.targets.length){const width=Math.ceil((n-4)/12),total=width*width;let probes=0;for(let j=0;j<Math.min(64,total)&&probes<12;j++){const index=(s.revisitCursor||0)%total;s.revisitCursor=index+1;const q={x:2.5+(index%width)*12,y:2.5+Math.floor(index/width)*12},key='revisit:'+index;if(q.x>=n-1||q.y>=n-1||!p.explored[Math.floor(q.y)*n+Math.floor(q.x)]||g.visible(p.id,q)||(s.scoutVisited[key]||0)>g.time||g.blocked(q.x,q.y,!!D.units[u.type].air,p.id))continue;probes++;if(air||from.has(regions.label(Math.floor(q.y)*n+Math.floor(q.x)))){best={...q,key};break;}s.scoutVisited[key]=g.time+60;}}
  // Even with targets known, every second assignment rechecks the ground that has gone longest unseen, nearest home
  // first: a landing party can build a new base in an area scouted long ago (the enemy's own island included).
- if(!best&&ctx.targets.length&&(s.revisitFlip=!s.revisitFlip)){const step=12,w=Math.ceil(n/step);s.sectorSeen??={};let pick=null,val=-Infinity;
+ // Round 23: four Human Riflemen hid for 32 minutes on explored ground 12 tiles from their destroyed town while a
+ // 200-strong Dragon army knew no target and the game ran out. With a rival still alive and nothing left to chart, the
+ // stale ground is revisited too, the places its buildings were last seen first.
+ const foeSites=s.foeSites??=[];for(const e of Object.values(p.knowledge||{}))if(e.kind==='building'&&e.owner!=null&&e.owner>=0&&e.owner!==p.id&&g.hostile(p.id,e.owner)&&!foeSites.some(q=>Math.hypot(q.x-e.x,q.y-e.y)<10)){foeSites.push({x:e.x,y:e.y});if(foeSites.length>40)foeSites.shift();}
+ if(!best&&(ctx.targets.length||unfoundEnemies(g,p))&&(s.revisitFlip=!s.revisitFlip)){const step=12,w=Math.ceil(n/step);s.sectorSeen??={};let pick=null,val=-Infinity;const hunting=!ctx.targets.length;
   for(let j=0;j<w;j++)for(let i=0;i<w;i++){const q={x:Math.min(n-2,i*step+6)+.5,y:Math.min(n-2,j*step+6)+.5},k=i+':'+j,idx=Math.floor(q.y)*n+Math.floor(q.x);if(!p.explored[idx])continue;if(g.visible(p.id,q)){s.sectorSeen[k]=g.time;continue;}
    if((s.scoutVisited['stale:'+k]||0)>g.time||g.blocked(q.x,q.y,air,p.id)||regions&&!from.has(regions.label(idx)))continue;const age=g.time-(s.sectorSeen[k]??0);if(age<240)continue;
-   const v=age-dist(q,p.home)*1.5-dist(q,u)*.5-ctx.knownEnemies.reduce((a,e)=>a+((g.def(e)?.damage>0||g.def(e)?.kind==='defense')&&dist(e,q)<12?60:0),0);if(v>val){val=v;pick={...q,key:'stale:'+k};}}
+   const v=age-dist(q,p.home)*(hunting?.3:1.5)-dist(q,u)*.5+(hunting&&foeSites.some(f=>Math.hypot(f.x-q.x,f.y-q.y)<30)?400:0)-ctx.knownEnemies.reduce((a,e)=>a+((g.def(e)?.damage>0||g.def(e)?.kind==='defense')&&dist(e,q)<12?60:0),0);if(v>val){val=v;pick={...q,key:'stale:'+k};}}
   if(pick)best=pick;}
  if(!best){for(const t of ctx.targets){const angle=Math.atan2(u.y-t.y,u.x-t.x),q={x:t.x+Math.cos(angle)*9,y:t.y+Math.sin(angle)*9},key='watch:'+t.id;if((s.scoutVisited[key]||0)>g.time||g.blocked(q.x,q.y,!!D.units[u.type].air,p.id))continue;best={...q,key};break;}}return best;
 }

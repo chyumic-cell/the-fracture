@@ -180,3 +180,41 @@ Checked by replaying round 21 openings with the fixes:
 - Scouts above the wanted number are never chosen as army units, whatever their cost-efficiency.
 
 Checked: the test suite (26 suites), the browser test, and two new regression tests (a side with only its Capture Pens trains a builder; the search ring from an edge home reaches the far side). A replay of game 3 on the new code went differently (Symbiotes came under attack and lost their workers), so it neither confirms nor refutes the search fix in that game.
+
+## Round 23 (three four-player free-for-alls, 50-minute limit)
+
+- Game 1 (rivers 400: Infernal, Symbiotes, Myth, Night). Went to the time limit with steady fighting (378 units lost after minute 30). Symbiotes fell by minute 50.
+- Game 2 (kareth-canyons 150, no starting deposits: Dragons, Elders, Humans, Primates). Went to the time limit. Elders were wiped out by minute 12 and Primates by 40. From minute 18 the Humans were four Riflemen; Dragons, at 200/200 with 4,000 Ore, never found them.
+- Game 3 (elyndra-wildwood 400, half deposits: Reptilians, Wizards, Machines, Insects). The analysis log filled at minute 34 and the game stopped there. Reptilians fell by 30; Wizards were at 200/200.
+
+### Review
+
+(A) As a player:
+- Four Human Riflemen stood still for 32 minutes 12 tiles from their destroyed town. A player would have swept the ruins.
+- Elders built a Mixed Barracks first. It trains only Goblin Scouts, so their first "soldiers" were two scouts, and raiders killed every worker by minute 4.
+- Night Kingdom's home deposits ran out at minute 25. It kept training workers (41 to 52) while 18-33 stood idle, with three ferries and Ore known across the rivers.
+
+(B) Evidence:
+- Scouts only went to unexplored ground. The revisit of stale ground ran only while some target was known; with the Humans down to units, nothing was known.
+- The three-soldier rule counted the cheapest armed unit, the Goblin Scout, and the first infantry building was simply the first in the list.
+- The relocation expansion waited while the army held priority, and never became urgent again; a nine-minute coastal sortie also blocked it.
+
+(C) As the great generals. Scipio at Carthage: a war ends when the last force is found, not when the city falls; sweep the ruins. Sun Tzu: a general who trains scouts as soldiers sends men to die. Napoleon: an idle man eats as much as a working one; a town with no Ore must move or stop growing.
+
+(D) Fixes:
+- With a rival alive and nothing left to chart, scouts revisit stale ground, the places its buildings were last seen first.
+- The three-soldier rule counts and buys fighters only. The first infantry building is one that trains a fighter (Elders: the Elven Grove or Orc War Hall).
+- No worker is trained while a quarter of the workers stand idle (after minute 4). A spent home may relocate while a sortie is out, and gets a one-minute expansion window every three minutes.
+
+Checked:
+- Elders' opening on the round 23 map: 10 workers and 4 fighters at minute 5 (3 workers and a scout before).
+- Night replay: 27-28 workers with 3-12 idle (41-52 with 18-33 idle before). The ferry relocation still did not start, because a renewable Ore source keeps the relocation from counting as urgent: open.
+- Game 2 replay on the new code ended with a winner at minute 47, though the hiding situation did not recur.
+
+## Clicking (after round 23)
+
+Clicks needed two or three tries. Two causes, both fixed in `src/app.js`:
+- A click that drifted more than 5 pixels became a drag box. A box takes only your own units, so a slightly shaky click on a building, a deposit or an enemy selected nothing. Now a drag box needs 8 pixels, and a box that catches none of your units falls back to the click at the press point.
+- A unit's clickable area shrank with zoom (about 8 pixels either side when zoomed out). Units and deposits now keep a hit area of at least 17 by 21 screen pixels.
+
+Checked in the game: a click released 7 pixels away selects the headquarters, and one released 12 pixels away selects the Aetherite deposit.

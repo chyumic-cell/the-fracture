@@ -1,4 +1,4 @@
-# Decisive battles, rounds 10-22 — 15 December 2026
+# Decisive battles, rounds 10-23 — 15 December 2026
 
 Source: `node tests/decisive-battles.cjs docs/qualitative/round-1*` (57 game files, AI against AI only; a battle counts as decisive at a value of at least 1,200 and an exchange of at least 3), then `tests/battle-review.cjs` fact sheets for the cited battles. Player games were read as supporting evidence only. Rounds 10-18 logs lost their early events once the 30,000-event log filled, so battles before minute 25-30 of long games are under-represented; round 20 onward keeps routine events last.
 
@@ -35,6 +35,8 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 | A massed army against a town without one | Round 22 game 1, minutes 37-42: Insects at 200/200 (40 melee, 26-32 siege) destroyed the Wizard town: 10 residences, 6 academies, the hall and every mine. | Playbook: a maxed army that moves together ends a rival whose army is spent. Wizards' 25 Familiars bought no fighting power; scouts above the wanted number are no longer trained as an army (`src/ai-economy.js`). |
 | Not finding the last rival | Round 22 game 3, minutes 34-50: Symbiotes (200/200, 2,000 Ore) never found the Primate base and the game ran out. | Search points follow each direction to the real map edge (`src/ai.js` likelyEnemyAreas). |
 | Unable to rebuild after losing the town | Round 22 game 2: Reptilians kept their Capture Pens and 833 Ore for 25 minutes with no builder. | One builder may always be trained when none is left, beyond housing and any Ore reserve (`src/simulation.js`, `src/civ-mechanics.js`, `src/ai-economy.js`). |
+| Raiding a side with no soldiers | Round 23 game 2, minutes 2-4: Human and Dragon raiders killed every Elder worker; the Elders had two Goblin Scouts and no fighter. | Playbook: early raids on an undefended economy decide four-player games on small maps. Fix: the first barracks trains fighters and the three-soldier rule ignores scouts (`src/ai-economy.js`, `src/ai-bases.js`). |
+| A game that cannot end | Round 23 game 2, minutes 18-50: four Human Riflemen hid near their ruins while 200 Dragons knew no target. | Stale ground is revisited while a rival lives, its last-seen buildings first (`src/ai.js`). |
 
 ## Not faults
 

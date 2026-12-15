@@ -336,6 +336,9 @@ function step(g,p,ctx={}){
  const queued=buildings.flatMap(b=>queueOf(b).filter(q=>q.kind==='unit').map(q=>D.units[q.type]).filter(Boolean));
  const armyDefs=[...military.map(definition),...queued.filter(d=>!d.worker&&!d.naval&&!d.transport&&d.role!=='merchant')].filter(Boolean),countRole=role=>armyDefs.filter(d=>d.role===role).length;
  const armySize=armyDefs.reduce((n,d)=>n+1/(d.brood||1),0),detectors=armyDefs.filter(d=>d.detector).length;
+ // Round 23: Elders counted two Goblin Scouts as their first soldiers and lost every worker to raiders by minute 4.
+ // The three-soldier rule counts and buys fighters only.
+ const fighters=armyDefs.reduce((n,d)=>n+(d.role!=='scout'&&d.damage>0?1/(d.brood||1):0),0);
  updateIntel(g,p,ctx,time);const intelUnits=intelArmy(g,p,time,g.entity?.(p.operation?.target?.id)?.owner);
  const foes=[...observed.values()],seenUnits=foes.filter(e=>e.kind==='unit'&&!definition(e)?.worker),foeUnits=(intelUnits.length?intelUnits:seenUnits).map(definition).filter(d=>d&&!d.worker);
  const airCount=foeUnits.filter(d=>d.air).length,armorCount=foeUnits.filter(d=>d.armored||d.armor>=3).length,meleeCount=foeUnits.filter(d=>d.range<1.6).length;
@@ -449,7 +452,7 @@ function step(g,p,ctx={}){
  if(p.faction==='reptilians'&&workers.length<20)plan(buildingAction('reptilians_b4',112));
  if(['wizards','infernal'].includes(p.faction)&&workers.length>=10&&(p.special||0)<70){const sites=ready.filter(b=>definition(b)?.workerActivity),capacity=sites.reduce((n,b)=>n+definition(b).workerActivity.capacity,0);if(capacity<Math.min(6,Math.floor((workers.length-7)/3))){const site=f.buildings.find(b=>b.workerActivity);if(site)plan(buildingAction(site.id,78));}}
 
- const hqDef=f.buildings.find(b=>b.kind==='hq'),inf=f.buildings.find(b=>b.kind==='inf'),house=f.buildings.find(b=>b.kind==='house');
+ const hqDef=f.buildings.find(b=>b.kind==='hq'),inf=/* round 23: Elders' Mixed Barracks trains only Goblin Scouts; the first infantry building must train a fighter */(()=>{const all=f.buildings.filter(b=>b.kind==='inf').sort((a,b)=>a.cost[0]-b.cost[0]);return all.find(b=>f.units.some(u=>u.building===b.id&&u.damage>0&&!u.worker&&u.role!=='scout'&&!(u.requires||[]).length))||all[0];})(),house=f.buildings.find(b=>b.kind==='house');
  if(!existingType(hqDef.id).length)plan(buildingAction(hqDef.id,130));
  if(!existingType(inf.id).length&&!sustainable.bootstrap)plan(buildingAction(inf.id,emergencyDefense?140:120));
  // Secure the remote first Ore field before hiring workers it cannot protect.
@@ -810,7 +813,7 @@ function step(g,p,ctx={}){
   // Round 21: Symbiotes spent their opening Ore on Oil, Aetherite and Rift collectors and buildings down to 20 Ore just
   // as their Growth Pool finished, so it never trained a 40-Ore Prowler before six Insects arrived. Until three soldiers
   // stand, anything but Ore income leaves the price of the cheapest basic soldier a finished building can train.
-  garrisonFloor=armySize<3?Math.min(Infinity,...f.units.filter(u=>u.damage>0&&!u.worker&&!u.special&&u.cost.slice(1).every(v=>!v)&&ready.some(b=>b.type===u.building)).map(u=>u.cost[0])):Infinity,
+  garrisonFloor=fighters<3?Math.min(Infinity,...f.units.filter(u=>u.damage>0&&!u.worker&&u.role!=='scout'&&!u.special&&u.cost.slice(1).every(v=>!v)&&ready.some(b=>b.type===u.building)).map(u=>u.cost[0])):Infinity,
   keepsGarrison=a=>!Number.isFinite(garrisonFloor)||a.key?.startsWith('first-income:')||['extractor','deepMine'].includes(a.def.kind)&&a.def.resource==='ore'||D.units[a.def.id]&&D.units[a.def.id].damage>0||stock[0]-(a.def.cost[0]||0)>=garrisonFloor,
   keepsFloor=a=>keepsGarrison(a)&&(!oreFloor||a.income||['extractor','deepMine'].includes(a.def.kind)||a.def.upgradeTo||sustainable.ids.includes(a.def.id)||stock[0]-(a.def.cost[0]||0)>=oreFloor);
  // The first collector is the income every reserve depends on, so no reserve may veto it.
@@ -856,7 +859,9 @@ function step(g,p,ctx={}){
  // workforce has work, they need only their own price.
  // Round 21: Myth held 300+ Ore and five workers for two minutes; the long-term reserve and its emergency test (which
  // fails where deposits are sparse) blocked every worker. The first ten workers only need their own price.
- if(hq&&!escortFirst&&!(incomeThreatened&&armySize<3)&&!sustainable.bootstrap&&workers.length+deepWorkers+queuedWorkers<targetWorkers&&(!threatened||workers.length<6)&&((workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)&&workerDef.cost.every((v,i)=>stock[i]>=v)&&stock[0]-workerDef.cost[0]>=Math.min(oreFloor,(garrisonFloor<Infinity?garrisonFloor:0))||spendable(workerDef.cost,workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)||!threatened&&workers.filter(w=>!w.order||w.order.kind==='idle').length<2&&stock[0]-workerDef.cost[0]>=oreFloor&&workerDef.cost.every((v,i)=>stock[i]>=v))&&capacity-g.population(p.id)>1)g.queue(hq.id,workerDef.id);
+ // Round 23: Night trained workers from 41 to 52 while 18-33 stood idle beside spent deposits.
+ const idleWorkers=workers.filter(w=>!w.order||['stop','hold','idle'].includes(w.order.kind)).length;
+ if(hq&&!escortFirst&&!(incomeThreatened&&armySize<3)&&!sustainable.bootstrap&&(time<240||idleWorkers<Math.max(4,workers.length*.25))&&workers.length+deepWorkers+queuedWorkers<targetWorkers&&(!threatened||workers.length<6)&&((workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)&&workerDef.cost.every((v,i)=>stock[i]>=v)&&stock[0]-workerDef.cost[0]>=Math.min(oreFloor,(garrisonFloor<Infinity?garrisonFloor:0))||spendable(workerDef.cost,workers.length<Math.min(10,targetWorkers)&&!threatened||workers.length<7)||!threatened&&workers.filter(w=>!w.order||w.order.kind==='idle').length<2&&stock[0]-workerDef.cost[0]>=oreFloor&&workerDef.cost.every((v,i)=>stock[i]>=v))&&capacity-g.population(p.id)>1)g.queue(hq.id,workerDef.id);
  // Across water an army that cannot sail is not a threat. With a standing force and no transport,
  // fund the crossing before more troops.
  const crossingDef=p.aiLogistics?.needsTransport&&p.aiLogistics?.transportWanted?D.units[p.aiLogistics.transportWanted]:null,crossingReserve=crossingDef&&armySize>=8&&!threatened&&!own.some(e=>e.type===crossingDef.id)&&!queuedType(crossingDef.id)&&crossingDef.cost.some((v,i)=>v&&stock[i]<v+40);
@@ -875,7 +880,7 @@ function step(g,p,ctx={}){
    // Harvester to six Insects at minute 3. Up to three basic soldiers come before any savings goal.
    // Every level keeps training its best available fighter when no unit scores well, and a base under
    // attack pays for basic defenders before any savings goal: an army that cannot grow is never right.
-   const choice=options.find(({u,value})=>value>0&&spendable(u.cost))||options.find(({u,value})=>value>0&&emergency&&!u.special&&u.cost.slice(1).every(v=>v===0)&&(spendable(u.cost,true)||(emergencyDefense||threatened)&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<2?workerDef.cost[0]:0)+(liveOre===0?oreFloor:0)||armySize<3&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<6?workerDef.cost[0]:0)))||(armySize===0&&!config.macroForecast?options.find(({u})=>u.damage>0&&!u.special&&u.cost.slice(1).every(v=>v===0)&&u.cost[0]<=stock[0]):null)||(wantedElsewhere(b)?null:options.find(({u,value})=>value>-90&&u.damage>0&&!u.airOnly&&!u.special&&!u.transport&&C.category(u)!=='breacher'&&u.role!=='scout'&&spendable(u.cost)));
+   const choice=options.find(({u,value})=>value>0&&spendable(u.cost))||options.find(({u,value})=>value>0&&emergency&&!u.special&&u.cost.slice(1).every(v=>v===0)&&(spendable(u.cost,true)||(emergencyDefense||threatened)&&u.damage>0&&!u.worker&&stock[0]>=u.cost[0]+(workers.length<2?workerDef.cost[0]:0)+(liveOre===0?oreFloor:0)||fighters<3&&u.damage>0&&!u.worker&&u.role!=='scout'&&stock[0]>=u.cost[0]+(workers.length<6?workerDef.cost[0]:0)))||(armySize===0&&!config.macroForecast?options.find(({u})=>u.damage>0&&!u.special&&u.cost.slice(1).every(v=>v===0)&&u.cost[0]<=stock[0]):null)||(wantedElsewhere(b)?null:options.find(({u,value})=>value>-90&&u.damage>0&&!u.airOnly&&!u.special&&!u.transport&&C.category(u)!=='breacher'&&u.role!=='scout'&&spendable(u.cost)));
    if(choice&&g.queue(b.id,choice.u.id).ok){armyDefs.push(choice.u);state.lastBasic=time;}
   }
  }

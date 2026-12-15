@@ -1,3 +1,7 @@
+# Round 23 review - 15 December 2026
+
+Round 23 found a game that could not end (hidden survivors never searched for), Elders whose first barracks trains only scouts, and Night workers idle beside spent deposits. These are fixed; Night's ferry relocation beside a renewable Ore source is still open. Clicks that drift a few pixels, and clicks on small units, now register. See [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md).
+
 # Round 22 review - 15 December 2026
 
 Round 22 found three ways a side could get stuck: a Reptilian side unable to retrain its last builder at the Capture Pens, Symbiotes never searching the far side of a map from an edge home, and Wizards training scouts as an army. All are fixed; see [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md). Low Ore income for Machines on some maps remains open.

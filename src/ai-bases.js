@@ -82,7 +82,7 @@ function backupFort(g,p,ctx,s){
 // its known buildings, with two towers and mines. New units are then trained there instead of marching across
 // the whole map, and attacks gather from there. Rebuilt after five minutes if lost.
 function forwardAttackBase(g,p,ctx,s){
- const F=D(),f=F.factions[p.faction],inf=f.buildings.filter(b=>b.kind==='inf').sort((a,b)=>a.cost[0]-b.cost[0])[0];if(!inf||g.n<300||g.time<900||g.time<(s.forwardAt||0))return;s.forwardAt=g.time+45;
+ const F=D(),f=F.factions[p.faction],inf=(()=>{const all=f.buildings.filter(b=>b.kind==='inf').sort((a,b)=>a.cost[0]-b.cost[0]);return all.find(b=>f.units.some(u=>u.building===b.id&&u.damage>0&&!u.worker&&u.role!=='scout'&&!(u.requires||[]).length))||all[0];})();if(!inf||g.n<300||g.time<900||g.time<(s.forwardAt||0))return;s.forwardAt=g.time+45;
  const enemy=Object.values(p.knowledge||{}).filter(e=>e.kind==='building'&&g.hostile(p.id,e.owner)&&g.players[e.owner]?.defeatedAt==null&&['hq','inf','armor','air','elite'].includes(F.buildings[e.type]?.kind)).sort((a,b)=>dist(a,p.home)-dist(b,p.home))[0];if(!enemy||dist(enemy,p.home)<75)return;
  const mine=g.entitiesByKind('building').filter(b=>b.owner===p.id&&b.hp>0);
  if(mine.some(b=>b.aiForward&&dist(b,enemy)<55))return;// already have one in reach
@@ -109,7 +109,7 @@ function forwardLost(g,p,s){if(!s.forwardSite)return;if(!g.entitiesByKind('build
 // one (three minutes apart) heads for the nearest unvisited corner, then the middle of each side, until any rival base
 // is found. Rivals who cannot find each other do the same, so they meet over the centre and corners.
 function searchOutposts(g,p,ctx,s){
- const F=D(),f=F.factions[p.faction],hq=f.buildings.find(b=>b.kind==='hq'),inf=f.buildings.filter(b=>b.kind==='inf').sort((a,b)=>a.cost[0]-b.cost[0])[0];
+ const F=D(),f=F.factions[p.faction],hq=f.buildings.find(b=>b.kind==='hq'),inf=(()=>{const all=f.buildings.filter(b=>b.kind==='inf').sort((a,b)=>a.cost[0]-b.cost[0]);return all.find(b=>f.units.some(u=>u.building===b.id&&u.damage>0&&!u.worker&&u.role!=='scout'&&!(u.requires||[]).length))||all[0];})();
  if(!hq||g.n<150||g.time<300+g.n*1.2||g.time<(s.outpostAt||0))return;s.outpostAt=g.time+20;
  const kinds=['hq','inf','armor','counter','air','elite','house','research'];
  if(Object.values(p.knowledge||{}).some(e=>e.kind==='building'&&e.owner!=null&&e.owner>=0&&e.owner!==p.id&&g.hostile(p.id,e.owner)&&g.players[e.owner]?.defeatedAt==null&&kinds.includes(F.buildings[e.type]?.kind)))return;

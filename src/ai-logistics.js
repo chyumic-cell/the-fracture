@@ -300,11 +300,16 @@ function step(g,p,ctx){
  // Fund the crossing before speculative technology. A new ship is not a failed
  // naval plan merely because the global match clock is already several minutes old.
  s.transportWanted=(target||maritime&&g.time>100||p.aiSustainability?.relocation)&&workers.length>=(D.factions[p.faction].autonomousEconomy?2:4)? p.faction+(maritime&&!s.needAirTransport?'_transport_ship':'_air_transport'):null;
+ // An air transport is a plan only where it can fly. Round 20 large islands: every side switched to air at minute 4
+ // for want of a dock; the Sky Barge flies 32 s (about 75 tiles) and every enemy was 150+ tiles away, so no army ever
+ // crossed and three sides sat at full population for 16 minutes. Out of range, keep (or go back to) building a ship.
+ const airReaches=()=>{const air=D.units[p.faction+'_air_transport'];if(!air)return false;const goal=target||FAI().likelyEnemyAreas(g,p)[0];if(!goal)return true;const reach=g.flightEndurance({kind:'unit',type:air.id,owner:p.id})*(air.speed||1)*.45;const model={kind:'unit',type:air.id,owner:p.id,x:goal.x,y:goal.y};return dist(p.home,goal)<=reach||(g.aviationFields?.(model)||[]).some(b=>dist(b,goal)<=reach);};
+ if(maritime&&s.needAirTransport&&!s.sortie&&D.units[p.faction+'_transport_ship']&&D.factions[p.faction].buildings.some(b=>b.kind==='dock')&&!airReaches()){s.needAirTransport=false;s.shipWantedAt=null;if(s.transportWanted)s.transportWanted=p.faction+'_transport_ship';g.recordMatchEvent?.('transportSwitch',{owner:p.id,to:'ship',reason:'air out of range'});}
  // A ship needs a dock on a known shore. If no dock stands two and a half minutes after a ship is wanted (no shore
  // found, no site that can be placed), fly instead: the air transport's hive or aviary and research are planned
  // like any other unlock.
  {const ship=p.faction+'_transport_ship',dock=D.factions[p.faction].buildings.find(b=>b.kind==='dock');
-  if(s.transportWanted===ship&&D.units[p.faction+'_air_transport']){if(dock&&g.entities.some(b=>b.owner===p.id&&b.type===dock.id&&b.hp>0))s.shipWantedAt=null;else{s.shipWantedAt??=g.time;if(g.time-s.shipWantedAt>150){s.needAirTransport=true;s.transportWanted=p.faction+'_air_transport';g.recordMatchEvent?.('transportSwitch',{owner:p.id,to:'air',reason:'no dock'});}}}}
+  if(s.transportWanted===ship&&D.units[p.faction+'_air_transport']){if(dock&&g.entities.some(b=>b.owner===p.id&&b.type===dock.id&&b.hp>0))s.shipWantedAt=null;else{s.shipWantedAt??=g.time;if(g.time-s.shipWantedAt>150&&airReaches()){s.needAirTransport=true;s.transportWanted=p.faction+'_air_transport';g.recordMatchEvent?.('transportSwitch',{owner:p.id,to:'air',reason:'no dock'});}}}}
  // Compare paid replacements at infrastructure that actually exists, rather
  // than letting the map name decide between a ship and an aircraft.
  if(target&&probe&&s.transportWanted){const plans=[];

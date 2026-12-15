@@ -621,7 +621,9 @@ function step(g,p,ctx={}){
  // 300 for Ore at the market, at the same prices a player gets, rather than leave production starved.
  // A large pile (over 900) is also sold while Ore is merely low: round 19 Machines held 100-160 Ore beside 1,600 Oil and
  // 1,500 Aetherite at minute 16, the 150 trigger selling only enough for the next purchase.
- if((p.stock[0]<150||p.stock[0]<600&&[1,2,3].some(i=>p.stock[i]>900))&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){
+ // Round 20 Machines sat at 50-210 Ore beside 400-800 Oil for nine minutes and never passed ten units: a pile three
+ // times the Ore stock is idle money too.
+ if((p.stock[0]<150||p.stock[0]<600&&[1,2,3].some(i=>p.stock[i]>900)||p.stock[0]<300&&[1,2,3].some(i=>p.stock[i]>Math.max(450,p.stock[0]*3)))&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){
   if((p.tradeCredits||0)>=g.buyPrice(0)){if(!g.exchange(p.id,0).ok)break;continue;}
   // Sell down to 250 above the plan (500 until round 17: Wizards with two markets held 471 Oil beside 32 Ore).
   const spare=[1,2,3].filter(i=>p.stock[i]-Math.min(300,sustainable.cost?.[i]||0)>250).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;}}
@@ -629,7 +631,10 @@ function step(g,p,ctx={}){
  // at a market or dock (the same prices a player gets) so the economy can restart.
  if(p.stock[0]<200&&g.hasMarket?.(p.id)&&!buildings.some(b=>b.progress>=1&&serves(b,0)&&nodes.some(x=>x.resource===0&&x.amount>0&&Math.max(Math.abs(x.x-b.x),Math.abs(x.y-b.y))<1.05)))for(let k=0;k<6;k++){
   if((p.tradeCredits||0)>=g.buyPrice(0)){if(!g.exchange(p.id,0).ok)break;continue;}
-  const spare=[1,2,3].filter(i=>p.stock[i]>=100).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;
+  // Below the price of a collector, sell down to the last lot: round 20 Humans sat 25 minutes on 48 Ore beside 90 Oil,
+  // 95 Aetherite and 99.99 Rift, each just under the old 100 floor, and never rebuilt.
+  const floor=p.stock[0]<100?10:100;
+  const spare=[1,2,3].filter(i=>p.stock[i]>=floor-1e-6).sort((x,y)=>g.sellPrice(y,p.id)-g.sellPrice(x,p.id))[0];if(spare===undefined||!g.sellResource(p.id,spare).ok)break;
  }
  if((strategyTime>(config.expansionAt??110)&&workers.length>=Math.min(config.expansionWorkers??9,config.workerTarget)||config.recoveryCoordination&&sustainable.collectionRecovery)&&!threatened){
   // Collection capacity is a competence, not a bonus: stronger controllers charter and pay for

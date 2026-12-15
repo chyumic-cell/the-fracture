@@ -1,4 +1,4 @@
-# Round 19 review, decisive-battle fixes and AI situation awareness - 15 December 2026
+# Rounds 19 and 20 review, decisive-battle fixes, AI situation awareness and command interface - 15 December 2026
 
 ## Round 19 (three four-player free-for-alls, 50-minute limit)
 
@@ -71,3 +71,50 @@ Test tools:
   - With Details on (saved between sessions), they add one sentence (the civilization's shared flavour line is skipped), the "Trains:" line for buildings and the stats line for units.
 - Shared across civilizations by design: resource collectors and their deep mines, merchants, transports, and warship hulls by naval role. These differ only by rim colour.
 - Not yet done: individual glyphs can still be refined (some smaller creatures read simply at 50 pixels).
+
+## Round 20 (three four-player free-for-alls, 50-minute limit)
+
+- Game 1 (elyndra-lakes 150: Machines, Dragons, Elders, Night). Elders won at 32 minutes. Night fell at 16, Dragons at 28, Machines at 32. Machines never had more than 9 units.
+- Game 2 (large islands 500: Insects, Infernal, Primates, Reptilians). Went to the time limit. Insects fell at 12. From about minute 34, Infernal, Primates and Reptilians each sat at 200/200 for 16 minutes with 51-70% of the army idle. Primates banked 7,400 Ore. No landing was ever made.
+- Game 3 (narrows 200: Symbiotes, Wizards, Myth, Humans). Symbiotes won at 45 minutes. Myth fell at 12 and Wizards at 16 (Wizards' remains at 43). Humans kept one worker for the last 25 minutes and never rebuilt.
+
+### Review
+
+(A) As a player. Eleven of the twelve sides switched to "No way left to rebuild: every remaining unit attacks" at minute 2, and several stayed in it. That order sends every armed unit, workers included, at the enemy. It came from `hopeless()` in `src/simulation.js`. A side counted as beaten when it had builders but could not afford a building right now, which is normal straight after spending the opening stock. This bug alone explains the minute-2 losses of workers and the early collapses (Night 16, Insects 12, Myth 12, Wizards 16). Machines are hit hardest, because their builders are their armed Blade Drones.
+
+(B) Evidence:
+- Machines held 50-210 Ore beside 400-800 Oil for nine minutes, and surplus was only sold above 900.
+- Humans in game 3 sat 25 minutes on 48 Ore with 90 Oil, 95 Aetherite and 99.99 Rift beside a standing Harbor. The new Ore collector cost 65. The "sell to restart Ore" rule only sold a resource holding at least 100, so it never fired.
+- In game 2 at minute 34, one Primates Outrigger Scout (a boat, reach 4.5) killed 47 Ironhand Frontiersmen of the Reptilians, then 11 more at minute 39, without loss. The round 19 escape from unanswerable fire only counted attackers a unit cannot target. Melee units can target a ship; they just cannot reach it.
+- Island stalemate (game 2), from a replay of the game: at minute 4 every side switched from ships to air transports because no dock stood yet, and never switched back. The Sky Barge flies 32 seconds (about 75 tiles) and every enemy was 150 or more tiles away. Each side built one, it never carried an army, and three sides sat at full population for 16 minutes.
+- "Hunting unseen attackers with a detector" stayed on screen for 25 minutes on a player with one worker, no detector and no army.
+
+(C) As the great generals. Clausewitz: a last stand is the final act of a defeated side. Calling it while a reserve can still be raised gives the enemy the victory. Yi Sun-sin and Sun Tzu: do not fight a fleet from the beach; leave the shore it commands. Napoleon: money in the treasury fights no battles. A side starved of Ore must convert the piles it cannot spend.
+
+(D) Fixes:
+- `hopeless()` no longer calls a side beaten while it has a worker or builder, or while anything is in production.
+- When no Ore collector works and Ore is under 100, the AI sells Oil, Aetherite and Rift down to the last lot of 10 at its market or dock.
+- Ore-starved sides (under 300 Ore) also sell a pile larger than 450 and three times their Ore.
+- Land units with under 2.5 reach no longer target ships, and step out of a ship's reach instead of waiting on the beach.
+- On maritime maps an air transport is chosen only if it can fly to the target (or the most likely enemy area), from home or from one of the side's own airfields. Otherwise the side keeps building, or goes back to, a dock and a ship.
+- The hidden-attacker plan names what is actually done (detector hunt, sweep, or pulling workers back), and sets no plan when nothing can be done.
+
+Checked by replaying the round 20 openings with the fixes:
+- Game 1 to minute 10: no side entered the last stand.
+- Machines reached 20 units by minute 11.5, up from 9.
+- Game 2 to minute 20: every island side kept planning a ship, and Reptilians made ship-borne scouting landings at minutes 8, 11 and 16. In round 20, no landing happened in 50 minutes. Whether full army landings follow is for round 21 to show.
+
+## Buttons, selection card and Mana (after round 20)
+
+- No generic icons remain. Before this, many buttons fell back to one flask, book or house: mine workers, academy activities, 17 building wings, 48 deep-mine conversions, 30 abilities and 32 powers. Now:
+  - Abilities and powers are matched by name, using new silhouettes: cloud, rain, beam, moon, war horn, drum, goblet, chain, parachute, tornado, syringe. For example, Stim Pack is a syringe, Supply Drop a parachute, Orbital Lance a beam, Take Captive a chain, Drums of War a drum and Crimson Night a moon.
+  - Building wings show what they add (weapons, armour, siege, aircraft, medical and so on), with the building as the small corner icon.
+  - Deep-mine conversions are a pick with the resource they mine.
+  - Patrons are a crown with their own power as the corner icon.
+  - Mine workers and activities show the worker and the building.
+  - `tests/icons.test.cjs` now fails if any tech, power, ability, wing or conversion falls back to a generic icon.
+- Worker counts (studying, worshipping, mining, garrisoned) show as a small tag above the button's icon, such as 2/4. A selected Academy or altar has a button showing its own count.
+- The selection card is wider, wraps its text and scrolls instead of cutting lines off.
+- Mana and Souls:
+  - Wizards and Infernal workers' cards say how the civilization's counter is earned.
+  - Right-clicking a finished Academy (or altar, circle or gate) with workers selected sets them studying or worshipping there, as the Orders buttons already did.

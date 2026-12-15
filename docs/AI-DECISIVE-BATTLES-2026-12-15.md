@@ -1,4 +1,4 @@
-# Decisive battles, rounds 10-19 — 15 December 2026
+# Decisive battles, rounds 10-20 — 15 December 2026
 
 Source: `node tests/decisive-battles.cjs docs/qualitative/round-1*` (57 game files, AI against AI only; a battle counts as decisive at a value of at least 1,200 and an exchange of at least 3), then `tests/battle-review.cjs` fact sheets for the cited battles. Player games were read as supporting evidence only. Rounds 10-18 logs lost their early events once the 30,000-event log filled, so battles before minute 25-30 of long games are under-represented; round 20 onward keeps routine events last.
 
@@ -26,8 +26,13 @@ Each battle was reviewed in order: (A) as an expert player, (B) against what wor
 | Ranged units that cannot answer a ship or flyer | Round 19 game 3: Myth Centaur Archers died to a Dreadnought without firing. | Unanswerable-fire escape in `src/ai-combat.js`. |
 | Defenders chasing uphill in separate groups | Round 19 game 1 (full-log replay), minutes 18-20: Symbiotes with twice the army fought Dragons on ground 2.5-3 levels higher, 25-46 tiles from home, in six overlapping groups, trading 0.16-0.32. | Height now counts in the strength estimate (20% more above, 10% less below), so defenders hold back from high ground they cannot win on. Engaging piecemeal is still open. |
 | Piecemeal landings | Round 19 game 3: Reptilians landed 20 of 53 units, exchange 0.71. | Under review; the island survey and full ferries change the island game first. |
+| Melee on the beach under a ship's fire | Round 20 game 2, minutes 34-39: one Primates Outrigger Scout killed 58 Reptilian Ironhand Frontiersmen (60 sent in two waves) without loss. | Land units with under 2.5 reach no longer target ships and step out of their reach (`src/ai-combat.js`). |
+| Last stand called at minute 2 | Round 20, all games: eleven of twelve sides sent every unit, workers included, to attack after spending their opening stock. | `hopeless()` keeps a side alive while it has a builder or anything in production (`src/simulation.js`). |
 
 ## Not faults
+
+- Round 20 game 1, minute 30: Elders took a Machines outpost (exchange 3). Machines had 4 units left, a consequence of the minute-2 last stand above.
+- Round 20 game 3, minute 43: Symbiotes razed what remained of Wizards, who had fallen at minute 16.
 
 - Round 18 game 4, minute 20: Primates killed 31 Night Ghoul Laborers with no defenders present. Night had been losing units every two minutes from minute 8 (17, 6, 14, 14, 20, 24, then 51). The raid was a finishing blow on an army already lost, not a missed response.
 - Round 18 game 5, minute 35: Dragons killed 7 Myth Satyr Workers with no response; Myth had 2 armed units left.

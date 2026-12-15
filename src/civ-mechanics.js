@@ -146,12 +146,12 @@ const FAVOR={
  machines:{name:'Charge',color:'#8fd3ff',how:'Each Charge Node in your power network generates Charge.'},
  insects:{name:'Royal Jelly',color:'#c9e07a',how:'The hive secretes Royal Jelly as it breeds: every warrior hatched adds 1.5, every worker 0.5.'},
  primates:{name:'Renown',color:'#e3c48f',how:'Earned in battle: every kill, and more for every rank a warrior gains.'},
- wizards:{name:'Mana',color:'#c8a8ff',how:'Assign Apprentices to academies to study and generate Mana. Idle workers generate none.'},
+ wizards:{name:'Mana',color:'#c8a8ff',how:'Select Apprentices and right-click a finished Academy (or use Study at Academy in Orders): each studying Apprentice generates Mana. Idle workers generate none.'},
  elders:{name:'Accord',color:'#9fc7e8',how:'The Accord between the elder races grows with the number of different races whose halls you hold: a full Alliance earns fastest.'},
  myth:{name:'Offerings',color:'#f0d58a',how:'Your people bring Offerings to temples and sacred sites (Oracle Temple, Stone Circle, sacred buildings).'},
  dragons:{name:'Dread',color:'#ffb36b',how:'Fire spreads Dread: every blow from a Kobold Slinger or dragon adds it, burning buildings adds twice as much, and every living dragon radiates it.'},
  night:{name:'Blood',color:'#ff6a8a',how:'Every blow a vampire lands draws Blood, and each of your own fallen gives its blood back to the Kingdom.'},
- infernal:{name:'Souls',color:'#ff7a4a',how:'Workers assigned to temples generate Souls without being consumed. Nearby deaths also yield Souls.'},
+ infernal:{name:'Souls',color:'#ff7a4a',how:'Select Imp Workers and right-click a finished Sacrificial Altar, Summoning Circle or Abyssal Gate (or use Worship in Orders): each one generates Souls without being consumed. Nearby deaths also yield Souls.'},
  symbiotes:{name:'Biomass',color:'#b8e08f',how:'Earned from living enemies that die near your organisms.'}
 };
 // Slowing fields (tuned by the balance round-robin). base: slow from the first building in the field;

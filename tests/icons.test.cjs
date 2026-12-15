@@ -24,4 +24,11 @@ test('Every tech in a building has its own icon (what it does, whom it serves, i
  for(const [b,rs]of Object.entries(byB)){const seen=new Map();for(const r of rs){const c=I.forResearch(r,D);assert(I.glyphs[c.glyph],r.name+': '+c.glyph);if(c.sub)assert(I.glyphs[c.sub],r.name+': '+c.sub);
   const k=I.signature(c);assert(!seen.has(k),`${b}: ${r.name} looks like ${seen.get(k)}`);seen.set(k,r.name);}}
 });
+test('No tech, power, ability, wing or deep-mine conversion falls back to a generic icon',()=>{
+ const bad=[];for(const r of Object.values(D.research)){const c=I.forResearch(r,D);if(['research','power'].includes(c.glyph))bad.push(r.name);}
+ for(const x of Object.values(D.extensions)){const c=I.forExtension(x,D);if(['build','house'].includes(c.glyph))bad.push(x.name);if(x.upgradeTo)assert.equal(c.glyph,'pick',x.name);}
+ const civ=require('fs').readdirSync(__dirname+'/../src/civs').map(n=>require('fs').readFileSync(__dirname+'/../src/civs/'+n,'utf8')).join('\n');
+ for(const m of civ.matchAll(/\.ability\('[^']*','[^']*','([^']*)'/g))if(I.forOrder(m[1]).glyph==='research')bad.push('ability '+m[1]);
+ assert.deepEqual(bad,[]);
+});
 console.log(count+' icon tests passed');

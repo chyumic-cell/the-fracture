@@ -1,3 +1,7 @@
+# Round 20 review, button icons, Mana help - 15 December 2026
+
+Round 20 (three four-player free-for-alls) found a false last stand at minute 2 in almost every game, Ore deadlocks beside unsold stock, and melee dying on beaches to a single boat. All three are fixed; see [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md). Every tech, power, ability, building wing and deep-mine conversion now has its own icon. Mana (Wizards) and Souls (Infernal) are explained on the worker card, and right-clicking an Academy or altar with workers selected puts them to work there.
+
 # Round 19 review, decisive-battle fixes, two difficulty levels - 15 December 2026
 
 Round 19 (three four-player free-for-alls, all to the 50-minute limit) and 63 decisive AI-against-AI battles from rounds

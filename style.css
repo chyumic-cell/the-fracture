@@ -376,3 +376,13 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 @media(max-height:650px){#command{left:244px}}
 #command #selection{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
 #command #actions{scrollbar-width:thin}
+/* Selection card: wide enough for the stats and civilization notes; text wraps and the card scrolls instead of clipping. */
+#command{grid-template-columns:minmax(240px,330px) minmax(0,1fr)}
+#command #selection{display:flex;gap:8px;align-items:flex-start;max-height:180px;overflow-y:auto;overflow-x:hidden}
+#command #selection>div{min-width:0;flex:1;overflow-wrap:anywhere;white-space:normal}
+#command #selection #portrait{width:64px;height:64px;flex:none}
+#command #selection h3{font-size:13px;margin:0 0 2px}
+#command #selection p{margin:2px 0;line-height:1.35}
+/* Worker counts above the icon (studying, worshipping, mining, garrisoned). */
+#command #actions{padding-top:9px;grid-template-rows:repeat(2,46px);row-gap:10px}
+.action .count{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:2;padding:0 5px;min-width:18px;height:15px;line-height:15px;border-radius:8px;background:#141b20f2;border:1px solid #c6b77b;color:#f1e7c4;font:600 9px 'Segoe UI',Arial,sans-serif;text-align:center;white-space:nowrap;pointer-events:none}

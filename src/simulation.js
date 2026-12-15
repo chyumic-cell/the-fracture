@@ -608,7 +608,10 @@ class Game{
  // no building that can train anything it can pay for) for 30 s, a defector names one random survivor (a building
  // only when no unit is left): it is seen for 45 s, marked on the minimap, and a new name comes every 90 s.
  hopeless(o){const own=this.entities.filter(e=>e.owner===o&&e.hp>0&&!e.pendingSite),f=D.factions[this.players[o].faction],stock=this.players[o].stock,can=c=>c.every((v,i)=>stock[i]>=v);
-  const builders=own.filter(e=>e.kind==='unit'&&(D.units[e.type]?.worker||D.units[e.type]?.builder));if(builders.length&&f.buildings.some(b=>b.cost&&can(b.cost)))return false;
+  // A builder can always gather toward the next building, and anything already in production will finish: being
+  // short of money right after spending it (every side at minute 2) is not being beaten.
+  const builders=own.filter(e=>e.kind==='unit'&&(D.units[e.type]?.worker||D.units[e.type]?.builder));if(builders.length)return false;
+  if(own.some(b=>b.kind==='building'&&b.queue?.length))return false;
   for(const b of own){if(b.kind!=='building'||(b.progress??1)<1)continue;if(f.units.some(u=>u.building===b.type&&u.cost&&can(u.cost)&&!(this.missing?.(o,u,b)||[]).length))return false;}return true;}
  defectorCheck(){const me=this.players[0];if(!me||me.ai||this.options?.spectate||this.winner!==null)return;
   const foes=this.players.filter(p=>p.id!==0&&this.hostile(0,p.id)&&p.defeatedAt==null);if(!foes.length)return;

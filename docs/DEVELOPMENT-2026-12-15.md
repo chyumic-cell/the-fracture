@@ -286,4 +286,16 @@ A player game: Wizards (player) against Challenging Infernal, Human and Reptilia
 
 Checked: tests for both in `tests/ai-endgame-recovery.test.cjs`; 26/26 suites pass. The match was not replayed (the analysis log is not a deterministic replay).
 
-Still open: AIs at 200/200 that wait for an hour against a heavily fortified player.
+### Follow-up: maxed-out AIs attack
+
+The player asked for an AI at full population to attack a fortified base. The logs show two waits:
+- Minutes 40-73: the Humans had only ground troops, and every target was on another island. Getting there needs transport landings, which this change does not touch.
+- Minutes 98-129: the Humans had 23-26 gunships but made no attack. Where the walking route failed, the target was skipped, aircraft included; elsewhere the defenders near your buildings never gave the odds the AI waits for.
+
+Changes (`src/ai-combat.js`):
+- When the ground force's path to a target fails, aircraft go on their own if there are enough of them for an attack.
+- After minute 20, an AI at the population cap (150 or more, within 6 of it) holding 2,000 Ore attacks at 60% of its usual required odds: its losses are replaced at once.
+
+Checked: two tests in `tests/ai-endgame-recovery.test.cjs` that fail on the previous code (odds of 0.76 to 1: the AI waits below the cap and attacks at it). 26/26 suites pass. Not yet checked in a full island game.
+
+Still open: ground armies on island maps that wait for a transport landing that never comes.

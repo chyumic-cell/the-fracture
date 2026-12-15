@@ -67,3 +67,22 @@ function chart(g){g.rebuildNav();g.updateVision();for(const p of g.players){p.ex
 {const g=new Game({size:100,seed:42,difficulty:'challenging',factions:['humans','machines']});const p=g.players[0];p.ai=true;
  const hq=g.entities.find(e=>e.owner===0&&e.kind==='building');g.spawnBuilding('humans_market',0,hq.x+6,hq.y+6,true);p.stock=[20000,20,600,600];g.time=900;
  E.step(g,p,{});assert(p.stock[1]>20,'Oil bought with Ore: '+p.stock.map(Math.round));assert(p.stock[0]<20000);console.log('PASS a large Ore pile buys the missing Oil at the market');}
+
+// Player game 2026-12-16: aircraft attack on their own when the ground army's route to the target fails.
+{const C=require('../src/ai-combat.js'),g=arena(),p=g.players[0];p.ai=true;
+ g.spawnBuilding('humans_b0',0,12,12,true);const foe=g.spawnBuilding('machines_b0',1,80,80,true);
+ for(let i=0;i<8;i++)g.spawnUnit('humans_u2',0,20+i%4,20+Math.floor(i/4));const air=[];for(let i=0;i<8;i++)air.push(g.spawnUnit('humans_u10',0,24+i%4,24+Math.floor(i/4)));
+ chart(g);foe.seenAt=g.time;p.knowledge[foe.id]={...foe,seenAt:g.time};const ctx=A.context(g,p);ctx.targets=[foe];p.attackAt=0;
+ // As on the island map: the known-route check passes but the walking path stops at the shore.
+ g.knownRoute=()=>true;const path0=g.path.bind(g);g.path=(u,q,...r)=>g.def(u).air?path0(u,q,...r):[{x:40,y:40}];
+ C.chooseAttack(g,p,ctx);const ids=p.operation?.ids||[];assert(ids.length&&ids.every(id=>air.some(u=>u.id===id)),'only the gunships go: '+JSON.stringify(ids)+' plan '+p.plan);console.log('PASS aircraft attack alone when the ground army cannot reach');}
+
+// Player game 2026-12-16: at the population cap with money to rebuild, the AI accepts a harder fight.
+{const C=require('../src/ai-combat.js');const run=maxed=>{const g=arena(),p=g.players[0];p.ai=true;g.time=2000;
+ g.spawnBuilding('humans_b0',0,12,12,true);const foe=g.spawnBuilding('machines_b0',1,60,60,true);for(let i=0;i<10;i++)g.spawnUnit('humans_u2',0,20+i%4,20+Math.floor(i/4));
+ const guards=[];for(let i=0;i<1;i++)guards.push(g.spawnUnit('machines_u2',1,57+i%3,55+Math.floor(i/3)));chart(g);
+ foe.seenAt=g.time;p.knowledge[foe.id]={...foe,seenAt:g.time};for(const e of guards)p.knowledge[e.id]={...e,seenAt:g.time};
+ const ctx=A.context(g,p);ctx.targets=[foe];ctx.knownEnemies=[...guards.map(e=>({...e,seenAt:g.time})),foe];p.attackAt=0;
+ p.stock=[maxed?5000:500,500,500,500];g.capacity=()=>200;g.population=()=>maxed?198:120;
+ C.chooseAttack(g,p,ctx);return{go:!!p.operation};};
+ const a=run(false),b=run(true);assert(!a.go,'below the cap the AI waits for better odds (about 0.76 to 1)');assert(b.go,'at the cap it attacks at about 0.76 to 1');console.log('PASS at the population cap the AI accepts a harder fight');}

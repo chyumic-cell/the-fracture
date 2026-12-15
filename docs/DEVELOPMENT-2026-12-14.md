@@ -155,3 +155,58 @@ Balance:
 
 Not verified: these changes are measured on two rounds of twelve games; no all-matchup balance is claimed.
 Known failing tests unchanged: combat-orders, motion-detail.
+
+## Qualitative rounds 12-17 and fixes (14-15 December 2026)
+
+Six rounds of six games (challenging AI, random maps, sizes and resources, 50-minute cap), reviewed with
+`tests/qualitative-digest.cjs`, `tests/unit-efficiency.cjs` and the new `tests/kill-matrix.cjs`, which sorts every
+traceable unit kill into counter (damage multiplier at least 1.15), even, or against the odds (below 0.85), so a
+counter unit winning its matchup is told apart from a unit that is simply too strong. From round 14 on,
+`tests/qualitative-round.cjs` picks opponents to avoid rematches: each earlier pairing is weighted by how recent it
+was, and the cheapest of 4,000 random pairings is played.
+
+Recurring faults fixed (seen in two or more rounds unless noted):
+- Machines: remote site weights now follow need (Ore first when Ore is short); no extra collector for a resource
+  already over 600; the builder crew grows with the economy (up to four busy builders plus the two nearest idle);
+  builders search for Ore when no Ore is known; hunting scouts are limited to one per four soldiers (a Machine AI had
+  bought 24 Command Relays).
+- Reptilians: the population-capacity rule was switched off whenever the base was threatened; it now runs under
+  threat when Ore is above 300.
+- Elder Races and others: idle workers all search when no Ore is known.
+- Primates and all: on a half-seen first Ore site, scouts chart the way instead of buying an Oil well; no Oil,
+  Aetherite or Rift collector before the first Ore collector; Ore searchers sweep from home and ignore the
+  mirror-point enemy guess.
+- Patrons and powers wait for an Ore collector (the pledge waits at most five minutes).
+- The surplus market was reserved but never ordered; it is now built at a 350 surplus, and surplus is sold down to
+  250 above the plan's needs. The speculative trade route (two markets and a merchant) waits five minutes unless the
+  player has no income at all.
+- The first-income guard tower is planned only when its prerequisite stands (it had frozen all spending).
+- Scouting: two or three soldier scouts fan out to different likely areas; half of them (all after ten minutes)
+  march straight into unexplored ground toward their area.
+- Invasions: convoys of up to six ships (about 60 troops) once 60 troops wait with Ore to spare, and other ships sail
+  while one ferries workers.
+
+Balance:
+- Anti-air infantry back to a counter role (round 12 kill matrix: Spear Warriors made 114 of 116 kills against the
+  odds): against infantry 0.5-0.55, armor and creatures 2.2-2.3, aircraft 2.2; template 27 -> 24 damage, range
+  6.4 -> 6.1.
+- Draconic Civilization: hoard divisor 30 -> 18 (round 12), and each Treasure Vault houses 15 (round 14), which the
+  AI builds like houses; in a replay the Dragon army reached 111 by minute 12 instead of 73.
+- Wizards (round 12): Fireball 60 -> 45, Hexer damage x0.88.
+- Broods (round 16): each body has its share of the health plus 20%. Soldier Ants, Talons and Spore Darts had
+  traded at 0.06-0.76 of full cost in rounds 10-16; in round 17 Talons traded at 1.23 and Spore Darts at 0.88.
+
+Left as they are, with the reason:
+- Siegeback Rocketeer (settlement siege) kills massed broods: artillery doing its job.
+- Wizards: strong (field exchange often above 2) but two wins and four time limits in rounds 10-15; watched, not cut.
+- Losses after raids on undefended workers or mines are resource denial, not code faults.
+
+Round 18 (last of the series): the economy planner only considered the 48 known deposits nearest home, so on a
+fjord map a Human Ore collector on a full 1,200-Ore deposit was never worked; deposits under the player's own
+collectors are now always included. The surplus market is also ordered while the deposits under the collectors run
+low, before Ore runs out. Draconic field exchange in rounds 15-18 was 2.8, 1.5, 1.2 and 1.2 (wins came from larger
+armies), broods traded above 1.0, and an Infernal Hellfire Siege Barge killed 34 Machine Pulse Sentries from a
+river without loss: a counter working as designed against a side with no navy or air, noted for later rounds.
+
+Unresolved: on very large maps (500-700) armies still take 20-30 minutes to find each other; island and river
+maps remain slow. Not verified: no all-matchup balance is claimed from 36 games.

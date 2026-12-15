@@ -1,3 +1,15 @@
+# Qualitative rounds 10-18: AI economy, scouting and unit fixes - 15 December 2026
+
+Nine qualitative rounds of six games each (random maps, sizes and resources, rotating opponents from round 14)
+were played and reviewed; after each round the code faults were fixed and 25 regression suites rerun (all pass,
+including simulation and legacy-gameplay). Fixed: Ore-first openings, Ore search, Machine builders and collectors,
+Reptilian capacity under threat, patron and market timing, surplus selling, a spending freeze from an unbuildable
+guard tower, scout overbuying, workers ignoring deposits beyond the 48 nearest, invasion convoys and ferries.
+Balance: anti-air infantry is a counter again, the Draconic cap gains 15 per Treasure Vault, broods have 20% more
+health, Wizard Fireball and Hexer are lower. NOT done: armies on 500-700 maps still take 20-30 minutes to meet and
+island or river maps stay slow; 54 games are not an all-matchup balance measurement. combat-orders and
+motion-detail still fail as before. See [the development report](DEVELOPMENT-2026-12-14.md).
+
 # AI fortification, bases, settlements and player colours - 14 December 2026
 
 The AI now fortifies before it finds the enemy (probed attack routes, whole chokes and outposts; field and ward

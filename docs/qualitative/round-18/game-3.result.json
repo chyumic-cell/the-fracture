@@ -1,0 +1,313 @@
+{
+ "id": 2,
+ "factions": [
+  "elders",
+  "wizards"
+ ],
+ "layout": "rivers",
+ "theme": "Kareth",
+ "size": 400,
+ "seed": 18085,
+ "seconds": 3000,
+ "difficulty": "challenging",
+ "earlyStop": true,
+ "resourceAmount": 0.5,
+ "startingResources": true,
+ "settlements": true,
+ "resourcePlacement": "contested",
+ "analysisOut": "D:\\TheFracture\\docs\\qualitative\\round-18\\game-3.analysis.json",
+ "winner": null,
+ "values": [
+  15492,
+  28394
+ ],
+ "techs": [
+  18,
+  15
+ ],
+ "army": [
+  67,
+  135
+ ],
+ "civTech": [
+  6,
+  2
+ ],
+ "abilities": [
+  null,
+  null
+ ],
+ "wallMs": 1735487,
+ "error": null,
+ "early": false,
+ "play": [
+  {
+   "casts": {
+    "patron": 22,
+    "signature": 3
+   },
+   "powers": 25,
+   "upgrades": 0,
+   "powerTech": 2,
+   "patron": 1,
+   "civTech": 6,
+   "research": 18,
+   "trained": 337,
+   "peakArmy": 78,
+   "stall": 0,
+   "stalls": 0,
+   "stallTime": 0,
+   "lived": 3000,
+   "workerIdlePct": 51,
+   "armyIdlePct": 57,
+   "armyStuckPct": 3,
+   "deepMineAt": 450,
+   "ore3At": null,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 120,
+     "length": 210,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 210
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 510,
+     "length": 330,
+     "cause": "deposits spent, new collector not built",
+     "causes": {
+      "deposits spent, deep mine not built": 60,
+      "deposits spent, new collector not built": 150,
+      "cannot afford a collector": 90,
+      "deep mine without miners": 30
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 2100,
+     "started": 960,
+     "sealedAt": null,
+     "holesEnd": 61,
+     "cellsEnd": 75,
+     "lines": 1,
+     "maxHoles": 68,
+     "townChecks": 35,
+     "breached": 0,
+     "trapped": 0,
+     "breachEnd": false,
+     "trappedEnd": false
+    },
+    "walls": 7,
+    "traps": 14,
+    "towers": 3,
+    "markets": 2,
+    "houses": 14,
+    "deepSecondary": [
+     "oil",
+     "aether",
+     "rift"
+    ],
+    "secondaryGathered": [
+     5139,
+     6323,
+     3148
+    ],
+    "milestones": {
+     "oreCollector1": 25,
+     "allFour": 110,
+     "factory2": 180,
+     "firstSoldier": 195,
+     "economyTech": 320,
+     "deepTech": 415,
+     "firstAttack": 1810
+    },
+    "workersPeak": 46,
+    "workersLow": null,
+    "workersEnd": 39,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 70,
+    "idleFactoryTime": 8490,
+    "bankAvg": 566,
+    "bankHighTime": 0,
+    "deaths": {
+     "home": 27,
+     "enemyBase": 0,
+     "field": 107
+    },
+    "kills": 90,
+    "attacks": [
+     {
+      "at": 1897,
+      "sent": 14,
+      "survived": 0,
+      "result": "destroyed"
+     },
+     {
+      "at": 2166,
+      "sent": 26,
+      "survived": 0,
+      "result": "destroyed"
+     }
+    ],
+    "advancedShare": 34
+   }
+  },
+  {
+   "casts": {
+    "building": 7,
+    "patron": 22
+   },
+   "powers": 29,
+   "upgrades": 0,
+   "powerTech": 6,
+   "patron": 1,
+   "civTech": 2,
+   "research": 15,
+   "trained": 297,
+   "peakArmy": 146,
+   "stall": 0,
+   "stalls": 0,
+   "stallTime": 0,
+   "lived": 3000,
+   "workerIdlePct": 0,
+   "armyIdlePct": 46,
+   "armyStuckPct": 6,
+   "deepMineAt": 655,
+   "ore3At": 480,
+   "starvation": [
+    {
+     "resource": "rift",
+     "start": 180,
+     "length": 300,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 300
+     }
+    },
+    {
+     "resource": "rift",
+     "start": 510,
+     "length": 180,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 180
+     }
+    },
+    {
+     "resource": "oil",
+     "start": 810,
+     "length": 180,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 180
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 1650,
+     "length": 270,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 270
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 1980,
+     "length": 120,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 120
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 2190,
+     "length": 120,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 120
+     }
+    },
+    {
+     "resource": "aether",
+     "start": 2520,
+     "length": 180,
+     "cause": "workers not sent to its collectors",
+     "causes": {
+      "workers not sent to its collectors": 180
+     }
+    }
+   ],
+   "book": {
+    "wallLines": {
+     "holeTime": 0,
+     "started": null,
+     "sealedAt": null,
+     "holesEnd": null,
+     "cellsEnd": 0,
+     "lines": 0,
+     "maxHoles": 0,
+     "townChecks": 0,
+     "breached": 0,
+     "trapped": 0,
+     "breachEnd": null,
+     "trappedEnd": null
+    },
+    "walls": 0,
+    "traps": 66,
+    "towers": 28,
+    "markets": 2,
+    "houses": 15,
+    "deepSecondary": [
+     "oil",
+     "rift"
+    ],
+    "secondaryGathered": [
+     2426,
+     2314,
+     505
+    ],
+    "milestones": {
+     "oreCollector1": 25,
+     "firstSoldier": 95,
+     "allFour": 125,
+     "economyTech": 340,
+     "factory2": 345,
+     "oreCollector3": 465,
+     "deepTech": 615,
+     "firstAttack": 885
+    },
+    "workersPeak": 50,
+    "workersLow": null,
+    "workersEnd": 32,
+    "rebuilt": null,
+    "rebuildTime": null,
+    "cappedTime": 30,
+    "idleFactoryTime": 14415,
+    "bankAvg": 1252,
+    "bankHighTime": 675,
+    "deaths": {
+     "home": 0,
+     "enemyBase": 23,
+     "field": 67
+    },
+    "kills": 133,
+    "attacks": [
+     {
+      "at": 889,
+      "sent": 17,
+      "survived": 17,
+      "result": "success"
+     }
+    ],
+    "advancedShare": 7
+   }
+  }
+ ]
+}

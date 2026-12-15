@@ -270,7 +270,9 @@ function step(g,p,ctx={}){
  state.routes||={};const probe=workers[0]||military.find(u=>!definition(u)?.air);
  function reachable(n){if(!probe)return false;const cached=state.routes[n.id],key=p.navigationRevision||0,anchors=workers.filter(w=>!w.aiLogistics).sort((a,b)=>distance(a,n)-distance(b,n)).slice(0,3),signature=anchors.map(w=>w.id+':'+Math.floor(w.x/8)+':'+Math.floor(w.y/8)).join(',');if(cached&&cached.until>time&&cached.signature===signature)return cached.ok;const ok=anchors.some(w=>{return g.knownRoute(w,g.approach(w,n,.7));});state.routes[n.id]={ok,key,signature,until:time+12};return ok;}
  function workerReaches(w,n){const key=w.id+':'+n.id,c=state.routes[key],signature=Math.floor(w.x/8)+':'+Math.floor(w.y/8),revision=p.navigationRevision||0;if(c&&c.until>time&&c.signature===signature)return c.ok;const q=g.approach(w,n,.7),reaches=g.knownRoute(w,q),route=reaches?g.path(w,q):[],ok=reaches&&distance(route.at(-1)||w,q)<2&&route.every(v=>p.explored[Math.floor(v.y)*g.n+Math.floor(v.x)]);state.routes[key]={ok,signature,revision,until:time+12};if(config.recoveryCoordination){let last=w,travel=0;for(const q of route){travel+=distance(last,q);last=q;}state.routes[key].travel=travel;}return ok;}
- const nodes=knownResources(g,p).sort((a,b)=>distance(home,a)-distance(home,b)).slice(0,48).filter(reachable),nodeById=new Map(nodes.map(n=>[n.id,n]));
+ // The 48 nearest deposits, plus every deposit under one of its own collectors: on a round-18 fjord map a Human
+ // collector stood on 1,200 Ore ranked beyond the 48th, and its workers idled for nine minutes beside it.
+ const nodes=(()=>{const all=knownResources(g,p).sort((a,b)=>distance(home,a)-distance(home,b)),near=all.slice(0,48);for(const n of all.slice(48))if(g.collectorOn(n,p.id))near.push(n);return near;})().filter(reachable),nodeById=new Map(nodes.map(n=>[n.id,n]));
  const serves=(b,r)=>{const d=definition(b);return b?.kind==='building'&&!!d&&((d.kind==='extractor'||d.kind==='deepMine')&&d.resource===D.resources[r]);},drops=ready.filter(b=>['extractor','deepMine'].includes(definition(b)?.kind));
  const economicSize=f.autonomousEconomy?workers.length+ready.filter(b=>definition(b)?.autonomousRate).length*3:workers.length;
  const queued=buildings.flatMap(b=>queueOf(b).filter(q=>q.kind==='unit').map(q=>D.units[q.type]).filter(Boolean));
@@ -542,7 +544,11 @@ function step(g,p,ctx={}){
 
  // The surplus market was reserved in the plan but no rule ever ordered it: a round-14 Elder AI starved on 30 Ore for
  // twelve minutes beside 588 Oil and 697 Aetherite. Order it (and its prerequisite) ahead of soldiers.
- if(p.aiSustainability?.oreTrade&&!g.hasMarket?.(p.id)){const m=D.buildings[f.id+'_market'];if(m&&!existingType(m.id).length){const a=(m.requires||[]).every(r=>D.buildings[r]?hasReady(r):tech.includes(r))?buildingAction(m.id,124,'surplus market'):(()=>{const r=(m.requires||[]).find(r=>D.buildings[r]&&!hasReady(r));return r?buildingAction(r,118,m.name):null;})();if(a)plan({...a,key:'ore-market'});}}
+ // Also while Ore still flows but the deposits under the collectors are nearly spent and another resource is piling up:
+ // a round-18 Human AI mined its two deposits dry at minute 6, was left with 32 Ore beside 1,229 Oil and could never
+ // afford the market afterwards.
+ const oreDrying=time>150&&stock[0]>=60&&[1,2,3].some(r=>stock[r]>=200)&&nodes.filter(n=>n.resource===0&&buildings.some(b=>serves(b,0)&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).reduce((n,e)=>n+e.amount,0)<450;
+ if((p.aiSustainability?.oreTrade||oreDrying)&&!g.hasMarket?.(p.id)){const m=D.buildings[f.id+'_market'];if(m&&!existingType(m.id).length){const a=(m.requires||[]).every(r=>D.buildings[r]?hasReady(r):tech.includes(r))?buildingAction(m.id,oreDrying?132:124,'surplus market'):(()=>{const r=(m.requires||[]).find(r=>D.buildings[r]&&!hasReady(r));return r?buildingAction(r,oreDrying?130:118,m.name):null;})();if(a)plan({...a,key:'ore-market'});}}
  // Ore-starved with a large idle surplus of something else (e.g. Machines banking 1,000 Oil): sell the surplus down to
  // 300 for Ore at the market, at the same prices a player gets, rather than leave production starved.
  if(p.stock[0]<150&&g.hasMarket?.(p.id)&&time>=(state.surplusTradeAt||0)){state.surplusTradeAt=time+8;for(let k=0;k<4;k++){

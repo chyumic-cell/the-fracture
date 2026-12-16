@@ -375,6 +375,7 @@ Asked for by the player: deaths that look like a body actually falling in battle
   - The human Merchant's truck and the Spell Artillery break apart as machines.
   - The Dragon Sage and the Prowler fall as people, not beasts.
   - Balloons, skyships and carriages built as craft still crash, burn and rust.
+- **Lit as it lies.** A fallen body's surfaces are lit in their fallen position (each surface's normals turn with it), so a bug on its back has a lit belly and a shaded back, and a body on the ground is lit from above.
 - **No waiting.** The fall starts the instant the unit dies and lands in about 0.8 seconds, even the first time a unit type dies facing a given way. A stage whose picture is not drawn yet is replaced by the nearest earlier drawn stage, or by tipping over the picture already on screen; the body is never shown standing again. (Before, the body waited for the pictures to be drawn and could stand for several seconds while the game went on.)
 - **Smoothness.** A fall has ten stages drawn in advance, timed like gravity (slow, then fast) over 0.75 s. The fall never runs ahead of the stages the background workers have finished, so the first death of a unit type from a new direction can stretch slightly but never jumps. Until anything is ready, an already drawn picture of the unit tips over instead of a blank. Fresh bones start stained dark and bleach slowly, so the change from body to skeleton is gradual.
 - **Limits.** At most 350 bodies at a time, oldest first.

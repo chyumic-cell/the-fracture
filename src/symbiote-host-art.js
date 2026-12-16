@@ -3,23 +3,23 @@
 // with exposed ribs, olive spore sacs, barbed whip tendrils and hooked claws. Remnant tactical gear
 // (belt, pouches, knee pads, boots) shows what the host used to be. Only 'paint' takes owner colour.
 (function(root){
-const C={flesh:'#3d1d17',fleshD:'#25110c',fleshL:'#552a20',muscle:'#8a4c3e',rib:'#a8705e',ribD:'#7a4c44',amber:'#c08a2e',amberL:'#dcae4c',amberD:'#8a5c1c',
+const C={flesh:'#4f261d',fleshD:'#2e150f',fleshL:'#6a3427',/* a shade lighter than before so the outline holds against dark ground */muscle:'#8a4c3e',rib:'#a8705e',ribD:'#7a4c44',amber:'#c08a2e',amberL:'#dcae4c',amberD:'#8a5c1c',
  sac:'#8c8838',sacL:'#c2b95a',sacD:'#55521f',skin:'#b07c5c',skinD:'#86583f',hair:'#24180f',eye:'#ecdccb',infect:'#d0503c',whip:'#3a1d15',whipD:'#24120c',
  gear:'#38392a',gearL:'#4b4c37',gearD:'#24251a',boot:'#2b231c',bootL:'#3d3127',claw:'#2e1d1a',clawTip:'#a89474',spore:'#e2c45e',sporeL:'#f4e6a0',team:'#a8a8a8'};
 // Builds per unit. kind: trooper (upright), spitter (spore sacs, spits), stalker (digitigrade crouch),
 // crawler (all fours), brute (massive), binder (tendril crown), flyer (lattice wings).
 const roster={
- Harvester:{kind:'trooper',bulk:.92,scale:.58,sacs:1,whips:3,claw:.7,gear:'worker',lattice:['#c9a860','#e2cc8e'],mark:'sack'},
- Talon:{kind:'trooper',bulk:1,scale:.61,sacs:2,whips:7,claw:1.35,gear:'full',lattice:['#b8622a','#d8863a'],mark:'scythes'},
- Husk:{kind:'trooper',bulk:1.12,scale:.61,sacs:2,whips:3,claw:1,gear:'full',hunch:.25,lattice:['#c4b48a','#e2d6b0'],mark:'plates'},
- 'Spore Dart':{kind:'spitter',bulk:.98,scale:.61,sacs:3,whips:6,claw:.9,gear:'belt',lattice:['#a3a236','#c8c45a'],mark:'launcher'},
- Listener:{kind:'spitter',bulk:.95,scale:.61,sacs:2,whips:5,claw:.8,gear:'belt',crown:6,skyward:true,lattice:['#8a9e6a','#b4c48e'],mark:'ears'},
- Spitter:{kind:'spitter',bulk:1.15,scale:.64,sacs:8,whips:8,claw:1,gear:'full',vents:true,skyward:true,lattice:['#cfac2c','#ecd35a']},
- Stalker:{kind:'stalker',bulk:1.05,scale:.66,sacs:2,whips:9,claw:1.6,gear:'thigh',lattice:['#8a5824','#b07836'],mark:'spines'},
+ Harvester:{kind:'trooper',bulk:1.1,scale:.78,sacs:1,whips:3,claw:.7,gear:'worker',lattice:['#c9a860','#e2cc8e'],mark:'sack',scoop:true},
+ Talon:{kind:'trooper',bulk:1.2,scale:.8,sacs:2,whips:7,claw:1.35,gear:'full',lattice:['#b8622a','#d8863a'],mark:'scythes'},
+ Husk:{kind:'trooper',bulk:1.35,scale:.82,sacs:2,whips:3,claw:1,gear:'full',hunch:.25,lattice:['#c4b48a','#e2d6b0'],mark:'shield'},
+ 'Spore Dart':{kind:'spitter',bulk:1.15,scale:.8,sacs:3,whips:6,claw:.9,gear:'belt',lattice:['#a3a236','#c8c45a'],mark:'launcher'},
+ Listener:{kind:'spitter',bulk:1.12,scale:.8,sacs:2,whips:5,claw:.8,gear:'belt',crown:6,skyward:true,lattice:['#8a9e6a','#b4c48e'],mark:'ears'},
+ Spitter:{kind:'spitter',bulk:1.35,scale:.84,sacs:8,whips:8,claw:1,gear:'full',vents:true,skyward:true,lattice:['#cfac2c','#ecd35a'],mark:'bile'},
+ Stalker:{kind:'stalker',bulk:1.25,scale:.86,sacs:2,whips:9,claw:1.6,gear:'thigh',lattice:['#8a5824','#b07836'],mark:'mantis'},
  Prowler:{kind:'crawler',bulk:.85,scale:.66,sacs:1,whips:6,claw:1.2,gear:'thigh',lattice:['#b06c36','#cc8a4a']},
  Brute:{kind:'brute',bulk:1.6,scale:.65,sacs:4,whips:9,claw:1.7,gear:'full'},
  'Root Colossus':{kind:'brute',bulk:1.75,scale:.8,sacs:7,whips:12,claw:2,gear:'full',roots:true},
- 'Neural Binder':{kind:'binder',bulk:.95,scale:.63,sacs:0,whips:5,claw:1,gear:'belt',crown:9,lattice:['#dcbc5a','#f4dc88']},
+ 'Neural Binder':{kind:'binder',bulk:1.12,scale:.84,sacs:0,whips:5,claw:1,gear:'belt',crown:9,lattice:['#dcbc5a','#f4dc88'],mark:'orb'},
  'Spore Flyer':{kind:'flyer',bulk:.9,scale:.7,sacs:3,whips:8,claw:1.2,gear:'belt'},
  'Buoyant Carrier':{kind:'bladder',scale:.9,whips:10},
  'Buoyant Carrier Bomber':{kind:'bladder',scale:.85,whips:8,bombs:true},
@@ -61,20 +61,22 @@ function render(ctx,d,f,angle,action,frame){
   lattice(a,b,r0,r1,axis,u,v,len,dense,k);
  };
  const lattice=(a,b,r0,r1,axis,u,v,len,dense,k)=>{
-  const n=Math.max(2,Math.round(len/(2.7/dense))),around=7,pts=[];
+  const n=Math.max(1,Math.round(len/(9/dense))),around=3,pts=[];/* bold and few: at play size (a soldier is ~30 px tall) fine threads blur into noise */
   for(let i=0;i<=n;i++){const q=i/n,r=(r0+(r1-r0)*q)*1.07+.12,row=[];for(let j=0;j<around;j++){const an=(j+(i%2)*.5)*Math.PI*2/around+(hash(i+k,j+seed)-.5)*.5;row.push(add(lerp(a,b,q),add(mul(u,Math.cos(an)*r),mul(v,Math.sin(an)*r))));}pts.push(row);}
   for(let i=0;i<=n;i++)for(let j=0;j<around;j++){const p=pts[i][j],c=(i+j)%3?LA:LB;
-   if(hash(i*3+k,j)>.3)tube(p,pts[i][(j+1)%around],.85,c,'chitin');
-   if(i<n){tube(p,pts[i+1][(j+(i%2))%around],.78,c,'chitin');if(hash(j+k,i*5)>.7)orb(lerp(p,pts[i+1][j],.5),.55,.55,.55,C.muscle);}
+   if(hash(i*3+k,j)>.25)tube(p,pts[i][(j+1)%around],2.1,c,'chitin');
+   if(i<n)tube(p,pts[i+1][(j+(i%2))%around],1.9,c,'chitin');
   }
  };
  // Barbed whip tendril: tapering, curling, with small amber barbs.
  const whip=(base,dir,len,curl,w=1,k=0)=>{
   let p=base,d0=nrm(dir);const segs=7;
-  for(let i=0;i<segs;i++){const q=i/segs,wob=Math.sin(t+k*1.7+i*.9)*.45*q,turn=curl*(.15+q*q*1.9);
+  /* each tentacle flexes on its own rhythm, curling and uncurling like fingers feeling the air, a wave running out to the tip */
+  const flex=Math.sin(t+k*2.3),beat=Math.sin(t*2+k*1.3);
+  for(let i=0;i<segs;i++){const q=i/segs,wob=(Math.sin(t+k*1.7-i*.8)*.9+beat*.35)*q,turn=(curl+flex*.55)*(.15+q*q*1.9)+Math.sin(t-i*.7+k)*.25*q;
    d0=nrm([d0[0]*Math.cos(turn)-d0[2]*Math.sin(turn)+wob*.2,d0[1]+wob,d0[0]*Math.sin(turn)+d0[2]*Math.cos(turn)]);
    const next=add(p,mul(d0,len/segs));tube(p,next,w*(1.25-q*1.05),i%2?C.whip:C.whipD,'chitin');
-   if(i>0&&i<segs-1){const side=nrm(cross(d0,[0,0,1]));tube(next,add(next,add(mul(side,(i%2?1:-1)*.9),mul(d0,-.6))),.28,C.amberD,'chitin');}
+   
    p=next;}
  };
  const sac=(p,r)=>{orb(p,r,r,r,C.sac,'chitin');orb(add(p,[r*.35,-r*.25,r*.45]),r*.38,r*.32,r*.26,C.sacL,'chitin');
@@ -205,11 +207,14 @@ function render(ctx,d,f,angle,action,frame){
  if(kind==='hull'){hull();M.part=null;M.finish();return true;}
  if(kind==='beast'||kind==='pack'){quadruped();M.part=null;M.finish();return true;}
  const upright=['trooper','spitter','binder','stalker','brute'].includes(kind);
- const hands=[],posture={trooper:{hip:28,chest:40,neck:46.5,crouch:0},spitter:{hip:28,chest:40,neck:46.5,crouch:0},binder:{hip:28,chest:40.5,neck:47,crouch:0},
+ const arms=[],hands=[],posture={trooper:{hip:28,chest:40,neck:46.5,crouch:0},spitter:{hip:28,chest:40,neck:46.5,crouch:0},binder:{hip:28,chest:40.5,neck:47,crouch:0},
   stalker:{hip:22,chest:33,neck:38.5,crouch:.5},crawler:{hip:15,chest:16,neck:18,crouch:1},brute:{hip:28,chest:42,neck:48.5,crouch:.1},flyer:{hip:30,chest:31,neck:31,crouch:1}}[kind];
  const s=kind==='brute'?1.25:1,w=B,lean=(spec.hunch||0)+posture.crouch*(kind==='crawler'?0:.5),shift=attack&&spec.claw>1.1&&kind!=='spitter'?[-1,-3,5,1.5][phase]:0;
 
  // ---------- Legs ----------
+ // Each kind walks on borrowed legs: a horse's hind legs and hooves, a goat's, a lion's with paws, a bird's scaly
+ // shanks and talons, a bear's furred stumps, a lizard's splayed feet. Only the Neural Binder still has human legs.
+ const LEG={Harvester:'horse',Talon:'bird','Spore Dart':'goat',Listener:'lion',Husk:'bear',Brute:'bear',Spitter:'lizard'}[d.name];
  if(kind==='flyer'){
   for(const side of [-1,1]){const hip=[-6,side*3.2,30],knee=[-12,side*4.5,24+sway*.6],ank=[-17,side*4,22];limb(hip,knee,3.2,2.5,1,side);limb(knee,ank,2.4,1.8,1,side+4);footClaw(ank,.9);}
  }else for(const side of [-1,1]){
@@ -219,6 +224,22 @@ function render(ctx,d,f,angle,action,frame){
    const hip=[-1,side*3*w,posture.hip],knee=[5+g.x*.35,side*3.6*w,posture.hip*.62+lift*.3],hock=[-2+g.x*.6,side*3.8*w,5+lift*.6],foot=[1.5+g.x,side*4*w,1.2+lift];
    limb(hip,knee,2.8*w,2.2*w,1,side);limb(knee,hock,2.2*w,1.7,1,side+2);limb(hock,foot,1.7,1.3,1,side+5);footClaw(foot,1);
    if(spec.gear==='thigh'){kneePad(knee,1);if(side>0){box(lerp(hip,knee,.4)[0],side*6.4*w,lerp(hip,knee,.4)[2]-1.5,2.6,1.3,3.6,C.gear);box(lerp(hip,knee,.4)[0]+.2,side*6.5*w,lerp(hip,knee,.4)[2]+2.2,2.7,1.4,.6,C.gearD);}}
+  }else if(LEG){
+   const ph=posture.hip*s,y=side*3.3*w*s,hip=[-.6,side*3.1*w*s,ph];
+   if(LEG==='bear'||LEG==='lizard'){
+    const bear=LEG==='bear',knee=[1.5-g.x*.3,y*(bear?1.15:1.35),ph*.5+lift*.4],ank=[g.x,y*(bear?1.15:1.5),2.6*s+lift],col=bear?['#4d3725','#3a291b']:['#647f4c','#4b6038'],m=bear?'fur':'scales';
+    tube(hip,knee,(bear?4.4:3)*s,col[0],m);orb(knee,(bear?3.6:2.4)*s,(bear?3.6:2.4)*s,(bear?3.4:2.2)*s,col[1],m);tube(knee,ank,(bear?3.8:2.2)*s,col[0],m);
+    orb(add(ank,[1.2,0,-.8]),(bear?3.4:2)*s,(bear?2.8:1.8)*s,1.3*s,col[1],m);
+    for(let j=-1;j<=1;j++)tube(add(ank,[2,j*1.4*s,-1.2]),add(ank,[(bear?5.2:5)*s,j*(bear?1.6:2.6)*s,-2.2]),bear?.75:.6,bear?'#ded3b8':'#4b6038',bear?'bone':'scales');
+   }else{
+    const knee=[4+g.x*.35,y,ph*.62+lift*.3],hock=[-3+g.x*.6,y*1.05,ph*.25+lift*.6],foot=[g.x+.6,y*1.05,1.2+lift];
+    const P={horse:{c:['#5a3b24','#3f2919'],t:[4,2.6,1.6],m:'fur'},goat:{c:['#8f8370','#6b604f'],t:[3.4,2.1,1.3],m:'fur'},lion:{c:['#b08440','#8a6530'],t:[4,2.8,2],m:'fur'},bird:{c:['#c9a24f','#9c7b34'],t:[3.6,1.3,1],m:'scales'}}[LEG];
+    tube(hip,knee,P.t[0]*s,P.c[0],P.m);orb(knee,P.t[0]*.8*s,P.t[0]*.8*s,P.t[0]*.8*s,P.c[1],P.m);tube(knee,hock,P.t[1]*s,P.c[0],P.m);orb(hock,P.t[1]*.8*s,P.t[1]*.8*s,P.t[1]*.8*s,P.c[1],P.m);tube(hock,foot,P.t[2]*s,P.c[1],P.m);
+    if(LEG==='horse'){orb(add(foot,[0,0,1.4]),2.1*s,2.1*s,1.6*s,'#2e2018','fur');orb(foot,2.2*s,2*s,1.3*s,'#1a1410','bone');}
+    if(LEG==='goat')for(const k of [-.8,.8])orb(add(foot,[.6,k*s,0]),1.1*s,.9*s,1.1*s,'#1d1712','bone');
+    if(LEG==='lion'){orb(add(foot,[1,0,-.2]),2.6*s,2.3*s,1.5*s,P.c[0],'fur');for(let j=-1;j<=1;j++)tube(add(foot,[2.6,j*1.2,-.2]),add(foot,[4.2,j*1.3,-1.2]),.5,'#efe6cc','bone');}
+    if(LEG==='bird'){for(let j=-1;j<=1;j++){const tip=add(foot,[5.5*s,j*2.6*s,-1]);tube(foot,tip,.8,P.c[1],'scales');tube(tip,add(tip,[1.4,j*.3,-1.2]),.5,'#2a241c','bone');}tube(foot,add(foot,[-3.4*s,0,-.8]),.7,P.c[1],'scales');}
+   }
   }else{
    const hip=[-.6,side*3.1*w*s,posture.hip*s],knee=[1.2-g.x*.3,side*3.3*w*s,posture.hip*s*.52+lift*.4],ank=[g.x,side*3.5*w*s,3.2*s+lift];
    limb(hip,knee,2.9*Math.sqrt(w)*s,2.3*Math.sqrt(w)*s,1,side);limb(knee,ank,2.3*Math.sqrt(w)*s,1.7*s,1,side+3);
@@ -239,8 +260,8 @@ function render(ctx,d,f,angle,action,frame){
   const rx=3.5*w*s,ry=5*w*s;
   loft([[pelvis[0],0,hipZ-1,rx*.95,ry*.8],[pelvis[0]+forward*.2,0,hipZ+3.5,rx*.72,ry*.64],[sternum[0]-.4,0,(hipZ+chestZ)/2,rx*.86,ry*.8],[sternum[0],0,chestZ,rx*1.06,ry*1.06],[neck[0]-.4,0,chestZ+3.6*s,rx*.95,ry*1.18],[neck[0]-.6,0,chestZ+6*s,rx*.45,ry*.42]],C.flesh,'skin',16);
   // Torso lattice: diagonal amber ridges over the flesh, leaving open cells.
-  for(let i=0;i<7;i++){const z0=hipZ+i*(chestZ+5*s-hipZ)/7,z1=z0+(chestZ+5*s-hipZ)/7;for(let j=0;j<12;j++){const a0=j*Math.PI*2/12+(i%2)*.26,a1=a0+.6+(hash(i,j)-.5)*.4,rr=(z)=>{const k=(z-hipZ)/(chestZ+5*s-hipZ);return[rx*(.9+.25*k)+.25,ry*(.85+.3*k)+.25];},[ax,ay]=rr(z0),[bx,by]=rr(z1),cx=sternum[0]*(i/7);
-   const p=[cx+Math.cos(a0)*ax,Math.sin(a0)*ay,z0],q=[cx+Math.cos(a1)*bx,Math.sin(a1)*by,z1];if(Math.cos(a0)>.6&&Math.abs(Math.sin(a0))<.5&&i>=2&&i<=4)continue;tube(p,q,.95,(i+j)%3?LA:LB,'chitin');if(hash(j,i)>.4)tube(p,[cx+Math.cos(a0+.7)*ax,Math.sin(a0+.7)*ay,z0],.85,LA,'chitin');}}
+  for(let i=0;i<3;i++){const z0=hipZ+i*(chestZ+5*s-hipZ)/3,z1=z0+(chestZ+5*s-hipZ)/3;for(let j=0;j<6;j++){const a0=j*Math.PI*2/6+(i%2)*.5,a1=a0+.6+(hash(i,j)-.5)*.4,rr=(z)=>{const k=(z-hipZ)/(chestZ+5*s-hipZ);return[rx*(.9+.25*k)+.25,ry*(.85+.3*k)+.25];},[ax,ay]=rr(z0),[bx,by]=rr(z1),cx=sternum[0]*(i/3);
+   const p=[cx+Math.cos(a0)*ax,Math.sin(a0)*ay,z0],q=[cx+Math.cos(a1)*bx,Math.sin(a1)*by,z1];if(Math.cos(a0)>.6&&Math.abs(Math.sin(a0))<.5&&i===1)continue;tube(p,q,2.4,(i+j)%3?LA:LB,'chitin');if(hash(j,i)>.55)tube(p,[cx+Math.cos(a0+1)*ax,Math.sin(a0+1)*ay,z0],2.1,LA,'chitin');}}
   // Exposed ribs in an opened chest cavity.
   face([[sternum[0]+rx*.86,-ry*.5,chestZ+2],[sternum[0]+rx*.86,ry*.5,chestZ+2],[sternum[0]+rx*.8,ry*.55,chestZ-6*s],[sternum[0]+rx*.8,-ry*.55,chestZ-6*s]],C.fleshD);
   ribs([sternum[0]+rx*.9,0,chestZ-2*s],ry*.95,7*s,kind==='brute'?6:5);
@@ -265,10 +286,10 @@ function render(ctx,d,f,angle,action,frame){
   else{const swing=moving?side*sway*3:0;hand=[3+swing,side*(7.6*w+.8)*s,posture.hip*s-3-(kind==='stalker'?7:kind==='brute'?2:0)];}
   const elbow=kind==='crawler'?[(sh[0]+hand[0])/2+1,side*(shoulderY+2.5),(sh[2]+hand[2])/2+4]:[(sh[0]+hand[0])*.45-2,side*(Math.abs(sh[1])+2.4*s),(sh[2]+hand[2])*.5-2*s];
   const thick=(kind==='brute'?3*Math.sqrt(w):kind==='stalker'?2.5*w:2.4*w)*s;
-  orb(sh,thick*.95,thick*.9,thick*.85,C.fleshL);for(let j=0;j<6;j++){const a0=j*Math.PI/3+side,b0=a0+1.1,r=thick*1.02,P=q=>[sh[0]+Math.cos(q)*r*.9,sh[1]+side*Math.abs(Math.sin(q))*r*.55,sh[2]+Math.sin(q)*r*.85];tube(P(a0),P(b0),.8,j%2?LA:LB,'chitin');tube(P(a0),[sh[0],sh[1]+side*r*.95,sh[2]+r*.2],.7,C.amberD,'chitin');}limb(sh,elbow,thick,thick*.8,1,side+10);
+  orb(sh,thick*.95,thick*.9,thick*.85,C.fleshL);for(let j=0;j<3;j++){const a0=j*Math.PI*2/3+side,b0=a0+1.4,r=thick*1.02,P=q=>[sh[0]+Math.cos(q)*r*.9,sh[1]+side*Math.abs(Math.sin(q))*r*.55,sh[2]+Math.sin(q)*r*.85];tube(P(a0),P(b0),1.4,j%2?LA:LB,'chitin');}limb(sh,elbow,thick,thick*.8,1,side+10);
   // Owner colour: a cloth band tied round each upper arm, the one surviving piece of the host's uniform.
   {const {u,v}=frameOf(sh,elbow),c=lerp(sh,elbow,spec.mark==='plates'?.72:.42),r=thick*.95+.35;for(let j=0;j<10;j++){const a0=j*Math.PI/5,a1=a0+Math.PI/5;for(const dz of [-.7,.7]){const off=mul(nrm(sub(elbow,sh)),dz);tube(add(add(c,off),add(mul(u,Math.cos(a0)*r),mul(v,Math.sin(a0)*r))),add(add(c,off),add(mul(u,Math.cos(a1)*r),mul(v,Math.sin(a1)*r))),.9,C.team,'paint');}}}limb(elbow,hand,thick*.8,thick*.55,1.1,side+14);
-  clawHand(hand,kind==='crawler'?[1,0,-.6]:attack||work?sub(hand,elbow):[1,0,-1.2],kind==='brute'?1.25*s:1,attack?1:0);hands.push(hand);
+  clawHand(hand,kind==='crawler'?[1,0,-.6]:attack||work?sub(hand,elbow):[1,0,-1.2],kind==='brute'?1.25*s:1,attack?1:0);hands.push(hand);arms.push({sh,elbow,hand,side,thick});
  }
 
  // ---------- Head ----------
@@ -282,22 +303,47 @@ function render(ctx,d,f,angle,action,frame){
 
  // ---------- Whip tendrils ----------
  const whipBase=kind==='crawler'?[-1,0,19]:kind==='flyer'?[-2,0,34]:[neck[0]-3*s,0,chestZ+5*s];
- const whips=upright?Math.max(2,Math.ceil(spec.whips*.42)):spec.whips;for(let j=0;j<whips;j++){const a=(j/(whips-1||1)-.5)*2.8,dir=upright?[-1,Math.sin(a)*1.1,.05+(j%2)*.1]:[-1,Math.sin(a)*1.5,.35+(j%3)*.12];whip(add(whipBase,[0,Math.sin(a)*4*s,(j%2)*1.5-1-(upright?2:0)]),dir,(kind==='brute'?22:17)*s*(1+(j%3)*.15)*(spec.roots?.78:1)*(upright?.62:1),-.32-(j%2)*.12+(moving?-.08:0),kind==='brute'?1.15:.9,j);}
+ const whips=upright?Math.max(3,Math.round(spec.whips*.5)):Math.max(4,Math.round(spec.whips*.75));/* a few thick tendrils read; a dozen thin ones are a fuzz */for(let j=0;j<whips;j++){const a=(j/(whips-1||1)-.5)*2.8,dir=upright?[-.8,Math.sin(a)*1.5,.55+(j%3)*.18]:[-1,Math.sin(a)*1.5,.35+(j%3)*.12];/* every Symbiote has the Prowler's tentacles: rising from the back into the air, waving */whip(add(whipBase,[0,Math.sin(a)*4*s,(j%2)*1.5-1]),dir,(kind==='brute'?22:17)*s*(1+(j%3)*.15)*(spec.roots?.78:1)*(upright?.95:1),-.32-(j%2)*.12+(moving?-.08:0),kind==='brute'?1.7:1.4,j);}
 
  // ---------- Signature features ----------
- const mark=spec.mark;
- if(mark==='scythes')for(const [i,h] of hands.entries()){const side=i?1:-1,dir=nrm(add(sub(h,[neck[0],side*shoulderY,shoulderZ]),[0,0,0])),base=lerp([neck[0],side*shoulderY,shoulderZ],h,.55),tip=add(h,add(mul(dir,10),[0,side*2,attack?5:1])),hook=add(tip,[-3.5,side*1.2,-4.5]);
-  tube(base,tip,2.1,'#d6c49c','bone');tube(tip,hook,1.2,C.clawTip,'bone');tube(lerp(base,tip,.5),lerp(base,tip,.5).map((q,k)=>k===2?q-2.5:q),.9,'#d6c49c','bone');tube(lerp(base,tip,.3),lerp(base,tip,.3).map((q,k)=>k===2?q+2.2:q),.6,C.ribD,'bone');}
+ // Each foot soldier carries one large, pale or glowing signature (a weapon or the limb that is one). At play size a
+ // soldier is about 40 px tall: fine detail is lost, so the signature is what tells a Talon from a Husk.
+ const mark=spec.mark,BONE='#efe4c8',BONED='#c9b994';
+ if(mark==='scythes')for(const [i,h] of hands.entries()){const sd=i?1:-1,sh=[neck[0],sd*shoulderY,shoulderZ],dir=nrm(sub(h,sh)),root0=lerp(sh,h,.55),tip=add(h,add(mul(dir,15),[0,sd*2,attack?8:3])),hook=add(tip,[-6,sd*1.2,-5]);
+  /* blades grown out of the forearm bone: thick, pale, hooked, solid from every side */
+  tube(root0,lerp(root0,tip,.5),3.4,BONED,'bone');tube(lerp(root0,tip,.5),tip,2.6,BONE,'bone');tube(tip,hook,1.8,BONE,'bone');orb(root0,2.6,2.6,2.6,BONED,'bone');}
+ if(mark==='shield'){const sh0=[neck[0]-1,-shoulderY,shoulderZ],h=hands[0],mid=lerp(sh0,h,.62);/* a slab of carapace grown along the left forearm, broad enough to fend blows */
+  orb(add(mid,[2.2,-2.6,0]),2.4,6.5,8.5,BONE,'bone');orb(add(mid,[3,-3.4,0]),1.6,4.4,6,BONED,'bone');
+  const h2=hands[1];/* and the right fist overgrown into a knotted mass of bone */orb(add(h2,[1,0,1]),4.2,3.8,4.4,BONE,'bone');for(let j=0;j<4;j++)orb(add(h2,[1+Math.cos(j*1.6)*3.4,Math.sin(j*1.6)*3.4,2.5]),1.5,1.5,1.5,BONED,'bone');}
+ if(mark==='launcher'){const sh1=[neck[0]-1,shoulderY,shoulderZ],h=hands[1],a=lerp(sh1,h,.45),dir=nrm(sub(h,sh1)),b=add(h,add(mul(dir,9),[2,0,2]));/* a bone barrel grown out of the right forearm, a spore sac swelling at the elbow */tube(a,b,3,BONE,'bone');tube(a,lerp(a,b,.4),3.8,BONED,'bone');orb(lerp(sh1,h,.4),3.4,3,3.2,C.sac,'chitin');orb(add(b,mul(dir,1.2)),2.2,2.2,2.2,C.spore,'glow');if(attack&&phase===2){ctx.canvas.weaponMuzzle={x:(b[0]+1)*spec.scale,y:b[1]*spec.scale,z:b[2]*spec.scale};orb(add(b,mul(dir,3.5)),3,2.6,2.6,C.sporeL,'glow');}}
+ if(mark==='ears')for(const sd of [-1,1]){const c=[headP[0]-1,sd*3,headP[2]+.5],fan=[c,add(c,[-1,sd*14,12]),add(c,[-4,sd*18,2]),add(c,[-2,sd*12,-7])];/* great listening fans, pale and veined with glow */face(fan,'#d9a890');for(let j=1;j<4;j++)tube(c,fan[j],.9,C.spore,'glow');tube(fan[1],fan[2],.8,BONE,'bone');tube(fan[2],fan[3],.8,BONE,'bone');}
+ if(mark==='bile'){const c=[neck[0]-9,0,chestZ+2];/* a huge glowing bile sac swelling from the back, its duct running to the mouth */orb(c,7,6.5,8,C.sac,'chitin');orb(add(c,[1.5,-1.5,2]),5,4.6,5.6,C.spore,'glow');for(let j=0;j<4;j++)tube(add(c,[-6.5,-5+j*3.3,-6]),add(c,[-6.5,-5+j*3.3,6]),.8,C.sacD,'chitin');tube(add(c,[5,0,4]),[headP[0],0,headP[2]-2],1.6,C.spore,'glow');}
+ if(mark==='mantis')for(const sd of [-1,1]){const b0=[neck[0]-4,sd*3,chestZ+4],k1=[neck[0]-2,sd*6,chestZ+22],tip=[neck[0]+(attack?[10,16,20,14][phase]:9),sd*6.5,chestZ+(attack?[18,8,2,10][phase]:12)];/* a second pair of scything limbs grown from the back, arching over the head */tube(b0,k1,3.4,BONED,'bone');orb(k1,2.6,2.6,2.6,BONED,'bone');tube(k1,tip,2.8,BONE,'bone');tube(tip,add(tip,[-2.5,0,-6]),1.8,BONE,'bone');}
+ if(mark==='orb'){const h=hands[1],sh1=[neck[0]-1,shoulderY,shoulderZ],dir=nrm(sub(h,sh1)),o=add(h,add(mul(dir,2.5),[0,0,2.5])),R=3.4+(attack?[0,1,1.6,.6][phase]:0);/* a glowing bulb grown out of the wrist, veined to the arm */tube(lerp(sh1,h,.6),o,1.4,C.fleshL);orb(o,R,R,R,C.spore,'glow');orb(o,R*.6,R*.6,R*.6,C.sporeL,'glow');for(let j=0;j<3;j++)tube(lerp(sh1,h,.7),add(o,[Math.cos(j*2.1)*R*.8,Math.sin(j*2.1)*R*.8,-R*.4]),.7,C.whip,'chitin');}
+ if(spec.scoop){const h=hands[1],dir=nrm(sub(h,[neck[0],shoulderY,shoulderZ])),e=add(h,mul(dir,9));/* the right hand grown into a broad pale digging claw */orb(h,2.6,2.6,2.4,BONED,'bone');for(const k of [-2,0,2])tube(h,add(e,[0,k,-3]),1.8,BONE,'bone');}
  if(mark==='plates'){const plate=(a,b,c,dd)=>face([a,b,c,dd],C.rib,'bone');for(const sd of [-1,1]){const sh=[neck[0]-1,sd*shoulderY,shoulderZ];plate(add(sh,[3,sd*1,4]),add(sh,[3,sd*6,1]),add(sh,[-4,sd*6,0]),add(sh,[-4,sd*1,4.5]));plate(add(sh,[3.5,sd*5,-1]),add(sh,[3,sd*7,-5]),add(sh,[-3,sd*7,-5]),add(sh,[-3.5,sd*5.5,-1]));}
   const fx=sternum[0]+4.6*w;for(let j=0;j<3;j++){const z=chestZ+2-j*3.6;plate([fx,-4.5,z],[fx,4.5,z],[fx-.4,4,z-3],[fx-.4,-4,z-3]);tube([fx+.2,-4.5,z],[fx+.2,4.5,z],j===1?.9:.45,j===1?C.team:C.ribD,j===1?'paint':'bone');}}
- if(mark==='launcher'){const a=[neck[0]-3,4.5,shoulderZ+1],b=[neck[0]+9,6,shoulderZ+5];tube(a,b,2.1,C.rib,'bone');for(let j=0;j<4;j++)tube(lerp(a,b,.15+j*.22).map((q,k)=>k===1?q-2:q),lerp(a,b,.15+j*.22).map((q,k)=>k===1?q+2:q),.6,LA,'chitin');orb(b,1.6,1.6,1.6,C.fleshD);if(attack&&phase===2){ctx.canvas.weaponMuzzle={x:(b[0]+1)*spec.scale,y:b[1]*spec.scale,z:b[2]*spec.scale};orb(add(b,[1.8,0,.4]),1.8,1.6,1.5,C.sporeL,'glow');}}
- if(mark==='ears')for(const sd of [-1,1]){const c=[headP[0]-1,sd*3,headP[2]+.5],fan=[c,add(c,[-1,sd*8,7]),add(c,[-3,sd*11,1]),add(c,[-2,sd*7,-5])];face(fan,C.fleshL);for(let j=1;j<4;j++)tube(c,fan[j],.55,LB,'chitin');tube(fan[1],fan[2],.45,LA,'chitin');tube(fan[2],fan[3],.45,LA,'chitin');}
  if(mark==='spines')for(let j=0;j<6;j++){const z=chestZ+3-j*3.2,x=neck[0]-5.5-j*.3;tube([x,0,z],[x-5+j*.3,0,z+3.5-j*.2],1.1-j*.08,C.rib,'bone');tube([x-5+j*.3,0,z+3.5-j*.2],[x-6.4+j*.3,0,z+3.2-j*.2],.55,C.clawTip,'bone');}
- if(mark==='sack'){const c=[neck[0]-7,0,chestZ-2];orb(c,4.5,4,5.5,C.gearL,'cloth');for(let j=0;j<5;j++)tube(add(c,[-4.4,-3.8+j*1.9,-4]),add(c,[-4.4,-3.8+j*1.9,4]),.45,C.gearD,'cloth');for(const sd of [-1,1])tube([neck[0]-2,sd*4,shoulderZ+1],add(c,[2,sd*3.5,3]),.7,C.gear,'cloth');orb(add(c,[0,0,6]),3.2,2.8,1.4,C.sac,'chitin');}
+ if(mark==='sack'){const c=[neck[0]-7,0,chestZ-2];/* a grown carrying pouch: a ribbed flesh bladder on the back */orb(c,4.8,4.4,5.8,C.muscle);for(let j=0;j<4;j++)tube(add(c,[-4.6,-3.4+j*2.3,-4.4]),add(c,[-4.6,-3.4+j*2.3,4.4]),.9,C.rib,'bone');for(const sd of [-1,1])tube([neck[0]-2,sd*4,shoulderZ+1],add(c,[2,sd*3.5,3]),1,C.fleshL);orb(add(c,[0,0,6]),3.2,2.8,1.4,C.sac,'chitin');}
+
+ // ---------- Grafts ----------
+ // Not every part of a host was human. Each kind carries its own mismatched grafts from other creatures (a reptile
+ // tail, a monkey's tail, a bear's arm, a bird's wing, ram horns, boar tusks), large enough to read in play.
+ const GRAFT={Harvester:['monkeyTail','bearArm'],Talon:['wing','reptileTail'],Husk:['horns','reptileTail'],'Spore Dart':['wing','monkeyTail'],Listener:['reptileTail','tusks'],
+  Spitter:['bearArm','tusks'],Stalker:['reptileTail','wing'],'Neural Binder':['horns','monkeyTail'],Brute:['bearArm','horns','reptileTail'],'Root Colossus':['horns','tusks']}[d.name]||[];
+ const tailBase=[-1.5-(kind==='stalker'?1:0),0,(posture.hip+1)*s];
+ for(const g of GRAFT){
+  if(g==='reptileTail'){let p=tailBase;const n=7,L=(kind==='brute'?30:22)*s;for(let i=0;i<n;i++){const q=(i+1)/n,sw=Math.sin(t*.5+i*.6)*1.6*q,next=[tailBase[0]-L*q,sw*2.2,Math.max(1.2,tailBase[2]*(1-q*1.05)+q*q*4)],w0=(3.2-q*2.6)*Math.sqrt(w);tube(p,next,w0,i%2?'#647f4c':'#56703f','scales');tube(add(p,[0,0,w0*.8]),add(next,[0,0,w0*.7]),w0*.35,'#3a4c2b','scales');p=next;}}
+  if(g==='monkeyTail'){let p=tailBase,d0=[-1,0,.15];for(let i=0;i<9;i++){const q=i/8,turn=.18+q*q*.9+Math.sin(t*.7+i*.5)*.12;d0=nrm([d0[0]*Math.cos(turn)-d0[2]*Math.sin(turn),Math.sin(t*.4+i)*.2,d0[0]*Math.sin(turn)+d0[2]*Math.cos(turn)]);const next=add(p,mul(d0,3.2*s));tube(p,next,1.5-q*.6,i%2?'#6e4b2d':'#5d3e25','fur');p=next;}}
+  if(g==='bearArm'){const a=arms[0];if(a){const fur='#4d3725',furD='#3a291b';tube(a.sh,a.elbow,a.thick*1.6,fur,'fur');orb(a.sh,a.thick*1.7,a.thick*1.6,a.thick*1.5,furD,'fur');tube(a.elbow,a.hand,a.thick*1.45,fur,'fur');orb(a.hand,a.thick*1.5,a.thick*1.4,a.thick*1.2,'#2c1f15','fur');const dir=nrm(sub(a.hand,a.elbow));for(let j=-1;j<=2;j++)tube(add(a.hand,[0,j*1.1,0]),add(a.hand,add(mul(dir,3.6),[0,j*1.3,-1.6])),.7,'#ded3b8','bone');}}
+  if(g==='wing'){const a=arms[1];if(a){const b0=add(a.sh,[-2,a.side*1,2]);for(let j=0;j<5;j++){const ang=.35+j*.28,tip=add(b0,[-6-j*1.6,a.side*(5+j*1.1)*Math.cos(ang),9*Math.sin(ang)+3]);tube(b0,tip,1.7-j*.15,j%2?'#d8d0bb':'#c8bea6','fur');orb(tip,.9,.9,.9,'#3b3833','fur');}orb(b0,2.6,2.4,2.4,'#b9ae95','fur');}}
+  if(g==='horns')for(const sd of [-1,1]){let p=[headP[0]-1,sd*2.2,headP[2]+2.6],ang=0;for(let i=0;i<6;i++){ang+=.62;const next=[p[0]-Math.cos(ang)*2.2*s,p[1]+sd*1.25*s,p[2]+Math.sin(ang)*2.4*s-.6];tube(p,next,(1.5-i*.18)*s,i%2?'#cdbf9c':'#b7a985','bone');p=next;}}
+  if(g==='tusks')for(const sd of [-1,1]){const b=[headP[0]+2.4,sd*1.3,headP[2]-2.2],m=add(b,[1.6,sd*1.4,-1.4]),tip=add(m,[1.1,sd*.4,2.8]);tube(b,m,.9,'#efe6cc','bone');tube(m,tip,.65,'#efe6cc','bone');}
+ }
 
  // ---------- Unit specifics ----------
- if(spec.crown){for(let j=0;j<spec.crown;j++){const a=(j/(spec.crown-1)-.5)*2.4,base=[headP[0]-1.2,headP[1]+Math.sin(a)*2.2,headP[2]+3.6],tip=[base[0]-4+Math.cos(a)*2,base[1]+Math.sin(a)*6,base[2]+8+Math.cos(a)*4];tube(base,lerp(base,tip,.5).map((q,i)=>i===0?q+1:q),.7,C.whip,'chitin');tube(lerp(base,tip,.5).map((q,i)=>i===0?q+1:q),tip,.45,C.whipD,'chitin');orb(tip,.7,.7,.7,kind==='binder'?C.spore:LB,kind==='binder'?'glow':'chitin');}
-  if(kind==='binder'){const h=hands[1];orb([h[0]+1,h[1],h[2]+3],1.2+(attack?[0,.6,1,.4][phase]:0),1.2,1.2,C.spore,'glow');if(attack&&phase===2)ctx.canvas.weaponMuzzle={x:(h[0]+1)*spec.scale,y:h[1]*spec.scale,z:(h[2]+3)*spec.scale};}}
+ if(spec.crown){for(let j=0;j<spec.crown;j++){const a=(j/(spec.crown-1)-.5)*2.4,base=[headP[0]-1.2,headP[1]+Math.sin(a)*2.2,headP[2]+3.6],tip=[base[0]-4+Math.cos(a)*2,base[1]+Math.sin(a)*6,base[2]+8+Math.cos(a)*4];tube(base,lerp(base,tip,.5).map((q,i)=>i===0?q+1:q),.7,C.whip,'chitin');tube(lerp(base,tip,.5).map((q,i)=>i===0?q+1:q),tip,.45,C.whipD,'chitin');orb(tip,kind==='binder'?1.5:.7,kind==='binder'?1.5:.7,kind==='binder'?1.5:.7,kind==='binder'?C.spore:LB,kind==='binder'?'glow':'chitin');}
+  if(kind==='binder'){const h=hands[1];if(attack&&phase===2)ctx.canvas.weaponMuzzle={x:(h[0]+1)*spec.scale,y:h[1]*spec.scale,z:(h[2]+3)*spec.scale};}}
  if(kind==='spitter'||kind==='flyer'){
   const mouth=kind==='flyer'?[headP[0]+3.6,0,headP[2]-1.5]:[headP[0]+3.6+(spec.skyward?-.4:.5),0,headP[2]-1.5+(spec.skyward&&spit?2.4:0)];
   if(attack&&phase===2){ctx.canvas.weaponMuzzle={x:mouth[0]*spec.scale,y:mouth[1]*spec.scale,z:mouth[2]*spec.scale};const up=spec.skyward?[2.2,0,2.6]:[3,0,.2];for(let j=0;j<5;j++){const p=add(mouth,mul(up,j*1.1)),r=1+j*.45;orb(p,r,r*.9,r*.8,j%2?C.spore:C.sporeL,'glow');}}

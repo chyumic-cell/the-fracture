@@ -513,8 +513,9 @@ function assess(g,p,ctx,s){if(g.time<120||g.time<(s.assessAt||0))return;s.assess
  if(e){const n=Object.keys(e.failedSites||{}).length;if(n){e.failedSites={};actions.push('cleared '+n+' failed plans');}e.buildScans={};e.siteWalks={};e.routes={};}
  s.routePenalty={};
  if(opStuck){const ids=(op.ids||[]).filter(id=>g.entity(id));if(ids.length)g.order(ids,{kind:'stop'});p.operation=null;actions.push('called off a stalled operation');}
- // Idle workers with nothing gathered: send each to the nearest known deposit it can walk to.
- if(idle.length>=3){const known=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>100);let sent=0;
+ // Idle workers with nothing gathered: send each to the nearest known deposit it can walk to that has this side's own
+ // collector on it (nothing is mined without one; sending them to a bare deposit only left them standing there).
+ if(idle.length>=3){const known=Object.values(p.knowledge||{}).filter(n=>n.kind==='resource'&&n.amount>100&&g.entity(n.id)&&g.collectorOn(g.entity(n.id),p.id));let sent=0;
   for(const w of idle.slice(0,8)){const n=known.filter(n=>g.entity(n.id)?.amount>0).sort((a,b)=>dist(a,w)-dist(b,w)).find(n=>g.knownRoute?g.knownRoute(w,g.approach(w,n,.7)):true);if(n){g.order([w.id],{kind:'gather',target:n.id});sent++;}}
   if(sent)actions.push('sent '+sent+' idle workers to deposits');else if(workers.length&&idle.length>=workers.length*.5)actions.push('workers idle with no deposit in reach');}
  g.recordMatchEvent?.('situationAssessment',{owner:p.id,income,stock:p.stock.map(Math.round),workers:workers.length,idleWorkers:idle.length,population:pop,capacity:cap,army:ctx.military.length,rivalsFound:found,operation:op?{phase:op.phase,target:op.target?.id||null}:null,goal:e?.goal||null,actions});}

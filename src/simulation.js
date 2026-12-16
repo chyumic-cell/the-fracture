@@ -158,7 +158,16 @@ class Game{
  capacity(owner){const house=this.hasResearchKind(owner,'housing')?16:12;return Math.min(200,this.entitiesByKind('building').filter(e=>e.owner===owner&&e.hp>0&&e.progress>=1).reduce((n,e)=>n+(this.def(e).kind==='hq'?20:this.def(e).kind==='house'?house:0),0));}
  hasBuilding(owner,type){return this.entitiesByKind('building').some(e=>e.kind==='building'&&e.owner===owner&&e.type===type&&e.hp>0&&e.progress>=1);}
  affordable(owner,cost){return cost.every((v,i)=>this.players[owner].stock[i]>=v);}
- pay(owner,cost){if(!this.affordable(owner,cost))return false;const p=this.players[owner];cost.forEach((v,i)=>p.stock[i]-=v);p.spentTotal=(p.spentTotal||0)+cost.reduce((n,v)=>n+v,0);return true;}
+ // An AI side keeps an Ore floor (aiOreFloor, the price of an Ore collector): it never spends below it on anything but
+ // a new Ore collector, a deep mine, a market, or a worker when it has none. Ore is only mined at a collector, so a side
+ // that spends its last 65 Ore after its deposits run dry can never mine again (seen in a player's 35-minute game:
+ // three AIs stalled for good on 15-30 Ore beside hundreds of Oil). Human players have no floor.
+ oreFloorBlocks(owner,cost,d){const p=this.players[owner],floor=p?.aiOreFloor||0;if(!floor||!(cost?.[0]>0)||p.stock[0]-cost[0]>=floor)return false;
+  if(d&&['deepMine','market'].includes(d.kind))return false;
+  /* one new Ore collector at a time may use the floor; a second one while the first is still going up may not */
+  if(d?.kind==='extractor'&&d.resource==='ore'&&!this.entities.some(e=>e.owner===owner&&e.kind==='building'&&e.hp>0&&(e.progress??1)<1&&this.def(e)?.kind==='extractor'&&this.def(e)?.resource==='ore'))return false;
+  if(d?.worker&&!this.entities.some(e=>e.owner===owner&&e.kind==='unit'&&e.hp>0&&this.def(e)?.worker))return false;return true;}
+ pay(owner,cost,d){if(!this.affordable(owner,cost)||this.oreFloorBlocks(owner,cost,d))return false;const p=this.players[owner];cost.forEach((v,i)=>p.stock[i]-=v);p.spentTotal=(p.spentTotal||0)+cost.reduce((n,v)=>n+v,0);return true;}
  // Missing requirements named by type and by where the player gets each one.
  requirementLabels(owner,d,b){const p=this.players[owner],out=[],menu={hq:'Economy',house:'Economy',extractor:'Economy',market:'Economy',dock:'Economy',depot:'Economy',inf:'Military',armor:'Military',air:'Military',counter:'Military',support:'Military',lab:'Research',elite:'Research',defense:'Defense',wall:'Defense',trap:'Defense'},
   tech=r=>{const t=D.research[r],at=D.buildings[t?.building];return'Technology: '+(t?.name||r)+(at?' (research at '+at.name+')':'');};
@@ -170,7 +179,7 @@ class Game{
  if(kind==='research'&&(p.tech.includes(type)||this.entities.some(e=>e.owner===b.owner&&e.queue?.some(q=>q.type===type))))return{ok:false,reason:'Already researched or queued.'};
  if(kind==='extension'&&(b.extension||b.queue.some(q=>q.kind==='extension')))return{ok:false,reason:'One extension per production building.'};
  if(kind==='extension'&&!d.upgradeTo){const err=this.extensionPlacement(b,true);if(err)return{ok:false,reason:'Extension site: '+err};}
- if(kind==='unit'&&this.populationExact(b.owner)+d.pop*(d.brood||1)>this.capacity(b.owner)+1e-6&&!this.lastBuilderExempt(b.owner,d))return{ok:false,reason:'More population capacity needed.'};if((d.special||0)>p.special)return{ok:false,reason:'Needs '+d.special+' '+D.factions[p.faction].counter};if(!this.pay(b.owner,d.cost))return{ok:false,reason:'Insufficient resources.'};p.special-=d.special||0;b.queue.push({type,kind,remaining:d.time,total:d.time});if(kind==='extension'&&!d.upgradeTo){this.clearConstructionTrees(b.x+this.def(b).size+1.2,b.y,.5);this.rebuildNav();this.updateVision();}return{ok:true};}
+ if(kind==='unit'&&this.populationExact(b.owner)+d.pop*(d.brood||1)>this.capacity(b.owner)+1e-6&&!this.lastBuilderExempt(b.owner,d))return{ok:false,reason:'More population capacity needed.'};if((d.special||0)>p.special)return{ok:false,reason:'Needs '+d.special+' '+D.factions[p.faction].counter};if(!this.pay(b.owner,d.cost,d))return{ok:false,reason:'Insufficient resources.'};p.special-=d.special||0;b.queue.push({type,kind,remaining:d.time,total:d.time});if(kind==='extension'&&!d.upgradeTo){this.clearConstructionTrees(b.x+this.def(b).size+1.2,b.y,.5);this.rebuildNav();this.updateVision();}return{ok:true};}
  cancelQueue(bid,index){const b=this.entity(bid);if(!b||!b.queue||index<0||index>=b.queue.length)return false;const q=b.queue.splice(index,1)[0],d=(q.kind==='unit'?D.units:q.kind==='research'?D.research:D.extensions)[q.type],fraction=index===0?q.remaining/q.total:1;d.cost.forEach((v,i)=>this.players[b.owner].stock[i]+=v*fraction);this.players[b.owner].special+=d.special||0;return true;}
  cancelConstruction(bid){const b=this.entity(bid);if(!b||b.kind!=='building'||b.progress>=1)return false;if(b.pendingSite)return this.refundConstructionSite(b);this.def(b).cost.forEach((v,i)=>this.players[b.owner].stock[i]+=v*.75);b.hp=0;this.rebuildNav();return true;}
  demolish(ids,owner=0){let removed=0;const targets=ids.map(id=>this.entity(id)).filter(e=>e&&e.owner===owner&&['unit','building'].includes(e.kind));for(const e of targets){if(e.kind==='building'&&e.progress<1){this.cancelConstruction(e.id);}else{for(let i=(e.queue?.length||0)-1;i>=0;i--)this.cancelQueue(e.id,i);e.hp=0;e.demolished=true;}for(const u of this.entities)if(u.order?.target===e.id){u.order=null;u.path=[];u.destination=null;u.action='idle';}removed++;}if(removed){for(const k of Object.keys(this.controlGroups||{}))this.controlGroups[k]=this.controlGroups[k].filter(id=>this.entity(id));this.rebuildNav();this.updateVision();}return{ok:removed>0,removed,reason:removed?'':'Select your own units or buildings.'};}
@@ -228,8 +237,8 @@ class Game{
  // Building over the ground clears trees and the rubble of destroyed buildings alike.
  clearConstructionTrees(x,y,size){for(const e of this.entities)if(e.kind==='tree'&&e.hp>0&&dist(e,{x,y})<(e.size||.4)+size+.4)e.hp=0;if(this.ruins?.length)this.ruins=this.ruins.filter(r=>dist(r,{x,y})>=(r.size+size)/2+.3);}
  // A destroyed building leaves rubble that stays (decoration only: passable, no cover) until something is built
- // over it. Six kinds of ruin per building; hidden mines and barely started sites leave none.
- addRuin(e){const d=this.def(e);if(!d||d.kind==='trap'||(e.progress??1)<.3)return;this.ruins||=[];this.ruins.push({type:e.type,owner:e.owner,faction:e.campaignFaction||this.players[e.owner]?.faction,variant:e.id%6,x:e.x,y:e.y,size:d.size||1,at:this.time});if(this.ruins.length>600)this.ruins.shift();}
+ // over it. 64 ways to fall per building (src/ruins-art.js); hidden mines and barely started sites leave none.
+ addRuin(e){const d=this.def(e);if(!d||d.kind==='trap'||(e.progress??1)<.3)return;this.ruins||=[];this.ruins.push({type:e.type,owner:e.owner,faction:e.campaignFaction||this.players[e.owner]?.faction,variant:(Math.imul(e.id+1,2654435761)>>>0)%64,/* 64 ways to fall (see ruins-art.js) */x:e.x,y:e.y,size:d.size||1,at:this.time});if(this.ruins.length>600)this.ruins.shift();}
  // Push units out of a building's footprint so they don't get stuck inside.
  ejectUnitsFromBuilding(b){const d=this.def(b),r=d.size||1;for(const u of this.entities){if(u.kind!=='unit'||u.hp<=0||u.embarkedBy)continue;if(this.def(u)?.air)continue;const ux=Math.abs(u.x-b.x),uy=Math.abs(u.y-b.y);if(ux>=r+.5||uy>=r+.5)continue;// Unit is inside or very close to building footprint
   const spot=this.approach(u,b,1.5);if(spot&&!this.blocked(spot.x,spot.y,false,u.owner,true)){u.x=spot.x;u.y=spot.y;u.path=[];u.destination=null;u.stuck=0;}}}
@@ -261,7 +270,7 @@ class Game{
   const siteDef=D.buildings[type],pending=siteDef.kind==='wall'?!this.constructionSiteVisible(owner,Math.floor(x)+.5,Math.floor(y)+.5,.49):!this.constructionSiteVisible(owner,x,y,siteDef.size);if(!pending){const err=this.placement(type,owner,x,y,true);if(err)return{ok:false,reason:err};}
   const builders=workerIds.filter(id=>{const u=this.entity(id);return u?.owner===owner&&u.kind==='unit'&&(this.def(u)?.worker||this.def(u)?.builder);});
   if(!builders.length)return{ok:false,reason:'Select a worker.'};
-  const d=D.buildings[type];if(!this.pay(owner,d.cost))return{ok:false,reason:'Insufficient resources'};
+  const d=D.buildings[type];if(!this.pay(owner,d.cost,d))return{ok:false,reason:'Insufficient resources'};
   const b=this.spawnBuilding(type,owner,x,y);if(pending){b.pendingSite=true;b.reservedCost=[...d.cost];b.siteProgressAt=this.time;}else{this.clearConstructionTrees(x,y,d.size);this.rebuildNav();this.updateVision();}
   this.order(builders,{kind:'build',target:b.id});return{ok:true,building:b,pending};
  }
@@ -443,7 +452,7 @@ class Game{
  }
  return null;}
  order(ids,order){if(order.kind==='explore'){for(const id of ids){const u=this.entity(id);if(u?.kind!=='unit'||this.def(u).role!=='scout'||u.embarkedBy)continue;this.order([id],{kind:'stop'});u.autoExplore={visited:{},next:0};}return;}this.gatherIndex=null;const list=ids.map(id=>this.entity(id)).filter(e=>e?.kind==='unit');const facing=order.face??(list.length?Math.atan2((order.y??list[0].y)-list[0].y,(order.x??list[0].x)-list[0].x):0),slots=['move','attackMove','patrol'].includes(order.kind)?this.formationLayout(list,order.formation||'line',order,facing):[];const target=order.target?this.entity(order.target):null;
- list.forEach((u,i)=>{const d=this.def(u);if(['build','gather','repair','returnCargo'].includes(order.kind)&&!d.worker&&!(d.builder&&['build','repair'].includes(order.kind)))return;if(order.kind==='repair'&&d.mechanicalRepair&&target?.kind==='unit'&&this.def(target).biological!==false)return;if(order.kind==='gather'&&(!target||target.kind!=='resource'||!this.visible(u.owner,target)))return;if(order.kind==='attack'&&(!target||!this.visible(u.owner,target)||!this.hostile(u.owner,target.owner)))return;
+ list.forEach((u,i)=>{const d=this.def(u);if(['build','gather','repair','returnCargo'].includes(order.kind)&&!d.worker&&!(d.builder&&['build','repair'].includes(order.kind)))return;if(order.kind==='repair'&&d.mechanicalRepair&&target?.kind==='unit'&&this.def(target).biological!==false)return;if(order.kind==='gather'&&(!target||target.kind!=='resource'||!this.visible(u.owner,target)&&!this.known(u.owner,target)))return;/* a deposit once found can be worked from under the fog */if(order.kind==='attack'&&(!target||!this.visible(u.owner,target)||!this.hostile(u.owner,target.owner)))return;
  delete u.autoExplore;const continuingStrike=u.windup&&(['attackMove','patrol','hold'].includes(order.kind)||order.kind==='attack'&&order.target===u.windup.target)?u.windup:null;
  u.order=order.kind==='stop'?null:{...order};if(order.kind==='hold')u.stance='hold';if(['attack','attackMove','stop'].includes(order.kind))u.stance='normal';if(order.kind==='attack'&&target)u.order.lastSeen={x:target.x,y:target.y};u.path=[];u.destination=null;u.attackTarget=null;u.windup=continuingStrike;u.stuck=0;
  if(['move','attackMove','patrol'].includes(order.kind)){const slot=slots.find(s=>s.unit.id===u.id);u.order.x=clamp(slot?.x??order.x,1,this.n-1);u.order.y=clamp(slot?.y??order.y,1,this.n-1);u.order.face=slot?.face??facing;u.order.origin={x:u.x,y:u.y};}
@@ -677,7 +686,7 @@ class Game{
  this.projectiles=this.projectiles.filter(p=>p.elapsed<p.flight);for(const e of this.effects)e.time-=dt;this.effects=this.effects.filter(e=>e.time>0);if(this.entities.some(e=>e.hp<=0))this.entities=this.entities.filter(e=>e.hp>0);
  // Each AI still thinks every 0.2 s, but the players are spread across that interval instead of all
  // thinking in the same frame, where their costs stacked into one long hitch with four or more AIs.
- this.aiTick-=dt;const thinkers=this.players.filter(p=>p.ai);if(this.aiTick<=0){this.aiTick=.2;this.aiPhaseAt=this.time;}const phase=this.time-(this.aiPhaseAt??this.time);thinkers.forEach((p,k)=>{const due=k*.2/thinkers.length;if(p.aiRound!==this.aiPhaseAt&&phase>=due-1e-9){p.aiRound=this.aiPhaseAt;this.ai(p);}});
+ this.aiTick-=dt;const thinkers=this.players.filter(p=>p.ai);if(this.aiTick<=0){/* a long step can end the round before a later player's turn: with four AIs and 0.1 s steps the fourth never thought at all. Nobody misses a round. */if(this.aiPhaseAt!==undefined)for(const p of thinkers)if(p.aiRound!==this.aiPhaseAt){p.aiRound=this.aiPhaseAt;this.ai(p);}this.aiTick=.2;this.aiPhaseAt=this.time;}const phase=this.time-(this.aiPhaseAt??this.time);thinkers.forEach((p,k)=>{const due=k*.2/thinkers.length;if(p.aiRound!==this.aiPhaseAt&&phase>=due-1e-9){p.aiRound=this.aiPhaseAt;this.ai(p);}});
  if(this.campaign)campaignAPI().update(this,dt);
  else if(this.time>3){const alive=new Set(this.entities.filter(e=>this.countsForElimination(e)&&this.players[e.owner].defeatedAt==null).map(e=>this.players[e.owner].team));if(alive.size<=1){this.winner=alive.size?[...alive][0]:-1;this.say('Match concluded.');}}
  }

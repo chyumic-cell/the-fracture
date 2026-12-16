@@ -514,10 +514,11 @@ function step(g,p,ctx={}){
  const isCollector=b=>['extractor','deepMine'].includes(definition(b)?.kind),incomeBuilt=buildings.some(isCollector),oreCollectors=buildings.filter(b=>isCollector(b)&&definition(b)?.resource==='ore'),oreUnder=oreCollectors.map(b=>g.entities.filter(n=>n.kind==='resource'&&n.resource===0&&Math.max(Math.abs(n.x-b.x),Math.abs(n.y-b.y))<1.05)),renewableOre=oreCollectors.some((b,i)=>definition(b).kind==='deepMine'||!oreUnder[i].length),collectorOreLeft=oreUnder.flat().reduce((t,n)=>t+(n.amount||0),0),oreBuilt=renewableOre||collectorOreLeft>150,oreRunningOut=!renewableOre&&collectorOreLeft<400;
  // A collector on a nearly worked-out deposit no longer counts: Ore is then held for the next collector, so the
  // economy can move on rather than spend its last Ore and stall with idle workers.
- const oreCollectorDef=f.buildings.find(b=>b.kind==='extractor'&&b.resource==='ore'),firstSite=oreBuilt&&!oreRunningOut||!oreCollectorDef?null:nodes.filter(n=>n.resource===0&&n.amount>150&&!dangerous(n,5)&&!g.entities.some(b=>b.kind==='building'&&b.owner!==p.id&&b.hp>0&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).sort((a,b)=>distance(a,home)-distance(b,home)).slice(0,3).find(n=>safeRoute(home,n));
+ const oreCollectorDef=f.buildings.find(b=>b.kind==='extractor'&&b.resource==='ore'),firstSite=oreBuilt&&!oreRunningOut||!oreCollectorDef?null:nodes.filter(n=>n.resource===0&&n.amount>150&&!dangerous(n,5)&&!((state.failedSites['first-income:'+n.id]||0)>time)&&!g.entities.some(b=>b.kind==='building'&&b.owner!==p.id&&b.hp>0&&Math.max(Math.abs(b.x-n.x),Math.abs(b.y-n.y))<1.05)).sort((a,b)=>distance(a,home)-distance(b,home)).slice(0,3).find(n=>safeRoute(home,n));
  // No usable known Ore while it runs out: workers go looking (see scout in ai.js) instead of standing idle.
  // A first site that cannot be built until more of it is seen (on a plateau above the workers) also calls for searching:
  // the scouts chart the way up to it.
+ p.aiOreFloor=oreCollectorDef?oreCollectorDef.cost[0]:0;/* never spend the next Ore collector's price: see oreFloorBlocks in simulation.js */
  p.aiOreSearch=!!oreCollectorDef&&(!oreBuilt||oreRunningOut)&&(!firstSite||!oreBuilt&&(state.failedSites['first-income:'+firstSite.id]||0)>time);
  if(firstSite)plan({kind:'build',def:oreCollectorDef,near:firstSite,priority:150,key:'first-income:'+firstSite.id,income:true});
  const dockDef=f.buildings.find(b=>b.kind==='dock'),shipDef=D.units[f.id+'_transport_ship'],crossingOre=(dockDef&&!buildings.some(b=>definition(b)?.kind==='dock')?dockDef.cost[0]:0)+(shipDef&&!own.some(u=>definition(u)?.transport)?shipDef.cost[0]:0);
@@ -826,7 +827,10 @@ function step(g,p,ctx={}){
  // The first collector is the income every reserve depends on, so no reserve may veto it.
  const mayBuy=action&&keepsFloor(action)&&(action.key?.startsWith('first-income:')||oreReserve&&!firstSite&&(action.def.kind==='dock'||D.units[action.def.id]?.transport)||missionCritical(action)||!config.macroForecast||firstCrossing||protectedSpend(p,action.def)||fundedHousing||!sustainable.bootstrap&&['hq','inf'].includes(action.def.kind));
  function attempt(a){
-  if(a.kind==='build')return buildAction(a);
+  // A site that cannot be built (another side's building in the way, no free edge) is set aside for a minute, so the
+  // plan moves on to the next deposit instead of choosing the same impossible site every ten seconds (a player's game:
+  // an Infernal AI did that for twenty minutes beside 92 Ore). Not when merely short of money or still looking.
+  if(a.kind==='build'){const ok=buildAction(a);if(!ok&&a.near&&!a.looking&&a.def&&g.affordable(p.id,a.def.cost)&&!g.missing(p.id,a.def).length)state.failedSites[a.key]=Math.max(state.failedSites[a.key]||0,time+60);return ok;}
   if(a.kind==='deep'){const w=builder(a.near);return !!(w&&g.build(a.def.id,p.id,a.near.x,a.near.y,[w.id]).ok);}
   const b=a.building||ready.find(b=>b.type===a.def.building&&queueOf(b).length===0);return !!(b&&queueOf(b).length<2&&g.affordable(p.id,a.def.cost)&&g.queue(b.id,a.def.id,a.kind).ok);
  }

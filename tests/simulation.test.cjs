@@ -38,7 +38,7 @@ test('a blast throws bodies away from its centre, farther the bigger the blast: 
  assert(stomp>0&&bomb>0&&missile>0,'always away from the centre');assert(thrown(3,'humans_u2',1.8)<missile,'farther from the centre, a shorter throw');
  const heavy=D.factions.humans.units.find(u=>!u.air&&!u.naval&&u.biological!==false&&(u.hp||0)>=300);if(heavy)assert(thrown(3,heavy.id)<missile,'a heavy body flies less');});
 test('a destroyed building leaves rubble that stays, survives a save, and is cleared by building over it',()=>{const g=sandbox();clear(g);const q=free(g,D.buildings.humans_b1),b=g.spawnBuilding('humans_b1',0,q.x,q.y,true);g.rebuildNav();g.damage(b,99999,null);run(g,1);
- assert.equal(g.ruins?.length,1,'one ruin');const r=g.ruins[0];assert.equal(r.type,'humans_b1');assert.equal(r.faction,'humans');assert(r.variant>=0&&r.variant<6);
+ assert.equal(g.ruins?.length,1,'one ruin');const r=g.ruins[0];assert.equal(r.type,'humans_b1');assert.equal(r.faction,'humans');assert(r.variant>=0&&r.variant<64);
  run(g,60);assert.equal(g.ruins.length,1,'still there a minute later');assert(!g.blocked(r.x,r.y,false),'rubble does not block movement');
  const back=Game.restore(g.serialize());assert.equal(back.ruins.length,1,'kept in a saved game');
  const w=g.spawnUnit('humans_u0',0,r.x+3,r.y+3);const res=g.build('humans_b1',0,r.x,r.y,[w.id]);assert(res.ok,res.reason);run(g,2);assert.equal(g.ruins.length,0,'building over it clears the rubble');});

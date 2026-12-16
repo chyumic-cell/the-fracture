@@ -151,7 +151,7 @@ class SpriteMesh{
    return[x,y,Math.max(z<0?z*.1:z,0)];}
   // A ground insect dies like a dead spider: the legs buckle and the body drops, then it rolls over onto its
   // back (not quite square) while the legs draw in toward the belly and curl up over it.
-  if(kind==='bug'&&!this.unit?.air){const legH=H*.42,buckle=g(0,.3),roll=g(.2,.85),curl=g(.3,1),drop=legH*.45*buckle;
+  if(kind==='bug'&&!this.unit?.air){const legH=H*.42,buckle=g(0,.18),roll=g(.08,.6),curl=g(.1,.7),drop=legH*.7*buckle;/* all of it within the fall: legs give way at once, on its back by mid-fall */
    if(z<legH){const t=(legH-z)/legH;/* 0 at the hip, 1 at the foot */y=y*(1-.7*t*curl);x=x*(1-.35*t*curl);z=z+(legH-z)*.6*curl;}
    z-=drop;const r=roll*Math.PI*.88*(this.fallVariant?1:-1),zc=(H-drop)*.5,c=Math.cos(r),sn=Math.sin(r),ry=y,rz=z-zc;
    y=ry*c-rz*sn;z=zc+ry*sn+rz*c;return[x,y,Math.max(0,z)];}

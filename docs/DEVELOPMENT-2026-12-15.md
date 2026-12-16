@@ -353,10 +353,20 @@ Asked for by the player: deaths that look like a body actually falling in battle
   - bugs hollow into a cracked, greying exoskeleton that loses its legs;
   - every team colour browns to the same blackish-brown, so remains stop drawing the eye;
   - the remains sink into the ground and are gone at ten minutes.
+- **Every kind of unit has its own rule** (`fallKind` in `src/sprite-mesh.js`, shared by the corpse drawing in `src/app.js`; `corpseOf` in `src/simulation.js` mirrors it):
+  - *Living fliers* (harpies, gargoyles, the Broom Rider, spore fliers, the Winged Hunter) fall as bodies. Their wings fold flat on the ground and do not roll up with the body. They drop without smoke and raise dust, not flame.
+  - *Great birds* (Roc and Condor carriers, Condor Spear Rider) fall like beasts, and their wing bones lie flat inside the body's outline.
+  - *Flying insects* fold their wings down flat; the wings tear away first as they decay.
+  - *Spirits* (Ghost Scout, Wraith) fall, then thin to nothing within half a minute, leaving no skeleton.
+  - *Carts* (the merchants of six civilizations): the trader falls as a body and becomes a skeleton beside the cart; the cart rolls onto its side as one solid object and weathers.
+  - The human Merchant's truck and the Spell Artillery break apart as machines.
+  - The Dragon Sage and the Prowler fall as people, not beasts.
+  - Balloons, skyships and carriages built as craft still crash, burn and rust.
 - **Smoothness.** A fall has ten stages drawn in advance, timed like gravity (slow, then fast) over 0.75 s. The fall never runs ahead of the stages the background workers have finished, so the first death of a unit type from a new direction can stretch slightly but never jumps. Until anything is ready, an already drawn picture of the unit tips over instead of a blank. Fresh bones start stained dark and bleach slowly, so the change from body to skeleton is gradual.
 - **Limits.** At most 350 bodies at a time, oldest first.
 
 Checked:
 - A test in `tests/simulation.test.cjs` covers the ten-minute lifetime, the fall direction, shell throws landing on dry ground, and tanks never being thrown.
 - In-game play-test sweep: every unit of all twelve civilizations killed from eight directions, by rifle fire and by tank shells. For each one, sixteen moments of the fall (0.05 s to 1.2 s) and one picture per minute of decay were inspected. Fixes from the sweep: units that blinked out while their first fall stage was drawn, hover drones that stayed upright, and the sudden bright skeleton at about three minutes.
-- Not yet tuned: every unit by hand. Mounted riders, transports and flying carriers use the general rules. Flying insects keep their wings until they fade. The general rules looked acceptable in the sweep.
+- A second full sweep (12 civilizations, about 180 units) followed the fixes above and found no further problems. It also exposed an older bug in `src/identity-art.js`: some armoured figures read their hand positions before they were set. That threw an error that stopped all drawing; it is now fixed.
+- Limits: the death look is drawn from each unit's own model by general rules, not hand-animated per unit. Bodies are not thrown or split per limb.

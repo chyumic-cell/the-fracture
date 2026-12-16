@@ -356,6 +356,7 @@ for(const side of [-1,1]){mesh.material('metal');const shoulder=d.role==='heavy'
   }
   if(d.worker){mesh.material('cloth');mesh.box(-5,0,h*.44+zz,2.2,3.8,8,'#827557');mesh.material('metal');for(let j=0;j<3;j++){mesh.seg([-7,-2+j*2,h*.46+zz],[-7,-2+j*2,h*.7+zz],'#bac2ac',.7);mesh.box(-7,-2+j*2,h*.69+zz,.6,1,1.5,'#677a72');}}
  }
+ let hands=[];/* declared before the armour below reads it; filled in after the body is built */
  if(kind==='reptilian'&&!d.worker){
   const tac='#111315',tacL='#1a1d1f',tacD='#0a0c0e',strap='#2a3230',olive='#363d33';
   mesh.material('metal');for(const side of [-1,1]){const kg=(action==='walk'||action==='walkReady')?root.FractureMotion.step(frame,side<0?.5:0,7.5):{x:0,lift:0};
@@ -405,7 +406,7 @@ for(const side of [-1,1]){mesh.material('metal');const shoulder=d.role==='heavy'
   if(robe){for(const side of [-1,1]){mesh.material('cloth');mesh.seg([width*.83,side*(width+1.5),zz+4],[width*.68,side*(width*.82),h*.43+zz],trim,.9);for(let j=0;j<4;j++){const z=zz+6+j*2;mesh.seg([width*.82,side*(width+.5),z],[width*.82,side*(width-1),z+1],tint(trim,-16),.4);}}}
   if(d.worker){mesh.material('wood');mesh.seg([-3,width+1,h*.4+zz],[-4,width+1,h*.64+zz],'#9a835d',.9);mesh.material('metal');mesh.box(-4,width+1,h*.65+zz,1.8,.7,1.4,'#b4b8a6');}
  }
- let hands=[];for(const side of [-1,1]){const bowPose=(att||ready)&&/Archer/.test(d.name),ranged=d.range>2&&!/Thrower|Slinger|Hexer/.test(d.name),alert=att||ready;
+ hands=[];for(const side of [-1,1]){const bowPose=(att||ready)&&/Archer/.test(d.name),ranged=d.range>2&&!/Thrower|Slinger|Hexer/.test(d.name),alert=att||ready;
  const restHand=[2-((action==='walk'||action==='walkReady')?root.FractureMotion.step(frame,side<0?.5:0,small?5.5:7.5).x*.42:0),side*(width+2),zz+h*.36];
  const hand=action==='worship'?[6,side*1.3,zz+h*.7]:bowPose?[side===1?18:att?[15,8,18,15][phase]:15,4,zz+h*.7]:alert&&ranged?[side===1?8:(att?[14,10,19,14][phase]:16),4,zz+h*.69+(att?[1,2,-2,0][phase]:0)]:alert?[ready?9:[5,-4,22,12][phase],side*(width+2),zz+h*.55+swing]:work?[8,side*(width+2),zz+h*.55+swing]:restHand;
  if(side===-1&&(/Shield|Guardian|Knight|Legionnaire|Flameguard/.test(d.name)||['Spellguard','Spear Warrior','Greater Demon'].includes(d.name))){hand[0]=3;hand[1]=-width-3;hand[2]=h*.6+zz;}

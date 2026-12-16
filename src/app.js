@@ -108,7 +108,7 @@ const corpseFadeCache=new Map(),corpsePrefetched=new Set();
 function corpseFaded(hex,stage){const key=hex+stage;if(corpseFadeCache.has(key))return corpseFadeCache.get(key);const c=hex.slice(1,7).match(/../g).map(x=>parseInt(x,16)),t=[46,36,27],k=[.72,.88,.96,1,1][stage-1]??1,out='#'+c.map((v,i)=>Math.round(v+(t[i]-v)*k).toString(16).padStart(2,'0')).join('');corpseFadeCache.set(key,out);return out;}
 // A plume of smoke rising from (x,y): soft puffs that swell, drift and thin out; strength 0-1 fades it away.
 function smokePlume(ctx,x,y,vs,age,strength,rise=46){if(strength<=0)return;for(let i=0;i<7;i++){const ph=(age*.32+i/7)%1,a=(1-ph)*(.25+.3*(1-ph))*strength;ctx.globalAlpha=a;ctx.fillStyle=i%3===0?'#2a2725':i%3===1?'#3e3a37':'#55504b';ctx.beginPath();ctx.ellipse(x+Math.sin(i*1.9+age*.7)*3*vs+ph*12*vs,y-ph*rise*vs,(3+ph*9)*vs,(2.4+ph*6.5)*vs,0,0,Math.PI*2);ctx.fill();}}
-function corpseWreck(d){const n=d.name||'';return d.faction==='machines'||d.naval||d.air&&!/Dragon|Drake|Wyvern|Harpy|Gargoyle|Condor|Roc|Hunter|Stinger|Scout|Flyer/.test(n)||['tank','siege'].includes(d.role)&&d.biological===false||d.biological!==true&&FractureSpriteMesh.wreckName.test(n);}
+function corpseWreck(d){/* one rule for the mesh and the corpse effects */return FractureSpriteMesh.prototype.fallKind.call({unit:d})==='wreck';}
 function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFaction||game.players[e.owner].faction];if(!d||!f)return;// bodies lying straight toward or away from the viewer read as standing, so those turn an eighth aside
  const orig=e,fd=((Math.round((e.face||0)/(Math.PI/4))%8)+8)%8;if(fd%4===1)e=Object.assign(Object.create(e),{face:(fd+(((e.x*3+e.y*5)|0)%2?1:-1))*Math.PI/4});
  const vs=unitScale(d,e),life=e.max||600,rawAge=Math.max(0,life-e.time),colour=colors[e.owner]||'#a4b17d',wreck=corpseWreck(d),v=e.variant??(Math.floor(e.x*7.3+e.y*13.1)%2+2)%2,fly=e.fly||0,crash=d.air&&!d.naval?1.1:0,age=rawAge;
@@ -126,10 +126,14 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
   smokePlume(ctx,0,-14*vs+down*down*10*vs,vs,age,Math.min(1,sa/2)*(1-down),56);
   ctx.restore();return;}
  // An aircraft or flying creature falls out of the sky spinning, then bursts on the ground.
- if(d.air&&age<1.1){const k=age/1.1;ctx.translate(Math.sin(k*3)*4*vs,k*k*30*vs);ctx.rotate((v?1:-1)*k*k*1.4);draw(FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour),1);
-  ctx.restore();ctx.save();ctx.translate(p.x,p.y);ctx.scale(zoom,zoom);ctx.translate(Math.sin(k*3)*4*vs,k*k*30*vs);for(let i=0;i<8;i++){const b=i/8,a=(1-b)*.5*Math.min(1,k*4);ctx.globalAlpha=a;ctx.fillStyle=i%2?'#2c2927':'#45413d';ctx.beginPath();ctx.ellipse(-4*vs-b*10*vs,-24*vs-b*(14+k*20)*vs,(3+b*6)*vs,(2.5+b*4)*vs,0,0,Math.PI*2);ctx.fill();}ctx.restore();return;}
- if(d.air&&age<2.6){const k=(age-1.1)/1.5;ctx.save();ctx.globalAlpha=(1-k)*.9;ctx.fillStyle=k<.3?'#ffcf6a':'#e0622a';ctx.beginPath();ctx.ellipse(0,-6*vs,(10+k*14)*vs,(6+k*8)*vs,0,0,Math.PI*2);ctx.fill();ctx.restore();}
- const fade=age>life-150?Math.max(0,(life-age)/150):1;
+ const craft=wreck;
+ if(d.air&&age<1.1){const k=age/1.1;ctx.translate(Math.sin(k*3)*4*vs,k*k*30*vs);ctx.rotate((v?1:-1)*k*k*1.4);let pic=null;for(let dd=0;dd<8&&!pic;dd++){const kk=['u',artId,(+dirKey+dd)%8,'idle',0,0].join();if(art.cache.has(kk))pic=art.cache.get(kk);}draw(FractureArt.paintOwner(pic||art.unit(d,f,e.face,'idle',0),colour),1);
+  /* only a machine trails smoke; a creature just drops */
+  ctx.restore();if(!craft)return;ctx.save();ctx.translate(p.x,p.y);ctx.scale(zoom,zoom);ctx.translate(Math.sin(k*3)*4*vs,k*k*30*vs);for(let i=0;i<8;i++){const b=i/8,a=(1-b)*.5*Math.min(1,k*4);ctx.globalAlpha=a;ctx.fillStyle=i%2?'#2c2927':'#45413d';ctx.beginPath();ctx.ellipse(-4*vs-b*10*vs,-24*vs-b*(14+k*20)*vs,(3+b*6)*vs,(2.5+b*4)*vs,0,0,Math.PI*2);ctx.fill();}ctx.restore();return;}
+ if(d.air&&age<2.6){const k=(age-1.1)/1.5;ctx.save();ctx.globalAlpha=(1-k)*(craft?.9:.45);ctx.fillStyle=!craft?'#8a7a62':k<.3?'#ffcf6a':'#e0622a';/* a creature raises dust where it lands, a machine bursts into flame */ctx.beginPath();ctx.ellipse(0,-6*vs,(10+k*14)*vs,(6+k*8)*vs,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+ const spirit=/Ghost|Wraith|Spectre|Specter|Phantom|Banshee|Shade|Spirit/.test(d.name||'')&&d.biological!==false;
+ /* a spirit has no flesh or bones to leave: it falls, then thins away to nothing within half a minute */
+ const fade=spirit?Math.max(0,1-Math.max(0,age-3)/25):age>life-150?Math.max(0,(life-age)/150):1;if(fade<=0){ctx.restore();return;}
  // A dark stain where the body lies: grows over the first minutes and is the last thing to go.
  if(age>20&&!wreck){ctx.globalAlpha=Math.min(.2,(age-20)/500)*fade;ctx.fillStyle=wreck?'#1d1a17':'#2e2219';ctx.beginPath();ctx.ellipse(0,-1*vs,16*vs,7*vs,0,0,Math.PI*2);ctx.fill();}
  // A wreck throws pieces about (more and farther after a shell), smokes for half a minute; the pieces rust with it.
@@ -160,7 +164,7 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
  // Fresh for 40 s; bruised and browning by 2 min; flesh going and clothes tearing by 3.5 min; a skeleton in
  // sagging rags by 5 min; old bones and scraps by 7.5 min; then it sinks into the ground and is gone at 10.
  const sink=age>420?Math.min(1,(age-420)/180)*2.2*vs:0;ctx.translate(0,sink);
- const marks=[40,130,220,300,380,460],img=s=>{for(let j=s;j>=0;j--){const im=j===0?get('dead',v):get('remains',v*5+j-1,corpseFaded(colour,j));if(im)return im;}return get('fall',v*10+9)||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour);};
+ const marks=spirit?[1e9,1e9,1e9,1e9,1e9,1e9]:[40,130,220,300,380,460],img=s=>{for(let j=s;j>=0;j--){const im=j===0?get('dead',v):get('remains',v*5+j-1,corpseFaded(colour,j));if(im)return im;}return get('fall',v*10+9)||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour);};
  let from=0,to=0,k=0;if(age>=marks[0]){const n=marks.findIndex(m=>age<m);if(n<0){from=to=5;}else{from=n-1;to=n;k=(age-marks[n-1])/(marks[n]-marks[n-1]);}}
  if(to<5&&age>marks[0]-30)img(Math.min(5,to+1));/* ask for the next stage ahead of time */
  if(k>0&&to!==from){draw(img(to),fade);draw(img(from),fade*(1-k));}else draw(img(from),fade);

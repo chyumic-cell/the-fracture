@@ -446,3 +446,9 @@ The player found Symbiote units hard to make out in play: at about 30 pixels tal
   - Root Colossus: horns, tusks.
 - The Prowler is unchanged.
 - Not yet reviewed in a full played match at every zoom level.
+
+## Burst shots drawn behind the shooter (2026-12-16)
+
+- Units that fire 3-round bursts (heavy role and Gunner/Gunship names, e.g. Thrall Enforcer, Heavy Gunner) queue the 2nd and 3rd rounds with a negative `elapsed` (0.08 s and 0.16 s delay). The renderer drew them during that wait. Their flight fraction was then negative, so they appeared half to a full flight length behind the shooter and lifted above its head. app.js now skips projectiles with `elapsed<0`.
+- Checked by freezing a Thrall Enforcer mid-burst in three directions.
+- Muzzle positions themselves were right: the Thrall Enforcer fires from its gun barrel (same point as the Human Rifleman), and the Subjugator casts from the top of its staff, above its head, by design.

@@ -9,7 +9,7 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 function render(ctx,d,f,angle,action,frame){
  const type=roster[d.name];
  if(!type||d.faction!=='reptilians'||d.campaignEmperor||d.air||d.naval)return false;
- const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,action==='dead').pose(d,action,frame);
+ const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,(action==='dead'||action==='remains')).pose(d,action,frame);
  const tint=root.FractureArt.tint,use=m=>M.material(m);
  const box=(x,y,z,w,l,h,c,m='metal')=>{use(m);M.box(x,y,z,w,l,h,c);};
  const tube=(a,b,w,c,m='metal')=>{use(m);M.seg(a,b,c,w);};

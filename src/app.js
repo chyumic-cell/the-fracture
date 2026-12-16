@@ -97,7 +97,74 @@ function pick(x,y){let best=null,score=Infinity;const collectors=game.entities.f
 
 function drawGround(){const n=game.n,v=viewport();if(terrain.draw){terrain.draw(ctx,cam,zoom,v);return;}ctx.drawImage(terrain,(-n*24-48-cam.x)*zoom+v.w/2,(-40-cam.y)*zoom+v.h/2+v.top,terrain.width*zoom,terrain.height*zoom);}
 
-function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFaction||game.players[e.owner].faction],vs=unitScale(d,e),age=Math.max(0,(e.max||10)-e.time),fall=Math.min(1,age/.7);ctx.save();ctx.translate(p.x,p.y);ctx.scale(zoom,zoom);ctx.globalAlpha=Math.min(1,e.time/2);if(fall<1){const recoil=Math.min(1,fall/.2),buckle=Math.max(0,Math.min(1,(fall-.15)/.3)),slam=Math.max(0,Math.min(1,(fall-.45)/.55)),sr=recoil*recoil,sb=buckle*buckle*(3-2*buckle),ss=slam*slam;const tipDir=e.face>=2&&e.face<=5?-1:1;ctx.translate(tipDir*sr*2.5,-sr*3+sb*6+ss*4);ctx.rotate((sr*.12+sb*.35+ss*.55)*tipDir);ctx.scale(1+sr*.06-ss*.28,1-sb*.18-ss*.42);ctx.drawImage(FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colors[e.owner]||'#a4b17d'),-44.8*vs,-69.6*vs,89.6*vs,89.6*vs);}else{ctx.drawImage(FractureArt.paintOwner(art.unit(d,f,e.face,'dead',0),colors[e.owner]||'#a4b17d'),-44.8*vs,-69.6*vs,89.6*vs,89.6*vs);}ctx.restore();}
+// Deaths (16 December 2026). A body topples about its feet (three drawn stages, gravity-style: slow then fast),
+// lands with a small bounce and a puff of dust, and lies as it fell. Over ten minutes it decomposes very gradually:
+// the body darkens and loses its colour while bones show through, then bleached bones slowly fade and sink into
+// a dark patch of ground. Machines, vehicles and ships tip over as wrecks, rust and char, and settle into the ground.
+const corpseTints=new WeakMap();
+function corpseTint(img,level){if(!level)return img;let list=corpseTints.get(img);if(!list){list=[];corpseTints.set(img,list);}if(list[level])return list[level];const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d'),k=level/8;x.filter='brightness('+(1-k*.55)+') saturate('+(1-k*.8)+') sepia('+(k*.55)+')';x.drawImage(img,0,0);return list[level]=c;}
+// a uniform's team colour fading and browning as it rots
+const corpseFadeCache=new Map(),corpsePrefetched=new Set();
+function corpseFaded(hex,stage){const key=hex+stage;if(corpseFadeCache.has(key))return corpseFadeCache.get(key);const c=hex.slice(1,7).match(/../g).map(x=>parseInt(x,16)),t=[46,36,27],k=[.72,.88,.96,1,1][stage-1]??1,out='#'+c.map((v,i)=>Math.round(v+(t[i]-v)*k).toString(16).padStart(2,'0')).join('');corpseFadeCache.set(key,out);return out;}
+// A plume of smoke rising from (x,y): soft puffs that swell, drift and thin out; strength 0-1 fades it away.
+function smokePlume(ctx,x,y,vs,age,strength,rise=46){if(strength<=0)return;for(let i=0;i<7;i++){const ph=(age*.32+i/7)%1,a=(1-ph)*(.25+.3*(1-ph))*strength;ctx.globalAlpha=a;ctx.fillStyle=i%3===0?'#2a2725':i%3===1?'#3e3a37':'#55504b';ctx.beginPath();ctx.ellipse(x+Math.sin(i*1.9+age*.7)*3*vs+ph*12*vs,y-ph*rise*vs,(3+ph*9)*vs,(2.4+ph*6.5)*vs,0,0,Math.PI*2);ctx.fill();}}
+function corpseWreck(d){const n=d.name||'';return d.faction==='machines'||d.naval||d.air&&!/Dragon|Drake|Wyvern|Harpy|Gargoyle|Condor|Roc|Hunter|Stinger|Scout|Flyer/.test(n)||['tank','siege'].includes(d.role)&&d.biological===false||d.biological!==true&&FractureSpriteMesh.wreckName.test(n);}
+function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFaction||game.players[e.owner].faction];if(!d||!f)return;// bodies lying straight toward or away from the viewer read as standing, so those turn an eighth aside
+ const orig=e,fd=((Math.round((e.face||0)/(Math.PI/4))%8)+8)%8;if(fd%4===1)e=Object.assign(Object.create(e),{face:(fd+(((e.x*3+e.y*5)|0)%2?1:-1))*Math.PI/4});
+ const vs=unitScale(d,e),life=e.max||600,rawAge=Math.max(0,life-e.time),colour=colors[e.owner]||'#a4b17d',wreck=corpseWreck(d),v=e.variant??(Math.floor(e.x*7.3+e.y*13.1)%2+2)%2,fly=e.fly||0,crash=d.air&&!d.naval?1.1:0,age=rawAge;
+ // Only pictures already drawn are shown: a frame still being drawn in the background would otherwise be
+ // replaced by the unit standing up. The body holds its previous stage until the next one is ready.
+ const dirKey=((Math.round((e.face||0)/(Math.PI/4))%8)+8)%8,artId=d.modelOf&&D.units[d.modelOf]?d.modelOf:d.id,
+  get=(a,fr,tint)=>{const raw=art.unit(d,f,e.face,a,fr);if(!art.cache.has(['u',artId,dirKey,a,fr,0].join()))return null;return FractureArt.paintOwner(raw,tint||colour);};
+ const draw=(img,a)=>{if(!img||a<=0)return;ctx.globalAlpha=a;ctx.drawImage(img,-44.8*vs,-69.6*vs,89.6*vs,89.6*vs);};
+ ctx.save();ctx.translate(p.x,p.y);ctx.scale(zoom,zoom);
+ // A ship founders: it lists and settles for a few seconds, then slides under, its outline sinking below the
+ // waterline, cut off cleanly at the water and fading; after about a minute there is nothing left.
+ // an aircraft shot down over water hits the sea (crash below) and sinks the same way
+ if((d.naval||e.sinks)&&!(d.air&&age<1.1)){const sa=d.air?age-1.1:age,img=(d.air?get('dead',v):null)||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour),list=Math.min(1,sa/6),down=Math.max(0,Math.min(1,(sa-6)/50)),H=60*vs;
+  ctx.save();ctx.beginPath();ctx.rect(-80*vs,-120*vs,160*vs,120*vs+2*vs);ctx.clip();ctx.translate(0,down*down*H*.9);ctx.rotate((list*.32+down*.3)*(v?1:-1));ctx.globalAlpha=1-down;ctx.drawImage(img,-44.8*vs,-69.6*vs,89.6*vs,89.6*vs);ctx.restore();
+  smokePlume(ctx,0,-14*vs+down*down*10*vs,vs,age,Math.min(1,sa/2)*(1-down),56);
+  ctx.restore();return;}
+ // An aircraft or flying creature falls out of the sky spinning, then bursts on the ground.
+ if(d.air&&age<1.1){const k=age/1.1;ctx.translate(Math.sin(k*3)*4*vs,k*k*30*vs);ctx.rotate((v?1:-1)*k*k*1.4);draw(FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour),1);
+  ctx.restore();ctx.save();ctx.translate(p.x,p.y);ctx.scale(zoom,zoom);ctx.translate(Math.sin(k*3)*4*vs,k*k*30*vs);for(let i=0;i<8;i++){const b=i/8,a=(1-b)*.5*Math.min(1,k*4);ctx.globalAlpha=a;ctx.fillStyle=i%2?'#2c2927':'#45413d';ctx.beginPath();ctx.ellipse(-4*vs-b*10*vs,-24*vs-b*(14+k*20)*vs,(3+b*6)*vs,(2.5+b*4)*vs,0,0,Math.PI*2);ctx.fill();}ctx.restore();return;}
+ if(d.air&&age<2.6){const k=(age-1.1)/1.5;ctx.save();ctx.globalAlpha=(1-k)*.9;ctx.fillStyle=k<.3?'#ffcf6a':'#e0622a';ctx.beginPath();ctx.ellipse(0,-6*vs,(10+k*14)*vs,(6+k*8)*vs,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+ const fade=age>life-150?Math.max(0,(life-age)/150):1;
+ // A dark stain where the body lies: grows over the first minutes and is the last thing to go.
+ if(age>20&&!wreck){ctx.globalAlpha=Math.min(.2,(age-20)/500)*fade;ctx.fillStyle=wreck?'#1d1a17':'#2e2219';ctx.beginPath();ctx.ellipse(0,-1*vs,16*vs,7*vs,0,0,Math.PI*2);ctx.fill();}
+ // A wreck throws pieces about (more and farther after a shell), smokes for half a minute; the pieces rust with it.
+ if(wreck&&e.debris){const n=e.debris,rust=Math.min(1,age/450),mixc=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
+  for(let i=0;i<n;i++){const h1=((e.x*977+e.y*613+i*131)%1+1)%1,h2=((e.x*373+e.y*811+i*719)%1+1)%1,ang=h1*Math.PI*2,dist=(.35+h2*.8)*(e.heavy?1.7:1),k=Math.min(1,age/.6),
+   ox=Math.cos(ang)*dist*22*vs*k,oy=Math.sin(ang)*dist*11*vs*k-Math.sin(k*Math.PI)*dist*14*vs,sz=(1.6+h2*2.4)*vs;
+   ctx.globalAlpha=fade;ctx.fillStyle=i%4===0?mixc([120,120,118],[96,84,66],rust*.8):mixc([70,72,76],[104,58,32],rust);ctx.save();ctx.translate(ox,oy);ctx.rotate(h1*6+(1-k)*8);ctx.beginPath();ctx.moveTo(-sz,-sz*.4);ctx.lineTo(sz*.7,-sz*.6);ctx.lineTo(sz,sz*.3);ctx.lineTo(-sz*.5,sz*.5);ctx.closePath();ctx.fill();ctx.restore();}}
+ // a downed aircraft burns for a while and smokes longer
+ if(d.air&&wreck&&!e.sinks){
+  if(age<25){for(let i=0;i<5;i++){const fl=Math.sin(age*13+i*2.1)*.5+.5,a=Math.min(1,(25-age)/8)*(.55+fl*.35);ctx.globalAlpha=a;ctx.fillStyle=i%2?'#ff9a2e':'#ffd15a';ctx.beginPath();ctx.ellipse((i-2)*5*vs,-4*vs-fl*4*vs,(2.5+fl*1.5)*vs,(4+fl*5)*vs,0,0,Math.PI*2);ctx.fill();}}
+  if(age<90)smokePlume(ctx,0,-10*vs,vs,age,Math.min(1,(90-age)/30),52);}
+ // machinery smokes; an enchanted stone golem just crumbles
+ if(wreck&&!d.air&&!/Golem/.test(d.name||'')&&age<40)smokePlume(ctx,0,-8*vs,vs,age,Math.min(1,(40-age)/15)*.85,38);
+ // Thrown by a shell: the limp body arcs through the air, tumbling, from where it was hit to where it lands.
+ if(fly&&age<fly){const k=age/fly,from=point(e.fromX,e.fromY),dist=Math.hypot(e.x-e.fromX,e.y-e.fromY);ctx.translate((from.x-p.x)*(1-k)/zoom,(from.y-p.y)*(1-k)/zoom-Math.sin(k*Math.PI)*(8+dist*7)*vs);/* no free spin: in the air it goes through the same fall it lands in */draw(get('fall',v*10+Math.min(9,Math.floor(k*10)))||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour),1);ctx.restore();return;}
+ // The fall: three drawn stages, slow at first then fast as gravity takes it.
+ get('dead',v);{const pk=e.type+','+e.x+','+e.y+','+v;if(!corpsePrefetched.has(pk)){corpsePrefetched.add(pk);if(corpsePrefetched.size>2000)corpsePrefetched.clear();for(let j=9;j>=0;j--)art.unit(d,f,e.face,'fall',v*10+j);/* first stage ends up first in the queue */}}
+ // The fall follows what has been drawn: it never runs ahead of the next ready stage, so it can stretch a
+ // little the first time a unit type dies facing this way, but never jumps. Old bodies (after a load) skip it.
+ let fallAge=age;if(!fly&&!(d.air&&!e.sinks)){const has=j=>{const k=['u',artId,dirKey,j<0?'dead':'fall',j<0?v:v*10+j,0].join();return art.cache.has(k)||art.unitArchive?.has(k);};
+  if(orig._fp===undefined){orig._fp=age>3?1:0;orig._fa=age;if(age>3)orig._land=age-1;}
+  if(orig._fp<1){let ready=-1;while(ready<9&&has(ready+1))ready++;const cap=ready>=9&&has(-1)?1:ready<0?0:Math.sqrt((ready+1)/10.99);orig._fp=Math.min(cap,orig._fp+Math.max(0,age-orig._fa)/.75);if(orig._fp>=1)orig._land=age;}
+  orig._fa=age;fallAge=orig._fp<1?orig._fp*.75:.75+(age-(orig._land??age));}
+ if(!fly&&fallAge<.75){const t=fallAge/.75,stage=Math.min(9,Math.floor(t*t*10.99));/* gravity: slow at first, then fast */let im=null;for(let j=stage;j>=0&&!im;j--)im=get('fall',v*10+j);if(im)draw(im,1);else{/* nothing drawn for this facing yet: tip over a picture of the unit that is already drawn, never a blank */let alt=null;for(const a of ['idle','walk','attack'])for(let dd=0;dd<8&&!alt;dd++){const k=['u',artId,(+dirKey+dd)%8,a,0,0].join();if(art.cache.has(k))alt=art.cache.get(k);}if(!alt)alt=art.unit(d,f,e.face,'idle',0);ctx.save();ctx.rotate((v?1:-1)*t*t*1.2);draw(FractureArt.paintOwner(alt,colour),1);ctx.restore();}ctx.restore();return;}
+ const land=fly?age-fly:fallAge-.75;if(land<.3)ctx.translate(0,-Math.sin(land/.3*Math.PI)*(fly?2.6:1.2)*vs);
+ if(land<1.2){const k=land/1.2;ctx.globalAlpha=(1-k)*.4;ctx.fillStyle='#b9ab8c';for(let i=0;i<5;i++){const a=i*1.3+(e.face||0);ctx.beginPath();ctx.ellipse(Math.cos(a)*k*16*vs,-2*vs+Math.sin(a)*k*6*vs,(3+k*6)*vs,(1.5+k*3)*vs,0,0,Math.PI*2);ctx.fill();}}
+ // Decomposition, very gradual: the body blends continuously through five decayed versions of itself.
+ // Fresh for 40 s; bruised and browning by 2 min; flesh going and clothes tearing by 3.5 min; a skeleton in
+ // sagging rags by 5 min; old bones and scraps by 7.5 min; then it sinks into the ground and is gone at 10.
+ const sink=age>420?Math.min(1,(age-420)/180)*2.2*vs:0;ctx.translate(0,sink);
+ const marks=[40,130,220,300,380,460],img=s=>{for(let j=s;j>=0;j--){const im=j===0?get('dead',v):get('remains',v*5+j-1,corpseFaded(colour,j));if(im)return im;}return get('fall',v*10+9)||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour);};
+ let from=0,to=0,k=0;if(age>=marks[0]){const n=marks.findIndex(m=>age<m);if(n<0){from=to=5;}else{from=n-1;to=n;k=(age-marks[n-1])/(marks[n]-marks[n-1]);}}
+ if(to<5&&age>marks[0]-30)img(Math.min(5,to+1));/* ask for the next stage ahead of time */
+ if(k>0&&to!==from){draw(img(to),fade);draw(img(from),fade*(1-k));}else draw(img(from),fade);
+ ctx.restore();}
 const cliffClipCache=new WeakMap();
 function clipForegroundTerrain(e,wallMasks){
  const d=game.def(e);if(!['unit','resource','tree','building'].includes(e.kind)||d?.air||e.pendingSite)return;

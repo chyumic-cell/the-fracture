@@ -286,7 +286,7 @@ class Art{
 
  unit(d,f,angle,action,frame,occupancy=0){if(d?.modelOf&&D.units[d.modelOf])d=D.units[d.modelOf];
  if(['attack','gather','gatherOil','build','heal','scratch','yawn'].includes(action))frame%=4;
- if(action==='dead'||action==='ready'||action==='idle'&&!d.air&&d.faction!=='symbiotes')frame=0;
+ if(['dead','fall','remains'].includes(action)&&!this.liveRendering&&root.FractureSpriteMesh&&!root.FractureSpriteMesh.heights[d.id])this.unit(d,f,angle,'idle',0);/* a body's own standing height sizes its fall and skeleton */if(action==='dead')frame=((frame%2)+2)%2;else if(action==='remains')frame=((frame%10)+10)%10;else if(action==='ready'||action==='idle'&&!d.air&&d.faction!=='symbiotes')frame=0;if(action==='fall')frame=((frame%20)+20)%20;
  // Legacy fallback drawing below is retained for offline compatibility. Actual
  // units use the mesh renderers above it, including their modeled gestures.
  if(action==='idle'&&d.faction==='symbiotes')frame=((frame%6)+6)%6;

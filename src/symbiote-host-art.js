@@ -42,7 +42,7 @@ function render(ctx,d,f,angle,action,frame){
  const spec=roster[d.name];
  if(!spec||f.id!=='symbiotes')return false;
  if(action==='walkReady')action='walk';if(action==='ready'){action='attack';frame=0;}
- const M=new root.FractureSpriteMesh(ctx,angle,action==='dead').pose(d,action,frame),use=m=>M.material(m);
+ const M=new root.FractureSpriteMesh(ctx,angle,(action==='dead'||action==='remains')).pose(d,action,frame),use=m=>M.material(m);
  const tube=(a,b,w,c,m='skin')=>{use(m);M.seg(a,b,c,w);};
  const orb=(p,rx,ry,rz,c,m='skin')=>{use(m);M.orb(p[0],p[1],p[2],rx,ry,rz,c);};
  const face=(v,c,m='skin')=>{use(m);M.face(v,c);};

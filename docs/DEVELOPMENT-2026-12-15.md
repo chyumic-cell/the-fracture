@@ -336,3 +336,27 @@ Asked for by the player: a destroyed building leaves rubble that stays, for the 
 - The ruin picture cache grew from 64 to 160 so a battlefield full of rubble is not redrawn while panning.
 
 Checked: a test in `tests/simulation.test.cjs` covers rubble that stays a minute, does not block movement, survives save and load, and is cleared by building over it. Also seen in a browser match (facade ruin beside the headquarters, no errors).
+
+## How units die (16 December 2026)
+
+Asked for by the player: deaths that look like a body actually falling in battle, and remains that decompose very gradually over ten minutes. Nothing here changes the game: it is all drawing, plus how long a corpse effect lasts.
+- **Falling (`collapse` in `src/sprite-mesh.js`).** Bodies are no longer rotated like planks or squashed. A humanoid collapses at its joints (knees, hips, torso, head, each lagging the last) and ends lying flat on its back or face. Arms flop to the ground. Weapons and shields slip from the hands and land flat beside the body as solid objects. Tails lie flat.
+- **Direction.** It follows the killing blow (`corpseOf` in `src/simulation.js`): a unit facing its attacker falls backward, one hit from behind pitches forward, always away from the shot. Shells, explosions and heavy guns throw a light body (under 250 health) one to three tiles through the air, never into water. Tanks and big creatures are never thrown. Saves and replays agree (no randomness).
+- **Animals and bugs.** Four-legged animals drop their front legs first and roll onto their side. Dragons spread their wings flat. Bugs' legs splay.
+- **Machinery** (tanks, vehicles, walkers, drones, artillery, catapults) breaks into solid pieces: tracks swing open, the turret or top comes off, the hull drops. Pieces are thrown around, more after a shell. It smokes for 40 seconds, then rusts. Enchanted golems crumble into grey stone, with no smoke and no rust.
+- **Aircraft** plummet trailing smoke (hover drones and floating sentinels, which stand taller than they are wide, also tip over onto their side), burst into flame and smoke on impact, then lie broken (wings snapped off, tail broken away, nose crumpled) and rust.
+- **At sea.** Ships, and anything shot down over water, list, tip further and slide under the water within about a minute, smoking as they go.
+- **Decomposition (`decayPass`, `drawBones`, `drawBeastBones`).** Five decay stages, blended continuously over ten minutes, never a jump:
+  - flesh bruises and colours brown;
+  - flesh rots away while clothes tear, holes growing and rags sagging onto the bones;
+  - a real skeleton is left in the body's own size and limp pose (rounded skull, ribs, limbs), and animals and dragons get a skeleton fitted inside their own outline;
+  - bugs hollow into a cracked, greying exoskeleton that loses its legs;
+  - every team colour browns to the same blackish-brown, so remains stop drawing the eye;
+  - the remains sink into the ground and are gone at ten minutes.
+- **Smoothness.** A fall has ten stages drawn in advance, timed like gravity (slow, then fast) over 0.75 s. The fall never runs ahead of the stages the background workers have finished, so the first death of a unit type from a new direction can stretch slightly but never jumps. Until anything is ready, an already drawn picture of the unit tips over instead of a blank. Fresh bones start stained dark and bleach slowly, so the change from body to skeleton is gradual.
+- **Limits.** At most 350 bodies at a time, oldest first.
+
+Checked:
+- A test in `tests/simulation.test.cjs` covers the ten-minute lifetime, the fall direction, shell throws landing on dry ground, and tanks never being thrown.
+- In-game play-test sweep: every unit of all twelve civilizations killed from eight directions, by rifle fire and by tank shells. For each one, sixteen moments of the fall (0.05 s to 1.2 s) and one picture per minute of decay were inspected. Fixes from the sweep: units that blinked out while their first fall stage was drawn, hover drones that stayed upright, and the sudden bright skeleton at about three minutes.
+- Not yet tuned: every unit by hand. Mounted riders, transports and flying carriers use the general rules. Flying insects keep their wings until they fade. The general rules looked acceptable in the sweep.

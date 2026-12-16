@@ -1,7 +1,7 @@
 'use strict';
 // Authored local cultures, rendered with the same lit mesh/material pipeline as the armies.
 (function(root){function render(ctx,d,f,angle,action,frame){const type=d.nativeShape;if(!type)return false;
-const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,action==='dead').pose(d,action,frame),walk=['walk','walkReady'].includes(action)?Math.sin(frame*Math.PI/3):0,attack=action==='attack',phase=frame%4,recoil=attack?[0,-3,1,0][phase]:0;
+const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,(action==='dead'||action==='remains')).pose(d,action,frame),walk=['walk','walkReady'].includes(action)?Math.sin(frame*Math.PI/3):0,attack=action==='attack',phase=frame%4,recoil=attack?[0,-3,1,0][phase]:0;
 const orb=(x,y,z,rx,ry,rz,c,m='skin')=>{M.material(m);M.orb(x,y,z,rx,ry,rz,c);},tube=(a,b,w,c,m='metal')=>{M.material(m);M.seg(a,b,c,w);},box=(x,y,z,w,l,h,c,m='metal')=>{M.material(m);M.box(x,y,z,w,l,h,c);},face=(v,c,m='cloth')=>{M.material(m);M.face(v,c);},loft=(r,c,m='cloth')=>{M.material(m);M.loft(r,c,16);};
 const steel='#677681',edge='#b2b9b5',dark='#282c30',rust='#845c45',blue='#426c80',bone='#c9b69a';
 function wing(x,y,z,side,size,color){const a=[x,y,z],b=[x-5,y+side*size*.6,z+size*.6],c=[x-13,y+side*size,z+size*.2],tips=[[x-17,y+side*size*.85,z-5],[x-11,y+side*size*.5,z-8],[x-5,y+side*size*.2,z-6]];tube(a,b,1.6,bone,'bone');tube(b,c,1.2,bone,'bone');let prev=c;for(const tip of tips){face([b,prev,tip],color,'skin');tube(b,tip,.75,bone,'bone');prev=tip;}face([a,b,prev],color,'skin');}

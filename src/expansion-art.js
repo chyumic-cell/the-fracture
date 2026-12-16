@@ -2,8 +2,8 @@
 (function(root){
 const palettes={humans:['#6c8388','#b1b9ad'],reptilians:['#7f8b62','#d3b779'],machines:['#405963','#8cd3cb'],primates:['#8e6e4c','#c4ac72'],insects:['#8b834f','#cab781'],wizards:['#727e9e','#cfbd9d'],elders:['#648375','#b4b69a'],myth:['#b1a582','#cfbe88'],dragons:['#87674b','#c29c68'],night:['#525b6c','#a7a3ad'],infernal:['#694849','#c2845b'],symbiotes:['#4a2318','#c08a2e']};
 function bomber(ctx,d,f,angle,action,frame){
- const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,action==='dead').pose(d,action,frame),[base,trim]=palettes[f.id],dark='#29363e',beam=(a,b,c=trim,w=1)=>M.seg(a,b,c,w),flap=Math.sin(frame*Math.PI/3)*4,drop=action==='attack'&&frame%4===2;
- const colony=f.id==='symbiotes'?root.FractureSymbioteArt.colonyKit(M,action==='dead'?0:frame*Math.PI/3):null;
+ const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,(action==='dead'||action==='remains')).pose(d,action,frame),[base,trim]=palettes[f.id],dark='#29363e',beam=(a,b,c=trim,w=1)=>M.seg(a,b,c,w),flap=Math.sin(frame*Math.PI/3)*4,drop=action==='attack'&&frame%4===2;
+ const colony=f.id==='symbiotes'?root.FractureSymbioteArt.colonyKit(M,(action==='dead'||action==='remains')?0:frame*Math.PI/3):null;
  const bomb=(x,y,z,col=trim)=>{M.material('metal');M.orb(x,y,z,4,2.4,2.4,col);M.face([[x-4,y-3,z],[x-4,y+3,z],[x-8,y,z+2]],dark);};
  const bay=(x,y,z)=>{M.material('metal');M.box(x,y,z,8,4,1,dark);for(const xx of [x-5,x,x+5])bomb(xx,y,z-2-(drop&&xx===x?10:0));for(const side of [-1,1])beam([x-9,y+side*4,z],[x+9,y+side*4,z],trim,.8);};
  if(['humans','reptilians','machines'].includes(f.id)){
@@ -82,8 +82,8 @@ function bomber(ctx,d,f,angle,action,frame){
  M.material('paint');M.face([[-10,-5,31],[2,-5,31],[2,5,31],[-10,5,31]],f.color);M.finish();return true;
 }
 function unit(ctx,d,f,angle,action,frame,occupancy=0){if(f.id==='symbiotes'&&root.FractureSymbioteHostArt?.roster[d.name]&&root.FractureSymbioteHostArt.render(ctx,d,f,angle,action,frame))return true;if(d.bomber)return bomber(ctx,d,f,angle,action,frame);if(root.FractureTradeArt?.unit(ctx,d,f,angle,action,frame))return true;if(!d.naval&&!d.transport&&d.role!=='merchant'&&d.id!=='primates_condor_rider')return false;
-const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,action==='dead').pose(d,action,frame),[base,trim]=palettes[f.id],organic=['insects','symbiotes'].includes(f.id),industrial=['humans','machines','reptilians','night'].includes(f.id),wing=Math.sin(frame*Math.PI/3)*8;
-const colony=f.id==='symbiotes'?root.FractureSymbioteArt.colonyKit(M,action==='dead'?0:frame*Math.PI/3):null;
+const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,(action==='dead'||action==='remains')).pose(d,action,frame),[base,trim]=palettes[f.id],organic=['insects','symbiotes'].includes(f.id),industrial=['humans','machines','reptilians','night'].includes(f.id),wing=Math.sin(frame*Math.PI/3)*8;
+const colony=f.id==='symbiotes'?root.FractureSymbioteArt.colonyKit(M,(action==='dead'||action==='remains')?0:frame*Math.PI/3):null;
 if(d.id==='primates_condor_rider')M.ownership([{x:[-8,6],y:[-7,7],z:[38,47]}]);
 M.material(organic?'chitin':industrial?'metal':'wood');const beam=(a,b,c=trim,w=1.5)=>M.seg(a,b,c,w);
 if(d.naval){ M.ownership([{x:[-13,-7],y:[-25,25],z:[2,40]},{x:[7,12],y:[-25,25],z:[2,40]}]);

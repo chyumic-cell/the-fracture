@@ -16,7 +16,7 @@ function attach(art){
   return job;};
  function pump(){if(disabled)return;for(const slot of workers){if(slot.busy)continue;let q;while(queue.length){q=queue.shift();if(pending.has(q.key))break;q=null;}if(!q)break;slot.busy=true;slot.worker.postMessage(slim(q));}}
  art.deferUnit=function(key,d,f,angle,action,frame,occupancy){start();if(disabled)return null;
-  if(!pending.has(key)){const q={key,d,f,angle,action,frame,occupancy};pending.set(key,q);if(action==='dead')queue.unshift(q);else queue.push(q);}
+  if(!pending.has(key)){const q={key,d,f,angle,action,frame,occupancy};pending.set(key,q);if(action==='dead'||action==='fall')queue.unshift(q);else queue.push(q);}
   // Prefer a frame in the same facing and action; otherwise retain a real idle pose.
   const prefix=key.split(',').slice(0,4).join(',')+',',unitPrefix=key.split(',').slice(0,3).join(',')+',';let fallback=null;
   for(const [k,c]of art.cache)if(k.startsWith(prefix)){fallback=c;break;}

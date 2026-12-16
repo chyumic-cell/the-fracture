@@ -131,7 +131,7 @@ function renderUnit(ctx,d,f,angle,action,frame){if(action==='walkReady')action='
  // Converted-host bodies (concept sheets of November 2026) replace the older root-and-mould forms.
  if(root.FractureSymbioteHostArt?.render(ctx,d,f,angle,action,frame))return true;
  const C=unitPalette(d);
- const M=new root.FractureSpriteMesh(ctx,angle,action==='dead').pose(d,action,frame),K=kit(M,action==='dead'?0:frame*Math.PI/3,C),{orb,line,cord,node,weave,limb,hand,head,ribs,port,roots,halo,graft}=K;
+ const M=new root.FractureSpriteMesh(ctx,angle,(action==='dead'||action==='remains')).pose(d,action,frame),K=kit(M,(action==='dead'||action==='remains')?0:frame*Math.PI/3,C),{orb,line,cord,node,weave,limb,hand,head,ribs,port,roots,halo,graft}=K;
  // Narrow ownership markings on host tissue preserve readable player color without neon body bands.
  M.ownership([{x:[-3,4],y:[-10,10],z:[18,20]},{x:[-6,-3],y:[-7,7],z:[26,30]}],['mold']);
  const moving=action==='walk',attack=action==='attack',work=action==='gather'||action==='build',phase=frame%4,walk=moving?Math.sin(frame*Math.PI/3):0,pulse=Math.sin(frame*Math.PI/3),reach=attack?[0,5,11,3][phase]:work?[0,5,-3,2][phase]:0,n=d.name;

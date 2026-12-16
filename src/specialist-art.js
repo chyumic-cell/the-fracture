@@ -3,7 +3,7 @@
 (function(root){
 const names=new Set(['Broom Rider','Gunship','Siege Walker','Winged Hunter','Winged Scout','Flying Stinger','Siege Termite','Bombardier Caste']);
 function render(ctx,d,f,angle,action,frame){if(action==='walkReady')action='walk';if(action==='ready'){action='attack';frame=0;}if(!names.has(d.name))return false;
- const a=Math.round(angle/(Math.PI/4))*Math.PI/4,M=new root.FractureSpriteMesh(ctx,a,action==='dead').pose(d,action,frame),tint=root.FractureArt.tint,attack=action==='attack',phase=frame%4,t=frame*Math.PI/3,walk=action==='walk'?Math.sin(t):0,recoil=attack&&phase===2?1.5:0;
+ const a=Math.round(angle/(Math.PI/4))*Math.PI/4,M=new root.FractureSpriteMesh(ctx,a,(action==='dead'||action==='remains')).pose(d,action,frame),tint=root.FractureArt.tint,attack=action==='attack',phase=frame%4,t=frame*Math.PI/3,walk=action==='walk'?Math.sin(t):0,recoil=attack&&phase===2?1.5:0;
  const mat=s=>M.material(s),box=(x,y,z,w,l,h,c,m='metal')=>{mat(m);M.box(x,y,z,w,l,h,c);},orb=(x,y,z,rx,ry,rz,c,m='metal')=>{mat(m);M.orb(x,y,z,rx,ry,rz,c);},seg=(p,q,c,w=1,m='metal')=>{mat(m);M.seg(p,q,c,w);},face=(v,c,m='metal')=>{mat(m);M.face(v,c);};
  const spine=(rings,c,m='metal',n=12)=>{mat(m);M.rings(rings.map(([x,y,z,ry,rz])=>Array.from({length:n},(_,i)=>[x,y+Math.cos(i*2*Math.PI/n)*ry,z+Math.sin(i*2*Math.PI/n)*rz])),c,true);};
  const tube=(points,radii,c,m='metal',n=8)=>{mat(m);const rings=points.map((p,k)=>{const prev=points[Math.max(0,k-1)],next=points[Math.min(points.length-1,k+1)],dir=next.map((q,i)=>q-prev[i]),len=Math.hypot(...dir)||1;dir.forEach((v,i)=>dir[i]=v/len);let u=Math.abs(dir[2])>.9?[1,0,0]:[-dir[1],dir[0],0],ul=Math.hypot(...u)||1;u=u.map(v=>v/ul);const v=[dir[1]*u[2]-dir[2]*u[1],dir[2]*u[0]-dir[0]*u[2],dir[0]*u[1]-dir[1]*u[0]];return Array.from({length:n},(_,j)=>p.map((q,i)=>q+(u[i]*Math.cos(j*2*Math.PI/n)+v[i]*Math.sin(j*2*Math.PI/n))*radii[k]));});M.rings(rings,c,true);};
@@ -13,7 +13,7 @@ function render(ctx,d,f,angle,action,frame){if(action==='walkReady')action='walk
  if(d.name==='Broom Rider'){
   // A seated airborne rider: knees bend around the broom, never a walking skeleton.
   const cloth='#514c72',trim='#a19573',skin='#be9877',lean=action==='walk'?2:0,flutter=Math.sin(t)*1.3;
-  M.motion={bob:action==='dead'?0:Math.sin(t)*.55,shift:0,lean:0,sway:0};
+  M.motion={bob:(action==='dead'||action==='remains')?0:Math.sin(t)*.55,shift:0,lean:0,sway:0};
   tube([[-28,0,12],[-9,0,14],[13,0,14.5],[25,0,16]],[1.1,1.2,1,.65],'#8a7050','wood');
   spine([[-30,0,10,4.7,3.2],[-26,0,11,4.3,3],[-18,0,13,2.2,1.9],[-15,0,14,1,1]],'#a38d5a','wood');
   for(let j=-4;j<=4;j++)seg([-17,j*.3,13],[-31-(j%2),j*1.1,9.5+(j%3)*.6],j%2?'#bdab70':'#7e6d49',.6,'wood');

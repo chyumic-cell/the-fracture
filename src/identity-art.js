@@ -42,7 +42,7 @@ function render(ctx,d,f,angle,action,frame){
  if(root.FractureReptilianArt?.render(ctx,d,f,angle,action,frame))return true;
  if(d.id!=='reptilians_u0'&&root.FractureDetailArt?.figure(ctx,d,f,angle,action,frame))return true;
  const kind=identity(d,f);
- const {tint,poly,ellipse}=root.FractureArt,dir=Math.round(angle/(Math.PI/4))*Math.PI/4,ca=Math.cos(dir),sa=Math.sin(dir),dead=action==='dead',walk=(action==='walk'||action==='walkReady')?Math.sin(frame*Math.PI/3):0,att=action==='attack',ready=action==='ready'||action==='walkReady',gesture=action==='scratch'||action==='yawn',gestureLift=gesture?[.35,1,1,.35][frame%4]:0,work=action==='gather'||action==='gatherOil'||action==='build'||action==='heal',phase=frame%4,wind=att?[-.35,1.15,1.3,.2][phase]:0,seq=[],team=f.color;
+ const {tint,poly,ellipse}=root.FractureArt,dir=Math.round(angle/(Math.PI/4))*Math.PI/4,ca=Math.cos(dir),sa=Math.sin(dir),dead=(action==='dead'||action==='remains'),walk=(action==='walk'||action==='walkReady')?Math.sin(frame*Math.PI/3):0,att=action==='attack',ready=action==='ready'||action==='walkReady',gesture=action==='scratch'||action==='yawn',gestureLift=gesture?[.35,1,1,.35][frame%4]:0,work=action==='gather'||action==='gatherOil'||action==='build'||action==='heal',phase=frame%4,wind=att?[-.35,1.15,1.3,.2][phase]:0,seq=[],team=f.color;
  const p=(x,y,z=0)=>{const xx=x*ca-y*sa,yy=x*sa+y*ca;return[56+(xx-yy)*.8,87+(xx+yy)*.4-(dead?z*.16:z)];};
  const depth=(x,y,z)=>x*(ca+sa)+y*(ca-sa)+z*.04;
  const add=(x,y,z,fn)=>seq.push({depth:depth(x,y,z),fn});

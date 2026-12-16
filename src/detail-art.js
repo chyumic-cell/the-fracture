@@ -255,7 +255,7 @@ function unit(M,d){
 function figure(ctx,d,f,angle,action,frame){
  const kind=root.FractureIdentity?.identity(d,f);
  if(!['human','dwarf','elf','wizard','vampire','skeleton','reptilian','draconian','kobold','goblin','orc','ghoul','thrall'].includes(kind)||(d.faction==='night'&&kind!=='vampire')||d.campaignEmperor||d.air||d.naval||d.transport||d.role==='merchant')return false;
- const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,action==='dead').pose(d,action,frame);
+ const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,(action==='dead'||action==='remains')).pose(d,action,frame);
  const {tint,orb,line,face,box}=kit(M),outfit=root.FractureIdentity.uniform(d,f),cloth=outfit[0],gold='#d6b568',steel='#b8c5d2',silver='#e2e7e9',iron='#505d70',leather='#674530',black='#202838';
  const shot=root.FractureProjectiles.profile(d,f).kind;
  const dwarf=kind==='dwarf',small=['kobold','goblin'].includes(kind),reptile=['reptilian','draconian','kobold'].includes(kind),modern=kind==='human',caster=!modern&&(d.heal||['spell','flame'].includes(shot)||/Mage|Healer|Sage|Seer|Spellweaver|Runesmith/.test(d.name)),armored=!d.worker&&!caster&&!d.heal&&(!(modern&&['scout','stealth'].includes(d.role)))&&(modern||d.role==='heavy'||d.role==='elite'||/Guard|Shield|Knight|Legionnaire|Spearman/.test(d.name)),shielded=/Shield|Guardian|Knight|Legionnaire|Flameguard/.test(d.name)||d.name==='Spellguard';
@@ -541,7 +541,7 @@ function figure(ctx,d,f,angle,action,frame){
 // Distinct vehicle chassis: troop carrier, low turreted armor, and artillery carriage.
 function vehicle(ctx,d,f,angle,action,frame){
  if(d.air||d.naval||!['Infantry Fighting Vehicle','Main Battle Tank','Self-Propelled Artillery','Imperial Tank','Nightbreaker Combat Vehicle'].includes(d.name))return false;
- const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,action==='dead').pose(d,action,frame);
+ const M=new root.FractureSpriteMesh(ctx,Math.round(angle/(Math.PI/4))*Math.PI/4,(action==='dead'||action==='remains')).pose(d,action,frame);
  const {box,line,orb,face,tube,ring,tint}=kit(M),ifv=/Fighting Vehicle/.test(d.name),siege=d.role==='siege',reptile=f.id==='reptilians',night=f.id==='night',col=night?'#535065':reptile?'#74794a':'#657b74',trim='#c0c4b4',dark='#283333',steel='#9eada8',phase=frame%4,recoil=action==='attack'&&phase===2?-1.8:0;
  const plate=(x,y,z,w,l,h,c)=>{const r=(ww,ll,zz)=>[[-ww,-ll],[ww,-ll],[ww,ll],[-ww,ll]].map(q=>[x+q[0],y+q[1],zz]);M.material('metal');M.rings([r(w,l,z),r(w*.8,l*.77,z+h)],c);};
  // Axial tire sections produce flat sidewalls and tread shoulders, not rubber spheres.

@@ -3,7 +3,7 @@
 (function(root){
 function render(ctx,d,f,angle,action,frame){if(action==='ready'){action='attack';frame=0;}if(action==='walkReady')action='walk';
  if(f.id!=='machines')return false;
- const dir=Math.round(angle/(Math.PI/4))*Math.PI/4,m=new root.FractureSpriteMesh(ctx,dir,action==='dead').pose(d,action,frame),pi=Math.PI,phase=frame%4,walk=action==='walk'?Math.sin(frame*pi/3):0,attack=action==='attack',work=action==='gather'||action==='build',stroke=attack?[0,.65,1,.25][phase]:work?[0,.6,1,.3][phase]:0,breathe=Math.sin(frame*pi/3)*.35;
+ const dir=Math.round(angle/(Math.PI/4))*Math.PI/4,m=new root.FractureSpriteMesh(ctx,dir,(action==='dead'||action==='remains')).pose(d,action,frame),pi=Math.PI,phase=frame%4,walk=action==='walk'?Math.sin(frame*pi/3):0,attack=action==='attack',work=action==='gather'||action==='build',stroke=attack?[0,.65,1,.25][phase]:work?[0,.6,1,.3][phase]:0,breathe=Math.sin(frame*pi/3)*.35;
  const c={dark:'#252e34',black:'#151d22',shell:'#47545b',plate:'#82919a',edge:'#b4c2cc',steel:'#d9e2e5',joint:'#3c474c',wire:'#66757a',red:'#dd4e43',redDark:'#782b2b',team:'#716c65'};
  const livery=root.FractureArt.unitLivery(d,f);c.shell=root.FractureArt.mixColor(c.shell,livery.primary,.55);c.plate=livery.primary;c.team=livery.trim;
  const mat=(name='metal')=>m.material(name),box=(x,y,z,w,l,h,col=c.shell)=>{mat(col===c.shell||col===c.plate?'paint':'metal');m.box(x,y,z,w,l,h,col);},seg=(a,b,col=c.edge,width=1.6)=>{mat();m.seg(a,b,col,width);},orb=(x,y,z,rx,ry,rz,col=c.joint)=>{mat();m.orb(x,y,z,rx,ry,rz,col);},face=(v,col=c.shell)=>{mat(col===c.shell||col===c.plate?'paint':'metal');m.face(v,col);};

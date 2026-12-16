@@ -20,3 +20,6 @@ Thumbs.db
 Desktop.ini
 *.log
 docs/qualitative/**/*.analysis.json
+
+# The itch.io build (node tools/build-itch.cjs)
+dist/

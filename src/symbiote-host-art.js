@@ -3,7 +3,7 @@
 // with exposed ribs, olive spore sacs, barbed whip tendrils and hooked claws. Remnant tactical gear
 // (belt, pouches, knee pads, boots) shows what the host used to be. Only 'paint' takes owner colour.
 (function(root){
-const C={flesh:'#3d1d17',fleshD:'#25110c',fleshL:'#552a20',muscle:'#8a4c3e',rib:'#a8705e',ribD:'#7a4c44',amber:'#c08a2e',amberL:'#dcae4c',amberD:'#8a5c1c',
+const C={flesh:'#4f261d',fleshD:'#2e150f',fleshL:'#6a3427',/* a shade lighter than before so the outline holds against dark ground */muscle:'#8a4c3e',rib:'#a8705e',ribD:'#7a4c44',amber:'#c08a2e',amberL:'#dcae4c',amberD:'#8a5c1c',
  sac:'#8c8838',sacL:'#c2b95a',sacD:'#55521f',skin:'#b07c5c',skinD:'#86583f',hair:'#24180f',eye:'#ecdccb',infect:'#d0503c',whip:'#3a1d15',whipD:'#24120c',
  gear:'#38392a',gearL:'#4b4c37',gearD:'#24251a',boot:'#2b231c',bootL:'#3d3127',claw:'#2e1d1a',clawTip:'#a89474',spore:'#e2c45e',sporeL:'#f4e6a0',team:'#a8a8a8'};
 // Builds per unit. kind: trooper (upright), spitter (spore sacs, spits), stalker (digitigrade crouch),
@@ -61,11 +61,11 @@ function render(ctx,d,f,angle,action,frame){
   lattice(a,b,r0,r1,axis,u,v,len,dense,k);
  };
  const lattice=(a,b,r0,r1,axis,u,v,len,dense,k)=>{
-  const n=Math.max(2,Math.round(len/(2.7/dense))),around=7,pts=[];
+  const n=Math.max(1,Math.round(len/(9/dense))),around=3,pts=[];/* bold and few: at play size (a soldier is ~30 px tall) fine threads blur into noise */
   for(let i=0;i<=n;i++){const q=i/n,r=(r0+(r1-r0)*q)*1.07+.12,row=[];for(let j=0;j<around;j++){const an=(j+(i%2)*.5)*Math.PI*2/around+(hash(i+k,j+seed)-.5)*.5;row.push(add(lerp(a,b,q),add(mul(u,Math.cos(an)*r),mul(v,Math.sin(an)*r))));}pts.push(row);}
   for(let i=0;i<=n;i++)for(let j=0;j<around;j++){const p=pts[i][j],c=(i+j)%3?LA:LB;
-   if(hash(i*3+k,j)>.3)tube(p,pts[i][(j+1)%around],.85,c,'chitin');
-   if(i<n){tube(p,pts[i+1][(j+(i%2))%around],.78,c,'chitin');if(hash(j+k,i*5)>.7)orb(lerp(p,pts[i+1][j],.5),.55,.55,.55,C.muscle);}
+   if(hash(i*3+k,j)>.25)tube(p,pts[i][(j+1)%around],2.1,c,'chitin');
+   if(i<n)tube(p,pts[i+1][(j+(i%2))%around],1.9,c,'chitin');
   }
  };
  // Barbed whip tendril: tapering, curling, with small amber barbs.
@@ -74,7 +74,7 @@ function render(ctx,d,f,angle,action,frame){
   for(let i=0;i<segs;i++){const q=i/segs,wob=Math.sin(t+k*1.7+i*.9)*.45*q,turn=curl*(.15+q*q*1.9);
    d0=nrm([d0[0]*Math.cos(turn)-d0[2]*Math.sin(turn)+wob*.2,d0[1]+wob,d0[0]*Math.sin(turn)+d0[2]*Math.cos(turn)]);
    const next=add(p,mul(d0,len/segs));tube(p,next,w*(1.25-q*1.05),i%2?C.whip:C.whipD,'chitin');
-   if(i>0&&i<segs-1){const side=nrm(cross(d0,[0,0,1]));tube(next,add(next,add(mul(side,(i%2?1:-1)*.9),mul(d0,-.6))),.28,C.amberD,'chitin');}
+   
    p=next;}
  };
  const sac=(p,r)=>{orb(p,r,r,r,C.sac,'chitin');orb(add(p,[r*.35,-r*.25,r*.45]),r*.38,r*.32,r*.26,C.sacL,'chitin');
@@ -239,8 +239,8 @@ function render(ctx,d,f,angle,action,frame){
   const rx=3.5*w*s,ry=5*w*s;
   loft([[pelvis[0],0,hipZ-1,rx*.95,ry*.8],[pelvis[0]+forward*.2,0,hipZ+3.5,rx*.72,ry*.64],[sternum[0]-.4,0,(hipZ+chestZ)/2,rx*.86,ry*.8],[sternum[0],0,chestZ,rx*1.06,ry*1.06],[neck[0]-.4,0,chestZ+3.6*s,rx*.95,ry*1.18],[neck[0]-.6,0,chestZ+6*s,rx*.45,ry*.42]],C.flesh,'skin',16);
   // Torso lattice: diagonal amber ridges over the flesh, leaving open cells.
-  for(let i=0;i<7;i++){const z0=hipZ+i*(chestZ+5*s-hipZ)/7,z1=z0+(chestZ+5*s-hipZ)/7;for(let j=0;j<12;j++){const a0=j*Math.PI*2/12+(i%2)*.26,a1=a0+.6+(hash(i,j)-.5)*.4,rr=(z)=>{const k=(z-hipZ)/(chestZ+5*s-hipZ);return[rx*(.9+.25*k)+.25,ry*(.85+.3*k)+.25];},[ax,ay]=rr(z0),[bx,by]=rr(z1),cx=sternum[0]*(i/7);
-   const p=[cx+Math.cos(a0)*ax,Math.sin(a0)*ay,z0],q=[cx+Math.cos(a1)*bx,Math.sin(a1)*by,z1];if(Math.cos(a0)>.6&&Math.abs(Math.sin(a0))<.5&&i>=2&&i<=4)continue;tube(p,q,.95,(i+j)%3?LA:LB,'chitin');if(hash(j,i)>.4)tube(p,[cx+Math.cos(a0+.7)*ax,Math.sin(a0+.7)*ay,z0],.85,LA,'chitin');}}
+  for(let i=0;i<3;i++){const z0=hipZ+i*(chestZ+5*s-hipZ)/3,z1=z0+(chestZ+5*s-hipZ)/3;for(let j=0;j<6;j++){const a0=j*Math.PI*2/6+(i%2)*.5,a1=a0+.6+(hash(i,j)-.5)*.4,rr=(z)=>{const k=(z-hipZ)/(chestZ+5*s-hipZ);return[rx*(.9+.25*k)+.25,ry*(.85+.3*k)+.25];},[ax,ay]=rr(z0),[bx,by]=rr(z1),cx=sternum[0]*(i/3);
+   const p=[cx+Math.cos(a0)*ax,Math.sin(a0)*ay,z0],q=[cx+Math.cos(a1)*bx,Math.sin(a1)*by,z1];if(Math.cos(a0)>.6&&Math.abs(Math.sin(a0))<.5&&i===1)continue;tube(p,q,2.4,(i+j)%3?LA:LB,'chitin');if(hash(j,i)>.55)tube(p,[cx+Math.cos(a0+1)*ax,Math.sin(a0+1)*ay,z0],2.1,LA,'chitin');}}
   // Exposed ribs in an opened chest cavity.
   face([[sternum[0]+rx*.86,-ry*.5,chestZ+2],[sternum[0]+rx*.86,ry*.5,chestZ+2],[sternum[0]+rx*.8,ry*.55,chestZ-6*s],[sternum[0]+rx*.8,-ry*.55,chestZ-6*s]],C.fleshD);
   ribs([sternum[0]+rx*.9,0,chestZ-2*s],ry*.95,7*s,kind==='brute'?6:5);
@@ -265,7 +265,7 @@ function render(ctx,d,f,angle,action,frame){
   else{const swing=moving?side*sway*3:0;hand=[3+swing,side*(7.6*w+.8)*s,posture.hip*s-3-(kind==='stalker'?7:kind==='brute'?2:0)];}
   const elbow=kind==='crawler'?[(sh[0]+hand[0])/2+1,side*(shoulderY+2.5),(sh[2]+hand[2])/2+4]:[(sh[0]+hand[0])*.45-2,side*(Math.abs(sh[1])+2.4*s),(sh[2]+hand[2])*.5-2*s];
   const thick=(kind==='brute'?3*Math.sqrt(w):kind==='stalker'?2.5*w:2.4*w)*s;
-  orb(sh,thick*.95,thick*.9,thick*.85,C.fleshL);for(let j=0;j<6;j++){const a0=j*Math.PI/3+side,b0=a0+1.1,r=thick*1.02,P=q=>[sh[0]+Math.cos(q)*r*.9,sh[1]+side*Math.abs(Math.sin(q))*r*.55,sh[2]+Math.sin(q)*r*.85];tube(P(a0),P(b0),.8,j%2?LA:LB,'chitin');tube(P(a0),[sh[0],sh[1]+side*r*.95,sh[2]+r*.2],.7,C.amberD,'chitin');}limb(sh,elbow,thick,thick*.8,1,side+10);
+  orb(sh,thick*.95,thick*.9,thick*.85,C.fleshL);for(let j=0;j<3;j++){const a0=j*Math.PI*2/3+side,b0=a0+1.4,r=thick*1.02,P=q=>[sh[0]+Math.cos(q)*r*.9,sh[1]+side*Math.abs(Math.sin(q))*r*.55,sh[2]+Math.sin(q)*r*.85];tube(P(a0),P(b0),1.4,j%2?LA:LB,'chitin');}limb(sh,elbow,thick,thick*.8,1,side+10);
   // Owner colour: a cloth band tied round each upper arm, the one surviving piece of the host's uniform.
   {const {u,v}=frameOf(sh,elbow),c=lerp(sh,elbow,spec.mark==='plates'?.72:.42),r=thick*.95+.35;for(let j=0;j<10;j++){const a0=j*Math.PI/5,a1=a0+Math.PI/5;for(const dz of [-.7,.7]){const off=mul(nrm(sub(elbow,sh)),dz);tube(add(add(c,off),add(mul(u,Math.cos(a0)*r),mul(v,Math.sin(a0)*r))),add(add(c,off),add(mul(u,Math.cos(a1)*r),mul(v,Math.sin(a1)*r))),.9,C.team,'paint');}}}limb(elbow,hand,thick*.8,thick*.55,1.1,side+14);
   clawHand(hand,kind==='crawler'?[1,0,-.6]:attack||work?sub(hand,elbow):[1,0,-1.2],kind==='brute'?1.25*s:1,attack?1:0);hands.push(hand);
@@ -282,7 +282,7 @@ function render(ctx,d,f,angle,action,frame){
 
  // ---------- Whip tendrils ----------
  const whipBase=kind==='crawler'?[-1,0,19]:kind==='flyer'?[-2,0,34]:[neck[0]-3*s,0,chestZ+5*s];
- const whips=upright?Math.max(2,Math.ceil(spec.whips*.42)):spec.whips;for(let j=0;j<whips;j++){const a=(j/(whips-1||1)-.5)*2.8,dir=upright?[-1,Math.sin(a)*1.1,.05+(j%2)*.1]:[-1,Math.sin(a)*1.5,.35+(j%3)*.12];whip(add(whipBase,[0,Math.sin(a)*4*s,(j%2)*1.5-1-(upright?2:0)]),dir,(kind==='brute'?22:17)*s*(1+(j%3)*.15)*(spec.roots?.78:1)*(upright?.62:1),-.32-(j%2)*.12+(moving?-.08:0),kind==='brute'?1.15:.9,j);}
+ const whips=upright?Math.max(1,Math.round(spec.whips*.22)):Math.max(2,Math.round(spec.whips*.45));/* a few thick tendrils read; a dozen thin ones are a fuzz */for(let j=0;j<whips;j++){const a=(j/(whips-1||1)-.5)*2.8,dir=upright?[-1,Math.sin(a)*1.1,.05+(j%2)*.1]:[-1,Math.sin(a)*1.5,.35+(j%3)*.12];whip(add(whipBase,[0,Math.sin(a)*4*s,(j%2)*1.5-1-(upright?2:0)]),dir,(kind==='brute'?22:17)*s*(1+(j%3)*.15)*(spec.roots?.78:1)*(upright?.62:1),-.32-(j%2)*.12+(moving?-.08:0),kind==='brute'?1.7:1.4,j);}
 
  // ---------- Signature features ----------
  const mark=spec.mark;

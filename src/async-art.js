@@ -20,9 +20,12 @@ function attach(art){
   // Prefer a frame in the same facing and action; otherwise retain a real idle pose.
   const prefix=key.split(',').slice(0,4).join(',')+',',unitPrefix=key.split(',').slice(0,3).join(',')+',';let fallback=null;
   for(const [k,c]of art.cache)if(k.startsWith(prefix)){fallback=c;break;}
-  if(!fallback)for(const [k,c]of art.cache)if(k.startsWith(unitPrefix)){fallback=c;break;}
+  // A living unit never borrows a picture of a fallen comrade of its type: that drew live soldiers (Symbiotes most,
+  // with six breathing poses to wait for) lying down as if dead while they walked, then standing up.
+  const deathly=a=>a==='dead'||a==='fall'||a==='remains',alive=!deathly(action),fits=k=>!alive||!deathly(k.split(',')[3]);
+  if(!fallback)for(const [k,c]of art.cache)if(k.startsWith(unitPrefix)&&fits(k)){fallback=c;break;}
   // Iterate the archive keys directly; spreading them into an array ran once per deferred unit per frame.
-  if(!fallback&&art.unitArchive){let hit=null;for(const k of art.unitArchive.keys())if(k.startsWith(unitPrefix)){hit=k;break;}if(hit)fallback=art.restoreUnit(hit);}
+  if(!fallback&&art.unitArchive){let hit=null;for(const k of art.unitArchive.keys())if(k.startsWith(unitPrefix)&&fits(k)){hit=k;break;}if(hit)fallback=art.restoreUnit(hit);}
   if(action==='attack'&&frame<2){const parts=key.split(',');parts[4]='2';const release=parts.join(',');if(!art.cache.has(release)&&!art.unitArchive?.has(release)&&!pending.has(release)){const q={key:release,d,f,angle,action,frame:2,occupancy};pending.set(release,q);queue.unshift(q);}}if(action==='dead'&&fallback){const corpseKey='fallen:'+unitPrefix;if(!art.fallenCache)art.fallenCache=new Map();if(!art.fallenCache.has(corpseKey)){const c=document.createElement('canvas');c.width=fallback.width;c.height=fallback.height;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.translate(c.width*.5,c.height*87/112);ctx.scale(.62,.38);ctx.rotate(Math.PI/2);ctx.drawImage(fallback,-c.width*.5,-c.height*87/112);art.fallenCache.set(corpseKey,c);while(art.fallenCache.size>48)art.fallenCache.delete(art.fallenCache.keys().next().value);}fallback=art.fallenCache.get(corpseKey);}pump();return fallback;
  };
  art.deferRuin=function(cacheKey,d,f,variant){start();if(disabled)return false;const key='ruin:'+cacheKey;if(!pending.has(key)){const q={kind:'ruin',key,cacheKey,d,f,variant};pending.set(key,q);queue.unshift(q);}pump();return true;};

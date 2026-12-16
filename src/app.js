@@ -108,6 +108,11 @@ const corpseFadeCache=new Map(),corpsePrefetched=new Set();
 function corpseFaded(hex,stage){const key=hex+stage;if(corpseFadeCache.has(key))return corpseFadeCache.get(key);const c=hex.slice(1,7).match(/../g).map(x=>parseInt(x,16)),t=[46,36,27],k=[.72,.88,.96,1,1][stage-1]??1,out='#'+c.map((v,i)=>Math.round(v+(t[i]-v)*k).toString(16).padStart(2,'0')).join('');corpseFadeCache.set(key,out);return out;}
 // A plume of smoke rising from (x,y): soft puffs that swell, drift and thin out; strength 0-1 fades it away.
 function smokePlume(ctx,x,y,vs,age,strength,rise=46){if(strength<=0)return;for(let i=0;i<7;i++){const ph=(age*.32+i/7)%1,a=(1-ph)*(.25+.3*(1-ph))*strength;ctx.globalAlpha=a;ctx.fillStyle=i%3===0?'#2a2725':i%3===1?'#3e3a37':'#55504b';ctx.beginPath();ctx.ellipse(x+Math.sin(i*1.9+age*.7)*3*vs+ph*12*vs,y-ph*rise*vs,(3+ph*9)*vs,(2.4+ph*6.5)*vs,0,0,Math.PI*2);ctx.fill();}}
+// Top and bottom of the drawn remains (in the corpse's local drawing units), read once from the picture's pixels.
+function corpseExtent(img,vs){if(!img?.getContext||!img.width)return null;let data;try{data=img.getContext('2d').getImageData(0,0,img.width,img.height).data;}catch(err){return null;}
+ let top=-1,bottom=-1;for(let y=0;y<img.height&&top<0;y++)for(let x=0;x<img.width;x++)if(data[(y*img.width+x)*4+3]>40){top=y;break;}
+ for(let y=img.height-1;y>=0&&bottom<0;y--)for(let x=0;x<img.width;x++)if(data[(y*img.width+x)*4+3]>40){bottom=y;break;}
+ if(top<0)return null;const k=89.6*vs/img.height;return{top:-69.6*vs+top*k,bottom:-69.6*vs+(bottom+1)*k};}
 function corpseWreck(d){/* one rule for the mesh and the corpse effects */return FractureSpriteMesh.prototype.fallKind.call({unit:d})==='wreck';}
 function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFaction||game.players[e.owner].faction];if(!d||!f)return;// bodies lying straight toward or away from the viewer read as standing, so those turn an eighth aside
  const orig=e,fd=((Math.round((e.face||0)/(Math.PI/4))%8)+8)%8;if(fd%4===1)e=Object.assign(Object.create(e),{face:(fd+(((e.x*3+e.y*5)|0)%2?1:-1))*Math.PI/4});
@@ -133,9 +138,9 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
  if(d.air&&age<2.6){const k=(age-1.1)/1.5;ctx.save();ctx.globalAlpha=(1-k)*(craft?.9:.45);ctx.fillStyle=!craft?'#8a7a62':k<.3?'#ffcf6a':'#e0622a';/* a creature raises dust where it lands, a machine bursts into flame */ctx.beginPath();ctx.ellipse(0,-6*vs,(10+k*14)*vs,(6+k*8)*vs,0,0,Math.PI*2);ctx.fill();ctx.restore();}
  const spirit=/Ghost|Wraith|Spectre|Specter|Phantom|Banshee|Shade|Spirit/.test(d.name||'')&&d.biological!==false;
  /* a spirit has no flesh or bones to leave: it falls, then thins away to nothing within half a minute */
- const fade=spirit?Math.max(0,1-Math.max(0,age-3)/25):age>life-150?Math.max(0,(life-age)/150):1;if(fade<=0){ctx.restore();return;}
- // A dark stain where the body lies: grows over the first minutes and is the last thing to go.
- if(age>20&&!wreck){ctx.globalAlpha=Math.min(.2,(age-20)/500)*fade;ctx.fillStyle=wreck?'#1d1a17':'#2e2219';ctx.beginPath();ctx.ellipse(0,-1*vs,16*vs,7*vs,0,0,Math.PI*2);ctx.fill();}
+ const fade=spirit?Math.max(0,1-Math.max(0,age-3)/25):age>life-12?Math.max(0,(life-age)/12):1;/* the remains are buried, not faded: only the last sliver fades */if(fade<=0){ctx.restore();return;}
+ // A dark stain where the body lies: grows over the first minutes, then fades as the remains are buried.
+ if(age>20&&!wreck&&!spirit){ctx.globalAlpha=Math.min(.2,(age-20)/500)*fade*(1-Math.max(0,Math.min(1,(age-260)/(life-6-260))));/* the earth closes over it with the remains */ctx.fillStyle=wreck?'#1d1a17':'#2e2219';ctx.beginPath();ctx.ellipse(0,-1*vs,16*vs,7*vs,0,0,Math.PI*2);ctx.fill();}
  // A wreck throws pieces about (more and farther after a shell), smokes for half a minute; the pieces rust with it.
  if(wreck&&e.debris){const n=e.debris,rust=Math.min(1,age/450),mixc=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
   for(let i=0;i<n;i++){const h1=((e.x*977+e.y*613+i*131)%1+1)%1,h2=((e.x*373+e.y*811+i*719)%1+1)%1,ang=h1*Math.PI*2,dist=(.35+h2*.8)*(e.heavy?1.7:1),k=Math.min(1,age/.6),
@@ -163,7 +168,12 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
  // Decomposition, very gradual: the body blends continuously through five decayed versions of itself.
  // Fresh for 40 s; bruised and browning by 2 min; flesh going and clothes tearing by 3.5 min; a skeleton in
  // sagging rags by 5 min; old bones and scraps by 7.5 min; then it sinks into the ground and is gone at 10.
- const sink=age>420?Math.min(1,(age-420)/180)*2.2*vs:0;ctx.translate(0,sink);
+ // Once only bones are left (about 4.3 minutes) the remains begin to settle into the ground, very slowly: they
+ // lower a little at a time while the ground line at their near edge stays put and covers them, so by ten minutes
+ // they are under the earth rather than vanishing.
+ const buryFrom=260,bury=spirit?0:Math.max(0,Math.min(1,(age-buryFrom)/(life-6-buryFrom)));
+ if(bury>0){if(orig._bl===undefined){const ex=corpseExtent(get('remains',v*5+2)||get('dead',v),vs);if(ex){orig._bl=ex.bottom;orig._bh=Math.max(4*vs,ex.bottom-ex.top);}}/* measured once from the real picture */
+  const k=bury;/* a steady, very slow settling */ctx.beginPath();const bl=orig._bl??8*vs,bh=orig._bh??16*vs;ctx.rect(-220*vs,-320*vs,440*vs,320*vs+bl);ctx.clip();ctx.translate(0,k*(bh+1.5*vs));}
  const marks=spirit?[1e9,1e9,1e9,1e9,1e9,1e9]:[40,130,220,300,380,460],img=s=>{for(let j=s;j>=0;j--){const im=j===0?get('dead',v):get('remains',v*5+j-1,corpseFaded(colour,j));if(im)return im;}return get('fall',v*10+9)||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour);};
  let from=0,to=0,k=0;if(age>=marks[0]){const n=marks.findIndex(m=>age<m);if(n<0){from=to=5;}else{from=n-1;to=n;k=(age-marks[n-1])/(marks[n]-marks[n-1]);}}
  if(to<5&&age>marks[0]-30)img(Math.min(5,to+1));/* ask for the next stage ahead of time */

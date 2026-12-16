@@ -352,7 +352,7 @@ Asked for by the player: deaths that look like a body actually falling in battle
   - a real skeleton is left in the body's own size and limp pose (rounded skull, ribs, limbs), and animals and dragons get a skeleton fitted inside their own outline;
   - bugs hollow into a cracked, greying exoskeleton that loses its legs;
   - every team colour browns to the same blackish-brown, so remains stop drawing the eye;
-  - the remains sink into the ground and are gone at ten minutes.
+  - once only bones are left (about 4.3 minutes), the remains are slowly buried. They lower steadily into the ground while the ground line at their near edge stays put and covers them, and the stain under them fades with them. They are under the earth just before ten minutes, and only the last sliver fades. Wrecks are buried the same way.
 - **Every kind of unit has its own rule** (`fallKind` in `src/sprite-mesh.js`, shared by the corpse drawing in `src/app.js`; `corpseOf` in `src/simulation.js` mirrors it):
   - *Living fliers* (harpies, gargoyles, the Broom Rider, spore fliers, the Winged Hunter) fall as bodies. Their wings fold flat on the ground and do not roll up with the body. They drop without smoke and raise dust, not flame.
   - *Great birds* (Roc and Condor carriers, Condor Spear Rider) fall like beasts, and their wing bones lie flat inside the body's outline.

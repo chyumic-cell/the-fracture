@@ -153,7 +153,9 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
  // machinery smokes; an enchanted stone golem just crumbles
  if(wreck&&!d.air&&!/Golem/.test(d.name||'')&&age<40)smokePlume(ctx,0,-8*vs,vs,age,Math.min(1,(40-age)/15)*.85,38);
  // Thrown by a shell: the limp body arcs through the air, tumbling, from where it was hit to where it lands.
- if(fly&&age<fly){const k=age/fly,from=point(e.fromX,e.fromY),dist=Math.hypot(e.x-e.fromX,e.y-e.fromY);ctx.translate((from.x-p.x)*(1-k)/zoom,(from.y-p.y)*(1-k)/zoom-Math.sin(k*Math.PI)*(8+dist*7)*vs);/* no free spin: in the air it goes through the same fall it lands in */draw(get('fall',v*10+Math.min(9,Math.floor(k*10)))||FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour),1);ctx.restore();return;}
+ if(fly&&age<fly){const k=age/fly,from=point(e.fromX,e.fromY),dist=Math.hypot(e.x-e.fromX,e.y-e.fromY);ctx.translate((from.x-p.x)*(1-k)/zoom,(from.y-p.y)*(1-k)/zoom-Math.sin(k*Math.PI)*(8+dist*7)*vs);/* no free spin: in the air it goes through the same fall it lands in */{const st=Math.min(9,Math.floor(k*10));let im=null,js=-1;for(let j=st;j>=0&&!im;j--){im=get('fall',v*10+j);js=j;}if(im&&js<(orig._ps??-1))im=null;if(im){orig._ps=js;orig._pic=im;}else im=orig._pic;
+  /* never a standing unit sailing through the air: with no fall picture drawn yet it tumbles the standing picture */
+  if(im)draw(im,1);else{ctx.save();ctx.rotate((v?1:-1)*(.4+k*.8));draw(FractureArt.paintOwner(art.unit(d,f,e.face,'idle',0),colour),1);ctx.restore();}}ctx.restore();return;}
  // The fall: three drawn stages, slow at first then fast as gravity takes it.
  get('dead',v);{const pk=e.type+','+e.x+','+e.y+','+v;if(!corpsePrefetched.has(pk)){corpsePrefetched.add(pk);if(corpsePrefetched.size>2000)corpsePrefetched.clear();for(let j=9;j>=0;j--)art.unit(d,f,e.face,'fall',v*10+j);/* first stage ends up first in the queue */}}
  // The fall starts the instant the unit dies and never waits for pictures: a stage not drawn yet is stood in for
@@ -162,7 +164,7 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
   if(orig._fp===undefined){orig._fp=age>3?1:0;orig._fa=age;if(age>3)orig._land=age-1;}
   if(orig._fp<1){orig._fp=Math.min(1,orig._fp+Math.max(0,age-orig._fa)/.75);if(orig._fp>=1)orig._land=age;}
   orig._fa=age;fallAge=orig._fp<1?orig._fp*.75:.75+(age-(orig._land??age));}
- if(!fly&&fallAge<.75){const t=fallAge/.75,stage=Math.min(9,Math.floor(t*t*10.99));/* gravity: slow at first, then fast */let im=null;for(let j=stage;j>=0&&!im;j--)im=get('fall',v*10+j);if(im)draw(im,1);else{/* nothing drawn for this facing yet: tip over a picture of the unit that is already drawn, never a blank */let alt=null;for(const a of ['idle','walk','attack'])for(let dd=0;dd<8&&!alt;dd++){const k=['u',artId,(+dirKey+dd)%8,a,0,0].join();if(art.cache.has(k))alt=art.cache.get(k);}if(!alt)alt=art.unit(d,f,e.face,'idle',0);ctx.save();ctx.rotate((v?1:-1)*t*t*1.2);draw(FractureArt.paintOwner(alt,colour),1);ctx.restore();}ctx.restore();return;}
+ if(!fly&&fallAge<.75){const t=fallAge/.75,stage=Math.min(9,Math.floor(t*t*10.99));/* gravity: slow at first, then fast */let im=null,js=-1;for(let j=stage;j>=0&&!im;j--){im=get('fall',v*10+j);js=j;}if(im&&js<(orig._ps??-1))im=null;/* never back up the fall */if(im){orig._ps=js;orig._pic=im;}else im=orig._pic;if(im)draw(im,1);else{/* nothing drawn for this facing yet: tip over a picture of the unit that is already drawn, never a blank */let alt=null;for(const a of ['idle','walk','attack'])for(let dd=0;dd<8&&!alt;dd++){const k=['u',artId,(+dirKey+dd)%8,a,0,0].join();if(art.cache.has(k))alt=art.cache.get(k);}if(!alt)alt=art.unit(d,f,e.face,'idle',0);ctx.save();ctx.rotate((v?1:-1)*t*t*1.2);draw(FractureArt.paintOwner(alt,colour),1);ctx.restore();}ctx.restore();return;}
  const land=fly?age-fly:fallAge-.75;if(land<.3)ctx.translate(0,-Math.sin(land/.3*Math.PI)*(fly?2.6:1.2)*vs);
  if(land<1.2){const k=land/1.2;ctx.globalAlpha=(1-k)*.4;ctx.fillStyle='#b9ab8c';for(let i=0;i<5;i++){const a=i*1.3+(e.face||0);ctx.beginPath();ctx.ellipse(Math.cos(a)*k*16*vs,-2*vs+Math.sin(a)*k*6*vs,(3+k*6)*vs,(1.5+k*3)*vs,0,0,Math.PI*2);ctx.fill();}}
  // Decomposition, very gradual: the body blends continuously through five decayed versions of itself.
@@ -174,12 +176,14 @@ function drawCorpse(ctx,e,p){const d=D.units[e.type],f=D.factions[e.campaignFact
  const buryFrom=260,bury=spirit?0:Math.max(0,Math.min(1,(age-buryFrom)/(life-6-buryFrom)));
  if(bury>0){if(orig._bl===undefined){const ex=corpseExtent(get('remains',v*5+2)||get('dead',v),vs);if(ex){orig._bl=ex.bottom;orig._bh=Math.max(4*vs,ex.bottom-ex.top);}}/* measured once from the real picture */
   const k=bury;/* a steady, very slow settling */ctx.beginPath();const bl=orig._bl??8*vs,bh=orig._bh??16*vs;ctx.rect(-220*vs,-320*vs,440*vs,320*vs+bl);ctx.clip();ctx.translate(0,k*(bh+1.5*vs));}
- const marks=spirit?[1e9,1e9,1e9,1e9,1e9,1e9]:[40,130,220,300,380,460],img=s=>{for(let j=s;j>=0;j--){const im=j===0?get('dead',v):get('remains',v*5+j-1,corpseFaded(colour,j));if(im)return im;}for(let j=9;j>=0;j--){const im=get('fall',v*10+j);if(im)return im;}return null;};
+ const marks=spirit?[1e9,1e9,1e9,1e9,1e9,1e9]:[40,130,220,300,380,460],img=s=>{for(let j=s;j>=0;j--){const im=j===0?get('dead',v):get('remains',v*5+j-1,corpseFaded(colour,j));if(im)return im;}for(let j=9;j>=6;j--){const im=get('fall',v*10+j);if(im)return im;}return orig._pic||null;};
  /* nothing lying down drawn yet: keep the standing picture tipped over, as the fall left it, never upright again */
  const tipped=a=>{let alt=null;for(const x of ['idle','walk','attack'])for(let dd=0;dd<8&&!alt;dd++){const q=['u',artId,(+dirKey+dd)%8,x,0,0].join();if(art.cache.has(q))alt=art.cache.get(q);}if(!alt)alt=art.unit(d,f,e.face,'idle',0);ctx.save();ctx.rotate((v?1:-1)*1.2);draw(FractureArt.paintOwner(alt,colour),a);ctx.restore();};
  let from=0,to=0,k=0;if(age>=marks[0]){const n=marks.findIndex(m=>age<m);if(n<0){from=to=5;}else{from=n-1;to=n;k=(age-marks[n-1])/(marks[n]-marks[n-1]);}}
  if(to<5&&age>marks[0]-30)img(Math.min(5,to+1));/* ask for the next stage ahead of time */
- if(k>0&&to!==from){draw(img(to),fade);draw(img(from),fade*(1-k));}else if(img(from))draw(img(from),fade);else tipped(fade);
+ /* the picture drawn is kept with the body: when the picture store has to let it go in a big battle, the body
+  keeps lying as it was until it is drawn again, instead of standing back up, sliding aside and falling again */
+ if(k>0&&to!==from){const A=img(to),B=img(from);draw(A,fade);if(B!==A)draw(B,fade*(1-k));const keep=k>.5?A||B:B||A;if(keep)orig._pic=keep;}else{const A=img(from);if(A){orig._pic=A;draw(A,fade);}else tipped(fade);}
  ctx.restore();}
 const cliffClipCache=new WeakMap();
 function clipForegroundTerrain(e,wallMasks){

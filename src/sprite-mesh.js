@@ -149,6 +149,12 @@ class SpriteMesh{
     const s0=pc.s,y0=s0*W*.5,a=k*1.45,ry=y-y0,rz=z;y=y0+ry*Math.cos(a)+s0*rz*Math.sin(a)+s0*k*W*.04;z=rz*Math.cos(a)-s0*ry*Math.sin(a);}
    else{z-=k*Hv*.06;}
    return[x,y,Math.max(z<0?z*.1:z,0)];}
+  // A ground insect dies like a dead spider: the legs buckle and the body drops, then it rolls over onto its
+  // back (not quite square) while the legs draw in toward the belly and curl up over it.
+  if(kind==='bug'&&!this.unit?.air){const legH=H*.42,buckle=g(0,.3),roll=g(.2,.85),curl=g(.3,1),drop=legH*.45*buckle;
+   if(z<legH){const t=(legH-z)/legH;/* 0 at the hip, 1 at the foot */y=y*(1-.7*t*curl);x=x*(1-.35*t*curl);z=z+(legH-z)*.6*curl;}
+   z-=drop;const r=roll*Math.PI*.88*(this.fallVariant?1:-1),zc=(H-drop)*.5,c=Math.cos(r),sn=Math.sin(r),ry=y,rz=z-zc;
+   y=ry*c-rz*sn;z=zc+ry*sn+rz*c;return[x,y,Math.max(0,z)];}
   if(kind==='bug'||kind==='beast'){const front=x>0?g(0,.55):g(.2,.9),legH=H*(kind==='bug'?.42:.36),drop=Math.min(z,legH)*front*.92;
    if(z<legH){const sp=front*(kind==='bug'?.4:.45);y=y*(1+sp)+Math.sign(y||1)*sp*(legH-z)*.3;x+=x*front*.25;z=z*(1-front*.8);}else z-=drop;
    const winged=/Dragon|Drake|Wyvern|Gargoyle|Harpy|Roc|Condor|Chimera|Whelp/.test(this.unit?.name||'');

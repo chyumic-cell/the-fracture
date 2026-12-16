@@ -368,12 +368,14 @@ Asked for by the player: deaths that look like a body actually falling in battle
 - **Every kind of unit has its own rule** (`fallKind` in `src/sprite-mesh.js`, shared by the corpse drawing in `src/app.js`; `corpseOf` in `src/simulation.js` mirrors it):
   - *Living fliers* (harpies, gargoyles, the Broom Rider, spore fliers, the Winged Hunter) fall as bodies. Their wings fold flat on the ground and do not roll up with the body. They drop without smoke and raise dust, not flame.
   - *Great birds* (Roc and Condor carriers, Condor Spear Rider) fall like beasts, and their wing bones lie flat inside the body's outline.
+  - *Ground insects* die like a dead spider: the legs buckle, the body rolls onto its back, and the legs curl in over the belly.
   - *Flying insects* fold their wings down flat; the wings tear away first as they decay.
   - *Spirits* (Ghost Scout, Wraith) fall, then thin to nothing within half a minute, leaving no skeleton.
   - *Carts* (the merchants of six civilizations): the trader falls as a body and becomes a skeleton beside the cart; the cart rolls onto its side as one solid object and weathers.
   - The human Merchant's truck and the Spell Artillery break apart as machines.
   - The Dragon Sage and the Prowler fall as people, not beasts.
   - Balloons, skyships and carriages built as craft still crash, burn and rust.
+- **No waiting.** The fall starts the instant the unit dies and lands in about 0.8 seconds, even the first time a unit type dies facing a given way. A stage whose picture is not drawn yet is replaced by the nearest earlier drawn stage, or by tipping over the picture already on screen; the body is never shown standing again. (Before, the body waited for the pictures to be drawn and could stand for several seconds while the game went on.)
 - **Smoothness.** A fall has ten stages drawn in advance, timed like gravity (slow, then fast) over 0.75 s. The fall never runs ahead of the stages the background workers have finished, so the first death of a unit type from a new direction can stretch slightly but never jumps. Until anything is ready, an already drawn picture of the unit tips over instead of a blank. Fresh bones start stained dark and bleach slowly, so the change from body to skeleton is gradual.
 - **Limits.** At most 350 bodies at a time, oldest first.
 

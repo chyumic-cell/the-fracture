@@ -408,3 +408,41 @@ The player saw dead units get up and die again, and a dead unit move while down.
 ## Symbiote units read at play size (16 December 2026)
 
 The player found Symbiote units hard to make out in play: at about 30 pixels tall they read as dark blobs. Looked at in the game at 1920 x 1080, default zoom, beside Humans and Insects: the cause was the porous lattice, hundreds of fine strands over near-black flesh, and since it is the part that takes the team colour, the team colour itself was a scribble; a dozen thin whip tendrils added a fuzz on top. Same design, drawn bolder (`src/symbiote-host-art.js`): limb lattice about a quarter of the strands at twice the thickness, torso lattice 3 rows of 6 broad bands instead of 7 of 12, shoulder caps 3 strands instead of 6, no flesh dots between strands or barbs on tendrils, a fifth to a half as many tendrils at half again the thickness, and the flesh a shade lighter so the outline holds against dark ground. Brutes and the Root Colossus now read as bodies in team-coloured straps; all 22 Symbiote units checked.
+
+## End-of-match summary (2026-12-16)
+
+- Battles are found from every hit between enemies (src/match-stats.js), not only deaths. A hit joins a battle when it lands within 7 tiles of a blow struck in that battle in the last 20 seconds, so a moving fight is followed but separate fronts stay apart. A battle ends after 60 seconds without a hit, so a siege on a slowly falling building is one battle. Only fights where something died are kept. Tested on a recorded 25-minute four-AI match (4,810 hits): 26 battles, 8 major. Joining by "a unit that fought there before" or by the whole path of the fight chained the entire match into one battle.
+- The report (src/score-ui.js) shows:
+  - units killed/lost and buildings destroyed/lost as separate columns;
+  - value destroyed/lost, damage dealt and peak army;
+  - favourite combat unit (workers, transports and merchants excluded);
+  - score, army, worker and population graphs, sampled every 15 s, with numbered battle bands (hover for details);
+  - a numbered battle list with each side's units and losses. No prose battle story.
+- Saves keep battles in progress and history (checked with Game.restore). Old saves without the new fields still report; their graphs show score only.
+
+## Symbiote bodies (2026-12-16)
+
+- Small Symbiotes are now as tall and bulky as other factions' infantry (scale 1.1 to 1.35).
+- Every signature is grown on the body; nothing is held:
+  - Talon: bone blades from the forearms;
+  - Husk: a carapace slab along the forearm and a bone-overgrown fist;
+  - Spore Dart: a bone barrel grown from the forearm;
+  - Listener: ear fans;
+  - Spitter: a bile sac;
+  - Stalker: thick extra limbs from the back;
+  - Neural Binder: a glowing bulb on the wrist;
+  - Harvester: a bone digging claw and a flesh pouch.
+- Every Symbiote has tentacles rising from its back. They flex on their own rhythm in every action (idle, walking, fighting).
+- Each kind is a different patchwork of animal parts:
+  - Harvester: horse legs with hooves, monkey tail, bear arm;
+  - Talon: bird legs and talons, wing, reptile tail;
+  - Husk: bear legs, ram horns, reptile tail;
+  - Spore Dart: goat legs, wing, monkey tail;
+  - Listener: lion legs with paws, tusks, reptile tail;
+  - Spitter: lizard legs, bear arm, tusks;
+  - Stalker: wing, reptile tail;
+  - Neural Binder: human legs, horns, monkey tail;
+  - Brute: bear legs and arm, horns, reptile tail;
+  - Root Colossus: horns, tusks.
+- The Prowler is unchanged.
+- Not yet reviewed in a full played match at every zoom level.

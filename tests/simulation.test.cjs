@@ -31,6 +31,12 @@ test('the fallen lie ten minutes, fall away from the killing blow, light bodies 
  const b=g.spawnUnit('humans_u2',0,q.x,q.y+1);b.face=0;g.damage(b,1e6,tank);c=corpse();assert(c.fly>0,'a shell throws a rifleman');assert(c.x>b.x,'thrown away from the tank');assert(!g.tile(Math.floor(c.x),Math.floor(c.y)).water);
  const v=g.spawnUnit('humans_u7',0,q.x,q.y+2);g.damage(v,1e6,tank);c=corpse();assert(!c.fly,'a tank is never thrown');assert.equal(c.debris,9);
  run(g,300);assert(corpse(),'still there after five minutes');const n=g.effects.filter(e=>e.kind==='corpse').length;run(g,301);assert(g.effects.filter(e=>e.kind==='corpse').length<n,'gone after ten');});
+test('a blast throws bodies away from its centre, farther the bigger the blast: a stomp about a tile, a ballistic missile up to three; heavy bodies fly less',()=>{const g=sandbox();clear(g);const q=free(g,D.buildings.humans_b1),corpse=()=>g.effects.filter(e=>e.kind==='corpse').at(-1);
+ const thrown=(force,type='humans_u2',off=.5)=>{const u=g.spawnUnit(type,0,q.x+off,q.y);u.face=Math.PI;g.blastDamage({x:q.x,y:q.y,r:2,force},()=>g.damage(u,1e6,{owner:1}));const c=corpse();return c.fly?Math.hypot(c.x-u.x,c.y-u.y)*Math.sign(c.x-u.x):0;};
+ const stomp=thrown(1.2),bomb=thrown(2.5),missile=thrown(3);
+ assert(stomp>=.6&&stomp<=1.5,'a stomp knocks a rifleman about a tile, got '+stomp);assert(bomb>=1.8&&bomb<=2.9,'a bomb throws about two and a half tiles, got '+bomb);assert(missile>=2.2&&missile<=3.5,'a missile throws up to three tiles, got '+missile);
+ assert(stomp>0&&bomb>0&&missile>0,'always away from the centre');assert(thrown(3,'humans_u2',1.8)<missile,'farther from the centre, a shorter throw');
+ const heavy=D.factions.humans.units.find(u=>!u.air&&!u.naval&&u.biological!==false&&(u.hp||0)>=300);if(heavy)assert(thrown(3,heavy.id)<missile,'a heavy body flies less');});
 test('a destroyed building leaves rubble that stays, survives a save, and is cleared by building over it',()=>{const g=sandbox();clear(g);const q=free(g,D.buildings.humans_b1),b=g.spawnBuilding('humans_b1',0,q.x,q.y,true);g.rebuildNav();g.damage(b,99999,null);run(g,1);
  assert.equal(g.ruins?.length,1,'one ruin');const r=g.ruins[0];assert.equal(r.type,'humans_b1');assert.equal(r.faction,'humans');assert(r.variant>=0&&r.variant<6);
  run(g,60);assert.equal(g.ruins.length,1,'still there a minute later');assert(!g.blocked(r.x,r.y,false),'rubble does not block movement');

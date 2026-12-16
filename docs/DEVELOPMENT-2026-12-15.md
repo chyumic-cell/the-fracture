@@ -341,7 +341,19 @@ Checked: a test in `tests/simulation.test.cjs` covers rubble that stays a minute
 
 Asked for by the player: deaths that look like a body actually falling in battle, and remains that decompose very gradually over ten minutes. Nothing here changes the game: it is all drawing, plus how long a corpse effect lasts.
 - **Falling (`collapse` in `src/sprite-mesh.js`).** Bodies are no longer rotated like planks or squashed. A humanoid collapses at its joints (knees, hips, torso, head, each lagging the last) and ends lying flat on its back or face. Arms flop to the ground. Weapons and shields slip from the hands and land flat beside the body as solid objects. Tails lie flat.
-- **Direction.** It follows the killing blow (`corpseOf` in `src/simulation.js`): a unit facing its attacker falls backward, one hit from behind pitches forward, always away from the shot. Shells, explosions and heavy guns throw a light body (under 250 health) one to three tiles through the air, never into water. Tanks and big creatures are never thrown. Saves and replays agree (no randomness).
+- **Direction.** It follows the killing blow (`corpseOf` in `src/simulation.js`): a unit facing its attacker falls backward, one hit from behind pitches forward, always away from the shot. A blast throws bodies away from its centre, through the air, never into water. How far depends on three things:
+  - *the blast and who set it off* (`_blast` set by `blastDamage` while area damage is applied):
+    - a stomp (Heavy Walker, Siege Walker, Enchanted Golem, Troll Brute, Stitched Horror, Brute): about a tile;
+    - lightning bolts: about a tile;
+    - a gunship's or firepot's splash: about a tile;
+    - the Tremor of the Coil: about a tile and a half;
+    - artillery shells and the siege "shell" ability: about two tiles;
+    - giant creatures' and bombers' blasts: two to two and a half;
+    - the ballistic missile and the Hellfire Pillar: up to three;
+  - *where the body stood*: right at the centre it flies the full distance, at the edge about two thirds of it;
+  - *how heavy it is*: light infantry flies full distance, heavier bodies less, and beasts over about 570 health only fall.
+  - A tank or heavy gun without a blast knocks a light body about a tile. Machines, ships and aircraft are never thrown.
+  - Saves and replays agree (no randomness).
 - **Animals and bugs.** Four-legged animals drop their front legs first and roll onto their side. Dragons spread their wings flat. Bugs' legs splay.
 - **Machinery** (tanks, vehicles, walkers, drones, artillery, catapults) breaks into solid pieces: tracks swing open, the turret or top comes off, the hull drops. Pieces are thrown around, more after a shell. It smokes for 40 seconds, then rusts. Enchanted golems crumble into grey stone, with no smoke and no rust.
 - **Aircraft** plummet trailing smoke (hover drones and floating sentinels, which stand taller than they are wide, also tip over onto their side), burst into flame and smoke on impact, then lie broken (wings snapped off, tail broken away, nose crumpled) and rust.
@@ -366,7 +378,7 @@ Asked for by the player: deaths that look like a body actually falling in battle
 - **Limits.** At most 350 bodies at a time, oldest first.
 
 Checked:
-- A test in `tests/simulation.test.cjs` covers the ten-minute lifetime, the fall direction, shell throws landing on dry ground, and tanks never being thrown.
+- A test in `tests/simulation.test.cjs` covers the ten-minute lifetime, the fall direction, shell throws landing on dry ground, and tanks never being thrown. A second test checks the throw distances (stomp about one tile, bomb about two and a half, missile up to three), the shorter throw at the blast's edge, and that heavy bodies fly less.
 - In-game play-test sweep: every unit of all twelve civilizations killed from eight directions, by rifle fire and by tank shells. For each one, sixteen moments of the fall (0.05 s to 1.2 s) and one picture per minute of decay were inspected. Fixes from the sweep: units that blinked out while their first fall stage was drawn, hover drones that stayed upright, and the sudden bright skeleton at about three minutes.
 - A second full sweep (12 civilizations, about 180 units) followed the fixes above and found no further problems. It also exposed an older bug in `src/identity-art.js`: some armoured figures read their hand positions before they were set. That threw an error that stopped all drawing; it is now fixed.
 - Limits: the death look is drawn from each unit's own model by general rules, not hand-animated per unit. Bodies are not thrown or split per limb.

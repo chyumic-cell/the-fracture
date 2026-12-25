@@ -1,630 +1,785 @@
 {
-  "method": "Automated command-only campaign run: ordinary gather/build/queue/attack-move, no teleports, injected damage, resources, or objective completion. This is a mechanical feasibility test, not human average-player certification.",
-  "results": [
-    {
-      "mission": 1,
-      "title": "The Bridge at Dawn",
-      "status": "victory",
-      "time": 554,
-      "lost": 4,
-      "kills": 32,
-      "stock": [
-        436,
-        922,
-        629,
-        40
-      ],
-      "seconds": 47,
-      "stage": 4,
-      "profile": {
-        "updateVision": 21250.521899999978,
-        "path": 144.5945000000138,
-        "go": 924.1795000000129,
-        "tick": 44693.7068999999,
-        "attackSpot": 1073.8688000000475
-      },
-      "remaining": [],
-      "result": "The villages have escaped and the Emperor has retreated through his crossing, leaving his shed tail behind. The containment crew seals the foreign tissue. The invasion has been checked, but the barrier between worlds is already weakening."
-    },
-    {
-      "mission": 2,
-      "title": "Imperial Orders",
-      "status": "victory",
-      "time": 177,
-      "lost": 4,
-      "kills": 15,
-      "stock": [
-        29,
-        473,
-        351,
-        80
-      ],
-      "seconds": 4,
-      "stage": 2,
-      "profile": {
-        "updateVision": 2119.5360000000364,
-        "path": 31.52740000011545,
-        "go": 124.30000000017026,
-        "tick": 3713.9038,
-        "attackSpot": 129.2877999998309
-      },
-      "remaining": [],
-      "result": "The imperial foothold is secure, but its repeated crossings are making the boundary unstable. Wizard scouts are closing on the apparatus that controls the breach."
-    },
-    {
-      "mission": 3,
-      "title": "Keys to a Third World",
-      "status": "victory",
-      "time": 339,
-      "lost": 19,
-      "kills": 15,
-      "stock": [
-        18,
-        716,
-        473,
-        80
-      ],
-      "seconds": 4,
-      "stage": 2,
-      "profile": {
-        "updateVision": 2738.706500000044,
-        "path": 22.463600000082806,
-        "go": 116.36610000005749,
-        "tick": 4335.453500000171,
-        "attackSpot": 71.50060000006488
-      },
-      "remaining": [],
-      "result": "The researchers have steadied the apparatus, not repaired the boundary. Morvane is now connected to the war. Refugees from the first invasion are gathering at Ashbridge while fighting spreads into the third world."
-    },
-    {
-      "mission": 4,
-      "title": "Through the Breach",
-      "status": "victory",
-      "time": 320,
-      "lost": 4,
-      "kills": 6,
-      "stock": [
-        24,
-        680,
-        449,
-        80
-      ],
-      "seconds": 4,
-      "stage": 1,
-      "profile": {
-        "updateVision": 1985.3666999999477,
-        "path": 14.201400000034482,
-        "go": 59.61579999989044,
-        "tick": 3498.237099999991,
-        "attackSpot": 38.18060000005062
-      },
-      "remaining": [],
-      "result": "The residents have reached the compound. Morvane's old rivalries now have roads into other worlds. Back in Kareth, Human commanders can no longer treat the imperial invasion as a distant conflict."
-    },
-    {
-      "mission": 5,
-      "title": "No Neutral Ground",
-      "status": "victory",
-      "time": 323,
-      "lost": 0,
-      "kills": 14,
-      "stock": [
-        26,
-        347,
-        424,
-        287
-      ],
-      "seconds": 5,
-      "stage": 2,
-      "profile": {
-        "updateVision": 2510.688500000011,
-        "path": 35.1457999998529,
-        "go": 113.1593000007415,
-        "tick": 4579.88139999994,
-        "attackSpot": 111.99820000002364
-      },
-      "remaining": [],
-      "result": "The frontier supply routes are open. Human and Machine forces have cooperated on this front, but the wider war continues. In Elyndra, a new imperial offensive is approaching Ashbridge."
-    },
-    {
-      "mission": 6,
-      "title": "Hold Ashbridge",
-      "status": "victory",
-      "time": 250,
-      "lost": 16,
-      "kills": 19,
-      "stock": [
-        103,
-        374,
-        234,
-        80
-      ],
-      "seconds": 3,
-      "stage": 2,
-      "profile": {
-        "updateVision": 1450.6808000002784,
-        "path": 21.945100000157254,
-        "go": 75.77820000033535,
-        "tick": 2496.9378999999026,
-        "attackSpot": 38.20540000022447
-      },
-      "remaining": [],
-      "result": "The evacuation has cleared Ashbridge. The infirmary must be abandoned, along with its stored specimens. What happens to one small glass chamber belongs to the refugees' story."
-    },
-    {
-      "mission": 7,
-      "title": "Lines in the Earth",
-      "status": "victory",
-      "time": 390,
-      "lost": 25,
-      "kills": 6,
-      "stock": [
-        573,
-        790,
-        535,
-        100
-      ],
-      "seconds": 4,
-      "stage": 2,
-      "profile": {
-        "updateVision": 2385.9930999997305,
-        "path": 22.460999999879277,
-        "go": 99.95439999924565,
-        "tick": 4202.875500000053,
-        "attackSpot": 62.055399999939254
-      },
-      "remaining": [],
-      "result": "The Queen Chamber and its supply district have survived. The colony has defended its independence, while industrial supply roads carry the war into Primate forests."
-    },
-    {
-      "mission": 8,
-      "title": "The Forest War",
-      "status": "victory",
-      "time": 265,
-      "lost": 5,
-      "kills": 17,
-      "stock": [
-        79,
-        317,
-        462,
-        258
-      ],
-      "seconds": 5,
-      "stage": 2,
-      "profile": {
-        "updateVision": 2706.85870000007,
-        "path": 40.71899999988091,
-        "go": 175.46760000083304,
-        "tick": 4730.782499999783,
-        "attackSpot": 51.30400000004738
-      },
-      "remaining": [],
-      "result": "The military convoys have been intercepted and the crossing secured. Primate communities have kept control of this route. Elsewhere, the Machines are rebuilding the factories that sustain their war."
-    },
-    {
-      "mission": 9,
-      "title": "Logic of War",
-      "status": "victory",
-      "time": 1061,
-      "lost": 32,
-      "kills": 20,
-      "stock": [
-        222,
-        2060,
-        1006,
-        65
-      ],
-      "seconds": 19,
-      "stage": 2,
-      "profile": {
-        "updateVision": 10238.181799999802,
-        "path": 176.2454999997135,
-        "go": 586.181900000578,
-        "tick": 18301.74909999901,
-        "attackSpot": 112.0564999999915
-      },
-      "remaining": [],
-      "result": "Machine coordination is restored and the siege is broken. To the refugees passing those factories, such order offers a striking contrast to the war. Elyndra's mountain peoples still fight to keep their own supply roads open."
-    },
-    {
-      "mission": 10,
-      "title": "Stone and Oath",
-      "status": "victory",
-      "time": 365,
-      "lost": 5,
-      "kills": 20,
-      "stock": [
-        66,
-        301,
-        318,
-        331
-      ],
-      "seconds": 9,
-      "stage": 2,
-      "profile": {
-        "updateVision": 4482.385599999718,
-        "path": 129.07590000012715,
-        "go": 349.66279999990365,
-        "tick": 8430.850600000209,
-        "attackSpot": 92.10060000012163
-      },
-      "remaining": [],
-      "result": "The temple and its supply routes are secure. Local oaths have held this alliance together. Beyond the mountains, Draconic hatcheries face an industrial offensive of their own."
-    },
-    {
-      "mission": 11,
-      "title": "Fire Against Steel",
-      "status": "victory",
-      "time": 301,
-      "lost": 8,
-      "kills": 18,
-      "stock": [
-        61,
-        639,
-        433,
-        477
-      ],
-      "seconds": 8,
-      "stage": 2,
-      "profile": {
-        "updateVision": 3818.708100000207,
-        "path": 28.958100000047125,
-        "go": 230.31989999882353,
-        "tick": 7772.7904999997845,
-        "attackSpot": 126.31260000032489
-      },
-      "remaining": [],
-      "result": "The hatchery has survived and the assault depot is gone. Air power alone could not save it: supplies and ground defenses mattered. In Morvane, rivals continue fighting for access to the crossings."
-    },
-    {
-      "mission": 12,
-      "title": "The Terms of Fire",
-      "status": "victory",
-      "time": 350,
-      "lost": 8,
-      "kills": 28,
-      "stock": [
-        40,
-        733,
-        486,
-        477
-      ],
-      "seconds": 8,
-      "stage": 2,
-      "profile": {
-        "updateVision": 3874.2505000002275,
-        "path": 82.22689999961585,
-        "go": 275.0617999993847,
-        "tick": 7625.013099999924,
-        "attackSpot": 280.2904000002309
-      },
-      "remaining": [],
-      "result": "The crossing remains open, but no power controls the widening war. Among the refugees, Thread has left its box. Imperial investigators are now reopening records of the first battle."
-    },
-    {
-      "mission": 13,
-      "title": "The Emperor's Wound",
-      "status": "victory",
-      "time": 439,
-      "lost": 2,
-      "kills": 22,
-      "stock": [
-        588,
-        962,
-        646,
-        120
-      ],
-      "seconds": 11,
-      "stage": 2,
-      "profile": {
-        "updateVision": 5673.831799999811,
-        "path": 35.18740000046091,
-        "go": 299.7917000000598,
-        "tick": 10771.531900000118,
-        "attackSpot": 160.02050000040617
-      },
-      "remaining": [],
-      "result": "The records trace the contamination to the Emperor's discarded tail, living regenerative tissue, fungus and foreign magic. The specimen is missing. Across Kareth, reports of unexplained biological activity are beginning to arrive."
-    },
-    {
-      "mission": 14,
-      "title": "Unaccounted Movements",
-      "status": "victory",
-      "time": 234,
-      "lost": 4,
-      "kills": 3,
-      "stock": [
-        50,
-        258,
-        488,
-        266
-      ],
-      "seconds": 6,
-      "stage": 2,
-      "profile": {
-        "updateVision": 2980.4349000002258,
-        "path": 61.717599999770755,
-        "go": 252.17439999739872,
-        "tick": 5555.133500000637,
-        "attackSpot": 42.82389999987208
-      },
-      "remaining": [],
-      "result": "The supply column is safe, but the patrol reports confirm an unfamiliar biological force. Other communities tell a different story: organisms that offer food, shelter and healing."
-    },
-    {
-      "mission": 15,
-      "title": "Shelter of the Unclaimed",
-      "status": "victory",
-      "time": 180,
-      "lost": 6,
-      "kills": 10,
-      "stock": [
-        126,
-        573,
-        451,
-        120
-      ],
-      "seconds": 6,
-      "stage": 1,
-      "profile": {
-        "updateVision": 2835.285799999925,
-        "path": 47.85250000018277,
-        "go": 251.642099997669,
-        "tick": 5507.56599999973,
-        "attackSpot": 73.32780000005732
-      },
-      "remaining": [],
-      "result": "The shelter has held. The biological helpers have saved lives and earned trust. Thread's promise of coordinated care will now be tested by people who want to keep their independence."
-    },
-    {
-      "mission": 16,
-      "title": "A Necessary Pattern",
-      "status": "victory",
-      "time": 459,
-      "lost": 5,
-      "kills": 21,
-      "stock": [
-        840,
-        847,
-        582,
-        120
-      ],
-      "seconds": 13,
-      "stage": 3,
-      "profile": {
-        "updateVision": 6544.832999999926,
-        "path": 100.10780000177328,
-        "go": 404.24550000060117,
-        "tick": 12437.628300000535,
-        "attackSpot": 65.52299999975367
-      },
-      "remaining": [],
-      "result": "The district has been integrated despite its refusal. Its people remain conscious, but the network directs their actions. Thread calls this protection; those who resist call it the loss of choice."
-    },
-    {
-      "mission": 17,
-      "title": "Deviation",
-      "status": "victory",
-      "time": 350,
-      "lost": 11,
-      "kills": 29,
-      "stock": [
-        369,
-        828,
-        585,
-        557
-      ],
-      "seconds": 10,
-      "stage": 2,
-      "profile": {
-        "updateVision": 5273.027499999269,
-        "path": 54.07869999966351,
-        "go": 313.84450000114157,
-        "tick": 10051.599200000113,
-        "attackSpot": 83.87070000026142
-      },
-      "remaining": [],
-      "result": "Independent Machine coordination is restored. The interference was physical, not the absorption of a mechanical mind. The same network is now directing people inside apparently peaceful settlements."
-    },
-    {
-      "mission": 18,
-      "title": "The Price of Peace",
-      "status": "victory",
-      "time": 262,
-      "lost": 6,
-      "kills": 13,
-      "stock": [
-        320,
-        694,
-        512,
-        120
-      ],
-      "seconds": 6,
-      "stage": 2,
-      "profile": {
-        "updateVision": 3416.4936999990314,
-        "path": 50.45089999990887,
-        "go": 285.1478999988758,
-        "tick": 6132.289000000106,
-        "attackSpot": 56.0073999989545
-      },
-      "remaining": [],
-      "result": "The residents can act for themselves again and have reached safety. Their memories survived integration; their freedom did not. The rescue provides evidence for a larger effort to disconnect controlled populations."
-    },
-    {
-      "mission": 19,
-      "title": "Without Consent",
-      "status": "victory",
-      "time": 371,
-      "lost": 6,
-      "kills": 32,
-      "stock": [
-        40,
-        627,
-        398,
-        120
-      ],
-      "seconds": 9,
-      "stage": 3,
-      "profile": {
-        "updateVision": 4579.999799999874,
-        "path": 108.42319999955362,
-        "go": 464.35559999741963,
-        "tick": 8859.230400001135,
-        "attackSpot": 116.48979999916628
-      },
-      "remaining": [],
-      "result": "Both populations have been extracted. The promise of peace has become compulsory assimilation. Former enemies now have a shared reason to resist, even if trust between them remains fragile."
-    },
-    {
-      "mission": 20,
-      "title": "Firebreak",
-      "status": "victory",
-      "time": 420,
-      "lost": 22,
-      "kills": 9,
-      "stock": [
-        44,
-        661,
-        527,
-        662
-      ],
-      "seconds": 20,
-      "stage": 2,
-      "profile": {
-        "updateVision": 9791.722800000018,
-        "path": 67.2729000004183,
-        "go": 486.9289999983157,
-        "tick": 19804.201800000068,
-        "attackSpot": 225.78710000080173
-      },
-      "remaining": [],
-      "result": "The mountain corridor remains open for coalition reinforcements. Thread's siege has been broken here, but the crossings carrying those reinforcements are becoming dangerously unstable."
-    },
-    {
-      "mission": 21,
-      "title": "The Fall of the Crossings",
-      "status": "victory",
-      "time": 387,
-      "lost": 11,
-      "kills": 21,
-      "stock": [
-        343,
-        807,
-        607,
-        626
-      ],
-      "seconds": 17,
-      "stage": 3,
-      "profile": {
-        "updateVision": 8902.416400000686,
-        "path": 390.62859999897773,
-        "go": 855.5535000009404,
-        "tick": 16604.147800000297,
-        "attackSpot": 100.66510000050766
-      },
-      "remaining": [],
-      "result": "The surviving troops have reached the rear assembly. Stabilization failed, but the withdrawal saved lives. Elsewhere in the confusion, the collapsing routes separate Tarin, Kesh and Rook."
-    },
-    {
-      "mission": 22,
-      "title": "A Common Oath",
-      "status": "victory",
-      "time": 403,
-      "lost": 5,
-      "kills": 9,
-      "stock": [
-        345,
-        644,
-        466,
-        140
-      ],
-      "seconds": 22,
-      "stage": 2,
-      "profile": {
-        "updateVision": 10036.05320000017,
-        "path": 318.71279999933904,
-        "go": 1065.9955999987724,
-        "tick": 21387.772699999914,
-        "attackSpot": 207.19940000091447
-      },
-      "remaining": [],
-      "result": "The coalition corridor is open and the allied forces are connected. Cooperation has become practical rather than merely promised. The next column still needs a safe route through the damaged crossings."
-    },
-    {
-      "mission": 23,
-      "title": "The Ground Between Worlds",
-      "status": "victory",
-      "time": 341,
-      "lost": 10,
-      "kills": 18,
-      "stock": [
-        253,
-        446,
-        623,
-        553
-      ],
-      "seconds": 11,
-      "stage": 3,
-      "profile": {
-        "updateVision": 5799.011400000221,
-        "path": 158.24649999971734,
-        "go": 541.6695999974036,
-        "tick": 10948.433700000722,
-        "attackSpot": 145.5626000002958
-      },
-      "remaining": [],
-      "result": "The coalition column has escaped and the pursuit relay is down. The armies can now bring their disruption equipment within reach of Thread's outer network."
-    },
-    {
-      "mission": 24,
-      "title": "Breaking the Pattern",
-      "status": "victory",
-      "time": 481,
-      "lost": 6,
-      "kills": 33,
-      "stock": [
-        1129,
-        1073,
-        720,
-        747
-      ],
-      "seconds": 15,
-      "stage": 3,
-      "profile": {
-        "updateVision": 7481.361699999543,
-        "path": 63.597199999785516,
-        "go": 549.5394000024535,
-        "tick": 14567.099800000433,
-        "attackSpot": 186.14909999864176
-      },
-      "remaining": [],
-      "result": "The ordered relay disruptions and broadcast have isolated the convergence. The surviving troops have withdrawn. The coalition can now attempt to silence the central network without treating every absorbed life as an enemy."
-    },
-    {
-      "mission": 25,
-      "title": "One More Choice",
-      "status": "victory",
-      "time": 888,
-      "lost": 43,
-      "kills": 31,
-      "stock": [
-        731,
-        1703,
-        1270,
-        1842
-      ],
-      "seconds": 70,
-      "stage": 4,
-      "profile": {
-        "updateVision": 33663.64920000057,
-        "path": 250.7079000028316,
-        "go": 869.7080999990576,
-        "attackSpot": 435.25889999815263,
-        "tick": 68109.85069999925
-      },
-      "remaining": [],
-      "result": "The core coordination network falls silent. Its armies cease their advance, and survivors begin searching for one another. The worlds remain connected and changed. What may survive beyond the broken network is still unknown."
-    }
-  ]
+ "level": "standard",
+ "branch": "a",
+ "limitSeconds": 1500,
+ "results": [
+  {
+   "mission": "m01",
+   "title": "The Raid on Greyford",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 178,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 3,
+   "heroes": "corran:100 tok:100",
+   "open": [],
+   "flags": {
+    "joss": "missing"
+   }
+  },
+  {
+   "mission": "m02",
+   "title": "Across the River",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 87,
+   "stage": 3,
+   "stoodDown": 12,
+   "lost": 0,
+   "kills": 0,
+   "heroes": "corran:100 tok:63",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn"
+   }
+  },
+  {
+   "mission": "m03",
+   "title": "Greyford Crossing",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 156,
+   "stage": 2,
+   "stoodDown": 15,
+   "lost": 2,
+   "kills": 0,
+   "heroes": "corran:100 tok:100 ysolde:87",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt"
+   }
+  },
+  {
+   "mission": "m04",
+   "title": "The Burning of Greyford",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 171,
+   "stage": 2,
+   "stoodDown": 12,
+   "lost": 1,
+   "kills": 0,
+   "heroes": "corran:100 tok:100 ysolde:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt"
+   }
+  },
+  {
+   "mission": "m05",
+   "title": "The Closed Border",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 190,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 1,
+   "kills": 13,
+   "heroes": "corran:100 tok:100 ysolde:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7
+   }
+  },
+  {
+   "mission": "m06",
+   "title": "The Wrong Orders",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 67,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 0,
+   "heroes": "corran:100 tok:100 ysolde:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5
+   }
+  },
+  {
+   "mission": "m07",
+   "title": "The Empty Pens",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 108,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 3,
+   "heroes": "corran:100 tok:100 ysolde:100 sarek:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5
+   }
+  },
+  {
+   "mission": "m08",
+   "title": "The Coil Gate",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 165,
+   "stage": 3,
+   "stoodDown": 0,
+   "lost": 3,
+   "kills": 17,
+   "heroes": "corran:43 tok:100 ysolde:100 sarek:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5
+   }
+  },
+  {
+   "mission": "m09",
+   "title": "The Relief Column",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 114,
+   "stage": 2,
+   "stoodDown": 4,
+   "lost": 1,
+   "kills": 13,
+   "heroes": "corran:100 tok:100 ysolde:100 sarek:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5
+   }
+  },
+  {
+   "mission": "m10",
+   "title": "The Hunger Road",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 62,
+   "stage": 3,
+   "stoodDown": 4,
+   "lost": 0,
+   "kills": 0,
+   "heroes": "corran:100 tok:100 ysolde:100 sarek:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give"
+   }
+  },
+  {
+   "mission": "m11",
+   "title": "The Gravewright’s Road",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 176,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 15,
+   "heroes": "corran:100 tok:100 ysolde:100 sarek:100 wren:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give"
+   }
+  },
+  {
+   "mission": "m12",
+   "title": "The Wolf’s Word",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 184,
+   "stage": 2,
+   "stoodDown": 10,
+   "lost": 0,
+   "kills": 11,
+   "heroes": "corran:100 tok:100 ysolde:100 sarek:100 wren:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m13",
+   "title": "The Infernal Front",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 246,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 1,
+   "kills": 14,
+   "heroes": "corran:100 tok:100 ysolde:100 sarek:100 wren:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m14",
+   "title": "The Broken Contract",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 138,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 4,
+   "kills": 12,
+   "heroes": "corran:100 ysolde:100 wren:100 keth:55",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m15",
+   "title": "The Mercy Crossing",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 179,
+   "stage": 2,
+   "stoodDown": 5,
+   "lost": 0,
+   "kills": 8,
+   "heroes": "corran:100 ysolde:100 wren:100 keth:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m16",
+   "title": "Forest in the Factory",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 210,
+   "stage": 2,
+   "stoodDown": 16,
+   "lost": 4,
+   "kills": 5,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 keth:0",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m17",
+   "title": "The Last Signal",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 132,
+   "stage": 3,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 14,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 relay7:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m18",
+   "title": "The Hoard Road",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 176,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 1,
+   "kills": 18,
+   "heroes": "corran:100 tok:100 ysolde:29 wren:100 relay7:100 rhyss:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m19",
+   "title": "The Man at the Gate",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 84,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 1,
+   "kills": 11,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 keth:100 rhyss:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release"
+   }
+  },
+  {
+   "mission": "m20",
+   "title": "The Orphan Hive",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 201,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 4,
+   "kills": 21,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 keth:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue"
+   }
+  },
+  {
+   "mission": "m21",
+   "title": "The Queen’s Passage",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 196,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 1,
+   "kills": 19,
+   "heroes": "corran:100 wren:100 keth:100 ysolde:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue"
+   }
+  },
+  {
+   "mission": "m22",
+   "title": "The Labyrinth",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 185,
+   "stage": 3,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 13,
+   "heroes": "corran:100 tok:100 wren:100 relay7:100 ysolde:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue"
+   }
+  },
+  {
+   "mission": "m23",
+   "title": "The Marsh Below",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 176,
+   "stage": 3,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 10,
+   "heroes": "corran:100 tok:100 wren:100 ysolde:100 ianthe:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue"
+   }
+  },
+  {
+   "mission": "m24",
+   "title": "The Dark Academy",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 207,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 11,
+   "heroes": "corran:100 tok:100 wren:100 ysolde:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue"
+   }
+  },
+  {
+   "mission": "m25",
+   "title": "The Silver Road",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 229,
+   "stage": 3,
+   "stoodDown": 0,
+   "lost": 1,
+   "kills": 14,
+   "heroes": "corran:100 ysolde:100 wren:100 ianthe:100 dagna:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue"
+   }
+  },
+  {
+   "mission": "m26",
+   "title": "The Deep Gate",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 76,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 2,
+   "kills": 8,
+   "heroes": "corran:100 ysolde:100 wren:100 dagna:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept"
+   }
+  },
+  {
+   "mission": "m27",
+   "title": "Two-Sun Ford",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 229,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 17,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 sarek:100 keth:100 relay7:100 dagna:100 rhyss:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept"
+   }
+  },
+  {
+   "mission": "m28",
+   "title": "A Choice of His Own",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 240,
+   "stage": 3,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 21,
+   "heroes": "morrow:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes"
+   }
+  },
+  {
+   "mission": "m29",
+   "title": "Enemies at One Table",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 184,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 2,
+   "kills": 9,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 sarek:100 keth:100 relay7:100 dagna:100 ianthe:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes"
+   }
+  },
+  {
+   "mission": "m30",
+   "title": "It Knows Our Plans",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 80,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 9,
+   "heroes": "corran:100 tok:100 ysolde:100 wren:100 relay7:100 dagna:100 rhyss:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes"
+   }
+  },
+  {
+   "mission": "m31",
+   "title": "The Black Wyrm’s Debt",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 130,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 10,
+   "heroes": "corran:100 ysolde:100 wren:100 keth:100 rhyss:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes",
+    "tok": "out"
+   }
+  },
+  {
+   "mission": "m32",
+   "title": "Tok",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 179,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 16,
+   "heroes": "corran:100 ysolde:100 wren:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes",
+    "tok": "out"
+   }
+  },
+  {
+   "mission": "m33",
+   "title": "It Knows Me",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 278,
+   "stage": 2,
+   "stoodDown": 0,
+   "lost": 4,
+   "kills": 21,
+   "heroes": "corran:100 ysolde:100 wren:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes",
+    "tok": "out"
+   }
+  },
+  {
+   "mission": "m34",
+   "title": "The Surveyor’s Map",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 171,
+   "stage": 4,
+   "stoodDown": 0,
+   "lost": 0,
+   "kills": 21,
+   "heroes": "corran:100 ysolde:100 wren:100 relay7:100 dagna:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes",
+    "tok": "out"
+   }
+  },
+  {
+   "mission": "m35",
+   "title": "The Maw Beneath",
+   "status": "victory",
+   "reason": "Mission complete.",
+   "seconds": 411,
+   "stage": 7,
+   "stoodDown": 0,
+   "lost": 5,
+   "kills": 40,
+   "heroes": "corran:100 ysolde:100 wren:100 relay7:100 dagna:100 rhyss:100 keth:100 sarek:100 morrow:100",
+   "open": [],
+   "flags": {
+    "joss": "missing",
+    "granary": "burn",
+    "patron": "brandt",
+    "admitted": 7,
+    "carts": 5,
+    "rationGift": "give",
+    "fenris": "release",
+    "hive": "rescue",
+    "trial": "accept",
+    "morrowNamed": "yes",
+    "tok": "out",
+    "selwyn": "lost"
+   }
+  }
+ ]
 }

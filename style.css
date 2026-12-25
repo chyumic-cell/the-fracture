@@ -386,3 +386,48 @@ button.primary:hover,#start:hover{background:linear-gradient(#3a321e,#221e14);co
 /* Worker counts above the icon (studying, worshipping, mining, garrisoned). */
 #command #actions{padding-top:9px;grid-template-rows:repeat(2,46px);row-gap:10px}
 .action .count{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:2;padding:0 5px;min-width:18px;height:15px;line-height:15px;border-radius:8px;background:#141b20f2;border:1px solid #c6b77b;color:#f1e7c4;font:600 9px 'Segoe UI',Arial,sans-serif;text-align:center;white-space:nowrap;pointer-events:none}
+
+/* The Quiet Thing: scenes play on the live battlefield. The interface slides off its own edge and returns the same way. */
+#hud,#command,#battlefieldOverview,#status,#campaignObjectives{transition:transform .5s ease-in-out,opacity .5s ease-in-out}
+body.cinematic #hud{transform:translateY(-110%)}
+body.cinematic #command,body.cinematic #status{transform:translateY(130%)}
+body.cinematic #battlefieldOverview,body.cinematic #campaignObjectives{transform:translateX(-120%)}
+body.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObjectives){pointer-events:none}
+body.cinematic.cleared :is(#hud,#command,#battlefieldOverview,#status,#campaignObjectives){visibility:hidden}
+body.still :is(#hud,#command,#battlefieldOverview,#status,#campaignObjectives){transition:opacity .18s linear}
+body.still.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObjectives){transform:none;opacity:0}
+#scene{position:fixed;inset:0;z-index:30;cursor:default;touch-action:none}
+#scene[hidden],#bark[hidden],#campaignTravel[hidden],#scene [hidden]{display:none}
+#sceneLoc{position:absolute;left:max(24px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top));margin:0;max-width:70vw;color:#f1e7c8;font:500 15px Georgia,serif;letter-spacing:.09em;text-shadow:0 1px 3px #000,0 0 12px #000;opacity:0;transition:opacity .5s}
+#sceneDay{position:absolute;left:0;right:0;top:38%;margin:0;padding:16px;text-align:center;color:#f1e7c8;font:500 24px Georgia,serif;letter-spacing:.08em;background:linear-gradient(90deg,#0000,#080b0ecc 30%,#080b0ecc 70%,#0000);opacity:0;transition:opacity .4s}
+#sceneLoc.on,#sceneDay.on{opacity:1}
+#sceneText{position:absolute;left:0;right:0;bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 18px;pointer-events:none}
+#sceneLine,#sceneCap{margin:0;max-width:min(720px,92vw);padding:9px 16px;background:#080b0edb;border-radius:3px;text-align:center;text-wrap:balance}
+#sceneLine{color:#f7f3e6;font:500 19px/1.38 'Segoe UI',Arial,sans-serif}
+#sceneLine b{display:block;margin-bottom:2px;color:#e4c982;font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:.09em}
+#sceneCap{color:#d8dccf;font:italic 16px/1.35 Georgia,serif}
+.large #sceneLine{font-size:25px}.large #sceneCap{font-size:21px}.large #sceneLine b{font-size:15px}
+#sceneControls{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:8px;transition:opacity .4s}
+#sceneControls.faint{opacity:.34}#sceneControls:is(:hover,:focus-within){opacity:1}
+#sceneControls button,#scenePaused button{min-height:40px;padding:0 15px;background:#101519e6;border:1px solid #6d6348;color:#f0e7cd}
+#scenePaused{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#070a0dcc}
+#scenePaused h2{margin:0 0 8px;font:500 26px Georgia,serif;color:#f1e7c8}#scenePaused button{width:230px}#scenePaused label{color:#e4e8dd;font-size:15px}
+#sceneChoice{position:absolute;left:50%;top:50%;width:min(680px,94vw);max-height:92vh;overflow:auto;transform:translate(-50%,-50%);padding:22px 24px;background:#0c1115f2;border:1px solid #8a7a4e;box-shadow:0 18px 60px #000a}
+#sceneChoice h2{margin:0 0 6px;font:500 24px Georgia,serif;color:#f1e7c8}#sceneChoice p{margin:0 0 16px;color:#cfd3c6;font-size:16px;line-height:1.45}
+#sceneChoice div{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+#sceneChoice button{display:flex;flex-direction:column;gap:6px;padding:14px 15px;text-align:left;background:#1b2329;border:1px solid #5f5a45;color:#f3ecd6}
+#sceneChoice button:is(:hover,:focus-visible){border-color:#e4c982;background:#26313a}
+#sceneChoice strong{font:600 16px 'Segoe UI',Arial,sans-serif}#sceneChoice small{color:#b9beb0;font-size:13.5px;line-height:1.4}
+#bark{position:fixed;left:50%;top:104px;z-index:12;transform:translateX(-50%);max-width:min(560px,88vw);padding:8px 14px;background:#080b0ed6;border-radius:3px;color:#f7f3e6;font:500 16px/1.38 'Segoe UI',Arial,sans-serif;text-align:center;pointer-events:none}
+#bark b{display:block;color:#e4c982;font-size:11.5px;letter-spacing:.09em}#bark b:empty{display:none}#bark.sign{font:italic 15px Georgia,serif}#bark.large{font-size:21px}
+#campaignTravel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:#070a0d;animation:travel-in .7s ease-out}
+#campaignTravel>div{max-width:620px;text-align:center}#travelDay{margin:0;color:#d9b46a;letter-spacing:.14em;font-size:14px}
+#campaignTravel h2{margin:12px 0 10px;font:500 clamp(30px,6vw,46px)/1.1 Georgia,serif;color:#f3ead0}#travelPlace{margin:0;color:#c9cdc0;font-size:17px;line-height:1.5}#travelFood{color:#a9b0a4;font-size:15px;min-height:1.4em}
+.travel-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}.travel-actions button{min-height:44px;min-width:150px;padding:0 20px}
+@keyframes travel-in{from{opacity:0}}body.still #campaignTravel{animation:none}
+#campaignPowers{display:grid;gap:5px;margin:6px 0}#campaignPowers button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 9px;text-align:left;border-color:#8a7a4e}#campaignPowers small{color:#aeb5a8}
+#campaignGalleryList h4{margin:16px 0 6px}
+@media(max-width:700px){#sceneLine{font-size:17px}#sceneText{bottom:max(18px,env(safe-area-inset-bottom))}#sceneDay{font-size:19px}#sceneLoc{font-size:13px;top:62px}}
+/* Small screens: a wide resource bar scrolls inside itself instead of widening the whole page. */
+html{overflow:hidden}
+@media(max-width:1279px){#hud{max-width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#hud>*{flex-shrink:0}#hud::before{display:none}}

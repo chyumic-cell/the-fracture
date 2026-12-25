@@ -1,6 +1,6 @@
 # The Fracture
 
-A standalone, offline browser RTS with twelve civilizations, Skirmish, and a 25-mission story campaign. Development and balance testing continue; current coverage is recorded in docs/STATUS.md.
+A standalone, offline browser RTS with twelve civilizations, Skirmish, and a 35-mission story campaign with an epilogue. Development and balance testing continue; current coverage is recorded in docs/STATUS.md.
 
 ## Play on Windows
 
@@ -10,13 +10,13 @@ For development only, run `node server.cjs` and visit `http://127.0.0.1:4088`.
 
 ## Story campaign
 
-Choose **Story Campaign** on the setup screen, then **New Campaign**. The campaign has 25 military operations across four acts, with every civilization playable. Mission 1 is the first playable battle; its victory leads to the first illustrated scene. Later scenes follow missions 3, 6, 9, 12, 15, 19, 21, 24, and 25.
+Choose **Campaign**, then **New Campaign**. *The Quiet Thing* is 35 missions and an epilogue. A militia captain blamed for a massacre has to unite rival civilizations before the war consumes the people he promised to protect.
 
-Briefings show the actual mission map and objectives. During play, click an objective to center its marker. Capture and activation markers need nearby soldiers and a clear perimeter. Evacuation columns physically travel along their routes; their objectives state the required survivors. The three children remain in the cinematics and never need battlefield protection.
+Scenes play on the battlefield itself, with the same people you command. The interface slides away when a scene starts and returns when it ends. Scenes are captioned; there is no recorded speech. **Skip scene** always leaves the same situation as watching. **Escape** pauses a scene.
 
-F5/F9 use separate campaign saves. Stage changes create recovery checkpoints, and defeat offers checkpoint recovery or a full retry. Continue Campaign restores progress or a pending cinematic. Campaign Settings exports/imports campaign saves independently of Skirmish. Choose Easy, Standard, or Veteran; campaign pressure changes finite waves rather than giving the enemy unlimited resources.
+Your decisions carry forward: the granaries, who holds the crossing, the village's food, Fenris, the nursery and Grukk's trial. Named people who fall can be lifted if you reach them in time. Soldiers of real armies stand down and walk away instead of dying.
 
-Cinematics support five passages and illustrations, the supplied recordings, subtitles, pause, seeking, replay, and skip. Unavailable media is identified and cannot block progression. All fifty paintings are installed and playback/seek checks pass. The three recordings include 21 added sentence/passage pauses; the supplied first recording ends during Scene 4, and its last two passages currently remain readable without replacement narration. See [campaign controls](docs/CAMPAIGN-CONTROLS.md) and [current campaign review](docs/CAMPAIGN-REVIEW.md).
+F5 and F9 use separate campaign saves. The game also saves at each new order and before each scene. The **Campaign Journal** replays scenes without changing progress. Easy, Standard and Hard change the size and timing of attacks. See [the campaign guide](docs/CAMPAIGN.md).
 
 ## First Skirmish match
 
@@ -51,11 +51,14 @@ Cinematics support five passages and illustrations, the supplied recordings, sub
 - `src/tactics.js`: layered formation layout, adapted from the previous game's gameplay rules.
 - `src/art.js`: coherent pixel unit/building renderer, textured isometric terrain and composited fog.
 - `src/app.js`: interface, input, camera, rendering and persistence.
-- `src/campaign-missions.js`: 25 mission maps, objectives, armies, waves, events and progression.
-- `src/campaign.js`: campaign objective rules, physical convoys, events and checkpoint state.
-- `src/campaign-ui.js`: briefings, objective panel, campaign saves, results and mission selection.
-- `src/campaign-story.js` and `src/cinematic-player.js`: approved narration, scene assets, editable audio cues and playback.
-- `src/campaign-landmarks.js`: code-authored battlefield landmarks, camps and crossings.
+- `src/campaign-missions.js`: the 35 missions, epilogue and decisions.
+- `src/campaign-scenes.js`: every scene: dialogue, movement, props and captions.
+- `src/campaign-cast.js`: everyone who appears, with their sprite and tint.
+- `src/campaign.js`: objective rules, choices, patron authority, food ledger and saves.
+- `src/scene-director.js` and `src/scene-ui.js`: scene playback, and its camera, captions and sounds.
+- `src/campaign-props.js`: scene scenery in the game's mesh renderer.
+- `src/campaign-ui.js`: menu, briefings, objectives, travel cards and journal.
+- `legacy/campaign-tarin/`: the first campaign, archived and not loaded.
 - `docs/MASTER-BRIEF.md`: supplied design brief.
 - `docs/STATUS.md`: precise coverage and remaining work.
 - `docs/LEGACY-GAMEPLAY-REVIEW.md`: gameplay lessons carried over from Frontier Command.
@@ -73,6 +76,7 @@ node tests/combat-orders.test.cjs
 node tests/ai-benchmark.cjs
 node tests/campaign-definitions.test.cjs
 node tests/campaign-runtime.test.cjs
+node tests/campaign-scenes.test.cjs
 node tests/campaign-route-audit.cjs
 ```
 
@@ -101,4 +105,4 @@ Open `art-review.html` to inspect every civilization's units, buildings and phys
 
 The current detail pass includes higher-resolution unit sprites, fitted equipment, revised walking/work poses, faction-specific architectural fittings, dedicated add-ons, layered scaffolding and richer terrain materials. To apply it to an already open game: F5 to save, refresh, then F9 to load.
 
-Campaign checks have different scopes: definition tests validate content references, route audits inspect actual static navigation, runtime tests isolate objective/save rules, and `tests/campaign-command-playtest.cjs` exercises missions with ordinary commands. The command-only report is `docs/campaign-command-playtest.json`; completion by an automated commander does not certify average-player or human balance. `tests/campaign-browser.cjs` tests interface and progression with explicitly labeled outcome fixtures, not mission victories.
+Campaign checks have different scopes; they are listed in [docs/CAMPAIGN.md](docs/CAMPAIGN.md).

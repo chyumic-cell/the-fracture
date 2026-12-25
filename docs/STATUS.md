@@ -1,3 +1,9 @@
+# The Quiet Thing - 26 December 2026
+
+The 25-mission campaign was replaced by The Quiet Thing: 35 missions and an epilogue, with in-engine scenes and choices that carry forward. The first campaign is archived in legacy/campaign-tarin; its pictures and recordings remain in assets/campaign but the game no longer loads them. Old campaign saves do not carry over. Coverage, tests and known limits are in [CAMPAIGN.md](CAMPAIGN.md). Campaign notes further down this file describe the archived campaign.
+
+Two tests already failed before this change and still do: combat-orders ("Repeated combat movement orders suppressed attacks") and build-placement ("prerequisite").
+
 # Round 24 review - 15 December 2026
 
 Round 24 found Myth stalled for 20 minutes after spending its last Ore on deep extraction it could not use, and two sides that could never earn again but were not counted as beaten. Both are fixed. The game also runs smoother (60 frames a second at minute 12 of a four-player game, from 20), and flying aircraft are drawn above buildings. Still open: Night's ferry relocation beside a renewable Ore source, and AI waves into tower lines. See [DEVELOPMENT-2026-12-15.md](DEVELOPMENT-2026-12-15.md).

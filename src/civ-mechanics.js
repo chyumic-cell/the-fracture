@@ -601,6 +601,8 @@ const keepsOreReserve=(g,owner,d)=>{const p=g.players[owner];if((d?.worker||d?.b
   const h={target:GLOBAL_POWERS.includes(S.type)?'none':'point',cooldown:S.cooldown,cost:S.cost,radius:S.r||3,needs:(g,b)=>has(g,b.owner,pd.requires)?null:'Research '+pd.name+' first.'};
   h.use=(g,b,pt)=>runPower(g,b,pt,S,pd.name);h.ai=(g,b)=>aiPower(g,b,S,0,4);h.themed=true;return h;}
  P.powerInfo=function(b){const d=D.buildings[b.type];return (d?.powers||[]).filter(p=>!p.requires||has(this,b.owner,p.requires)).map(p=>{const a=powerOf(this,b,p.key);return a?{...p,target:a.target||'none',cost:a.cost||[0,0,0,0],cooldown:a.cooldown||0,wait:Math.max(0,(b.powerReady?.[p.key]||0)-this.time),needs:a.needs?a.needs(this,b,H):null}:null;}).filter(Boolean);};
+ // The story campaign lends a patron's power for one operation; it costs no favor and needs no headquarters.
+ P.castPatronEffect=function(owner,pd,pt){return runPower(this,{id:-1,owner,type:null,x:pt.x,y:pt.y},pt,pd.patron,pd.name);};
  P.usePower=function(bid,key,point,ids=[]){const b=this.entity(bid);if(!b||b.kind!=='building'||b.hp<=0||b.progress<1)return{ok:false,reason:'Complete the building first.'};const a=powerOf(this,b,key);if(!a)return{ok:false,reason:'No such power.'};
   if((b.powerReady?.[key]||0)>this.time)return{ok:false,reason:'Recharging: '+Math.ceil(b.powerReady[key]-this.time)+' s.'};if(a.cost&&!this.affordable(b.owner,a.cost))return{ok:false,reason:'Insufficient resources.'};
   if(a.target==='point'){if(!point||!Number.isFinite(point.x))return{ok:false,reason:'Choose a target.'};if(!a.anywhere&&!this.visible(b.owner,point))return{ok:false,reason:'Target an area you can see.'};}

@@ -2,6 +2,8 @@
 
 The 25-mission campaign was replaced by The Quiet Thing: 35 missions and an epilogue, with in-engine scenes and choices that carry forward. The first campaign is archived in legacy/campaign-tarin; its pictures and recordings remain in assets/campaign but the game no longer loads them. Old campaign saves do not carry over. Coverage, tests and known limits are in [CAMPAIGN.md](CAMPAIGN.md). Campaign notes further down this file describe the archived campaign.
 
+Dialogue types itself in with a beep per letter and a portrait, every scene has a chip-style tune, and named people, the Chorus, camps and hospitals are modelled for the campaign instead of being recoloured units. Escorted families wear their own clothes.
+
 Two tests already failed before this change and still do: combat-orders ("Repeated combat movement orders suppressed attacks") and build-placement ("prerequisite").
 
 # Round 24 review - 15 December 2026

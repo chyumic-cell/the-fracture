@@ -1,10 +1,11 @@
 'use strict';
 /* The Quiet Thing: every staged scene, in play order. Dialogue is the screenplay's, word for word.
  Beat reference: src/scene-director.js. Coordinates are tiles from the scene's site ('at' names a site in campaign-missions.js).
+ music: the tune from src/scene-music.js; a ["music",name] beat changes it, null is silence.
  on: when it plays (start, after objectives, stage, end). bark: spoken during play, with no camera takeover. */
 (function(root){
 const scenes=[
- {id:"m01_open",mission:1,on:{"start":true},at:"wall",cast:[["corran",-1,-1],["tok",1,-3],["joss",-2,1],["farmer",3,1],["guard",-5,2]],beats:[
+ {id:"m01_open",music:"calm",mission:1,on:{"start":true},at:"wall",cast:[["corran",-1,-1],["tok",1,-3],["joss",-2,1],["farmer",3,1],["guard",-5,2]],beats:[
   ["prop","post","post",0,-1,{"tilt":1}],
   ["prop","wheat1","wheat",3,2],
   ["prop","wheat2","wheat",4,0],
@@ -42,6 +43,7 @@ const scenes=[
   ["say","joss","All right. But you'll have to show me how to tie the line."],
   ["say","corran","Both of you, eat when we get back. And Joss, tighten that belt. You'll trip over your own coat."],
   ["sfx","silence"],
+  ["music",null],
   ["cap","The birds stop singing"],
   ["face","tok",[5,3]],
   ["pose","tok","point"],
@@ -50,6 +52,7 @@ const scenes=[
   ["walk","corran",-1.2,0.4],
   ["walk","joss",-2.4,1],
   ["sfx","howl"],
+  ["music","tense"],
   ["cap","A howl behind the wheat"],
   ["enter","graft1",7,3],
   ["enter","graft2",6,5],
@@ -59,7 +62,7 @@ const scenes=[
   ["say","tok","The families in the lower field haven't heard the bell."],
   ["say","corran","Get them behind the barn. We can leave when the last group is through."],
  ]},
- {id:"m01_wolf",mission:1,on:{"after":["families"]},at:"breach",cast:[["corran",-5,3],["tok",-5.8,0.8],["joss",-1,1]],beats:[
+ {id:"m01_wolf",music:"battle",mission:1,on:{"after":["families"]},at:"breach",cast:[["corran",-5,3],["tok",-5.8,0.8],["joss",-1,1]],beats:[
   ["cam","joss",1.5],
   ["sfx","howl"],
   ["enter","wolf",3,-1],
@@ -75,7 +78,7 @@ const scenes=[
   ["say","tok","Captain, that wolf has something green running down its back! It wasn't moving right."],
   ["flag","joss","missing"],
  ]},
- {id:"m01_close",mission:1,on:{"end":true},at:"wall",clears:true,cast:[["corran",0,0],["tok",1,-2],["haskett",7,-5],["okafor",-3,1],["guard",-4,3]],beats:[
+ {id:"m01_close",music:"sorrow",mission:1,on:{"end":true},at:"wall",clears:true,cast:[["corran",0,0],["tok",1,-2],["haskett",7,-5],["okafor",-3,1],["guard",-4,3]],beats:[
   ["prop","post","post",0,-1,{"tilt":1}],
   ["prop","bodies","sheet",-4,0],
   ["prop","bodies2","sheet",-5,1],
@@ -134,7 +137,7 @@ const scenes=[
   ["walk","tok",4,1],
   ["wait",1],
  ]},
- {id:"m02_open",mission:2,on:{"start":true},at:"checkpoint",cast:[["vance",1,-1],["corran",-1,1],["tok",-2.6,2.2],["guard",3,-3],["guard2",-4,0]],beats:[
+ {id:"m02_open",music:"calm",mission:2,on:{"start":true},at:"checkpoint",cast:[["vance",1,-1],["corran",-1,1],["tok",-2.6,2.2],["guard",3,-3],["guard2",-4,0]],beats:[
   ["prop","wagon","wagon",3,-1],
   ["prop","banner","banner",2,-3,{"color":"#5a6a86"}],
   ["prop","letter","letter",0.6,-1.4],
@@ -175,7 +178,7 @@ const scenes=[
   ["say","vance","No. It's older than that. Concentrate on the ford."],
   ["say","corran","We'll give them one last chance to stand down. If they fire, cover the civilians and secure the stores."],
  ]},
- {id:"m02_ford",mission:2,on:{"after":["parley"]},at:"ford",cast:[["corran",-2,2],["tok",-4,2],["ysolde",4,-4],["nguard",4.8,-1.8],["envoy",6,-4]],beats:[
+ {id:"m02_ford",music:"tense",mission:2,on:{"after":["parley"]},at:"ford",cast:[["corran",-2,2],["tok",-4,2],["ysolde",4,-4],["nguard",4.8,-1.8],["envoy",6,-4]],beats:[
   ["prop","marker","banner",0,0,{"color":"#e8e4d8"}],
   ["pose","corran","open"],
   ["walk","ysolde",2.4,-2.4],
@@ -205,7 +208,7 @@ const scenes=[
   ["say","tok","The road to the second store is clear, Captain.",{"when":"clear"}],
   ["say","tok","Patrol ahead. Wait here until it passes.",{"when":"hostile"}],
  ]},
- {id:"m02_close",mission:2,on:{"end":true},at:"second",clears:true,cast:[["corran",-1,1],["tok",-3,2],["ysolde",7,-3],["guard",8.2,-3.2],["guard2",7.6,-5.0]],beats:[
+ {id:"m02_close",music:"council",mission:2,on:{"end":true},at:"second",clears:true,cast:[["corran",-1,1],["tok",-3,2],["ysolde",7,-3],["guard",8.2,-3.2],["guard2",7.6,-5.0]],beats:[
   ["prop","sacks","sack",1,-1],
   ["prop","sacks2","sack",2,-2],
   ["prop","w1","wheat",4,3],
@@ -240,7 +243,7 @@ const scenes=[
   ["walk","ysolde",-4,2],
   ["wait",1],
  ]},
- {id:"m03_open",mission:3,on:{"start":true},at:"bridge",cast:[["corran",-3,2],["tok",-2,0.5],["ysolde",2,-2],["brandt",-1,-4],["okafor",-1,5],["wren",4,2],["envoy",5,-5],["civil1",-5,-1],["civil2",4,-4],["nguard",7.2,-4.2],["guard",-6,2]],beats:[
+ {id:"m03_open",music:"tense",mission:3,on:{"start":true},at:"bridge",cast:[["corran",-3,2],["tok",-2,0.5],["ysolde",2,-2],["brandt",-1,-4],["okafor",-1,5],["wren",4,2],["envoy",5,-5],["civil1",-5,-1],["civil2",4,-4],["nguard",7.2,-4.2],["guard",-6,2]],beats:[
   ["prop","cart1","cart",-1.6,-5.4],
   ["prop","cart2","cart",0.6,-5],
   ["prop","tent","tent",-2.6,7],
@@ -274,7 +277,7 @@ const scenes=[
   ["walk","tok",0.6,0.4],
   ["choose","patron"],
  ]},
- {id:"m03_shot",mission:3,on:{"after":["families","lane"]},at:"bridge",cast:[["corran",-1,1],["tok",-2.4,1],["ysolde",2,-2],["wren",4,2],["guard",-3,-1],["guard2",-3,-2.4],["civil1",0,-2],["civil2",1.8,-3.4],["joss",5,0],["ferryman",4.6,4.0]],beats:[
+ {id:"m03_shot",music:"battle",mission:3,on:{"after":["families","lane"]},at:"bridge",cast:[["corran",-1,1],["tok",-2.4,1],["ysolde",2,-2],["wren",4,2],["guard",-3,-1],["guard2",-3,-2.4],["civil1",0,-2],["civil2",1.8,-3.4],["joss",5,0],["ferryman",4.6,4.0]],beats:[
   ["prop","barrier","barrier",2,0.4],
   ["prop","stake","stake",5,2.6],
   ["cam","joss",1.6],
@@ -308,7 +311,7 @@ const scenes=[
   ["pose","wren","none"],
   ["face","corran",[8,5]],
  ]},
- {id:"m03_close",mission:3,on:{"end":true},at:"hospital",clears:true,cast:[["corran",0,0],["tok",-1.6,2],["ysolde",2.6,-1.6],["okafor",-2.2,-0.8],["wounded2",-4,1],["civil2",-4,-1],["adjutant",8,2]],beats:[
+ {id:"m03_close",music:"sorrow",mission:3,on:{"end":true},at:"hospital",clears:true,cast:[["corran",0,0],["tok",-1.6,2],["ysolde",2.6,-1.6],["okafor",-2.2,-0.8],["wounded2",-4,1],["civil2",-4,-1],["adjutant",8,2]],beats:[
   ["prop","tent","tent",-5,-3],
   ["prop","bed","stretcher",-4,1],
   ["prop","bed2","stretcher",-4,-1],
@@ -340,7 +343,7 @@ const scenes=[
   ["walk","tok",2,6],
   ["wait",1.4],
  ]},
- {id:"m04_open",mission:4,on:{"start":true},at:"wall",cast:[["corran",0,0],["tok",5,3],["ysolde",6.2,2.8],["guard",-3,1],["guard2",-3,2.6],["haskett",-1,3],["courier",4,-4]],beats:[
+ {id:"m04_open",music:"tense",mission:4,on:{"start":true},at:"wall",cast:[["corran",0,0],["tok",5,3],["ysolde",6.2,2.8],["guard",-3,1],["guard2",-3,2.6],["haskett",-1,3],["courier",4,-4]],beats:[
   ["prop","post","post",0,-1.4],
   ["prop","crack","crack",3.6,-3.2],
   ["prop","smoke","smoke",8,-7],
@@ -372,7 +375,7 @@ const scenes=[
  {id:"m04_carry",mission:4,on:{"stage":2},at:"hero",bark:true,beats:[
   ["say","corran","Leave the stores. Take whoever can walk. Carry whoever can't."],
  ]},
- {id:"m04_close",mission:4,on:{"end":true},at:"ridge",clears:true,cast:[["corran",-1,0],["tok",1.6,1.6],["ysolde",0.4,-2.4],["haskett",-3,2],["nightwoman",4,3],["refugee",5,1],["civil1",5.8,3.2],["watchman",8,2]],beats:[
+ {id:"m04_close",music:"sorrow",mission:4,on:{"end":true},at:"ridge",clears:true,cast:[["corran",-1,0],["tok",1.6,1.6],["ysolde",0.4,-2.4],["haskett",-3,2],["nightwoman",4,3],["refugee",5,1],["civil1",5.8,3.2],["watchman",8,2]],beats:[
   ["prop","door","gatepost",4,-3],
   ["prop","smoke","smoke",9,-8],
   ["prop","smoke2","smoke",11,-6],
@@ -414,7 +417,7 @@ const scenes=[
   ["walk","tok",-3,6],
   ["wait",1.4],
  ]},
- {id:"m05_open",mission:5,on:{"start":true},at:"road",cast:[["corran",-3,2],["tok",-1,4],["ysolde",-1,1],["officer",5,-4],["sarek",4.2,-6.2],["rguard",7,-4],["civil1",1,3],["civil2",3,1],["refugee",3,3],["haskett",-4,4]],beats:[
+ {id:"m05_open",music:"calm",mission:5,on:{"start":true},at:"road",cast:[["corran",-3,2],["tok",-1,4],["ysolde",-1,1],["officer",5,-4],["sarek",4.2,-6.2],["rguard",7,-4],["civil1",1,3],["civil2",3,1],["refugee",3,3],["haskett",-4,4]],beats:[
   ["prop","well","well",1,-1],
   ["prop","bar","barrier",5.4,-2.8],
   ["prop","c1","cart",2,4],
@@ -448,7 +451,7 @@ const scenes=[
   ["say","tok","Captain, the road behind us is blocked. There are people under that wagon!"],
   ["say","corran","Get the injured to the shelter. Don't shoot at anyone who's running away."],
  ]},
- {id:"m05_close",mission:5,on:{"end":true},at:"gate",clears:true,cast:[["corran",-1,1],["tok",-2.6,2.6],["officer",2,-2],["sarek",3.4,0.4],["haskett",-3,-1],["rguard",4,-3],["ysolde",-0.8,3.2],["courier",7,3]],beats:[
+ {id:"m05_close",music:"council",mission:5,on:{"end":true},at:"gate",clears:true,cast:[["corran",-1,1],["tok",-2.6,2.6],["officer",2,-2],["sarek",3.4,0.4],["haskett",-3,-1],["rguard",4,-3],["ysolde",-0.8,3.2],["courier",7,3]],beats:[
   ["prop","bar","barrier",3,-3],
   ["prop","m1","cart",-3,-3],
   ["pose","officer","open"],
@@ -472,7 +475,7 @@ const scenes=[
   ["walk","ysolde",4.4,6.6],
   ["wait",1],
  ]},
- {id:"m06_open",mission:6,on:{"start":true},at:"toll",cast:[["corran",0,0],["tok",-2,2],["ysolde",1.6,1.6],["brandt",8,-3],["haskett",-4.2,1.2],["refugee",-5,3],["civil1",-5.4,1.4]],beats:[
+ {id:"m06_open",music:"tense",mission:6,on:{"start":true},at:"toll",cast:[["corran",0,0],["tok",-2,2],["ysolde",1.6,1.6],["brandt",8,-3],["haskett",-4.2,1.2],["refugee",-5,3],["civil1",-5.4,1.4]],beats:[
   ["prop","hut","tent",-6,0],
   ["prop","w1","wagon",9,-4],
   ["loc","THE REFUGEE ROAD · DAY 4"],
@@ -497,7 +500,7 @@ const scenes=[
   ["say","tok","Couldn't we leave the wagons here and look for food somewhere else?"],
   ["say","corran","You saw the last two villages. We need those carts, not the fort."],
  ]},
- {id:"m06_trap",mission:6,on:{"after":["approach"]},at:"fort",cast:[["corran",-4,4],["tok",-3,2.6],["guard",-6,5],["brandt",-6.4,3.4]],beats:[
+ {id:"m06_trap",music:"battle",mission:6,on:{"after":["approach"]},at:"fort",cast:[["corran",-4,4],["tok",-3,2.6],["guard",-6,5],["brandt",-6.4,3.4]],beats:[
   ["prop","w1","wagon",-6,6],
   ["walk","tok",-1.6,2],
   ["arrive"],
@@ -510,7 +513,7 @@ const scenes=[
   ["walk","tok",-3.8,2.8],
   ["wait",0.8],
  ]},
- {id:"m06_close",mission:6,on:{"end":true},at:"shelter",clears:true,cast:[["corran",0,0],["tok",-2,2],["ysolde",2,-1],["brandt",0.8,2.2],["haskett",-4,0]],beats:[
+ {id:"m06_close",music:"mystery",mission:6,on:{"end":true},at:"shelter",clears:true,cast:[["corran",-1.3,0.2],["tok",-2,2],["ysolde",2,-1],["brandt",0.8,2.2],["haskett",-4,0]],beats:[
   ["prop","fire","fire",-1,-2],
   ["prop","crate","crate",2.6,-2,{"mark":"#b8503a"}],
   ["prop","w1","wagon",4,2],
@@ -545,7 +548,7 @@ const scenes=[
   ["say","corran","Yes. Just don't draw on the other side of the river until you've been there."],
   ["say","tok","Deal."],
  ]},
- {id:"m07_open",mission:7,on:{"start":true},at:"pen",cast:[["corran",-3,3],["tok",-4,4.4],["ysolde",-2.4,4.8],["sarek",0,-1],["vhal",2,-2],["rguard",4,-2]],beats:[
+ {id:"m07_open",music:"tense",mission:7,on:{"start":true},at:"pen",cast:[["corran",-3,3],["tok",-4,4.4],["ysolde",-2.4,4.8],["sarek",0,-1],["vhal",2,-2],["rguard",4,-2]],beats:[
   ["prop","p1","fence",3,1],
   ["prop","p2","fence",4.4,1],
   ["prop","p3","fence",3.6,2.6,{"open":1}],
@@ -569,7 +572,7 @@ const scenes=[
   ["say","corran","Can we speak to them before either side sends more soldiers?"],
   ["say","sarek","I'll order my troops to hold fire until they answer. If the enclosure is attacked, get the captives out."],
  ]},
- {id:"m07_elan",mission:7,on:{"after":["find"]},at:"enclosure",cast:[["sarek",0,0],["corran",-2,2],["tok",-2.6,0.0],["captive",2,-1],["civil1",3.4,-2],["pcaptain",4,2],["hunter",5,1]],beats:[
+ {id:"m07_elan",music:"tense",mission:7,on:{"after":["find"]},at:"enclosure",cast:[["sarek",0,0],["corran",-2,2],["tok",-2.6,0.0],["captive",2,-1],["civil1",3.4,-2],["pcaptain",4,2],["hunter",5,1]],beats:[
   ["prop","p1","fence",4,-4,{"open":1}],
   ["prop","w1","wagon",-1,-3],
   ["pose","captive","kneel"],
@@ -592,7 +595,7 @@ const scenes=[
   ["walk","captive",-0.6,-2],
   ["wait",0.8],
  ]},
- {id:"m07_close",mission:7,on:{"end":true},at:"quarry",clears:true,cast:[["vhal",1,-2],["sarek",-0.6,0.4],["corran",-2.6,1.4],["tok",-3,3],["ysolde",-2.8,-0.2],["captive",-5,3],["rguard",3,-3]],beats:[
+ {id:"m07_close",music:"council",mission:7,on:{"end":true},at:"quarry",clears:true,cast:[["vhal",1,-2],["sarek",-0.6,0.4],["corran",-2.6,1.4],["tok",-3,3],["ysolde",-2.8,-0.2],["captive",-5,3],["rguard",3,-3]],beats:[
   ["prop","w1","wagon",4,1,{"empty":1}],
   ["prop","w2","wagon",5,-1,{"empty":1}],
   ["prop","w3","wagon",6,1,{"empty":1}],
@@ -610,7 +613,7 @@ const scenes=[
   ["say","tok","You got us through the gate. Here."],
   ["say","sarek","Thank you. I haven't eaten since morning."],
  ]},
- {id:"m08_open",mission:8,on:{"start":true},at:"gate",cast:[["sarek",-2,2],["corran",-4,3],["tok",-5,4.4],["ysolde",-3.4,4.8],["sszarak",1,-3],["warden",2.6,-0.6],["rguard",4,-3],["vhal",-1.2,-3.8]],beats:[
+ {id:"m08_open",music:"council",mission:8,on:{"start":true},at:"gate",cast:[["sarek",-2,2],["corran",-4,3],["tok",-5,4.4],["ysolde",-3.4,4.8],["sszarak",1,-3],["warden",2.6,-0.6],["rguard",4,-3],["vhal",-1.2,-3.8]],beats:[
   ["prop","dais","dais",0.6,-3.6],
   ["loc","THE COIL GATE · DUSK, DAY 6"],
   ["walk","sarek",-0.6,0.4],
@@ -632,14 +635,14 @@ const scenes=[
   ["say","corran","The supply road runs through those galleries. We need a way out."],
   ["say","sszarak","Hold the gate until the Warden seals the galleries. Then you can have passage."],
  ]},
- {id:"m08_behind",mission:8,on:{"after":["gallery-b"]},at:"lower",cast:[["sarek",0,0],["corran",-3,3]],beats:[
+ {id:"m08_behind",music:"tense",mission:8,on:{"after":["gallery-b"]},at:"lower",cast:[["sarek",0,0],["corran",-3,3]],beats:[
   ["walk","sarek",2,-1],
   ["pose","sarek","point"],
   ["prop","crack","crack",3,-2],
   ["say","sarek","Captain, they came out behind us. Closing the road above won't stop them."],
   ["say","corran","We need to find where the cracks connect."],
  ]},
- {id:"m08_close",mission:8,on:{"end":true},at:"gate",clears:true,cast:[["sszarak",1,-3],["warden",2.6,-0.6],["sarek",-0.6,0.4],["corran",-2.4,1.6],["ysolde",-3,3],["tok",-4.6,2.6],["haskett",-5,4]],beats:[
+ {id:"m08_close",music:"council",mission:8,on:{"end":true},at:"gate",clears:true,cast:[["sszarak",1,-3],["warden",2.6,-0.6],["sarek",-0.6,0.4],["corran",-2.4,1.6],["ysolde",-3,3],["tok",-4.6,2.6],["haskett",-5,4]],beats:[
   ["prop","dais","dais",0.6,-3.6],
   ["prop","crack","crack",4,1],
   ["prop","s1","strand",4.2,1.2],
@@ -663,7 +666,7 @@ const scenes=[
   ["walk","ysolde",-7,7],
   ["wait",1],
  ]},
- {id:"m09_open",mission:9,on:{"start":true},at:"descent",cast:[["corran",-3,3],["tok",-1.6,2],["sarek",-1,0.6],["ysolde",-3.8,0.8],["pcaptain",7,-1],["hunter",8.6,-0.6],["rguard",2,-5],["officer",3,-6],["civil1",4,2]],beats:[
+ {id:"m09_open",music:"tense",mission:9,on:{"start":true},at:"descent",cast:[["corran",-3,3],["tok",-1.6,2],["sarek",-1,0.6],["ysolde",-3.8,0.8],["pcaptain",7,-1],["hunter",8.6,-0.6],["rguard",2,-5],["officer",3,-6],["civil1",4,2]],beats:[
   ["prop","w1","cart",9,1],
   ["prop","w2","cart",9,-1],
   ["prop","bar","barrier",3,-3],
@@ -692,7 +695,7 @@ const scenes=[
   ["say","tok","Stop! They're trying to help us!"],
   ["say","sarek","Get down, Tok. Captain, we need to separate those lines."],
  ]},
- {id:"m09_close",mission:9,on:{"end":true},at:"cover",clears:true,cast:[["sarek",0.6,-0.8],["pcaptain",1.4,1.2],["corran",-1.6,1],["tok",-1,3],["hunter",4,2],["ysolde",-4,2],["haskett",-3,-2]],beats:[
+ {id:"m09_close",music:"road",mission:9,on:{"end":true},at:"cover",clears:true,cast:[["sarek",0.6,-0.8],["pcaptain",1.4,1.2],["corran",-1.6,1],["tok",-1,3],["hunter",4,2],["ysolde",-4,2],["haskett",-3,-2]],beats:[
   ["prop","b1","sheet",3,-3],
   ["prop","b2","sheet",4,-2],
   ["prop","w1","cart",5,0],
@@ -708,7 +711,7 @@ const scenes=[
   ["walk","hunter",6.2,1.8],
   ["wait",1],
  ]},
- {id:"m10_open",mission:10,on:{"start":true},at:"village",cast:[["corran",-1,1],["tok",-3,2],["ysolde",1,1.6],["villager",2,-2],["refugee",4,-3]],beats:[
+ {id:"m10_open",music:"tense",mission:10,on:{"start":true},at:"village",cast:[["corran",-1,1],["tok",-3,2],["ysolde",1,1.6],["villager",2,-2],["refugee",4,-3]],beats:[
   ["prop","well","well",3,1],
   ["prop","w1","wagon",-2,-1],
   ["prop","w2","wagon",-4,0],
@@ -726,7 +729,7 @@ const scenes=[
   ["say","corran","Agreed. Keep the road clear. If armed men come for the carts, we protect the families."],
   ["choose","rationGift"],
  ]},
- {id:"m10_joss",mission:10,on:{"after":["bend"]},at:"bend",cast:[["corran",-3,3],["tok",-2,1.6],["ysolde",-5,4],["joss",4,-4]],beats:[
+ {id:"m10_joss",music:"battle",mission:10,on:{"after":["bend"]},at:"bend",cast:[["corran",-3,3],["tok",-2,1.6],["ysolde",-5,4],["joss",4,-4]],beats:[
   ["cam","joss",1.5],
   ["wait",1],
   ["walk","corran",-1,1.4],
@@ -756,7 +759,7 @@ const scenes=[
   ["say","corran","I know. Who is he working with?"],
   ["say","ysolde","Nobody goes in there."],
  ]},
- {id:"m10_close",mission:10,on:{"end":true},at:"seam",clears:true,offset:[-5,4],cast:[["corran",-2,2],["tok",-2.6,0.0],["ysolde",0,2.6],["wren",7,-2]],beats:[
+ {id:"m10_close",music:"mystery",mission:10,on:{"end":true},at:"seam",clears:true,offset:[-5,4],cast:[["corran",-2,2],["tok",-2.6,0.0],["ysolde",0,2.6],["wren",7,-2]],beats:[
   ["prop","w1","wagon",-1,0],
   ["prop","map","map",-0.6,0.6],
   ["prop","mule","crate",8,-2],
@@ -782,7 +785,7 @@ const scenes=[
   ["say","tok","Right here. See where they stopped?"],
   ["say","wren","I see it. Thank you."],
  ]},
- {id:"m11_open",mission:11,on:{"start":true},at:"terrace",cast:[["ysolde",-2,1],["corran",-4,2.6],["tok",-4.6,0.6],["wren",-3.4,4.4],["gravewright",2,-1],["revenant",4,-3],["revenant2",4.8,-0.8],["nguard",2.8,1.2]],beats:[
+ {id:"m11_open",music:"mystery",mission:11,on:{"start":true},at:"terrace",cast:[["ysolde",-2,1],["corran",-4,2.6],["tok",-4.6,0.6],["wren",-3.4,4.4],["gravewright",2,-1],["revenant",4,-3],["revenant2",4.8,-0.8],["nguard",2.8,1.2]],beats:[
   ["prop","g1","grave",0,-4],
   ["prop","g2","grave",1.6,-5],
   ["prop","g3","grave",3,-6,{"empty":1}],
@@ -815,7 +818,7 @@ const scenes=[
   ["say","gravewright","My charter protects our visitors, but the lower road is unsafe. Keep your guards outside the burial enclosure."],
   ["say","ysolde","Then we get them out first. Nobody touches the graves unless you authorize it."],
  ]},
- {id:"m11_names",mission:11,on:{"after":["records"]},at:"vault",cast:[["tok",-3,3],["ysolde",-0.6,1.4],["wren",1.4,1.6]],beats:[
+ {id:"m11_names",music:"sorrow",mission:11,on:{"after":["records"]},at:"vault",cast:[["tok",-3,3],["ysolde",-0.6,1.4],["wren",1.4,1.6]],beats:[
   ["prop","sash","cloak",1.6,-0.6,{"color":"#7a5a8a"}],
   ["walk","tok",-1.6,2],
   ["arrive"],
@@ -824,7 +827,7 @@ const scenes=[
   ["say","ysolde","He was buried here. Someone saw his sash afterward. That isn't the same thing."],
   ["say","wren","Then why take an empty body?"],
  ]},
- {id:"m11_close",mission:11,on:{"end":true},at:"terrace",clears:true,cast:[["gravewright",1,-1],["ysolde",-1,0.4],["corran",-2.6,2],["tok",-3.2,0.2],["wren",0,3],["revenant",4,-3]],beats:[
+ {id:"m11_close",music:"mystery",mission:11,on:{"end":true},at:"terrace",clears:true,cast:[["gravewright",1,-1],["ysolde",-1,0.4],["corran",-2.6,2],["tok",-3.2,0.2],["wren",0,3],["revenant",4,-3]],beats:[
   ["prop","g1","grave",0,-4],
   ["prop","g2","grave",1.6,-5],
   ["prop","g3","grave",3,-6,{"empty":1}],
@@ -843,7 +846,7 @@ const scenes=[
   ["walk","corran",-6.2,0.2],
   ["wait",1],
  ]},
- {id:"m12_open",mission:12,on:{"start":true},at:"tracks",cast:[["ashka",1,-1],["tok",-4,3],["corran",-5,4],["ysolde",-6.8,3.4],["wren",-6.2,5.2]],beats:[
+ {id:"m12_open",music:"tense",mission:12,on:{"start":true},at:"tracks",cast:[["ashka",1,-1],["tok",-4,3],["corran",-5,4],["ysolde",-6.8,3.4],["wren",-6.2,5.2]],beats:[
   ["prop","t1","track",1.4,-0.4],
   ["prop","t2","track",2.2,-1.4,{"hoof":1}],
   ["prop","t3","track",3,-2.4],
@@ -879,7 +882,7 @@ const scenes=[
   ["say","ashka","They have orders not to stop. The last messenger was turned away."],
   ["say","corran","Block the road. Give them room to withdraw if they lower their weapons."],
  ]},
- {id:"m12_fenris",mission:12,on:{"after":["guardwagon"]},at:"wagon",cast:[["corran",-1.4,1.4],["tok",-3,1.6],["fenris",1.4,-1],["ysolde",-3,3.4],["guard",4,1],["guard2",4,-3]],beats:[
+ {id:"m12_fenris",music:"mystery",mission:12,on:{"after":["guardwagon"]},at:"wagon",cast:[["corran",-1.4,1.4],["tok",-3,1.6],["fenris",1.4,-1],["ysolde",-3,3.4],["guard",4,1],["guard2",4,-3]],beats:[
   ["prop","cagew","cage",1.4,-1],
   ["walk","guard",6,2],
   ["walk","guard2",6,-3],
@@ -899,7 +902,7 @@ const scenes=[
   ["exit","guard",9,3,{"if":{"fenris":"return"}}],
   ["wait",0.8],
  ]},
- {id:"m12_close",mission:12,on:{"end":true},at:"pass",clears:true,cast:[["ashka",2,-2],["tok",-0.6,0.6],["corran",-3,2.4],["ysolde",-5,3],["wren",-4.2,5.2]],beats:[
+ {id:"m12_close",music:"mystery",mission:12,on:{"end":true},at:"pass",clears:true,cast:[["ashka",2,-2],["tok",-0.6,0.6],["corran",-3,2.4],["ysolde",-5,3],["wren",-4.2,5.2]],beats:[
   ["walk","ashka",4,-3],
   ["walk","tok",1.4,-1],
   ["arrive"],
@@ -920,7 +923,7 @@ const scenes=[
   ["walk","tok",-3.4,3.4],
   ["wait",1],
  ]},
- {id:"m13_open",mission:13,on:{"start":true},at:"gate",cast:[["corran",-1,1],["ysolde",-2.6,2.6],["wren",-3,0.6],["tok",-4,3],["herald",6,-3],["malphas",9,-6],["vorgath",10,-3],["iofficer",8,-1]],beats:[
+ {id:"m13_open",music:"tense",mission:13,on:{"start":true},at:"gate",cast:[["corran",-1,1],["ysolde",-2.6,2.6],["wren",-3,0.6],["tok",-4,3],["herald",6,-3],["malphas",9,-6],["vorgath",10,-3],["iofficer",8,-1]],beats:[
   ["prop","bar","gatepost",2,-2],
   ["prop","bar2","gatepost",3,0],
   ["prop","w1","wagon",1,-3,{"mark":"#b8923f"}],
@@ -948,7 +951,7 @@ const scenes=[
   ["say","iofficer","Who let those things through our lines?"],
   ["say","tok","They're running from something too!"],
  ]},
- {id:"m13_close",mission:13,on:{"end":true},at:"gate",clears:true,cast:[["corran",-1,1],["ysolde",-2,3],["wren",-3.2,0.2],["tok",-4,2.6],["herald",7,-3]],beats:[
+ {id:"m13_close",music:"sorrow",mission:13,on:{"end":true},at:"gate",clears:true,cast:[["corran",-1,1],["ysolde",-2,3],["wren",-3.2,0.2],["tok",-4,2.6],["herald",7,-3]],beats:[
   ["prop","bar","gatepost",2,-2],
   ["prop","bar2","gatepost",3,0],
   ["prop","s1","strand",4,1],
@@ -980,7 +983,7 @@ const scenes=[
   ["say","tok","You sound like the captain."],
   ["say","ysolde","I'll try not to take that personally."],
  ]},
- {id:"m14_open",mission:14,on:{"start":true},at:"works",cast:[["keth",1,-1],["wounded",1.2,0.6],["corran",-4,3],["ysolde",-2.4,3.4],["wren",-5,4],["malphas",4,-5],["vorgath",-2,-6],["azkarel",8,-4],["clerk",4,1]],beats:[
+ {id:"m14_open",music:"council",mission:14,on:{"start":true},at:"works",cast:[["keth",1,-1],["wounded",1.2,0.6],["corran",-4,3],["ysolde",-2.4,3.4],["wren",-5,4],["malphas",4,-5],["vorgath",-2,-6],["azkarel",8,-4],["clerk",4,1]],beats:[
   ["prop","beam","beam",1.8,0.4],
   ["prop","hoist","hoist",4,-3],
   ["pose","wounded","lie"],
@@ -1027,7 +1030,7 @@ const scenes=[
   ["say","keth","There are three still inside. Give me a guard and I'll get them out."],
   ["say","corran","Take two. We'll cover the gate."],
  ]},
- {id:"m14_close",mission:14,on:{"end":true},at:"works",clears:true,cast:[["azkarel",3,-1.4],["malphas",2.2,-3.6],["corran",-1,1],["wren",-2.6,-0.6],["keth",-3,3],["wounded",-3.4,1.4],["wounded2",-4.6,3.6],["ysolde",-0.8,3.8]],beats:[
+ {id:"m14_close",music:"council",mission:14,on:{"end":true},at:"works",clears:true,cast:[["azkarel",3,-1.4],["malphas",2.2,-3.6],["corran",-1,1],["wren",-2.6,-0.6],["keth",-3,3],["wounded",-3.4,1.4],["wounded2",-4.6,3.6],["ysolde",-0.8,3.8]],beats:[
   ["prop","hoist","hoist",4,-3],
   ["prop","bed","stretcher",-4,2],
   ["prop","bed2","stretcher",-4.6,3.6],
@@ -1050,7 +1053,7 @@ const scenes=[
   ["say","keth","I'm going with the wounded to the crossing. If you'll have me, I can treat your people too."],
   ["say","ysolde","We could use another medic."],
  ]},
- {id:"m15_open",mission:15,on:{"start":true},at:"crossing",cast:[["wren",-1,1],["keth",-2.6,2.4],["corran",-3.2,0.4],["ysolde",-5,3],["wofficer",5,-3],["icommander",-1,-4],["iofficer",0,-5.4],["civil1",5.8,-0.8]],beats:[
+ {id:"m15_open",music:"tense",mission:15,on:{"start":true},at:"crossing",cast:[["wren",-1,1],["keth",-2.6,2.4],["corran",-3.2,0.4],["ysolde",-5,3],["wofficer",5,-3],["icommander",-1,-4],["iofficer",0,-5.4],["civil1",5.8,-0.8]],beats:[
   ["prop","w1","cart",-4,5],
   ["prop","w2","cart",2,3],
   ["prop","bar","barrier",1,-2.4],
@@ -1077,7 +1080,7 @@ const scenes=[
   ["say","keth","There are people in that water!"],
   ["say","corran","Get them onto the shore. Keep the armies apart!"],
  ]},
- {id:"m15_close",mission:15,on:{"end":true},at:"landing",clears:true,cast:[["keth",4,1],["wounded",4,2.4],["wofficer",0,-1],["wren",-1.6,1],["corran",-3,2.4],["icommander",6,-5],["ysolde",-3.8,0.2]],beats:[
+ {id:"m15_close",music:"mystery",mission:15,on:{"end":true},at:"landing",clears:true,cast:[["keth",4,1],["wounded",4,2.4],["wofficer",0,-1],["wren",-1.6,1],["corran",-3,2.4],["icommander",6,-5],["ysolde",-3.8,0.2]],beats:[
   ["prop","bed","stretcher",0.6,0.8],
   ["prop","w1","cart",-5,4],
   ["walk","keth",1.4,1.6],
@@ -1101,7 +1104,7 @@ const scenes=[
   ["give","wofficer","wren","paper"],
   ["give","keth","wren","paper"],
  ]},
- {id:"m16_open",mission:16,on:{"start":true},at:"depot",cast:[["corran",-1,1],["wren",-2.6,-0.6],["tok",-3,2.4],["ysolde",-5.2,1.6],["keth",-5,3],["drone",3,2]],beats:[
+ {id:"m16_open",music:"tense",mission:16,on:{"start":true},at:"depot",cast:[["corran",-1,1],["wren",-2.6,-0.6],["tok",-3,2.4],["ysolde",-5.2,1.6],["keth",-5,3],["drone",3,2]],beats:[
   ["prop","term","terminal",1.6,-1.4],
   ["prop","r1","root",0,-4],
   ["prop","r2","root",2,-5],
@@ -1135,7 +1138,7 @@ const scenes=[
   ["say","wren","Could something have copied the code from its wreckage?"],
   ["say","unitzero","Possible. Source not identified."],
  ]},
- {id:"m16_close",mission:16,on:{"end":true},at:"depot",clears:true,cast:[["corran",-1,1],["wren",0,-2.6],["tok",-3,2.4],["ysolde",-5.2,1.6],["drone",6,2]],beats:[
+ {id:"m16_close",music:"mystery",mission:16,on:{"end":true},at:"depot",clears:true,cast:[["corran",-1,1],["wren",0,-2.6],["tok",-3,2.4],["ysolde",-5.2,1.6],["drone",6,2]],beats:[
   ["prop","term","terminal",1.6,-1.4],
   ["prop","r1","root",0,-4],
   ["walk","corran",-0.8,-1.4],
@@ -1166,7 +1169,7 @@ const scenes=[
   ["say","tok","I wish I could fix myself with a new battery."],
   ["say","wren","I think a night's sleep would do you more good."],
  ]},
- {id:"m17_open",mission:17,on:{"start":true},at:"foundry",cast:[["relay7",6,3],["corran",-2,2],["wren",-1,0.4],["tok",-4,3],["ysolde",-4.6,1.0],["siegebreaker",4,-5]],beats:[
+ {id:"m17_open",music:"foundry",mission:17,on:{"start":true},at:"foundry",cast:[["relay7",6,3],["corran",-2,2],["wren",-1,0.4],["tok",-4,3],["ysolde",-4.6,1.0],["siegebreaker",4,-5]],beats:[
   ["prop","term","terminal",1.4,-1.4],
   ["prop","term2","terminal",3,-2.4],
   ["loc","MACHINE RELAY DISTRICT · DAY 15"],
@@ -1189,7 +1192,7 @@ const scenes=[
   ["say","corran","If we can disconnect that transmitter without destroying the district, do it."],
   ["say","relay7","Agreed. The evacuation gate cannot open without local power. I will restore it."],
  ]},
- {id:"m17_stop",mission:17,on:{"after":["counterfeit"]},at:"relay",cast:[["relay7",0,0],["wren",-2,1],["corran",-4,3]],beats:[
+ {id:"m17_stop",music:"tense",mission:17,on:{"after":["counterfeit"]},at:"relay",cast:[["relay7",0,0],["wren",-2,1],["corran",-4,3]],beats:[
   ["prop","rx","receiver",1.4,-0.8,{"broken":1}],
   ["prop","sheet","paper",2,0.6],
   ["pose","relay7","kneel"],
@@ -1198,7 +1201,7 @@ const scenes=[
   ["pose","relay7","none"],
   ["say","relay7","I understand. I wanted it to be."],
  ]},
- {id:"m17_close",mission:17,on:{"end":true},at:"foundry",clears:true,cast:[["relay7",0,0],["corran",-2,2],["wren",-1.6,0.2],["tok",-4,3]],beats:[
+ {id:"m17_close",music:"council",mission:17,on:{"end":true},at:"foundry",clears:true,cast:[["relay7",0,0],["corran",-2,2],["wren",-1.6,0.2],["tok",-4,3]],beats:[
   ["prop","term","terminal",1.4,-1.4],
   ["pose","relay7","work"],
   ["cap","Relay-7 refuses the identity reset and keeps its memories"],
@@ -1211,8 +1214,8 @@ const scenes=[
   ["walk","relay7",-3.6,1.6],
   ["wait",0.8],
  ]},
- {id:"m18_open",mission:18,on:{"start":true},at:"valley",cast:[["corran",-3,3],["tok",-5,4],["relay7",-3.6,1.2],["wren",-5.2,2.2],["pyrrhax",9,-8],["aurelion",4,1],["rhyss",7,-1]],beats:[
-  ["prop","vault","hut",6,3,{"color":"#c0a050"}],
+ {id:"m18_open",music:"calm",mission:18,on:{"start":true},at:"valley",cast:[["corran",-3,3],["tok",-5,4],["relay7",-3.6,1.2],["wren",-5.2,2.2],["pyrrhax",9,-8],["aurelion",4,1],["rhyss",7,-1]],beats:[
+  ["prop","vault","hut",9,5,{"color":"#c0a050"}],
   ["prop","strips","banner",2,-4,{"color":"#c8b070"}],
   ["loc","DRACONIAN VALLEY · DAY 16"],
   ["walk","pyrrhax",2,-3],
@@ -1241,7 +1244,7 @@ const scenes=[
   ["say","pyrrhax","I will recall my raiders if the machines stop firing on our patrols. First get the survivors out of that valley."],
   ["say","rhyss","The ridge path is the only way to reach them."],
  ]},
- {id:"m18_satchel",mission:18,on:{"after":["satchel"]},at:"cave",cast:[["rhyss",0,0],["corran",-2,1.6],["tok",-1.4,3.4]],beats:[
+ {id:"m18_satchel",music:"sorrow",mission:18,on:{"after":["satchel"]},at:"cave",cast:[["rhyss",0,0],["corran",-2,1.6],["tok",-1.4,3.4]],beats:[
   ["prop","sat","satchel",0.8,-0.8],
   ["pose","rhyss","kneel"],
   ["wait",1.4],
@@ -1250,7 +1253,7 @@ const scenes=[
   ["say","corran","I don't know. We'll keep looking. I won't tell you he's dead until we know."],
   ["say","tok","I can help you check the tracks."],
  ]},
- {id:"m18_close",mission:18,on:{"end":true},at:"valley",clears:true,cast:[["rhyss",1,-0.6],["tok",-0.6,1.4],["corran",-2.6,1],["aurelion",4,1],["pyrrhax",3,-5],["relay7",-4,3]],beats:[
+ {id:"m18_close",music:"mystery",mission:18,on:{"end":true},at:"valley",clears:true,cast:[["rhyss",1,-0.6],["tok",-0.6,1.4],["corran",-2.6,1],["aurelion",4,1],["pyrrhax",3,-5],["relay7",-4,3]],beats:[
   ["prop","w1","wagon",6,2],
   ["give","aurelion","corran","ingot"],
   ["pose","pyrrhax","point"],
@@ -1263,7 +1266,7 @@ const scenes=[
   ["walk","tok",-2.4,5.4],
   ["wait",1],
  ]},
- {id:"m19_open",mission:19,on:{"start":true},at:"wheel",cast:[["corran",0,0],["tok",2.0,0.6],["ysolde",-1.6,2],["wren",-2.4,-0.6],["rhyss",3,3],["keth",-4,1]],beats:[
+ {id:"m19_open",music:"mystery",mission:19,on:{"start":true},at:"wheel",cast:[["corran",0,0],["tok",2.0,0.6],["ysolde",-1.6,2],["wren",-2.4,-0.6],["rhyss",3,3],["keth",-4,1]],beats:[
   ["prop","w1","wagon",0.6,-1.6],
   ["prop","map","map",0.4,-0.6],
   ["prop","fog1","fog",8,-5],
@@ -1282,7 +1285,7 @@ const scenes=[
   ["say","tok","The upper trail's gone. There's a patrol between us and the lower road."],
   ["say","corran","We don't have to take the whole valley. Clear the road for the wagons."],
  ]},
- {id:"m19_close",mission:19,on:{"end":true},at:"junction",clears:true,cast:[["corran",-4,4],["tok",-2.4,4.4],["ysolde",-4.6,2.2],["wren",-6,4.4],["joss",2.4,-2.4],["morrow",4.6,-1.6],["graft1",6,-4],["graft2",6.8,-1.8]],beats:[
+ {id:"m19_close",music:"dread",mission:19,on:{"end":true},at:"junction",clears:true,cast:[["corran",-4,4],["tok",-2.4,4.4],["ysolde",-4.6,2.2],["wren",-6,4.4],["joss",2.4,-2.4],["morrow",4.6,-1.6],["graft1",6,-4],["graft2",6.8,-1.8]],beats:[
   ["prop","rel","relay",6,-3],
   ["prop","rg","rootgate",5,-4],
   ["prop","chasm","chasm",0.6,-0.6],
@@ -1323,7 +1326,7 @@ const scenes=[
   ["say","corran","I don't know, Tok. We're going to find out what happened to him."],
   ["say","tok","I'll come with you."],
  ]},
- {id:"m20_open",mission:20,on:{"start":true},at:"fork",cast:[["wren",-1,2],["corran",-1.6,0.2],["ysolde",-4,1.6],["tok",-3.2,3.6],["keth",-5,3],["neri",5,-2],["iscout",9,-4]],beats:[
+ {id:"m20_open",music:"council",mission:20,on:{"start":true},at:"fork",cast:[["wren",-1,2],["corran",-1.6,0.2],["ysolde",-4,1.6],["tok",-3.2,3.6],["keth",-5,3],["neri",5,-2],["iscout",9,-4]],beats:[
   ["prop","w1","wagon",-3,-1],
   ["prop","hive","hive",8,-6,{"broken":1}],
   ["loc","COLONY OUTPOST · DAY 18"],
@@ -1354,7 +1357,7 @@ const scenes=[
   ["say","tok","Are we really leaving the nursery behind?",{"if":{"hive":"bypass"}}],
   ["say","corran","We can't hold the entrance with the supplies we've got. Help the scouts get out; that's something we can still do.",{"if":{"hive":"bypass"}}],
  ]},
- {id:"m20_thanks",mission:20,on:{"after":["nursery"]},at:"hive",if:{"hive":"rescue"},cast:[["grakul",3,-2],["corran",-2,2],["neri",0,2],["tok",-2.6,0.2]],beats:[
+ {id:"m20_thanks",music:"calm",mission:20,on:{"after":["nursery"]},at:"hive",if:{"hive":"rescue"},cast:[["grakul",3,-2],["corran",-2,2],["neri",0,2],["tok",-2.6,0.2]],beats:[
   ["walk","grakul",1.4,-1],
   ["arrive"],
   ["say","grakul","You could have passed us by. You stayed to protect our young. We will remember that.",{"if":{"hive":"rescue"}}],
@@ -1363,7 +1366,7 @@ const scenes=[
   ["say","corran","Get the young out of those chambers.",{"if":{"hive":"rescue"}}],
   ["say","corran","Get the surviving scouts through the ridge exit; we cannot hold the nursery.",{"if":{"hive":"bypass"}}],
  ]},
- {id:"m20_close",mission:20,on:{"end":true},at:"ridge",clears:true,cast:[["corran",-2,1.6],["wren",-1.4,3.4],["tok",-3,3],["ysolde",-5.0,2.4],["neri",6,-1]],beats:[
+ {id:"m20_close",music:"mystery",mission:20,on:{"end":true},at:"ridge",clears:true,cast:[["corran",-2,1.6],["wren",-1.4,3.4],["tok",-3,3],["ysolde",-5.0,2.4],["neri",6,-1]],beats:[
   ["enter","grakul",7,-4,{"if":{"hive":"rescue"}}],
   ["enter","iscout",7,-4,{"if":{"hive":"bypass"}}],
   ["prop","pod","pod",6.4,-0.4],
@@ -1380,7 +1383,7 @@ const scenes=[
   ["say","tok","Captain, do you think it can get to Greyford from here?"],
   ["say","corran","If those tunnels run far enough, yes. That's why we need to find out where they lead."],
  ]},
- {id:"m21_open",mission:21,on:{"start":true},at:"causeway",cast:[["neri",5,3],["corran",-1,1],["wren",-2.4,2.6],["keth",-4,3],["tok",-4,1],["vessa",4,-4],["grakul",5.4,-2],["kzzt",-2,-6]],beats:[
+ {id:"m21_open",music:"council",mission:21,on:{"start":true},at:"causeway",cast:[["neri",5,3],["corran",-1,1],["wren",-2.4,2.6],["keth",-4,3],["tok",-4,1],["vessa",4,-4],["grakul",5.4,-2],["kzzt",-2,-6]],beats:[
   ["prop","w1","wagon",-3,4.6],
   ["loc","COASTAL TUNNELS · DAY 19"],
   ["walk","neri",0.8,1.6],
@@ -1414,7 +1417,7 @@ const scenes=[
   ["say","kzzt","She was missing before the alarm came."],
   ["say","wren","Show us what you caught."],
  ]},
- {id:"m21_scent",mission:21,on:{"after":["feeding"]},at:"feeding",cast:[["kzzt",-1,-2],["vessa",3,-3],["neri",-2,1],["wren",-1.4,3.0],["corran",-3.2,2.6],["iscout",1,-3]],beats:[
+ {id:"m21_scent",music:"tense",mission:21,on:{"after":["feeding"]},at:"feeding",cast:[["kzzt",-1,-2],["vessa",3,-3],["neri",-2,1],["wren",-1.4,3.0],["corran",-3.2,2.6],["iscout",1,-3]],beats:[
   ["enter","graft1",3,1],
   ["sfx","scent"],
   ["cap","Colony scent-speech: recognised"],
@@ -1430,8 +1433,8 @@ const scenes=[
   ["exit","graft1",8,4],
   ["wait",0.6],
  ]},
- {id:"m21_close",mission:21,on:{"end":true},at:"causeway",clears:true,cast:[["neri",0,1],["corran",-2,0.6],["keth",-4,3],["wren",-3,2],["vessa",4,-4],["grakul",2,-1],["kzzt",-2,-6],["iscout",3,-3]],beats:[
-  ["prop","w1","wagon",-5,4],
+ {id:"m21_close",music:"council",mission:21,on:{"end":true},at:"causeway",clears:true,cast:[["neri",0,1],["corran",-2,0.6],["keth",-4,3],["wren",-3,2],["vessa",4,-4],["grakul",2,-1],["kzzt",-2,-6],["iscout",3,-3]],beats:[
+  ["prop","w1","wagon",-6,4.6],
   ["prop","pod","pod",0.8,1.8],
   ["exit","kzzt",-5,-11],
   ["exit","iscout",8,-7],
@@ -1443,7 +1446,7 @@ const scenes=[
   ["prop","pod","pod",-4.4,4.4],
   ["wait",1],
  ]},
- {id:"m22_open",mission:22,on:{"start":true},at:"entrance",cast:[["daedalos",1,-1.4],["corran",-2,2],["wren",-0.4,2.4],["tok",-2.4,0.2],["relay7",-4,2.6],["achilleon",4,-3]],beats:[
+ {id:"m22_open",music:"mystery",mission:22,on:{"start":true},at:"entrance",cast:[["daedalos",1,-1.4],["corran",-2,2],["wren",-0.4,2.4],["tok",-2.4,0.2],["relay7",-4,2.6],["achilleon",4,-3]],beats:[
   ["prop","wheel","wheel",2.2,-2],
   ["prop","crack","crack",3,-0.6],
   ["loc","THE LABYRINTH · DAY 20"],
@@ -1458,9 +1461,9 @@ const scenes=[
   ["say","corran","Then leave a man at the gate and keep the spillway guards informed."],
   ["say","daedalos","The spillway is our only other road. If both close, the upper gate cannot be opened from inside."],
  ]},
- {id:"m22_joss",mission:22,on:{"after":["marker-c"]},at:"chamber",cast:[["corran",-3,3],["tok",-2,1.6],["wren",-3.4,1.4],["morrow",4,-3],["joss",2.4,-2.4],["graft1",6,0],["graft2",0,-6]],beats:[
-  ["prop","rel","relay",3.4,-4],
-  ["prop","m1","mist",3.4,-4],
+ {id:"m22_joss",music:"dread",mission:22,on:{"after":["marker-c"]},at:"chamber",cast:[["corran",-3,3],["tok",-2,1.6],["wren",-3.4,1.4],["morrow",4,-3],["joss",2.4,-2.4],["graft1",6,0],["graft2",0,-6]],beats:[
+  ["prop","rel","relay",5.6,-5],
+  ["prop","m1","mist",5.6,-5],
   ["sfx","pulse"],
   ["cap","Relay-mist pulse: every graft turns together"],
   ["face","morrow",[0,0]],
@@ -1477,7 +1480,7 @@ const scenes=[
   ["exit","graft2",3,-11],
   ["wait",0.8],
  ]},
- {id:"m22_beds",mission:22,on:{"after":["evidence"]},at:"cradle",cast:[["wren",-3,2],["corran",-4,3.4],["relay7",-3.6,5.2],["tok",-4.6,1.6],["carrier1",3,-5],["carrier2",6,-1],["graft1",2,3]],beats:[
+ {id:"m22_beds",music:"sorrow",mission:22,on:{"after":["evidence"]},at:"cradle",cast:[["wren",-3,2],["corran",-4,3.4],["relay7",-3.6,5.2],["tok",-4.6,1.6],["carrier1",3,-5],["carrier2",6,-1],["graft1",2,3]],beats:[
   ["prop","cradle","cradle",2,-2],
   ["prop","bed","cradle",5,1,{"dead":1}],
   ["prop","rel","relay",0,-5],
@@ -1523,10 +1526,10 @@ const scenes=[
   ["say","corran","They carried bodies like that away from Greyford."],
   ["say","wren","But that one is still moving."],
  ]},
- {id:"m22_close",mission:22,on:{"end":true},at:"vestibule",clears:true,cast:[["wren",0,0],["daedalos",2,-1.4],["corran",-2,1.6],["tok",-3.4,3],["relay7",-2.8,-0.6]],beats:[
-  ["prop","table","table",0.4,0.8],
-  ["prop","s1","sample",0.2,0.6],
-  ["prop","s2","sample",1,1],
+ {id:"m22_close",music:"mystery",mission:22,on:{"end":true},at:"vestibule",clears:true,cast:[["wren",0,0],["daedalos",2,-1.4],["corran",-2,1.6],["tok",-3.4,3],["relay7",-2.8,-0.6]],beats:[
+  ["prop","table","table",1.2,1.2],
+  ["prop","s1","sample",1.0,1.0],
+  ["prop","s2","sample",1.6,1.4],
   ["pose","wren","work"],
   ["cam","table",1.8],
   ["cap","One piece twitches after the other"],
@@ -1543,7 +1546,7 @@ const scenes=[
   ["say","corran","Neither do I. We need to find out what connects him to that creature."],
   ["say","tok","All right. You stay beside me too."],
  ]},
- {id:"m23_open",mission:23,on:{"start":true},at:"vestibule",cast:[["ianthe",3,-1],["corran",-1,1],["wren",-2,2.6],["daedalos",1.2,1.8],["achilleon",3.8,1.2],["hydra",8,-5],["tok",-4,2]],beats:[
+ {id:"m23_open",music:"tense",mission:23,on:{"start":true},at:"vestibule",cast:[["ianthe",3,-1],["corran",-1,1],["wren",-2,2.6],["daedalos",1.2,1.8],["achilleon",3.8,1.2],["hydra",8,-5],["tok",-4,2]],beats:[
   ["prop","bell","bell",6,-1],
   ["prop","cage","cage",-3,-2],
   ["loc","THE MARSH SPILLWAY · DAY 21"],
@@ -1567,7 +1570,7 @@ const scenes=[
   ["walk","ianthe",6,-4],
   ["wait",0.8],
  ]},
- {id:"m23_brother",mission:23,on:{"after":["tower"]},at:"tower",cast:[["ianthe",0,1],["corran",-2.4,2],["brother",2,-1],["hunter",-5,4]],beats:[
+ {id:"m23_brother",music:"tense",mission:23,on:{"after":["tower"]},at:"tower",cast:[["ianthe",0,1],["corran",-2.4,2],["brother",2,-1],["hunter",-5,4]],beats:[
   ["walk","ianthe",1.2,0],
   ["arrive"],
   ["say","ianthe","There he is! Captain, we can get them out now."],
@@ -1575,7 +1578,7 @@ const scenes=[
   ["walk","brother",-4,3],
   ["wait",0.8],
  ]},
- {id:"m23_capture",mission:23,on:{"after":["relay"]},at:"relay",cast:[["wren",-3,3],["corran",-4.6,2.6],["morrow",2,-1],["hydra",6,-6],["ianthe",-6,5]],beats:[
+ {id:"m23_capture",music:"battle",mission:23,on:{"after":["relay"]},at:"relay",cast:[["wren",-3,3],["corran",-4.6,2.6],["morrow",2,-1],["hydra",6,-6],["ianthe",-6,5]],beats:[
   ["drop","rel"],
   ["prop","cage","cage",-1.6,0.6],
   ["sfx","roar"],
@@ -1588,7 +1591,7 @@ const scenes=[
   ["say","wren","It stopped moving with them when the Hydra broke the relay. Let me keep it alive."],
   ["say","corran","Not in the camp. Put it in the stone-lined cage and keep the guards outside."],
  ]},
- {id:"m23_cage",mission:23,on:{"after":["contain"]},at:"relay",cast:[["morrow",-1.6,0.6],["wren",-3.6,2],["corran",-4,0.4],["guard",-1,3],["guard2",-4,-2]],beats:[
+ {id:"m23_cage",music:"dread",mission:23,on:{"after":["contain"]},at:"relay",cast:[["morrow",-1.6,0.6],["wren",-3.6,2],["corran",-4,0.4],["guard",-1,3],["guard2",-4,-2]],beats:[
   ["prop","cage","cage",-1.6,0.6,{"front":1}],
   ["prop","ward","ward",-1.6,0.6],
   ["cam","morrow",1.7],
@@ -1600,7 +1603,7 @@ const scenes=[
   ["say","wren","No. We need to understand what you did."],
   ["say","corran","We're taking you alive. You can tell us why Joss was at that bridge."],
  ]},
- {id:"m23_close",mission:23,on:{"end":true},at:"vestibule",clears:true,cast:[["ianthe",1,-0.6],["achilleon",3,-1],["brother",3,1],["corran",-1,1],["wren",-3.2,3.2],["morrow",-4,1],["tok",-1.6,3.6]],beats:[
+ {id:"m23_close",music:"dread",mission:23,on:{"end":true},at:"vestibule",clears:true,cast:[["ianthe",1,-0.6],["achilleon",3,-1],["brother",3,1],["corran",-1,1],["wren",-3.2,3.2],["morrow",-4,1],["tok",-1.6,3.6]],beats:[
   ["prop","cage","cage",-4,1,{"front":1}],
   ["prop","ward","ward",-4,1],
   ["prop","w1","wagon",-5.6,2],
@@ -1613,7 +1616,7 @@ const scenes=[
   ["exit","ianthe",9,-7],
   ["arrive"],
  ]},
- {id:"m24_open",mission:24,on:{"start":true},at:"terrace",cast:[["selwyn",1,-1],["ignatius",3,-1.4],["morwen",2.4,-3.4],["wren",-4,3],["corran",-5,4.4],["ianthe",-5.6,2.6],["morrow",7,3],["tok",-6,6]],beats:[
+ {id:"m24_open",music:"council",mission:24,on:{"start":true},at:"terrace",cast:[["selwyn",1,-1],["ignatius",3,-1.4],["morwen",2.4,-3.4],["wren",-4,3],["corran",-5,4.4],["ianthe",-5.6,2.6],["morrow",7,3],["tok",-6,6]],beats:[
   ["prop","sock","ward",2.4,-4],
   ["prop","cage","cage",7,3,{"front":1}],
   ["loc","THE DARK ACADEMY · DAY 22"],
@@ -1652,7 +1655,7 @@ const scenes=[
   ["say","morwen","The relief crews outside the walls cannot be moved before dusk. If the ward is interrupted, those camps are exposed."],
   ["say","corran","We'll guard the camps. Nobody shoots on the strength of a glowing mark."],
  ]},
- {id:"m24_there",mission:24,on:{"after":["node-c"]},at:"node-c",cast:[["wren",-1,1],["morwen",1.2,1.8],["corran",-3,2]],beats:[
+ {id:"m24_there",music:"dread",mission:24,on:{"after":["node-c"]},at:"node-c",cast:[["wren",-1,1],["morwen",1.2,1.8],["corran",-3,2]],beats:[
   ["prop","ward","ward",0,0],
   ["pose","wren","open"],
   ["sfx","pulse"],
@@ -1662,7 +1665,7 @@ const scenes=[
   ["pose","wren","point"],
   ["say","wren","There. Behind the standard. And the one at the stairs."],
  ]},
- {id:"m24_close",mission:24,on:{"end":true},at:"terrace",clears:true,cast:[["selwyn",3,-3],["wren",-0.6,0.4],["ignatius",3.4,1],["corran",-2.4,1.8],["morwen",1,2.4],["morrow",7,3],["ianthe",-9,5]],beats:[
+ {id:"m24_close",music:"council",mission:24,on:{"end":true},at:"terrace",clears:true,cast:[["selwyn",3,-3],["wren",-0.6,0.4],["ignatius",3.4,1],["corran",-2.4,1.8],["morwen",1,2.4],["morrow",7,3],["ianthe",-9,5]],beats:[
   ["prop","rem","sheet",0.8,-0.8],
   ["prop","cage","cage",7,3,{"front":1}],
   ["prop","ward","ward",7,3],
@@ -1700,7 +1703,7 @@ const scenes=[
   ["walk","ianthe",-4,3],
   ["wait",1],
  ]},
- {id:"m25_open",mission:25,on:{"start":true},at:"bridge",cast:[["dagna",1,0],["sentry",2.4,-1],["aelith",7,-5],["corran",-3,3],["ianthe",-2,1.6],["wren",-3.6,1.2],["grukk",-6,-7],["tok",-5,4]],beats:[
+ {id:"m25_open",music:"calm",mission:25,on:{"start":true},at:"bridge",cast:[["dagna",1,0],["sentry",2.4,-1],["aelith",7,-5],["corran",-3,3],["ianthe",-2,1.6],["wren",-3.6,1.2],["grukk",-6,-7],["tok",-5,4]],beats:[
   ["prop","span","bridge",3,2,{"broken":1}],
   ["prop","fl","banner",3,-2,{"color":"#8fb0a0","branch":1}],
   ["loc","THE SILVER ROAD · DAY 24"],
@@ -1722,7 +1725,7 @@ const scenes=[
   ["say","aelith","The branch marks a civilian road. My guards will recognize it."],
   ["say","dagna","Good. My crew will mark the supports with numbers so nobody moves the wrong one."],
  ]},
- {id:"m25_flag",mission:25,on:{"after":["camp"]},at:"crews",cast:[["dagna",0,0],["wren",-2,1.4],["corran",-3,3],["orcwounded",-5,1]],beats:[
+ {id:"m25_flag",music:"council",mission:25,on:{"after":["camp"]},at:"crews",cast:[["dagna",0,0],["wren",-2,1.4],["corran",-3,3],["orcwounded",-5,1]],beats:[
   ["prop","fl","banner",5,-3,{"color":"#8fb0a0","branch":-1}],
   ["prop","r1","root",5,-1],
   ["cam","fl",1.5],
@@ -1731,7 +1734,7 @@ const scenes=[
   ["say","wren","There's a seam beneath the bridge."],
   ["pose","dagna","none"],
  ]},
- {id:"m25_close",mission:25,on:{"end":true},at:"bridge",clears:true,cast:[["aelith",2,-2.4],["dagna",0,-0.4],["corran",-2,1],["ianthe",-5,2],["wren",4,4],["morrow",6,4.6],["orcwounded",-4,5],["elfwounded",-2.4,5.4],["sentry",3,-4]],beats:[
+ {id:"m25_close",music:"hope",mission:25,on:{"end":true},at:"bridge",clears:true,cast:[["aelith",2,-2.4],["dagna",0,-0.4],["corran",-2,1],["ianthe",-5,2],["wren",4,4],["morrow",6,4.6],["orcwounded",-4,5],["elfwounded",-2.4,5.4],["sentry",3,-4]],beats:[
   ["prop","span","bridge",3,2],
   ["prop","cage","cage",6,4.6,{"front":1}],
   ["prop","ward","ward",6,4.6],
@@ -1761,7 +1764,7 @@ const scenes=[
   ["face","morrow","w1"],
   ["wait",1.4],
  ]},
- {id:"m26_open",mission:26,on:{"start":true},at:"gate",cast:[["borin",1,-1.6],["dagna",-1,1],["corran",-3,2],["ysolde",-5,3],["grukk",8,2],["orcwounded",9.6,2.4],["wren",-5,5]],beats:[
+ {id:"m26_open",music:"tense",mission:26,on:{"start":true},at:"gate",cast:[["borin",1,-1.6],["dagna",-1,1],["corran",-3,2],["ysolde",-5,3],["grukk",8,2],["orcwounded",9.6,2.4],["wren",-5,5]],beats:[
   ["prop","arch","gatepost",3,-3],
   ["prop","arch2","gatepost",5,-1],
   ["prop","crack","crack",3.6,-1.6],
@@ -1788,7 +1791,7 @@ const scenes=[
   ["say","dagna","Leave the side passage. I need everyone on the main supports!"],
   ["say","borin","Do as she says. Hold the arch."],
  ]},
- {id:"m26_close",mission:26,on:{"end":true},at:"gate",clears:true,cast:[["dagna",0,0],["grukk",2,0.6],["borin",1,-2],["corran",-2,1.4],["orcwounded",7,1],["elfwounded",8.6,1.4],["morrow",-5,5],["wren",-3.6,4]],beats:[
+ {id:"m26_close",music:"council",mission:26,on:{"end":true},at:"gate",clears:true,cast:[["dagna",0,0],["grukk",2,0.6],["borin",1,-2],["corran",-2,1.4],["orcwounded",7,1],["elfwounded",8.6,1.4],["morrow",-5,5],["wren",-3.6,4]],beats:[
   ["prop","arch","gatepost",3,-3],
   ["prop","arch2","gatepost",5,-1],
   ["prop","b1","sheet",5,2],
@@ -1820,7 +1823,7 @@ const scenes=[
   ["say","morrow","I cannot ask it what to make of it.",{"as":"CAPTIVE"}],
   ["pose","dagna","none"],
  ]},
- {id:"m27_open",mission:27,on:{"start":true},at:"tally",cast:[["corran",-1,1],["haskett",1,0],["tok",-2.4,2.6],["ysolde",-3,0.6],["wren",-4,2.4],["cook",2,3],["scout",9,-4]],beats:[
+ {id:"m27_open",music:"calm",mission:27,on:{"start":true},at:"tally",cast:[["corran",-1,1],["haskett",1,0],["tok",-2.4,2.6],["ysolde",-3,0.6],["wren",-4,2.4],["cook",2,3],["scout",9,-4]],beats:[
   ["prop","board","board",1.6,-1],
   ["prop","t1","tent",-5,-3],
   ["prop","t2","tent",-2,-5],
@@ -1832,7 +1835,7 @@ const scenes=[
   ["walk","tok",-0.2,3.2],
   ["arrive"],
   ["pose","cook","none"],
-  ["walk","scout",1.4,-1],
+  ["walk","scout",2.8,0],
   ["arrive"],
   ["say","scout","Raiders have reached the camp by the old mill path. I thought nobody outside Greyford knew that road."],
   ["say","corran","The missing families escaped along it. Did anyone find them?"],
@@ -1840,11 +1843,11 @@ const scenes=[
   ["say","wren","If the missing families were taken, that could be how they knew."],
   ["say","ysolde","Get everyone off that lane. Now."],
  ]},
- {id:"m27_close",mission:27,on:{"end":true},at:"tally",clears:true,cast:[["corran",-1,0],["wren",1,-1],["ysolde",-2,2],["tok",1.4,1.4],["ianthe",4,3],["sarek",-6,2],["keth",-6,4],["neri",-7,5],["relay7",6,-3],["dagna",7.6,-2.6],["rhyss",8,2],["wounded2",4,-5],["morrow",-8,0],["cook",3,5]],beats:[
+ {id:"m27_close",music:"hope",mission:27,on:{"end":true},at:"tally",clears:true,cast:[["corran",-1.4,0.6],["wren",1,-1],["ysolde",-2,2],["tok",1.4,1.4],["ianthe",4,3],["sarek",-6,2],["keth",-6,4],["neri",-7,5],["relay7",6,-3],["dagna",7.6,-2.6],["rhyss",8,2],["wounded2",4,-5],["morrow",-8,0],["cook",3,5]],beats:[
   ["prop","table","table",0,0],
   ["prop","map","map",0,0],
   ["prop","s1","sample",0.6,-0.4],
-  ["prop","s2","wheat",-0.6,0.6],
+  ["prop","s2","sheaf",-0.4,0.3],
   ["prop","w1","wagon",7,-4],
   ["prop","pod","pod",-7.6,4.4],
   ["prop","cage","cage",-8,0,{"front":1}],
@@ -1902,7 +1905,7 @@ const scenes=[
   ["give","morrow","wren","bowl"],
   ["drop","bowl"],
  ]},
- {id:"m28_open",mission:28,on:{"start":true},at:"hollow",cast:[["wren",0,1],["corran",-2,2],["morrow",2,-1],["tok",-4,2],["keth",-4,4],["neri",-1,5],["relay7",-3.2,6.2],["guard",4,2],["guard2",3,-4],["sarek",-6.2,3.2]],beats:[
+ {id:"m28_open",music:"dread",mission:28,on:{"start":true},at:"hollow",cast:[["wren",0,1],["corran",-2,2],["morrow",2,-1],["tok",-4,2],["keth",-4,4],["neri",-1,5],["relay7",-3.2,6.2],["guard",4,2],["guard2",3,-4],["sarek",-6.2,3.2]],beats:[
   ["prop","cage","cage",2,-1,{"front":1}],
   ["prop","ward","ward",2,-1],
   ["prop","table","table",0.8,1.8],
@@ -1958,7 +1961,7 @@ const scenes=[
   ["walk","morrow",4,-1],
   ["arrive"],
  ]},
- {id:"m28_relay",mission:28,on:{"after":["passage"]},at:"aperture",cast:[["morrow",0,0],["corran",-3,3],["wren",-1.4,2],["neri",-3,0.4],["relay7",-0.8,3.8],["graft1",7,-5],["graft2",7.8,-2.8],["guard",-5.2,2.2],["guard2",-4,5]],beats:[
+ {id:"m28_relay",music:"dread",mission:28,on:{"after":["passage"]},at:"aperture",cast:[["morrow",0,0],["corran",-3,3],["wren",-1.4,2],["neri",-3,0.4],["relay7",-0.8,3.8],["graft1",7,-5],["graft2",7.8,-2.8],["guard",-5.2,2.2],["guard2",-4,5]],beats:[
   ["prop","rel","relay",4,-3],
   ["prop","m1","mist",3,-2],
   ["prop","bar","barrier",1.6,-1.4],
@@ -1998,7 +2001,7 @@ const scenes=[
   ["exit","graft1",12,-9],
   ["exit","graft2",13,-6],
  ]},
- {id:"m28_close",mission:28,on:{"end":true},at:"camp",clears:true,cast:[["morrow",0,0],["wren",-1.6,1.4],["corran",-3.4,1.0],["keth",-3,3],["sarek",-4.6,2.6],["neri",-0.8,3.8],["tok",-5,1],["civil1",5,3],["refugee",7,1]],beats:[
+ {id:"m28_close",music:"hope",mission:28,on:{"end":true},at:"camp",clears:true,cast:[["morrow",0,0],["wren",-1.6,1.4],["corran",-3.4,1.0],["keth",-3,3],["sarek",-4.6,2.6],["neri",-0.8,3.8],["tok",-5,1],["civil1",5,3],["refugee",7,1]],beats:[
   ["prop","fire","fire",2,3],
   ["prop","f1","fence",4,-3],
   ["prop","f2","fence",5.4,-2],
@@ -2084,7 +2087,7 @@ const scenes=[
   ["say","wren","I'll ask for more fresh cuttings tomorrow."],
   ["say","morrow","Thank you."],
  ]},
- {id:"m29_open",mission:29,on:{"start":true},at:"table",cast:[["vance",-2,-1],["varga",2,1],["corran",-1,2],["ysolde",1.2,2.8],["okafor",-3.2,1.2],["ianthe",-5,3],["grukk",5,-3],["borin",-1,-5],["envoy",4,4],["halen",-6,-2],["dagna",-6,0],["sarek",-4.2,5.2],["keth",-2.6,5.6]],beats:[
+ {id:"m29_open",music:"tense",mission:29,on:{"start":true},at:"table",cast:[["vance",-2,-1],["varga",2,1],["corran",-1,2],["ysolde",1.2,2.8],["okafor",-3.2,1.2],["ianthe",-5,3],["grukk",5,-3],["borin",-1,-5],["envoy",4,4],["halen",-6,-2],["dagna",-6,0],["sarek",-4.2,5.2],["keth",-2.6,5.6]],beats:[
   ["prop","table","table",0,0],
   ["prop","letter","letter",0.2,-0.4],
   ["prop","t1","tent",-6,-5],
@@ -2110,7 +2113,7 @@ const scenes=[
   ["say","corran","Nobody is here to surrender their claim to the river. We need a temporary agreement to stop the attacks."],
   ["say","ysolde","And if anyone draws a weapon, the guards clear the tents instead of charging the other delegation."],
  ]},
- {id:"m29_halen",mission:29,on:{"after":["envoys"]},at:"table",cast:[["corran",-1,2],["messenger",-6,-1],["halen",-6.8,-3.2]],beats:[
+ {id:"m29_halen",music:"sorrow",mission:29,on:{"after":["envoys"]},at:"table",cast:[["corran",-1,2],["messenger",-6,-1],["halen",-6.8,-3.2]],beats:[
   ["cam","halen",1.5],
   ["prop","crack","crack",-8,-4],
   ["enter","graft1",-9,-4],
@@ -2123,7 +2126,7 @@ const scenes=[
   ["cap","The ground closes"],
   ["wait",0.6],
  ]},
- {id:"m29_table",mission:29,on:{"after":["perimeter"]},at:"table",cast:[["varga",2,1],["vance",-2,-1],["ysolde",1,3],["corran",-1.2,2.2],["sarek",-3,2],["keth",-2.2,4.2],["wren",2.4,-1],["relay7",3.6,-2],["dagna",0,-3],["neri",4,2.6],["ianthe",-4,4],["okafor",-3.8,-0.2]],beats:[
+ {id:"m29_table",music:"dread",mission:29,on:{"after":["perimeter"]},at:"table",cast:[["varga",2,1],["vance",-2,-1],["ysolde",1,3],["corran",-1.2,2.2],["sarek",-3,2],["keth",-2.2,4.2],["wren",2.4,-1],["relay7",3.6,-2],["dagna",0,-3],["neri",4,2.6],["ianthe",-4,4],["okafor",-3.8,-0.2]],beats:[
   ["prop","table","table",0,0],
   ["prop","l1","ledger",0.4,-0.2],
   ["prop","tags","paper",-0.4,0.2],
@@ -2148,7 +2151,7 @@ const scenes=[
   ["say","wren","Look where these strange attacks started. Near seams. It doesn't excuse what we did afterward."],
   ["say","wren","Let's find where they connect."],
  ]},
- {id:"m29_close",mission:29,on:{"end":true},at:"table",clears:true,cast:[["corran",-1,1.6],["wren",1,-1],["relay7",3,-2],["ianthe",-3,3],["malphas",4,-4],["nyxhorn",7,-6],["sarek",-3.8,0.8],["varga",2,1.4],["vance",-2,-1],["selwyn",5,1],["okafor",-4.2,-1.8],["tok",-0.8,3.8],["ysolde",1,4],["messenger",9,3],["dagna",-5,3],["ashka",-5.4,1.4],["grukk",5.8,3.2]],beats:[
+ {id:"m29_close",music:"council",mission:29,on:{"end":true},at:"table",clears:true,cast:[["corran",-1,1.6],["wren",1,-1],["relay7",3,-2],["ianthe",-3,3],["malphas",4,-4],["nyxhorn",7,-6],["sarek",-3.8,0.8],["varga",2,1.4],["vance",-2,-1],["selwyn",5,1],["okafor",-4.2,-1.8],["tok",-0.8,3.8],["ysolde",1,4],["messenger",9,3],["dagna",-5,3],["ashka",-5.4,1.4],["grukk",5.8,3.2]],beats:[
   ["prop","table","table",0,0],
   ["prop","map","map",0,0],
   ["cam","table",1.8],
@@ -2184,7 +2187,7 @@ const scenes=[
   ["say","selwyn","I checked your measurements twice. The shifts do point toward that valley."],
   ["say","wren","You did all that yourself?"],
   ["say","selwyn","I had some catching up to do. Show me what you need for the next test."],
-  ["walk","okafor",-0.4,-0.8],
+  ["walk","okafor",-1.4,-1.2],
   ["arrive"],
   ["give","okafor","corran","paper"],
   ["give","corran","okafor","letter"],
@@ -2192,7 +2195,7 @@ const scenes=[
   ["say","okafor","Yes. I'll tell her what we know and what we still don't."],
   ["say","corran","Thank you. She has waited long enough."],
  ]},
- {id:"m30_open",mission:30,on:{"start":true},at:"marker",cast:[["vance",1,-1],["corran",-1,1],["wren",-2.6,-0.6],["ysolde",-2,3],["relay7",-4,1],["dagna",-5,3],["tok",-3,4.6],["rhyss",4,4],["herald",7,-1],["refugee",8,3],["civil2",9.6,3.4]],beats:[
+ {id:"m30_open",music:"battle",mission:30,on:{"start":true},at:"marker",cast:[["vance",1,-1],["corran",-1,1],["wren",-2.6,-0.6],["ysolde",-2,3],["relay7",-4,1],["dagna",-5,3],["tok",-3,4.6],["rhyss",4,4],["herald",7,-1],["refugee",8,3],["civil2",9.6,3.4]],beats:[
   ["prop","m1","banner",0,-2,{"color":"#5a6a86"}],
   ["prop","w1","wagon",-6,5],
   ["prop","fl","banner",7.6,-1.6,{"color":"#a83a2a"}],
@@ -2227,7 +2230,7 @@ const scenes=[
   ["say","tok","West path's clear. I found a dry place for the wagons to wait."],
   ["say","corran","Good work. Bring everyone up."],
  ]},
- {id:"m30_close",mission:30,on:{"end":true},at:"regroup",clears:true,cast:[["corran",-1,1],["tok",-2.4,2.4],["ysolde",-3,0.4],["rhyss",8,-5],["haskett",3,4],["refugee",4,3],["civil2",5.6,3.4],["wren",-4,3]],beats:[
+ {id:"m30_close",music:"sorrow",mission:30,on:{"end":true},at:"regroup",clears:true,cast:[["corran",-1,1],["tok",-2.4,2.4],["ysolde",-3,0.4],["rhyss",8,-5],["haskett",3,4],["refugee",4,3],["civil2",5.6,3.4],["wren",-4,3]],beats:[
   ["prop","w1","wagon",-5,1],
   ["prop","w2","wagon",-5,4],
   ["walk","rhyss",1,-0.8],
@@ -2241,7 +2244,7 @@ const scenes=[
   ["walk","rhyss",6,-5],
   ["wait",1],
  ]},
- {id:"m31_open",mission:31,on:{"start":true},at:"ridge",cast:[["rhyss",0,0.4],["corran",-2,2],["nyxhorn",3,-2],["pyrrhax",-1,-8],["aurelion",2,-9],["ysolde",-4,3],["wren",-5,4],["tok",-4.2,1.2]],beats:[
+ {id:"m31_open",music:"tense",mission:31,on:{"start":true},at:"ridge",cast:[["rhyss",0,0.4],["corran",-2,2],["nyxhorn",3,-2],["pyrrhax",-1,-8],["aurelion",2,-9],["ysolde",-4,3],["wren",-5,4],["tok",-4.2,1.2]],beats:[
   ["prop","r1","root",7,-5],
   ["prop","r2","root",8,-3],
   ["prop","smoke","smoke",8,-6],
@@ -2261,7 +2264,7 @@ const scenes=[
   ["say","rhyss","We can leave Nyxhorn. But the people below him will be trapped with his guards."],
   ["say","corran","Then we get the wounded out. We can discuss his betrayal when they're safe."],
  ]},
- {id:"m31_charm",mission:31,on:{"after":["nest"]},at:"nest",cast:[["rhyss",0,0],["corran",-2,2],["carrier1",4,-3]],beats:[
+ {id:"m31_charm",music:"calm",mission:31,on:{"after":["nest"]},at:"nest",cast:[["rhyss",0,0],["corran",-2,2],["carrier1",4,-3]],beats:[
   ["prop","charm","charm",2.4,-2],
   ["enter","graft1",7,-6],
   ["enter","graft2",8.6,-5.6],
@@ -2279,7 +2282,7 @@ const scenes=[
   ["exit","graft1",13,-10],
   ["exit","graft2",14,-9],
  ]},
- {id:"m31_close",mission:31,on:{"end":true},at:"ridge",clears:true,cast:[["corran",-1,1],["tok",1,1],["rhyss",0,-1.6],["ysolde",-4,2],["wren",-4,0],["nyxhorn",5,-5],["keth",4,-4]],beats:[
+ {id:"m31_close",music:"calm",mission:31,on:{"end":true},at:"ridge",clears:true,cast:[["corran",-1,1],["tok",1,1],["rhyss",0,-1.6],["ysolde",-4,2],["wren",-4,0],["nyxhorn",5,-5],["keth",4,-4]],beats:[
   ["prop","map","map",0.2,0.4],
   ["pose","nyxhorn","sit"],
   ["pose","keth","work"],
@@ -2310,7 +2313,7 @@ const scenes=[
   ["walk","rhyss",3.4,-3.4],
   ["wait",1],
  ]},
- {id:"m32_open",mission:32,on:{"start":true},at:"pass",cast:[["corran",0,0],["ysolde",-2,1.4],["wren",-2.8,-0.6],["ashka",7,-6],["hunter",8.6,-5.6]],beats:[
+ {id:"m32_open",music:"tense",mission:32,on:{"start":true},at:"pass",cast:[["corran",0,0],["ysolde",-2,1.4],["wren",-2.8,-0.6],["ashka",7,-6],["hunter",8.6,-5.6]],beats:[
   ["prop","m1","banner",1,-1,{"color":"#c98a3d"}],
   ["loc","NORTHERN ASHLINE PASS · NIGHT, DAY 34"],
   ["sfx","query"],
@@ -2326,7 +2329,7 @@ const scenes=[
   ["say","ysolde","We have to keep the pass open for the convoy, even if we don't find him."],
   ["say","corran","I know. We check his last marker and bring whoever is there home."],
  ]},
- {id:"m32_last",mission:32,on:{"after":["marker-b"]},at:"last",cast:[["corran",-3,3],["ashka",-1,1],["ysolde",-3.6,1.0]],beats:[
+ {id:"m32_last",music:"sorrow",mission:32,on:{"after":["marker-b"]},at:"last",cast:[["corran",-3,3],["ashka",-1,1],["ysolde",-3.6,1.0]],beats:[
   ["prop","cloak","cloak",1,-1,{"color":"#c98a3d"}],
   ["prop","band","band",1.6,-0.2],
   ["prop","r1","root",2.6,-2],
@@ -2346,7 +2349,7 @@ const scenes=[
   ["say","ashka","We'll look. But I need you to prepare yourself."],
   ["say","corran","Not until we've looked."],
  ]},
- {id:"m32_close",mission:32,on:{"end":true},at:"shelter",clears:true,cast:[["corran",0,0],["ashka",2,-2],["ysolde",-2,1],["wren",-2.6,-1.0],["greyback",8,-4],["moss",9.6,-3.6],["refugee",4,3],["hunter",5,-5]],beats:[
+ {id:"m32_close",music:"sorrow",mission:32,on:{"end":true},at:"shelter",clears:true,cast:[["corran",0,0],["ashka",2,-2],["ysolde",-2,1],["wren",-2.6,-1.0],["greyback",8,-4],["moss",9.6,-3.6],["refugee",4,3],["hunter",5,-5]],beats:[
   ["prop","fire","fire",1.4,1.4],
   ["prop","cloak","cloak",-0.8,-0.8,{"color":"#c98a3d"}],
   ["walk","greyback",1.6,-0.4],
@@ -2379,7 +2382,7 @@ const scenes=[
   ["walk","wren",-6.4,-3.6],
   ["wait",1],
  ]},
- {id:"m33_open",mission:33,on:{"start":true},at:"shelter",cast:[["corran",-1,1],["wren",1.4,1],["ysolde",-1,-2],["rhyss",-4,3]],beats:[
+ {id:"m33_open",music:"sorrow",mission:33,on:{"start":true},at:"shelter",cast:[["corran",-1,1],["wren",0.9,1.4],["ysolde",-1,-2],["rhyss",-4,3]],beats:[
   ["prop","cloak","cloak",-0.4,1.8,{"color":"#c98a3d"}],
   ["prop","b1","bowl",2,1.4],
   ["prop","b2","bowl",2.6,0.8],
@@ -2400,7 +2403,7 @@ const scenes=[
   ["say","ysolde","There's no safe path out yet. The vanguard is coming from the west pass."],
   ["say","corran","Hold until they reach us. Then we leave together."],
  ]},
- {id:"m33_voice",mission:33,on:{"after":["wave"]},at:"shelter",cast:[["corran",2.6,-1.6],["ysolde",0.4,-1],["wren",1.2,1.2]],beats:[
+ {id:"m33_voice",music:"dread",mission:33,on:{"after":["wave"]},at:"shelter",cast:[["corran",2.6,-1.6],["ysolde",0.4,-1],["wren",0.9,1.4]],beats:[
   ["prop","table","table",2.2,1],
   ["prop","b1","bowl",2,1.4],
   ["prop","b2","bowl",2.6,0.8],
@@ -2422,7 +2425,7 @@ const scenes=[
   ["say","corran","Wren, when we followed those cracks, we found the roots. Can we follow these pulses back to their source?"],
   ["say","wren","Not from these pieces. We'd need readings from live relays. Show me the map."],
  ]},
- {id:"m33_close",mission:33,on:{"end":true},at:"shelter",clears:true,cast:[["corran",0,1],["wren",1.6,0.4],["ysolde",-0.8,-1.2],["vance",8,-3],["varga",9,-5],["rhyss",7,2],["guard",9.6,-2.6],["nguard",10.6,-4.6]],beats:[
+ {id:"m33_close",music:"tense",mission:33,on:{"end":true},at:"shelter",clears:true,cast:[["corran",-0.5,1.3],["wren",2.1,0.2],["ysolde",-0.8,-1.2],["vance",8,-3],["varga",9,-5],["rhyss",7,2],["guard",9.6,-2.6],["nguard",10.6,-4.6]],beats:[
   ["prop","table","table",0.8,0.6],
   ["prop","map","map",0.8,0.6],
   ["enter","fenris",9,0,{"if":{"fenris":"release"}}],
@@ -2456,7 +2459,7 @@ const scenes=[
   ["walk","ysolde",4,6],
   ["wait",1],
  ]},
- {id:"m34_open",mission:34,on:{"start":true},at:"tower-a",cast:[["morwen",1,-2],["ignatius",3.0,-1.2],["selwyn",0.6,-3.6],["wren",-0.6,0.6],["corran",-2,2],["ysolde",-4,3],["rhyss",-4.8,0.8]],beats:[
+ {id:"m34_open",music:"hope",mission:34,on:{"start":true},at:"tower-a",cast:[["morwen",1,-2],["ignatius",3.0,-1.2],["selwyn",0.6,-3.6],["wren",-0.6,0.6],["corran",-2,2],["ysolde",-4,3],["rhyss",-4.8,0.8]],beats:[
   ["prop","sock","ward",2,-3],
   ["prop","chalk","diagram",0.4,0.4],
   ["prop","map","map",-1.4,1.4],
@@ -2490,7 +2493,7 @@ const scenes=[
   ["say","corran","If we could keep it contained from here, would we need to go down there?"],
   ["say","wren","A ward won't stop the trunks underground. We have to cut those too."],
  ]},
- {id:"m34_two",mission:34,on:{"after":["tower-b"]},at:"tower-b",cast:[["wren",0,0],["corran",-2,1.6],["dagna",3,-1],["relay7",4.6,-0.6],["neri",-1.4,3.4],["ianthe",7,4],["morrow",8,3],["selwyn",1,-3],["ignatius",3,-3],["ysolde",-4,1],["morwen",-1.2,-3.8]],beats:[
+ {id:"m34_two",music:"dread",mission:34,on:{"after":["tower-b"]},at:"tower-b",cast:[["wren",0,0],["corran",-2,1.6],["dagna",3,-1],["relay7",4.6,-0.6],["neri",-1.4,3.4],["ianthe",7,4],["morrow",8,3],["selwyn",1,-3],["ignatius",3,-3],["ysolde",-4,1],["morwen",-1.2,-3.8]],beats:[
   ["prop","sock","ward",1,-1.4],
   ["prop","brace","beam",3.6,-1.4],
   ["say","wren","The first two readings point toward the old riverbed. The third will confirm where they meet."],
@@ -2568,7 +2571,7 @@ const scenes=[
   ["say","wren","Can we bring them out, the people inside?"],
   ["say","morrow","I don't know how. We don't even know where all of them are."],
  ]},
- {id:"m34_offer",mission:34,on:{"after":["offer"]},at:"tower-b",cast:[["ianthe",7,4],["corran",-1,1],["wren",0.6,0],["ysolde",-3,2],["morrow",2,2]],beats:[
+ {id:"m34_offer",music:"dread",mission:34,on:{"after":["offer"]},at:"tower-b",cast:[["ianthe",7,4],["corran",-1,1],["wren",0.6,0],["ysolde",-3,2],["morrow",2,2]],beats:[
   ["walk","ianthe",2.2,0.4],
   ["arrive"],
   ["say","ianthe","They refused. They'll keep taking people."],
@@ -2578,7 +2581,7 @@ const scenes=[
   ["cap","Corran looks at the old crossing on his map, then at the wounded passing the tower"],
   ["say","corran","Keep a way out. If they don't fight, we fall back."],
  ]},
- {id:"m34_three",mission:34,on:{"after":["tower-c"]},at:"tower-c",cast:[["wren",0,0],["corran",-2,1.6],["relay7",2,2],["morwen",1,-3]],beats:[
+ {id:"m34_three",music:"dread",mission:34,on:{"after":["tower-c"]},at:"tower-c",cast:[["wren",0,0],["corran",-2,1.6],["relay7",2,2],["morwen",1,-3]],beats:[
   ["prop","sock","ward",1,-1.4],
   ["prop","map","map",-0.6,1],
   ["sfx","pulse"],
@@ -2586,7 +2589,7 @@ const scenes=[
   ["say","wren","All three readings meet under the crossing."],
   ["say","corran","That's our target."],
  ]},
- {id:"m34_close",mission:34,on:{"end":true},at:"rim",clears:true,cast:[["selwyn",1,-1],["wren",-0.4,0.6],["ignatius",3,1],["morwen",3,-3],["corran",-2.6,1.6],["morrow",-5,3]],beats:[
+ {id:"m34_close",music:"road",mission:34,on:{"end":true},at:"rim",clears:true,cast:[["selwyn",1,-1],["wren",-0.4,0.6],["ignatius",3,1],["morwen",3,-3],["corran",-2.6,1.6],["morrow",-5,3]],beats:[
   ["prop","st","strand",3.6,1.8],
   ["pose","ignatius","fire"],
   ["sfx","fire"],
@@ -2604,7 +2607,7 @@ const scenes=[
   ["walk","ignatius",5.6,4.4],
   ["wait",1.2],
  ]},
- {id:"m35_open",mission:35,on:{"start":true},at:"riverbank",cast:[["vance",-1,-1],["varga",2,-1.6],["corran",0,1.6],["wren",-2,2],["ysolde",-4.2,1.2],["selwyn",-4,4],["ignatius",-4.4,2.4],["morrow",3,4],["dagna",5.2,4.8],["relay7",-2.4,4.4]],beats:[
+ {id:"m35_open",music:"storm",mission:35,on:{"start":true},at:"riverbank",cast:[["vance",-1,-1],["varga",2,-1.6],["corran",0,1.6],["wren",-2,2],["ysolde",-4.2,1.2],["selwyn",-4,4],["ignatius",-4.4,2.4],["morrow",3,4],["dagna",5.2,4.8],["relay7",-2.4,4.4]],beats:[
   ["prop","f1","banner",-2,-3,{"color":"#5a6a86"}],
   ["prop","f2","banner",5,-4,{"color":"#8f2f4a"}],
   ["prop","storm","storm",6,-6],
@@ -2619,13 +2622,13 @@ const scenes=[
   ["say","corran","We're not here to kill every creature in the valley. Cut the network. Keep a way out for anything that stops attacking."],
   ["say","wren","Keep their inner relays alive. Cut every link between them."],
  ]},
- {id:"m35_cuts",mission:35,on:{"after":["trunk-c"]},at:"heart",cast:[["wren",-4,3],["corran",-5,4.4],["ignatius",-1,0],["selwyn",-1.6,-1.8]],beats:[
+ {id:"m35_cuts",music:"storm",mission:35,on:{"after":["trunk-c"]},at:"heart",cast:[["wren",-4,3],["corran",-5,4.4],["ignatius",-1,0],["selwyn",-1.6,-1.8]],beats:[
   ["prop","l1","link",2,-2,{"thin":1}],
   ["say","wren","The main physical trunks are cut. Check the bypasses and mist boundaries."],
   ["say","corran","No one crosses the ward line until we know all three regions are isolated."],
   ["say","wren","One bypass is still active. Ignatius! Selwyn, wait."],
  ]},
- {id:"m35_ready",mission:35,on:{"after":["bypass"]},at:"span",cast:[["dagna",0,0],["keth",-2,2],["sarek",3,3],["corran",-2.8,-0.2],["rhyss",3,-3],["relay7",-1,-3],["wounded2",-3,3.4]],beats:[
+ {id:"m35_ready",music:"storm",mission:35,on:{"after":["bypass"]},at:"span",cast:[["dagna",0,0],["keth",-2,2],["sarek",3,3],["corran",-2.8,-0.2],["rhyss",3,-3],["relay7",-1,-3],["wounded2",-3,3.4]],beats:[
   ["prop","span","bridge",1,1.4],
   ["prop","bed","stretcher",-3,3.4],
   ["pose","wounded2","lie"],
@@ -2635,7 +2638,7 @@ const scenes=[
   ["say","rhyss","I can keep the road clear. Get the wounded moving."],
   ["say","relay7","No exchange across the mapped boundaries. Three live internal patterns. Selwyn, now."],
  ]},
- {id:"m35_selwyn",mission:35,on:{"after":["agehold"]},at:"heart",cast:[["selwyn",0,0],["ignatius",3,1],["wren",-5,4],["corran",-3,2],["morwen",-8,6]],beats:[
+ {id:"m35_selwyn",music:"sorrow",mission:35,on:{"after":["agehold"]},at:"heart",cast:[["selwyn",0,0],["ignatius",3,1],["wren",-5,4],["corran",-3,2],["morwen",-8,6]],beats:[
   ["prop","ward","ward",0,0],
   ["prop","f1","fire",2,-2],
   ["prop","s1","node",6,-5],
@@ -2676,7 +2679,7 @@ const scenes=[
   ["cap","Three pulses, each alone"],
   ["wait",0.8],
  ]},
- {id:"m35_repair",mission:35,on:{"stage":4},at:"lens",cast:[["wren",-2,2],["morrow",0,1],["corran",-2.6,0.2],["relay7",-1.2,4.2],["bloomgraft",7,-6],["mawgraft",9,-3],["primegraft",5,-8]],beats:[
+ {id:"m35_repair",music:"dread",mission:35,on:{"stage":4},at:"lens",cast:[["wren",-2,2],["morrow",0,1],["corran",-2.6,0.2],["relay7",-1.2,4.2],["bloomgraft",7,-6],["mawgraft",9,-3],["primegraft",5,-8]],beats:[
   ["prop","n1","node",9,-7],
   ["prop","old","link",6,-5,{"dead":1}],
   ["day","DAY 37 — AFTER THE CUTS"],
@@ -2690,7 +2693,7 @@ const scenes=[
   ["say","wren","Repair crews are coming. Keep the observation lanes separate."],
   ["say","morrow","They think they're repairing themselves."],
  ]},
- {id:"m35_three",mission:35,on:{"after":["lanes"]},at:"lens",cast:[["relay7",-1,3],["morrow",0,1],["wren",-1.4,1.4],["corran",-3.2,0.8],["bloomgraft",4,-8],["mawgraft",10,-2],["primegraft",7,-5]],beats:[
+ {id:"m35_three",music:"dread",mission:35,on:{"after":["lanes"]},at:"lens",cast:[["relay7",-1,3],["morrow",0,1],["wren",-1.4,1.4],["corran",-3.2,0.8],["bloomgraft",4,-8],["mawgraft",10,-2],["primegraft",7,-5]],beats:[
   ["prop","n1","node",3,-9],
   ["prop","decoy","cart",11,-1,{"empty":1}],
   ["prop","old","link",7,-6,{"dead":1}],
@@ -2708,7 +2711,7 @@ const scenes=[
   ["say","relay7","Three separate responses."],
   ["say","morrow","Those used to be one decision."],
  ]},
- {id:"m35_joint",mission:35,on:{"after":["watch"]},at:"lens",cast:[["relay7",-1,3],["morrow",0,1],["wren",-1.4,1.4],["corran",-3.2,0.8],["bloomgraft",5,-6],["mawgraft",8,-4],["primegraft",6,-7.4],["carrier1",9,-6],["carrier2",4,-9]],beats:[
+ {id:"m35_joint",music:"storm",mission:35,on:{"after":["watch"]},at:"lens",cast:[["relay7",-1,3],["morrow",0,1],["wren",-1.4,1.4],["corran",-3.2,0.8],["bloomgraft",5,-6],["mawgraft",8,-4],["primegraft",6,-7.4],["carrier1",9,-6],["carrier2",4,-9]],beats:[
   ["prop","j1","link",6.4,-5.6,{"thin":1}],
   ["day","DAY 38 — THE INNER WARD IS LOWERED"],
   ["pose","bloomgraft","work"],
@@ -2727,7 +2730,7 @@ const scenes=[
   ["cap","The joint stays open, and weak. No one strikes it"],
   ["wait",0.6],
  ]},
- {id:"m35_war",mission:35,on:{"after":["second"]},at:"lens",cast:[["bloomgraft",4.6,-6.4],["mawgraft",8,-4],["primegraft",6,-7.4],["carrier1",7.6,-5.6],["carrier2",2.8,-6.8],["morrow",0,1],["relay7",-1,3],["corran",-3,0.6],["wren",-2.6,2.6],["wounded2",-4,4]],beats:[
+ {id:"m35_war",music:"storm",mission:35,on:{"after":["second"]},at:"lens",cast:[["bloomgraft",4.6,-6.4],["mawgraft",8,-4],["primegraft",6,-7.4],["carrier1",7.6,-5.6],["carrier2",2.8,-6.8],["morrow",0,1],["relay7",-1,3],["corran",-3,0.6],["wren",-2.6,2.6],["wounded2",-4,4]],beats:[
   ["prop","j1","link",6.4,-5.6],
   ["prop","st","sack",5.6,-6.6],
   ["day","DAY 39 — THE SECOND ATTEMPT"],
@@ -2763,7 +2766,7 @@ const scenes=[
   ["arrive"],
   ["pose","morrow","kneel"],
  ]},
- {id:"m35_close",mission:35,on:{"end":true},at:"span",cast:[["corran",-1,0],["wren",-2.4,2],["relay7",-4.4,1.4],["morrow",-3,4],["ysolde",0,4],["vance",-6,-1],["varga",-6,1],["joss",7,-6],["primegraft",8,-7],["mawgraft",12,-2],["bloomgraft",4,-11],["graft2",12,1],["rhyss",-7,4],["dagna",-1,5.6],["wounded2",-2.6,5.6]],beats:[
+ {id:"m35_close",music:"sorrow",mission:35,on:{"end":true},at:"span",cast:[["corran",-1,0],["wren",-2.4,2],["relay7",-4.4,1.4],["morrow",-3,4],["ysolde",0,4],["vance",-6,-1],["varga",-6,1],["joss",7,-6],["primegraft",8,-7],["mawgraft",12,-2],["bloomgraft",4,-11],["graft2",12,1],["rhyss",-7,4],["dagna",-1,5.6],["wounded2",-2.6,5.6]],beats:[
   ["prop","span","bridge",1,1.4],
   ["prop","o1","rootgate",9,-9],
   ["prop","o2","rootgate",13,-3],
@@ -2819,6 +2822,7 @@ const scenes=[
   ["walk","corran",-4.2,5.2],
   ["walk","wren",-5,6],
   ["arrive"],
+  ["music","calm"],
   ["prop","post","post",-5.4,5,{"band":1}],
   ["pose","corran","work"],
   ["wait",1.4],
@@ -2826,7 +2830,7 @@ const scenes=[
   ["cam",[-4,3],1.7],
   ["wait",2.4],
  ]},
- {id:"m36_end",mission:36,on:{"start":true},at:"wall",cast:[["corran",-3,2],["ysolde",-1.6,0.4],["wren",9,4],["sarek",-7,1],["dagna",-8,4],["keth",-9,-3],["neri",-10,-2],["relay7",-7.2,6.2],["rhyss",5,5],["ianthe",12,-2],["civil1",-3.8,-0.2],["settler",7,-3],["civil2",8.6,-2.6],["tender",-9.8,-5.2],["morrow",14,5]],beats:[
+ {id:"m36_end",music:null,mission:36,on:{"start":true},at:"wall",cast:[["corran",-3,2],["ysolde",-1.6,0.4],["wren",9,4],["sarek",-7,1],["dagna",-8,4],["keth",-9,-3],["neri",-10,-2],["relay7",-7.2,6.2],["rhyss",5,5],["ianthe",12,-2],["civil1",-3.8,-0.2],["settler",7,-3],["civil2",8.6,-2.6],["tender",-9.8,-5.2],["morrow",14,5]],beats:[
   ["prop","post","post",0,-1,{"band":1}],
   ["prop","w1","wheat",3,2,{"gold":1}],
   ["prop","w2","wheat",4,0,{"gold":1}],
@@ -2838,6 +2842,7 @@ const scenes=[
   ["prop","at","tent",-11,-5],
   ["loc","MONTHS LATER"],
   ["sfx","birds"],
+  ["music","calm"],
   ["cap","Birdsong"],
   ["pose","corran","work"],
   ["pose","ysolde","work"],
@@ -2871,7 +2876,7 @@ const scenes=[
   ["say","ysolde","Then the dispute goes to the next council. No one is being taken from this village."],
   ["say","corran","Good. Keep the crossing open while they talk."],
   ["walk","ianthe",2.2,-0.8],
-  ["prop","gc","cart",7,-1.6,{"green":1}],
+  ["prop","gc","cart",8.4,-3,{"green":1}],
   ["walk","rhyss",1.0,-0.6],
   ["pose","dagna","work"],
   ["pose","relay7","work"],
@@ -2917,6 +2922,7 @@ const scenes=[
   ["arrive"],
   ["cam",[4,-3],1.3],
   ["wait",1.6],
+  ["music",null],
   ["cam",[9,-8],1.1],
   ["sfx","rumble"],
   ["cap","Dust shakes loose from the wall"],

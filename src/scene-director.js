@@ -6,7 +6,7 @@
    Beats (src/campaign-scenes.js). Coordinates are tiles from the scene's own anchor.
     say who text      loc text          day text          cap text (sounds and signals, never narration)
     walk who x y      arrive            wait seconds      enter who x y       exit who x y
-    place who x y     face who target   pose who name     give from to item cam target [zoom]   sfx name
+    place who x y     face who target   pose who name     give from to item cam target [zoom]   sfx name    music name|null
     prop id kind x y  drop id           flag key value    choose key          shoot who target
    A last object {if:{flag:value}} limits a beat to one recorded choice. */
 (function(root){
@@ -14,7 +14,13 @@ const data=()=>root.FractureScenes||(typeof require!=='undefined'?require('./cam
 const engine=()=>root.FractureCampaign||(typeof require!=='undefined'?require('./campaign.js'):null);
 const people=()=>root.FractureCast||(typeof require!=='undefined'?require('./campaign-cast.js'):null);
 const ENTER=.65,EXIT=.6,far=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const sayTime=text=>Math.max(1.9,1+text.length*.05);
+/* Dialogue types itself out letter by letter at an easy reading pace, resting at commas and full stops, then waits.
+   It runs on scene time, so pausing, saving and reloading stop and resume it exactly. pace is the player's text speed. */
+const LETTER=1/26;let pace=1,auto=true;
+const rest=(text,i)=>/[.?!…]/.test(text[i])&&(text[i+1]===' ')?.3:/[,;:—]/.test(text[i])&&text[i+1]===' '?.14:0;
+const typeTime=(text,n=text.length)=>{if(pace===Infinity)return 0;let t=0;for(let i=0;i<n;i++)t+=LETTER+rest(text,i);return t/pace;};
+const typed=(text,t)=>{if(pace===Infinity)return text.length;let s=t*pace,i=0;while(i<text.length&&s>=LETTER){s-=LETTER+rest(text,i);i++;}return i;};
+const holdTime=text=>.95+text.length*.014,sayTime=text=>Math.max(1.6,typeTime(text)+holdTime(text));
 const scenesFor=n=>data().scenes.filter(s=>s.mission===n),get=id=>data().scenes.find(s=>s.id===id);
 const actor=(g,id)=>g.entities.find(e=>e.campaignActor===id&&e.hp>0&&!e.campaignGone);
 const allowed=(g,b)=>{const last=b[b.length-1];return !(last&&typeof last==='object'&&last.if)||engine().holds(g,last.if);};
@@ -32,7 +38,7 @@ function cast(g,id,x,y){const sc=g.campaign.scene,who=people().get(id);let u=act
 function begin(g){const c=g.campaign;if(c.scene||!c.sceneQueue.length)return !!c.scene;const id=c.sceneQueue.shift(),s=get(id),E=engine();
  let p=s.at==='hero'?E.heroOf(g,c.heroes[0]||'')||g.players[0].home:s.at?c.sites.find(q=>q.id===s.at):g.players[0].home;if(!p)p=g.players[0].home;{/* people meet in front of a building, not inside its shadow */const b=g.entity(p.entityId),out=b&&b.kind==='building'&&!s.offset?(b.size||1.5)*1.05+1.3:0;p={x:p.x+(s.offset?.[0]??out),y:p.y+(s.offset?.[1]??out)};}
  for(const q of g.projectiles||[])q.elapsed=q.flight;g.projectiles=[];
- c.scene={id,phase:'enter',t:0,beat:0,hold:0,anchor:{x:p.x,y:p.y},focus:{x:p.x,y:p.y},zoom:s.zoom||1.45,line:null,loc:null,cap:null,walks:{},started:g.time};c.checkpointRequested='scene-'+id;
+ c.scene={id,phase:'enter',t:0,beat:0,hold:0,anchor:{x:p.x,y:p.y},focus:{x:p.x,y:p.y},zoom:s.zoom||1.45,line:null,loc:null,cap:null,walks:{},music:s.music||null,started:g.time};c.checkpointRequested='scene-'+id;
  // Hostile bodies left close by at a close have broken off; those of a waiting battle stay where they are.
  if(s.on.end||s.clears)g.entities=g.entities.filter(e=>!(e.kind==='unit'&&e.owner!==undefined&&g.hostile(0,e.owner)&&!e.campaignActor&&far(e,p)<17));
  for(const [who,x,y,opt] of s.cast||[]){if(opt?.if&&!E.holds(g,opt.if))continue;const known=actor(g,who),u=cast(g,who,x,y);if(!u)continue;u.order=null;u.path=[];u.windup=null;u.campaignPose=null;u.insideMine=null;if(u.campaignDown!==undefined){for(const k of ['campaignDown','campaignLift','campaignImmune'])delete u[k];u.hp=u.maxHp*.45;}if(!known)continue;const q=spot(g,c.scene,x,y);if(far(u,q)>11||g.blocked(u.x,u.y)){const a=Math.atan2(u.y-p.y,u.x-p.x),r=stand(g,{x:p.x+Math.cos(a)*8+x*.4,y:p.y+Math.sin(a)*8+y*.4});u.x=r.x;u.y=r.y;}if(!s.on.start)send(g,who,q);else{u.x=q.x;u.y=q.y;}}
@@ -44,12 +50,13 @@ function land(g,who){const sc=g.campaign.scene,w=sc.walks[who],u=actor(g,who);de
 const target=(g,sc,t)=>Array.isArray(t)?{x:sc.anchor.x+t[0],y:sc.anchor.y+t[1]}:actor(g,t)||g.campaign.props.find(p=>p.id===t)||sc.anchor;
 // Runs one beat. Returns the seconds to hold, or -1 to ask again next step. quick: the skip path, state only.
 function perform(g,b,quick){const c=g.campaign,sc=c.scene;switch(b[0]){
- case'say':{if(quick)return 0;const u=actor(g,b[1]);sc.line={who:b[1],text:b[2],as:b[3]?.as,at:sc.t,for:sayTime(b[2])};const others=[...new Set((get(sc.id).beats).slice(Math.max(0,sc.beat-3),sc.beat+4).filter(x=>x[0]==='say'&&x[1]!==b[1]).map(x=>x[1]))].map(id=>actor(g,id)).filter(Boolean);
+ case'say':{if(quick)return 0;const u=actor(g,b[1]);sc.line={who:b[1],text:b[2],as:b[3]?.as,at:sc.t,for:sayTime(b[2])};sc.waiting=true;const others=[...new Set((get(sc.id).beats).slice(Math.max(0,sc.beat-3),sc.beat+4).filter(x=>x[0]==='say'&&x[1]!==b[1]).map(x=>x[1]))].map(id=>actor(g,id)).filter(Boolean);
   if(u&&!sc.walks[b[1]]&&others[0]&&!u.campaignPose)look(u,others[0]);for(const o of others.slice(0,2))if(u&&!sc.walks[o.campaignActor]&&!o.campaignPose)look(o,u);if(u&&!sc.held)sc.focus={x:u.x*.45+sc.anchor.x*.55,y:u.y*.45+sc.anchor.y*.55};return sc.line.for+.22;}
  case'loc':sc.loc={text:b[1],at:sc.t};return quick?0:1.1;
  case'day':sc.day={text:b[1],at:sc.t};return quick?0:2.2;
- case'cap':sc.cap={text:b[1],at:sc.t};return quick?0:1.7;
+ case'cap':sc.cap={text:b[1],at:sc.t};return quick?0:Math.max(1.7,1+b[1].length*.045);
  case'sfx':if(!quick)sc.sfx={name:b[1],n:(sc.sfx?.n||0)+1};return 0;
+ case'music':sc.music=b[1];return 0;
  case'wait':return quick?0:b[1];
  case'cam':{const p=target(g,sc,b[1]);sc.focus={x:p.x,y:p.y};sc.held=true;if(typeof b[2]==='number')sc.zoom=b[2];light(g,p,22);return 0;}
  case'free':sc.held=false;return 0;
@@ -77,14 +84,17 @@ function settle(g){const c=g.campaign,sc=c.scene,s=get(sc.id);for(const who of O
  for(const [who,x,y,opt] of s.cast||[])if((!opt?.if||engine().holds(g,opt.if))&&!actor(g,who)&&s.beats.every(b=>!(['exit','gone'].includes(b[0])&&b[1]===who)))cast(g,who,x,y);
  const end=marks(g,s);for(const u of g.entities)if(u.campaignActor){const p=end[u.campaignActor];if(p){u.x=p.x;u.y=p.y;}u.order=null;u.path=[];u.windup=null;u.action='idle';if(u.campaignHero||!['lie','sit','kneel'].includes(u.campaignPose))u.campaignPose=null;}
  g.entities=g.entities.filter(e=>!e.campaignGone);sc.line=null;sc.item=null;sc.cap=null;sc.phase='exit';sc.left=sc.t;}
-function skip(g){const c=g.campaign,sc=c?.scene;if(!sc||sc.phase==='exit')return false;const s=get(sc.id);sc.phase='play';for(;sc.beat<s.beats.length;sc.beat++){const b=s.beats[sc.beat];if(!allowed(g,b))continue;if(perform(g,b,true)===-1){sc.hold=-1;sc.line=null;return false;}}settle(g);return true;}
+// The player's tap: first it finishes the line, then it moves on. It never jumps over an action.
+function advance(g){const sc=g.campaign?.scene,l=sc?.line;if(!sc||sc.phase!=='play'||g.paused)return false;if(l&&(sc.hold>0||sc.waiting)&&get(sc.id).beats[sc.beat-1]?.[0]==='say'){const full=typeTime(l.text);if(sc.t-l.at<full){sc.hold=Math.max(.05,sc.hold-(full-(sc.t-l.at)));l.at=sc.t-full;return 'line';}sc.waiting=false;sc.hold=.01;l.for=0;return 'next';}if(sc.hold>0&&get(sc.id).beats[sc.beat-1]?.[0]==='cap'){sc.hold=.01;return 'next';}return false;}
+function skip(g){const c=g.campaign,sc=c?.scene;if(!sc||sc.phase==='exit')return false;const s=get(sc.id);sc.phase='play';sc.waiting=false;for(;sc.beat<s.beats.length;sc.beat++){const b=s.beats[sc.beat];if(!allowed(g,b))continue;if(perform(g,b,true)===-1){sc.hold=-1;sc.line=null;return false;}}settle(g);return true;}
 function tick(g,dt){const c=g.campaign,sc=c.scene;if(!sc)return;g.time+=dt;c.sceneTime+=dt;sc.t+=dt;for(const e of g.effects)e.time-=dt;g.effects=g.effects.filter(e=>e.time>0);
  for(const who of Object.keys(sc.walks)){const u=actor(g,who),w=sc.walks[who];if(!u){delete sc.walks[who];continue;}if(sc.t>w.until||far(u,w)<.3||!u.order){land(g,who);continue;}g.tickUnit(u,dt);}
  if(g.entities.some(e=>e.campaignGone))g.entities=g.entities.filter(e=>!e.campaignGone);
  if(sc.phase==='enter'){if(sc.t>=ENTER)sc.phase='play';return;}
  if(sc.phase==='exit'){if(sc.t-sc.left>=EXIT){c.scene=null;g.updateVision();if(c.sceneQueue.length)begin(g);else c.checkpointRequested='after-'+sc.id;}return;}
  if(sc.hold>0){sc.hold-=dt;if(sc.hold>0)return;}
+ if(sc.waiting){if(!auto)return;sc.waiting=false;}
  const s=get(sc.id);let guard=0;while(guard++<60){if(sc.beat>=s.beats.length){settle(g);return;}const b=s.beats[sc.beat];if(!allowed(g,b)){sc.beat++;continue;}const wait=perform(g,b,false);if(wait===-1){if(b[0]==='choose'&&sc.line&&sc.t-sc.line.at>sc.line.for+1)sc.line=null;return;}sc.beat++;if(wait>0){sc.hold=wait;return;}}}
-const api={collect,begin,tick,skip,get,scenesFor,actor,sayTime,ENTER,EXIT,get scenes(){return data().scenes;}};
+const api={collect,begin,tick,skip,advance,typed,typeTime,get pace(){return pace;},set pace(v){pace=v;},get auto(){return auto;},set auto(v){auto=!!v;},get,scenesFor,actor,sayTime,ENTER,EXIT,get scenes(){return data().scenes;}};
 root.FractureSceneDirector=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

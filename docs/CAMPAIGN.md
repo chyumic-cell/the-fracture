@@ -6,6 +6,9 @@
 
 - A scene runs on the live battlefield. The actors are the same entities the player commands. Combat, waves and timers hold still.
 - The interface leaves over half a second and returns the same way. With reduced motion it fades instead.
+- Dialogue types itself in letter by letter at reading speed, beside the speaker's face, with a beep per letter pitched for each speaker. A tap, Enter or Space finishes the line, then moves on. Auto, Music, Blips, Pause and Skip are on screen; text speed is in the pause menu and Campaign Settings.
+- Lines spoken during play use a strip at the top and never pause the game.
+- Every scene has a tune (`music` in `campaign-scenes.js`). While you command, a march plays, and a battle tune while your people are under attack.
 - Skipping applies the scene's whole end state. A skip stops at a decision, because only the player can make it.
 - After a mission the closing scene leads to a travel card with the next date and place. There is no result screen after a victory.
 - A named hero who falls is down for 50 seconds. Clear the attackers and stand beside them for six seconds to lift them. If nobody comes, the mission fails.
@@ -27,6 +30,8 @@ Wagons saved in 6 and admissions in 5 are recorded. Relay-7's partner's archive 
 
 ## Changing it
 
+People are modelled in `src/campaign-cast-art.js`: a look is a list of build, clothes and what is carried, and the poses are real ones. Buildings, growths and scenery are in `src/campaign-structures.js` and `src/campaign-props.js`. Tunes are written out note by note in `src/scene-music.js`.
+
 Scenes are lists of short beats in `src/campaign-scenes.js`; the verbs are explained at the top of `src/scene-director.js`. Maps, forces and orders are in `src/campaign-missions.js`. `PACE` there stretches long holds and the attacks inside them together.
 
 ## Tests
@@ -45,9 +50,9 @@ The command playtest uses ordinary orders and wins all 35 missions at Easy, Stan
 
 ## Known limits
 
-- No recorded speech. Reading time sets the length of each line.
-- Faces and small gestures are not animated. Kneeling, sitting, pointing and similar poses adjust the existing sprites.
-- Named people use tinted roster sprites rather than unique models.
+- No recorded speech; letters beep instead. Reading time sets the length of each line.
+- Mouths move in the dialogue portrait, but faces on the field do not.
+- Dragons, insects and machines start from the game's own models with their own colours and added parts; everyone else is a separate model.
 - Missions are short for an experienced commander, roughly one to seven minutes of battle each before scenes. Pacing and difficulty need human playtesting.
 - The optional orbital strike in 17 does not leave separate fragments; the evidence is the same either way.
 - Screenplay notes for writers are not shown in the game.

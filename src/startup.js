@@ -15,8 +15,11 @@ async function prepare(art,game,report){
  // Keep a real pose ready before a new unit type first enters view.
  for(const id of new Set(game.players.map(p=>p.faction))){const f=D.factions[id];for(const d of f.units)for(let direction=0;direction<8;direction++)add('portrait'+d.id+','+direction,()=>art.unit(d,f,direction*Math.PI/4,'idle',0));}
 
- // Everyone who speaks in this mission has a picture ready before the first scene.
- if(game.campaign&&root.FractureCast){const types=new Set(root.FractureScenes.scenes.filter(x=>x.mission===game.campaign.number).flatMap(x=>(x.cast||[]).map(c=>c[0])).map(id=>root.FractureCast.cast[id]?.type).filter(Boolean));for(const id of types){const d=D.units[id],f=D.factions[d.faction];for(let direction=0;direction<8;direction++)add('cast'+id+','+direction,()=>art.unit(d,f,direction*Math.PI/4,'idle',0));}}
+ // Everyone in this mission has a picture ready before the first scene; those in it also have their faces drawn.
+ if(game.campaign&&root.FractureCast){const own=new Set(),types=new Set(),A=root.FractureCastArt,here=root.FractureScenes.scenes.filter(x=>x.mission===game.campaign.number),first=here.find(x=>x.id===(game.campaign.scene?.id||game.campaign.sceneQueue?.[0]));for(const x of here)for(const id of [...(x.cast||[]).map(c=>c[0]),...x.beats.filter(b=>b[0]==='enter').map(b=>b[1])]){if(A?.has(id))own.add(id);else if(root.FractureCast.cast[id]?.type)types.add(root.FractureCast.cast[id].type);}
+  for(const id of types){const d=D.units[id],f=D.factions[d.faction];for(let direction=0;direction<8;direction++)add('cast'+id+','+direction,()=>art.unit(d,f,direction*Math.PI/4,'idle',0));}
+  for(const id of own)for(let direction=0;direction<8;direction++)add('person'+id+direction,()=>A.sprite(id,art,direction*Math.PI/4,null,'idle',0,true));
+  if(A)for(const id of new Set((first?.beats||[]).filter(b=>b[0]==='say').map(b=>b[1])))for(const talk of [0,1])add('face'+id+talk,()=>A.portrait(id,art,talk));}
  for(const d of own.extensions)add('x'+d.id,()=>art.extension(d,own));
  const frames=[own.buildings[0],own.buildings.find(d=>['defense','extractor'].includes(d.kind)),own.extensions[0]].filter(Boolean);for(const d of frames)for(const progress of [.1,.5,.9])for(const front of [false,true])add('scaf'+d.id+progress+front,()=>art.construction(d,own,progress,front));
  for(const e of game.entities){if(e.hp<=0||!(game.options.spectate||e.owner===0||game.visible(0,e)))continue;const p=art.project(e.x,e.y,game.surfaceHeight(e.x,e.y));if(Math.abs(p.x-cam.x)>view.w/(2*zoom)+180||Math.abs(p.y-cam.y)>view.h/(2*zoom)+180)continue;

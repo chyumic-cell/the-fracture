@@ -402,13 +402,22 @@ body.still.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObj
 #sceneDay{position:absolute;left:0;right:0;top:38%;margin:0;padding:16px;text-align:center;color:#f1e7c8;font:500 24px Georgia,serif;letter-spacing:.08em;background:linear-gradient(90deg,#0000,#080b0ecc 30%,#080b0ecc 70%,#0000);opacity:0;transition:opacity .4s}
 #sceneLoc.on,#sceneDay.on{opacity:1}
 #sceneText{position:absolute;left:0;right:0;bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 18px;pointer-events:none}
-#sceneLine,#sceneCap{margin:0;max-width:min(720px,92vw);padding:9px 16px;background:#080b0edb;border-radius:3px;text-align:center;text-wrap:balance}
-#sceneLine{color:#f7f3e6;font:500 19px/1.38 'Segoe UI',Arial,sans-serif}
-#sceneLine b{display:block;margin-bottom:2px;color:#e4c982;font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:.09em}
-#sceneCap{color:#d8dccf;font:italic 16px/1.35 Georgia,serif}
-.large #sceneLine{font-size:25px}.large #sceneCap{font-size:21px}.large #sceneLine b{font-size:15px}
+#sceneCap{margin:0;max-width:min(720px,92vw);padding:7px 16px;background:#080b0edb;border-radius:3px;text-align:center;text-wrap:balance;color:#d8dccf;font:italic 16px/1.35 Georgia,serif}
+/* The dialogue box: a console text window with a face, a name and letters that type themselves in. */
+#sceneLine{position:relative;display:flex;gap:16px;align-items:stretch;box-sizing:border-box;width:min(820px,100%);min-height:128px;padding:12px 44px 12px 12px;background:linear-gradient(#141d3af2,#090d1ef5);border:3px solid #e9e2c8;border-radius:9px;outline:3px solid #0a0d18;box-shadow:inset 0 0 0 2px #0a0d18,inset 0 0 0 3px #6f7bb0,0 8px 30px #000a}
+#scene:not([hidden]) #sceneLine:not([hidden]){pointer-events:auto;cursor:pointer}
+#sceneLine canvas,#bark canvas{flex:none;align-self:center;image-rendering:auto;background:radial-gradient(circle at 50% 35%,#50638f,#1c2646 75%);border:2px solid #8f9ac4;border-radius:5px}
+#sceneLine canvas{width:100px;height:100px}#sceneLine canvas,#bark canvas{filter:brightness(1.22) saturate(1.08)}
+#sceneLine>div{flex:1;min-width:0}#sceneLine b{display:block;margin:1px 0 5px;color:#ffd76e;font:700 14px Consolas,'Lucida Console','DejaVu Sans Mono',monospace;letter-spacing:.08em}
+#sceneLine p{margin:0;color:#fdfbf1;font:500 19px/1.42 Consolas,'Lucida Console','DejaVu Sans Mono',monospace;text-shadow:0 2px 0 #05070f}
+#sceneLine i,#bark i{font-style:normal;visibility:hidden}
+#sceneLine em{position:absolute;right:16px;bottom:9px;color:#ffd76e;font:normal 17px/1 sans-serif;visibility:hidden}#sceneLine.done em{visibility:visible;animation:next-line .8s steps(2) infinite}@keyframes next-line{50%{transform:translateY(4px)}}body.still #sceneLine em{animation:none}
+#sceneRead{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.large #sceneLine p{font-size:25px}.large #sceneCap{font-size:21px}.large #sceneLine b{font-size:16px}
 #sceneControls{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:8px;transition:opacity .4s}
-#sceneControls.faint{opacity:.34}#sceneControls:is(:hover,:focus-within){opacity:1}
+#sceneControls.faint{opacity:.6}#sceneControls:is(:hover,:focus-within){opacity:1}
+#sceneControls [aria-pressed]{color:#8f947f;border-color:#4a4738}#sceneControls [aria-pressed]:before{content:'○ '}#sceneControls [aria-pressed=true]{color:#ffe6a0;border-color:#a8955a}#sceneControls [aria-pressed=true]:before{content:'● '}
+#scenePaused select{margin-left:8px;min-height:36px}
 #sceneControls button,#scenePaused button{min-height:40px;padding:0 15px;background:#101519e6;border:1px solid #6d6348;color:#f0e7cd}
 #scenePaused{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#070a0dcc}
 #scenePaused h2{margin:0 0 8px;font:500 26px Georgia,serif;color:#f1e7c8}#scenePaused button{width:230px}#scenePaused label{color:#e4e8dd;font-size:15px}
@@ -418,8 +427,9 @@ body.still.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObj
 #sceneChoice button{display:flex;flex-direction:column;gap:6px;padding:14px 15px;text-align:left;background:#1b2329;border:1px solid #5f5a45;color:#f3ecd6}
 #sceneChoice button:is(:hover,:focus-visible){border-color:#e4c982;background:#26313a}
 #sceneChoice strong{font:600 16px 'Segoe UI',Arial,sans-serif}#sceneChoice small{color:#b9beb0;font-size:13.5px;line-height:1.4}
-#bark{position:fixed;left:50%;top:104px;z-index:12;transform:translateX(-50%);max-width:min(560px,88vw);padding:8px 14px;background:#080b0ed6;border-radius:3px;color:#f7f3e6;font:500 16px/1.38 'Segoe UI',Arial,sans-serif;text-align:center;pointer-events:none}
-#bark b{display:block;color:#e4c982;font-size:11.5px;letter-spacing:.09em}#bark b:empty{display:none}#bark.sign{font:italic 15px Georgia,serif}#bark.large{font-size:21px}
+#bark{position:fixed;left:50%;top:104px;z-index:12;display:flex;gap:11px;align-items:center;box-sizing:border-box;transform:translateX(-50%);width:min(560px,88vw);padding:7px 14px 7px 8px;background:linear-gradient(#141d3aeb,#090d1eef);border:2px solid #d9d2b8;border-radius:7px;color:#fdfbf1;pointer-events:none}
+#bark canvas{width:52px;height:52px}#bark>div{flex:1;min-width:0}#bark p{margin:0;font:500 15px/1.36 Consolas,'Lucida Console','DejaVu Sans Mono',monospace}#bark [hidden]{display:none}
+#bark b{display:block;color:#ffd76e;font:700 12px Consolas,'Lucida Console','DejaVu Sans Mono',monospace;letter-spacing:.08em}#bark b:empty{display:none}#bark.sign{width:auto;padding:7px 14px}#bark.sign p{font:italic 15px Georgia,serif}#bark.large p{font-size:20px}
 #campaignTravel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:#070a0d;animation:travel-in .7s ease-out}
 #campaignTravel>div{max-width:620px;text-align:center}#travelDay{margin:0;color:#d9b46a;letter-spacing:.14em;font-size:14px}
 #campaignTravel h2{margin:12px 0 10px;font:500 clamp(30px,6vw,46px)/1.1 Georgia,serif;color:#f3ead0}#travelPlace{margin:0;color:#c9cdc0;font-size:17px;line-height:1.5}#travelFood{color:#a9b0a4;font-size:15px;min-height:1.4em}
@@ -427,7 +437,8 @@ body.still.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObj
 @keyframes travel-in{from{opacity:0}}body.still #campaignTravel{animation:none}
 #campaignPowers{display:grid;gap:5px;margin:6px 0}#campaignPowers button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 9px;text-align:left;border-color:#8a7a4e}#campaignPowers small{color:#aeb5a8}
 #campaignGalleryList h4{margin:16px 0 6px}
-@media(max-width:700px){#sceneLine{font-size:17px}#sceneText{bottom:max(18px,env(safe-area-inset-bottom))}#sceneDay{font-size:19px}#sceneLoc{font-size:13px;top:62px}}
+@media(max-width:1000px){#sceneLoc{top:66px}#sceneControls{gap:6px}#sceneControls button{padding:0 11px;font-size:13px}}
+@media(max-width:700px),(max-height:500px){#sceneText{bottom:max(12px,env(safe-area-inset-bottom));padding:0 10px}#sceneLine{min-height:92px;padding:8px 32px 8px 8px;gap:11px}#sceneLine canvas{width:72px;height:72px}#sceneLine p{font-size:15.5px}#sceneLine b{font-size:12.5px;margin-bottom:2px}#sceneDay{font-size:19px}#sceneLoc{font-size:13px}#bark{top:62px}#bark canvas{width:42px;height:42px}#bark p{font-size:13.5px}#scenePaused{gap:7px}#scenePaused h2{margin:0;font-size:20px}}
 /* Small screens: a wide resource bar scrolls inside itself instead of widening the whole page. */
 html{overflow:hidden}
 @media(max-width:1279px){#hud{max-width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#hud>*{flex-shrink:0}#hud::before{display:none}}

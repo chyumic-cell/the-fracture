@@ -1,7 +1,8 @@
 'use strict';
 /* Everyone who appears in The Quiet Thing. One entry per person: the same id, sprite, tint and name are used in
    cinematics and in play, so a character never changes when control returns to the player.
-   type: the existing roster sprite used for the person. tint: a light dye that sets them apart from their unit type.
+   type: the unit whose rules (speed, weapon, voice) the person uses. How they look is modelled in campaign-cast-art.js;
+   tint is the first version's dye and is kept only as a note of their colour.
    hero: hit points when the person fights under the player's command. */
 (function(root){
 const P=(name,label,type,tint,extra={})=>({name,label,type,tint,...extra});

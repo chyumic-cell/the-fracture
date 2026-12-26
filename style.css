@@ -407,7 +407,7 @@ body.still.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObj
 #sceneLine{position:relative;display:flex;gap:16px;align-items:stretch;box-sizing:border-box;width:min(820px,100%);min-height:128px;padding:12px 44px 12px 12px;background:linear-gradient(#141d3af2,#090d1ef5);border:3px solid #e9e2c8;border-radius:9px;outline:3px solid #0a0d18;box-shadow:inset 0 0 0 2px #0a0d18,inset 0 0 0 3px #6f7bb0,0 8px 30px #000a}
 #scene:not([hidden]) #sceneLine:not([hidden]){pointer-events:auto;cursor:pointer}
 #sceneLine canvas,#bark canvas{flex:none;align-self:center;image-rendering:auto;background:radial-gradient(circle at 50% 35%,#50638f,#1c2646 75%);border:2px solid #8f9ac4;border-radius:5px}
-#sceneLine canvas{width:100px;height:100px}#sceneLine canvas,#bark canvas{filter:brightness(1.22) saturate(1.08)}
+#sceneLine canvas{width:100px;height:100px}#sceneLine canvas,#bark canvas{filter:brightness(1.06)}
 #sceneLine>div{flex:1;min-width:0}#sceneLine b{display:block;margin:1px 0 5px;color:#ffd76e;font:700 14px Consolas,'Lucida Console','DejaVu Sans Mono',monospace;letter-spacing:.08em}
 #sceneLine p{margin:0;color:#fdfbf1;font:500 19px/1.42 Consolas,'Lucida Console','DejaVu Sans Mono',monospace;text-shadow:0 2px 0 #05070f}
 #sceneLine i,#bark i{font-style:normal;visibility:hidden}

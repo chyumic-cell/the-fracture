@@ -20,6 +20,8 @@ function kit(M,map=v=>v){
  const horn=(a,b,r,c='#d8c8a2',bend=[0,0,0])=>tube([a,add(mix(a,b,.55),bend),b],[r,r*.62,.08],c,'bone',7);
  const ring=(p,r,c,w=.7,mat='metal')=>{for(let i=0;i<12;i++){const a=i*Math.PI/6,b=a+Math.PI/6;line([p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r,p[2]],[p[0]+Math.cos(b)*r,p[1]+Math.sin(b)*r,p[2]],c,w,mat);}};
  return{poly,loft,tube,orb,face,line,box,horn,ring};}
+// Pale cloth right under a chin reads as a beard at the size the game is played, so collars and shirts are kept quieter.
+const calm=c=>{const [a,b,d]=hex(c),l=.3*a+.59*b+.11*d;return l>132?'#'+[a,b,d].map(v=>R(v*132/l*.94).toString(16).padStart(2,'0')).join(''):c;};
 const gold='#d9b45c',steel='#aebbc4',iron='#6b7780',leather='#6b4a31',black='#262a30',bone='#dccfab';
 // Looks -----------------------------------------------------------------------------------------------
 const L={
@@ -27,7 +29,7 @@ const L={
  joss:{skin:'#e0b491',hair:['mop','#b98848'],coat:['long','#6f8050','#d3c48c'],shirt:'#e6dcc0',legs:'#5b513e',belt:'#5a3f28',w:.88,scale:.96,right:'rifle',extra:['satchel:#8a6a42','loosecoat'],young:1},
  tok:{body:'ape',skin:'#c69b78',fur:'#8a4f2c',hair:['mop','#a8602f'],vest:'#3f6d62',belt:'#caa04a',scale:.86,right:'staff:#9b7a4c',extra:['scoutband','satchel:#a87a44','bandana:#d58d33'],young:1},
  ysolde:{skin:'#e6dcdf',hair:['long','#1f1c2b'],eyes:'#b83b4a',coat:['long','#40305c','#c9a9d8'],shirt:'#efe9f0',legs:'#2a2636',belt:'#8a7390',right:'saber',extra:['epaulettes:#c9b7d6','collar:#40305c','sash:#8f2f4a','brooch'],w:.92},
- wren:{skin:'#d6a27e',hair:['bun','#6f3f24'],robe:['#2f7088','#e0c777'],hat:['pointed','#2f7088','#e0c777'],belt:'#7a5634',right:'staff:#6fd4e6',left:'book:#8a3b34',extra:['glasses','satchel:#8a633c','shawl:#e4dcc2'],w:.86,scale:.95,young:1},
+ wren:{skin:'#d6a27e',hair:['bun','#6f3f24'],robe:['#2f7088','#e0c777'],hat:['pointed','#2f7088','#e0c777'],belt:'#7a5634',right:'staff:#6fd4e6',left:'book:#8a3b34',extra:['glasses','satchel:#8a633c','shawl:#b5673a'],w:.86,scale:.95,young:1},
  sarek:{body:'reptile',skin:'#a59a55',belly:'#d7cb94',coat:['long','#8d6a35','#e0c777'],legs:'#5b4a30',belt:'#46351f',right:'hand',left:'ledger',extra:['keys','sash:#2f6a60','spectacle','tail'],crest:'#6d7a3c'},
  keth:{body:'demon',skin:'#9c5a4c',hair:['short','#2d211f'],horns:['curl','#d8c8a2'],coat:['long','#c9c0aa','#8a3b34'],shirt:'#7d5a4a',legs:'#54423a',belt:'#6d4a32',right:'hand',left:'case',extra:['redcross','brokenchain','tailthin','apron:#d9d3c0']},
  rhyss:{body:'drake',skin:'#3f9aa0',belly:'#b9dcc6',vest:'#8a5a34',legs:'#4b4a46',belt:'#5f4028',right:'spear',extra:['wings:#2f7078','satchel:#b08850','tail','goggles','scarf:#d9a441'],scale:.94,young:1},
@@ -102,7 +104,7 @@ const B={
 const X={
  pyrrhax:{mark:'#ff8a2a',shift:c=>[c[0]*1.08+26,c[1]*.42+8,c[2]*.34+6],extra:'crimson'},
  aurelion:{mark:'#f2bf3a',shift:c=>{const l=(c[0]+c[1]+c[2])/3;return[l*1.25+52,l*1.05+26,l*.42+4];},extra:'gilded'},
- nyxhorn:{mark:'#6a4fa0',shift:c=>{const l=(c[0]+c[1]+c[2])/3;return[l*.42+10,l*.38+8,l*.56+18];},extra:'shadow'},
+ nyxhorn:{mark:'#7d62bd',shift:c=>{const l=(c[0]+c[1]+c[2])/3;return[l*.5+18,l*.46+16,l*.72+32];},extra:'shadow'},
  hydra:{mark:'#8fae4a',shift:c=>[c[0]*.72+4,c[1]*.98+16,c[2]*.72+14],extra:'marsh'},
  siegebreaker:{mark:'#d08a2c',shift:c=>{const l=(c[0]+c[1]+c[2])/3;return c[0]>c[1]*1.7?[196,120,40]:[l*.86+16,l*.8+14,l*.72+12];},extra:'siege'},
  relay7:{mark:'#e0a63a',shift:c=>{const l=(c[0]+c[1]+c[2])/3;return c[0]>c[1]*1.6?[216,160,58]:[l*.9+18,l*.86+12,l*.7+4];},extra:'relay7'},
@@ -126,7 +128,7 @@ function figure(M,s,o){
  const cl=Math.cos(lean),sl=Math.sin(lean),big=v=>{let q=v.map(x=>x*size);if(lying){const k=q[2];q=[-(k-20*size)*.96,q[1],Math.max(.4,q[0]*.62+4.2*size)];}return q;};
  M.posed=v=>v;// this module works out its own poses
  const K=kit(M,big),U=(v)=>{const z=v[2]-26;return[hipX+v[0]*cl+z*sl,v[1],hz+z*cl-v[0]*sl];},T=kit(M,v=>big(U(v)));
- const coat=s.coat,robe=s.robe||s.gown,main=robe?robe[0]:coat?coat[1]:s.vest||s.shirt||s.skin,trim=robe?robe[1]:coat?coat[2]:gold,shirt=s.shirt||(s.vest?tint(s.vest,30):main),legC=s.legs||(ape||wolf||hoof?hide:tint(main,-30)),ex=Object.fromEntries((s.extra||[]).map(e=>{const [k,c]=e.split(':');return[k,c||true];}));
+ const coat=s.coat,robe=s.robe||s.gown,main=robe?robe[0]:coat?coat[1]:s.vest||s.shirt||s.skin,trim=robe?robe[1]:coat?coat[2]:gold,shirt=calm(s.shirt||(s.vest?tint(s.vest,30):main)),legC=s.legs||(ape||wolf||hoof?hide:tint(main,-30)),ex=Object.fromEntries((s.extra||[]).map(e=>{const [k,c]=e.split(':');return[k,c||true];}));
  // Legs
  const legsAt=[];
  if(!o.mount)for(const side of [-1,1]){
@@ -168,6 +170,8 @@ function figure(M,s,o){
  if(s.skirt&&!o.mount){const l=kneel||sit?[[hipX+1,0,.8,8,8],[hipX,0,hz+1,4,5]]:[[0,0,5,6.4*w,7.4*w],[0,0,14,5.3*w,6.2*w],[-.4,0,hz+1,3.9*w,5*w]];K.loft(l,s.skirt,'cloth',16);if(!kneel&&!sit)K.loft([[0,0,5,6.6*w,7.6*w],[0,0,6.6,6.4*w,7.4*w]],tint(s.skirt,26),'cloth',16);}
  if(s.armor){const [a,t]=s.armor;for(const side of [-1,1])T.face([[5.1*w,0,40],[4*w,side*4.6*w,41],[4.6*w,side*4.4*w,35.5],[5.5*w,0,34]],side>0?a:tint(a,-14),'metal');T.line([5.6*w,0,33],[5.2*w,0,41.4],t,.9,'metal');T.line([4.7*w,-4.4*w,35.3],[5.6*w,0,33.8],t,.6,'metal');T.line([4.7*w,4.4*w,35.3],[5.6*w,0,33.8],t,.6,'metal');T.ring([-.2,0,41.8],4.3*w,t,.8);if(!robe&&!o.mount)for(let i=0;i<9;i++){const an=-2.6+i*.65,x=Math.cos(an)*4.5*w,y=Math.sin(an)*5.5*w,x2=Math.cos(an)*5.1*w,y2=Math.sin(an)*6.2*w;T.face([[x,y-1.6,26.5],[x,y+1.6,26.5],[x2,y2+1.3,20.5],[x2,y2-1.3,20.5]],i%2?a:tint(a,-12),'metal');}}
  if(s.belt){T.loft([[-.5,0,26.6,4.15*w,5.25*w],[-.5,0,28.6,4.1*w,5.15*w]],s.belt,'leather',18);T.box(4*w,0,26.7,.5,1.3,1.8,gold);}
+ // The open neck of a shirt, so the head sits on a throat and not on cloth.
+ if(!s.armor&&!s.belly&&!ape&&!wolf&&!ex.scarf&&!ex.necklace)T.face([[3.9,-2.1,44.2],[3.9,2.1,44.2],[(coat||s.vest?5.3:5)*w,0,37.8]],tint(s.skin,-8),'skin');
  // Arms: hands are placed first, elbows follow.
  const hands={},rest={1:[1.8,9.6*w,24.5],'-1':[1.8,-9.6*w,24.5]},right=(s.right||'hand').split(':'),left=(s.left||'').split(':'),two=['rifle','greataxe','halberd'].includes(right[0]),sh=side=>[-.2,side*6.5*w*(ape?1.06:1),41.2];
  if(walking){const g=Math.sin(frame*Math.PI/3)*5;rest[1][0]+=g;rest[-1][0]-=g;}
@@ -198,7 +202,7 @@ function figure(M,s,o){
  const up=body==='dwarf'?-1.6:ape?-1.2:0,hx=(ape||wolf?2.6:beast?1.6:.7)+(s.hunch?2.5:0),hy=0,H=49.4+up,hr=(s.young?4.55:4.25)*(ape?1.12:short?1.1:1),bow=lying?0:kneel?.5:0;
  T.tube([[-.2,0,42.6],[hx*.5,0,46]],[beast||wolf||ape?3.1:2.15,beast?2.7:1.9],ape||wolf?hide:s.skin,skinMat,11);
  const C=(x,y,z)=>[hx+x,hy+y,H+z-bow],eyeC=s.eyes||'#1d2024',S=s.skin;
- const eyes=(x,y,z,k=1)=>{for(const side of [-1,1]){T.orb(...C(x-.12,side*y,z),.5*k,.95*k,.72*k,'#f3eee2','bone');T.orb(...C(x+.22*k,side*y,z),.42*k,.5*k,.6*k,eyeC,s.eyes?'glow':'glass');T.line(C(x+.15,side*(y-1),z+1.05*k),C(x-.1,side*(y+1.1),z+(s.old?1:1.35)*k),s.hair?tint(s.hair[1],-12):tint(S,-50),.55);}};
+ const eyes=(x,y,z,k=1)=>{for(const side of [-1,1]){T.orb(...C(x-.12,side*y,z),.5*k,.82*k,.52*k,'#e2d8c8','bone');T.orb(...C(x+.2*k,side*y,z),.42*k,.52*k,.5*k,eyeC,s.eyes?'glow':'glass');T.line(C(x+.15,side*(y-1),z+1.05*k),C(x-.1,side*(y+1.1),z+(s.old?1:1.35)*k),s.hair?tint(s.hair[1],-12):tint(S,-50),.55);}};
  const mouth=(x,z,y=1.1)=>{const o2=o.talk?.9:0;if(o2)T.orb(...C(x-.15,0,z),.4,y*.8,.75,'#4a1f1c','skin');else T.line(C(x,-y,z),C(x,y,z),tint(S,-48),.45,'skin');};
  let cap=0;
  if(beast){const dr=body==='drake';T.orb(...C(-.3,0,.6),4,3.5,3.7,S,'scales');T.tube([C(1.4,0,.1),C(5.4,0,-.5),C(8.4,0,-1.1)],[3,2.35,1.35],S,'scales',12,.78);T.tube([C(1.6,0,-2+(o.talk?-.5:0)),C(5,0,-2.3+(o.talk?-1:0)),C(7.4,0,-2.3+(o.talk?-1.3:0))],[2.2,1.65,.9],s.belly||tint(S,25),'scales',10,.6);for(const side of [-1,1]){T.orb(...C(3.1,side*2.15,2),1,.7,1,'#f0c648','glow');T.orb(...C(3.7,side*2.45,2),.4,.3,.8,'#181410','glass');T.line(C(1.8,side*2.6,3.3),C(4.9,side*1.9,2.8),tint(S,-30),.9,'scales');T.orb(...C(8.3,side*.7,-.5),.35,.3,.3,'#22180f','glass');for(let j=0;j<4;j++)T.horn(C(3.6+j*1.2,side*(2.1-j*.27),-1.2),C(3.7+j*1.2,side*(2-j*.27),-2.3),.32,'#f0e8d0');}
@@ -210,7 +214,7 @@ function figure(M,s,o){
   const fat=short||body==='orc'?1.08:1;T.orb(...C(-.3,0,1),hr*.98,hr*.86*fat,hr,S,'skin');T.orb(...C(.9,0,-1.4),hr*.74,hr*.66*fat,hr*.72,S,'skin');T.orb(...C(1.5,0,-3.1),hr*.45,hr*.42*fat,hr*.36,S,'skin');
   T.tube([C(hr*.86,0,1),C(hr*1.12,0,-.7)],[.55,.95],tint(S,6),'skin',8);eyes(hr*.86,1.55,.65,s.young?1.08:.95);mouth(hr*.92,-2.35);
   for(const side of [-1,1]){if(['elf','demon','orc'].includes(body))T.face([C(.2,side*hr*.8,1.6),C(-.6,side*hr*.8,-1),C(-3,side*(hr+(body==='elf'?2.9:2)),3.2)],tint(S,-6),'skin');else T.orb(...C(-.1,side*hr*.86,0),.75,.6,1.2,tint(S,-6),'skin');if(body==='orc')T.horn(C(hr*.95,side*1.35,-2.6),C(hr*1.2,side*1.7,.1),.62,'#efe4c4');}
-  if(body==='demon'||s.eyes)T.line(C(hr*.8,-2.6,2.2),C(hr*.8,2.6,2.2),tint(S,-34),.9,'skin');cap=hr*.95;}
+  if(body==='demon')T.line(C(hr*.8,-2.6,2.2),C(hr*.8,2.6,2.2),tint(S,-34),.9,'skin');cap=hr*.95;}
  // Hair, beards, horns
  if(s.hair&&!beast&&!wolf){const [st,c]=s.hair,lo=tint(c,-16),crown=(z=1.7,k=1.08)=>{T.orb(...C(-1.15,0,z),hr*.98*k,hr*.95*k,hr*.93*k,c,'fur');};
   if(ape){if(st==='mop')for(let j=0;j<8;j++)T.tube([C(-1+Math.cos(j)*2,Math.sin(j*1.7)*2.4,4.6),C(-1.6+Math.cos(j)*2.8,Math.sin(j*1.7)*3.2,6.4)],[1.5,.5],j%2?c:lo,'fur',7);if(st==='braids')for(const side of [-1,1])T.tube([C(-1,side*3.6,3),C(-1,side*5.4,-1),C(.5,side*5.2,-7)],[1.6,1.3,.8],c,'fur',8);}
@@ -240,7 +244,7 @@ function figure(M,s,o){
  if(E.pauldrons)for(const side of [-1,1]){const p=sh(side);for(let j=0;j<3;j++)T.loft([[p[0],p[1]+side*(j*.7+.5),p[2]-1.7-j*1.9,(4.1-j*.35)*Math.sqrt(w),(3.6-j*.3)*Math.sqrt(w)],[p[0],p[1]+side*(j*.6),p[2]+1.8-j*1.9,(3.6-j*.3)*Math.sqrt(w),(3.1-j*.3)*Math.sqrt(w)]],j%2?tint(E.pauldrons,-18):E.pauldrons,'metal',13);T.orb(p[0],p[1]-side*.4,p[2]+1.6,3.4*Math.sqrt(w),3*Math.sqrt(w),1.7,E.pauldrons,'metal');if(!['warden','borin'].includes(o.id))T.horn(add(p,[0,side*2,2.6]),add(p,[-1,side*6,7.4]),1.1);}
  if(E.epaulettes)for(const side of [-1,1]){const p=sh(side);T.loft([[p[0],p[1],p[2]+1.7,3,2.6],[p[0],p[1],p[2]+2.7,2.8,2.4]],E.epaulettes,'metal',12);for(let j=0;j<6;j++)T.line([p[0]-2.4+j,p[1]+side*2.5,p[2]+1.6],[p[0]-2.6+j*1.05,p[1]+side*2.9,p[2]-.9],E.epaulettes,.5);}
  if(E.medals)for(let j=0;j<4;j++){T.box(5.1*w,-2-j*1.15,38.4,.2,.45,1.4,['#a03a3a','#3a6a9a','#c9b04a','#4a7a4a'][j],'cloth');T.orb(5.4*w,-2-j*1.15,37.8,.3,.5,.55,gold,'metal');}
- if(E.collar)for(const side of [-1,1])T.face([[2.6,side*2.6,43],[.4,side*4.6,49],[-4,side*4.2,51],[-4.4,0,44.4]],E.collar),T.line([2.6,side*2.6,43],[.4,side*4.6,49],trim,.6);
+ if(E.collar)for(const side of [-1,1])T.face([[2.6,side*2.8,42.6],[.2,side*4.4,45.6],[-4,side*4.2,47.4],[-4.4,0,43.6]],E.collar),T.line([2.6,side*2.8,42.6],[.2,side*4.4,45.6],trim,.45);
  if(E.hood){T.loft([[-2.6,0,43,4,5],[-3.4,0,46,3.6,4.2],[-4.2,0,48,1.4,2]],E.hood,'cloth',14);if(E.plaguemask||E.licencetag||o.id==='scout')T.loft([[hx-1.4,0,H-3.4,4.9,4.9],[hx-1.6,0,H+2,5,4.9],[hx-2,0,H+5.2,3.4,3.4],[hx-3.4,0,H+6.8,.6,.6]],E.hood,'cloth',14);}
  if(E.shawl){T.loft([[-.4,0,34,6.2*w,8.2*w],[-.4,0,39,5.7*w,7.7*w],[-.3,0,43,3.8,4.6],[-.2,0,44.6,3,3.4]],E.shawl,'cloth',18);for(let i=0;i<14;i++){const a=i*.45;T.line([-.4+Math.cos(a)*6.1*w,Math.sin(a)*8.1*w,34.2],[-.4+Math.cos(a)*6.4*w,Math.sin(a)*8.5*w,32.2],tint(E.shawl,28),.5);}}
  const cape=E.cape||E.furcape;if(cape){const n=8,fur=!!E.furcape,sw=walking?-3.5:0,row=(z,x,r)=>Array.from({length:n},(_,i)=>{const t=i/(n-1)*2-1;return U([x-(1-t*t)*1.6,t*r,z]);}),a=row(43.6,-1.6,5*w),b=row(33,-5.4+sw*.4,7.6*w),c=row(short?16:15,-6.4+sw,9.4*w);if(o.mount||kneel||sit)for(const v of c)v[2]=Math.max(1,v[2]);for(const [p,q] of [[a,b],[b,c]])for(let i=0;i<n-1;i++)K.face([p[i],q[i],q[i+1],p[i+1]],i%2?cape:tint(cape,-10),fur?'fur':'cloth');for(let i=0;i<n-1;i++)K.line(c[i],c[i+1],fur?tint(cape,24):trim,.8);if(fur)T.loft([[-.6,0,41.6,5.4*w,7*w],[-.8,0,44.6,4.4*w,5.4*w],[-.9,0,46.4,2.6,3.2]],tint(cape,20),'fur',16);else for(const side of [-1,1])T.orb(3.2*w,side*3.6*w,42.8,.8,1,1,gold,'metal');}
@@ -324,7 +328,7 @@ function quadLeg(K,hip,foot,r,c,mat,kind,back,lift=0){const knee=add(mix(hip,foo
 const step=(frame,off,reach)=>root.FractureMotion.step(frame,off,reach);
 const bodies={
  // The composite that will call itself Morrow: large, uneven, a broad green ridge, one paw and one hoof on each stride.
- composite(M,s,o){const {frame=0,action,pose}=o,walk=['walk','walkReady'].includes(action),att=action==='attack',lie=pose==='lie'||action==='dead',sit=pose==='sit'||pose==='kneel',ph=frame%4,k=.86;M.posed=v=>v;const roll=walk?Math.sin(frame*Math.PI/3)*1.2:0,drop=lie?-9:sit?-4:0,K=kit(M,v=>v.map(x=>x*k)),fur='#6d6a4c',hide='#8a6650',chit='#5c4a5c',scale='#6f8a5a',ridge='#6fbf4a',z0=20+drop;
+ composite(M,s,o){const {frame=0,action,pose}=o,walk=['walk','walkReady'].includes(action),att=action==='attack',lie=pose==='lie'||action==='dead',sit=pose==='sit'||pose==='kneel',ph=frame%4,k=1.12;M.posed=v=>v;const roll=walk?Math.sin(frame*Math.PI/3)*1.2:0,drop=lie?-9:sit?-4:0,K=kit(M,v=>v.map(x=>x*k)),fur='#6d6a4c',hide='#8a6650',chit='#5c4a5c',scale='#6f8a5a',ridge='#6fbf4a',z0=20+drop;
   // Spine: heavy shoulders, tucked flank, one hip higher than the other.
   const spine=[[-14,.8,z0+1],[-8,.4,z0+4],[-1,0,z0+7],[6,-.4,z0+10+(att?[0,3,-1,0][ph]:0)],[11,-.2,z0+13]];
   K.tube(spine,[4.6,6.2,7.2,8.2,5],fur,'fur',16);K.tube(spine.slice(0,3).map(p=>add(p,[0,2.2,-1])),[3.6,5,5.4],scale,'scales',13);K.tube([[-3,-4.4,z0+4],[4,-5,z0+7],[8,-3.6,z0+10]],[3.6,4.8,3.4],hide,'bio',12);
@@ -344,7 +348,7 @@ const bodies={
   K.tube([C(-.6,3.4,3.4),C(-3.4,6.6,7.6),C(-1,8.4,12)],[1.5,1.1,.15],'#cfbf96','bone',9);K.tube([C(-.6,-3.2,3.2),C(-4,-5,5.4),C(-7.4,-5,4.4)],[1.7,1.2,.2],'#4a3f38','bone',9);K.face([C(-1,4,1.6),C(-2.6,7.4,3),C(-3,4.4,-1)],tint(fur,14),'fur');
   K.tube([[-15,.8,z0],[-21,1.6+roll,z0-6],[-26,roll*2,6],[-32,roll*3,5]],[3,2.2,1.4,.3],scale,'scales',10);return{head:C(1,0,0).map(x=>x*k),size:k};},
  // The wolf that took Joss.
- malwolf(M,s,o){const {frame=0,action}=o,walk=['walk','walkReady'].includes(action),att=action==='attack',ph=frame%4,k=.8,lie=action==='dead'||o.pose==='lie';M.posed=v=>v;const K=kit(M,v=>v.map(x=>x*k)),fur='#6c665a',pale='#a39a86',flesh='#8a5046',ridge='#5fb040',z=lie?6:17,b=walk?Math.sin(frame*Math.PI/3)*.8:0;
+ malwolf(M,s,o){const {frame=0,action}=o,walk=['walk','walkReady'].includes(action),att=action==='attack',ph=frame%4,k=1.02,lie=action==='dead'||o.pose==='lie';M.posed=v=>v;const K=kit(M,v=>v.map(x=>x*k)),fur='#6c665a',pale='#a39a86',flesh='#8a5046',ridge='#5fb040',z=lie?6:17,b=walk?Math.sin(frame*Math.PI/3)*.8:0;
   const sp=[[-12,.6,z],[-6,.2,z+1],[1,-.4,z+1.6],[8,-.2,z+3.4],[13,0,z+5]];K.tube(sp,[3.6,4,5,5.4,3.3],fur,'fur',14);K.tube([[-4,3.2,z-1],[2,4,z],[6,3.4,z+1]],[2.4,3.4,2.6],flesh,'bio',10);for(let i=0;i<4;i++)K.line([-3+i*2.7,5.8,z+3],[-2+i*2.7,6.2,z-2],'#d9c9aa',.8,'bone');K.tube([[4,0,z-3],[10,0,z-1]],[3.2,3],pale,'fur',11);
   // One limb belongs to something with a hoof and is longer than the others: the gait lurches.
   for(const [x,y,off,kind,c,mat,r,back] of [[8,4,0,'paw',fur,'fur',2.6,0],[8,-4,.35,'hoof','#8a6a4a','fur',2.3,0],[-9,3.6,.6,'paw',fur,'fur',2.8,1],[-9,-3.6,.15,'paw',flesh,'bio',2.5,1]]){const g=walk?step(frame,off,kind==='hoof'?9:6):{x:att?(back?-3:4):0,lift:0};quadLeg(K,[x,y,z+(kind==='hoof'?3:0)],[x+g.x+(lie?6:0),y*1.2+(kind==='hoof'?-1.4:0),.3+g.lift],r,c,mat,kind,back);}
@@ -389,7 +393,12 @@ const extras={
 // Baking ------------------------------------------------------------------------------------------------
 const cache=new Map(),jobs=new Map(),ports=new Map(),LIMIT=1400,has=id=>!!(L[id]||B[id]||X[id]);let bytes=0;
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
-function build(M,id,o){if(L[id])return figure(M,L[id],{...o,id});const [k,s]=B[id];return bodies[k](M,s,{...o,id});}
+/* Dark clothes sank into the ground beside the game's own units. Each person's average brightness is measured once and
+   lifted to the units' level; hue and contrast stay their own. */
+const gains=new Map(),AIM=68;
+function lit(M,id){const g=gains.get(id)||1;if(g!==1){const base=M.color.bind(M),seen=new Map();M.color=h=>{let c=seen.get(h);if(!c){c=base(h);const k=Math.min(g,Math.max(1,232/Math.max(...c)));c=c.map(v=>Math.min(255,v*k+(k-1)*9));seen.set(h,c);}return c;};}return M;}
+function measure(id,c){const q=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height).data;let s=0,n=0;for(let i=0;i<q.length;i+=16)if(q[i+3]>200){s+=.3*q[i]+.59*q[i+1]+.11*q[i+2];n++;}gains.set(id,n?Math.max(1,Math.min(1.7,AIM/(s/n))):1);}
+function build(M,id,o){lit(M,id);if(L[id])return figure(M,L[id],{...o,id});const [k,s]=B[id];return bodies[k](M,s,{...o,id});}
 function remixed(id,art,dir,action,frame){// borrow the game's model for one drawing: same bones, own colours and additions
  const spec=X[id],P=root.FractureSpriteMesh.prototype,color=P.color,finish=P.finish,who=root.FractureCast.cast[id],d=root.FD.units[who.type],f=root.FD.factions[d.faction],keep=new Map();
  P.color=function(h){const k=(this.own?'=':'')+h;let c=keep.get(k);if(!c){c=hex(h);if(!this.own)c=spec.shift(c).map(R);keep.set(k,c);}return c;};
@@ -397,7 +406,8 @@ function remixed(id,art,dir,action,frame){// borrow the game's model for one dra
  const saved=art.cache,arch=art.unitArchive,keys=art.unitKeys,live=art.liveRendering,ab=art.unitArchiveBytes;art.cache=new Map();art.unitArchive=new Map();art.unitKeys=new Set();art.unitArchiveBytes=0;art.liveRendering=false;
  try{const c=root.FractureArt.paintOwner(art.unit(d,f,dir*Math.PI/4,action,frame,0),spec.mark||'#7a6a50'),q=canvas(336,336);q.getContext('2d').drawImage(c,0,0);return q;}finally{P.color=color;P.finish=finish;art.cache=saved;art.unitArchive=arch;art.unitKeys=keys;art.liveRendering=live;art.unitArchiveBytes=ab;}}
 function trim(c){const x=c.getContext('2d',{willReadFrequently:true}),a=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++)if(a[(y*c.width+i)*4+3]){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y;}if(x1<x0)return{c,x:0,y:0,size:c.width};const q=canvas(x1-x0+1,y1-y0+1);q.getContext('2d').drawImage(c,-x0,-y0);return{c:q,x:x0,y:y0,size:c.width};}
-function bake(id,art,dir,pose,action,frame){let c;if(X[id])c=remixed(id,art,dir,pose==='lie'?'dead':action,frame);else{c=canvas(384,384);const M=new root.FractureSpriteMesh(c.getContext('2d'),dir*Math.PI/4,false,{logicalWidth:128,originX:64,originY:99});build(M,id,{action,frame,pose});M.finish();}return trim(c);}
+function level(id){if(gains.has(id)||X[id])return;gains.set(id,1);const c=canvas(192,192),M=new root.FractureSpriteMesh(c.getContext('2d'),Math.PI/4,false,{logicalWidth:128,originX:64,originY:99,detail:false});build(M,id,{action:'idle',frame:0});M.finish();measure(id,c);}
+function bake(id,art,dir,pose,action,frame){let c;level(id);if(X[id])c=remixed(id,art,dir,pose==='lie'?'dead':action,frame);else{c=canvas(384,384);const M=new root.FractureSpriteMesh(c.getContext('2d'),dir*Math.PI/4,false,{logicalWidth:128,originX:64,originY:99});build(M,id,{action,frame,pose});M.finish();}return trim(c);}
 const clean=(id,pose,action,frame)=>{if(['dead','fall','remains'].includes(action))return['lie','idle',0];if(!['walk','walkReady','attack','build','gather','heal'].includes(action))action='idle';if(action==='walkReady')action='walk';if(action==='gather'||action==='heal')action='build';if(X[id]&&action==='build')action=root.FD.units[root.FractureCast.cast[id].type].worker?'build':'idle';if(action==='walk')pose=null;if(pose&&action==='idle'&&pose!=='work')frame=0;const n=action==='walk'?6:4;frame=action==='idle'&&!pose&&!X[id]&&id!=='morrow'?0:((frame%n)+n)%n;if(action==='idle'&&id!=='morrow')frame=0;return[pose==='work'&&action==='idle'?'work':pose||null,action,frame];};
 const keyOf=(id,dir,pose,action,frame)=>[id,dir,pose||'',action,frame].join();
 function store(k,v){cache.delete(k);cache.set(k,v);bytes+=v.c.width*v.c.height*4;while(cache.size>LIMIT||bytes>160e6){const o=cache.keys().next().value,q=cache.get(o);bytes-=q.c.width*q.c.height*4;cache.delete(o);}return v;}
@@ -411,8 +421,8 @@ const warm=(id,art,face)=>{for(let f=0;f<6;f++)sprite(id,art,face,null,'walk',f)
 // Draws a sprite with its feet at 0,0. One mesh unit is .8 pixels, the same as every other unit.
 function paint(ctx,q,scale){const own=q.size===384,u=(own?128:112)*.8*scale/q.size;ctx.drawImage(q.c,q.x*u-(own?64:56)*.8*scale,q.y*u-(own?99:87)*.8*scale,q.c.width*u,q.c.height*u);}
 /* A face for the dialogue box: the same model, seen close. talk: 0 closed, 1 open. */
-const FRAME={morrow:30,wolf:24,sszarak:25,greyback:25,azkarel:32,malphas:28,grukk:26,vorgath:26,wren:27,gravewright:26,warden:26,fenris:24,rhyss:27,herald:22,achilleon:24};
-function portrait(id,art,talk=0){const k=id+talk;if(ports.has(k))return ports.get(k);const S=192;let out;if(L[id]||B[id]){const probe=new root.FractureSpriteMesh(canvas(8,8).getContext('2d'),0,false,{logicalWidth:128,originX:64,originY:99,detail:false}),at=build(probe,id,{action:'idle',frame:0,talk,face:1}).head,span=FRAME[id]||(L[id]?.hat||L[id]?.horns?22:19.5)*(L[id]?.scale||1)*(L[id]?.body==='dwarf'?.9:1)*(L[id]?.body==='reptile'?1.15:1),ang=.46,ca=Math.cos(ang),sa=Math.sin(ang),x=at[0]*ca-at[1]*sa,y=at[0]*sa+at[1]*ca,c=canvas(S,S);
+const FRAME={morrow:39,wolf:31,sszarak:25,greyback:25,azkarel:32,malphas:28,grukk:26,vorgath:26,wren:27,gravewright:26,warden:26,fenris:24,rhyss:27,herald:22,achilleon:24};
+function portrait(id,art,talk=0){const k=id+talk;if(ports.has(k))return ports.get(k);level(id);const S=192;let out;if(L[id]||B[id]){const probe=new root.FractureSpriteMesh(canvas(8,8).getContext('2d'),0,false,{logicalWidth:128,originX:64,originY:99,detail:false}),at=build(probe,id,{action:'idle',frame:0,talk,face:1}).head,span=FRAME[id]||(L[id]?.hat||L[id]?.horns?22:19.5)*(L[id]?.scale||1)*(L[id]?.body==='dwarf'?.9:1)*(L[id]?.body==='reptile'?1.15:1),ang=.46,ca=Math.cos(ang),sa=Math.sin(ang),x=at[0]*ca-at[1]*sa,y=at[0]*sa+at[1]*ca,c=canvas(S,S);
   const M=new root.FractureSpriteMesh(c.getContext('2d'),ang,false,{logicalWidth:span,originX:span/2-(x-y)*.8-.4,originY:span*(L[id]?.hat||L[id]?.horns||FRAME[id]?.5:.44)-(x+y)*.4+at[2]});build(M,id,{action:'idle',frame:0,talk,face:1});M.finish();out=c;}
  else if(X[id]||root.FractureCast.cast[id]?.type){const who=root.FractureCast.cast[id],d=root.FD.units[who.type],q=X[id]?sprite(id,art,0,null,'idle',0,true):trim((()=>{const live=art.liveRendering;art.liveRendering=false;try{return art.unit(d,root.FD.factions[d.faction],0,'idle',0);}finally{art.liveRendering=live;}})()),c=canvas(S,S),x=c.getContext('2d'),w=q.c.width,h=q.c.height,side=Math.max(60,Math.min(w,h)*(X[id]?.95:.62));x.imageSmoothingQuality='high';const k2=S/side;x.drawImage(q.c,S/2-w*k2/2,Math.min(8,S*.06),w*k2,h*k2);out=c;}
  else out=null;ports.set(k,out);return out;}

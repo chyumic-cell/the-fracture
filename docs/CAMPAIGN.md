@@ -1,6 +1,6 @@
 # The Quiet Thing: campaign guide
 
-35 missions and an epilogue, built from the screenplay revision of 18 December 2026. All 885 lines of its dialogue are in the game, in order and word for word.
+35 missions and an epilogue, built from the screenplay revision of 18 December 2026. Its dialogue is in the game in order, with the story revision of 26 December listed in [STORY-REVISION.md](STORY-REVISION.md).
 
 ## How it plays
 

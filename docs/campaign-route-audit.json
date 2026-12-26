@@ -3,10 +3,10 @@
   "results": [
     {
       "mission": 1,
-      "title": "The Bridge at Dawn",
-      "size": 100,
+      "title": "The Raid on Greyford",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 8364,
+      "reachableCells": 10004,
       "goals": [
         {
           "id": "home",
@@ -14,44 +14,34 @@
           "distance": 2
         },
         {
-          "id": "bridge",
+          "id": "wall",
           "reachable": true,
-          "distance": 0.71
+          "distance": 0.42
         },
         {
-          "id": "village",
+          "id": "lower",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.9
         },
         {
-          "id": "exit",
+          "id": "barn",
           "reachable": true,
-          "distance": 0.71
-        },
-        {
-          "id": "ford",
-          "reachable": true,
-          "distance": 1.58
-        },
-        {
-          "id": "battery",
-          "reachable": true,
-          "distance": 1.58
-        },
-        {
-          "id": "imperial",
-          "reachable": true,
-          "distance": 0.71
-        },
-        {
-          "id": "tissue",
-          "reachable": true,
-          "distance": 0.71
+          "distance": 0.51
         },
         {
           "id": "breach",
           "reachable": true,
-          "distance": 0.71
+          "distance": 0.51
+        },
+        {
+          "id": "field",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "seam",
+          "reachable": true,
+          "distance": 0.32
         }
       ],
       "resources": [
@@ -65,13 +55,13 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 1
+          "visible": 3
         },
         {
           "name": "aether",
           "total": 3,
           "reachable": 3,
-          "visible": 0
+          "visible": 1
         },
         {
           "name": "rift",
@@ -85,55 +75,75 @@
     },
     {
       "mission": 2,
-      "title": "Imperial Orders",
-      "size": 100,
+      "title": "Across the River",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 8502,
+      "reachableCells": 10516,
       "goals": [
         {
-          "id": "home",
+          "id": "checkpoint",
           "reachable": true,
-          "distance": 2
+          "distance": 0.42
         },
         {
-          "id": "aether",
-          "reachable": true,
-          "distance": 1.58
-        },
-        {
-          "id": "gateway",
-          "reachable": true,
-          "distance": 1.58
-        },
-        {
-          "id": "watch",
+          "id": "ford",
           "reachable": true,
           "distance": 0.71
+        },
+        {
+          "id": "farm",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "road-east",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "first",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "ridge",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "lookout",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "second",
+          "reachable": true,
+          "distance": 1.7
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 6,
-          "reachable": 6,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -142,55 +152,70 @@
     },
     {
       "mission": 3,
-      "title": "Keys to a Third World",
-      "size": 100,
+      "title": "Greyford Crossing",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 8838,
+      "reachableCells": 10365,
       "goals": [
         {
-          "id": "home",
+          "id": "bridge",
           "reachable": true,
-          "distance": 2
+          "distance": 0.14
         },
         {
-          "id": "survey",
+          "id": "families",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.7
         },
         {
-          "id": "spire",
+          "id": "trade",
           "reachable": true,
-          "distance": 0.71
+          "distance": 0.42
         },
         {
-          "id": "controls",
+          "id": "hospital",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.9
+        },
+        {
+          "id": "west",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "wounded",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "stake",
+          "reachable": true,
+          "distance": 0.32
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -199,10 +224,10 @@
     },
     {
       "mission": 4,
-      "title": "Through the Breach",
-      "size": 100,
+      "title": "The Burning of Greyford",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 8123,
+      "reachableCells": 10491,
       "goals": [
         {
           "id": "home",
@@ -210,24 +235,34 @@
           "distance": 2
         },
         {
-          "id": "compound",
+          "id": "wall",
+          "reachable": true,
+          "distance": 0.14
+        },
+        {
+          "id": "mill",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "hill",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "lower-road",
           "reachable": true,
           "distance": 1.58
         },
         {
-          "id": "refugees",
+          "id": "ridge-path",
           "reachable": true,
-          "distance": 1.58
+          "distance": 0.58
         },
         {
-          "id": "corridor",
+          "id": "ridge",
           "reachable": true,
-          "distance": 1.58
-        },
-        {
-          "id": "exit",
-          "reachable": true,
-          "distance": 0.71
+          "distance": 0.14
         }
       ],
       "resources": [
@@ -241,13 +276,13 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 3
         },
         {
           "name": "aether",
           "total": 3,
           "reachable": 3,
-          "visible": 1
+          "visible": 0
         },
         {
           "name": "rift",
@@ -261,56 +296,61 @@
     },
     {
       "mission": 5,
-      "title": "No Neutral Ground",
-      "size": 100,
+      "title": "The Closed Border",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 8697,
+      "reachableCells": 10821,
       "goals": [
         {
-          "id": "home",
+          "id": "road",
           "reachable": true,
-          "distance": 2
+          "distance": 0.51
         },
         {
-          "id": "north",
+          "id": "cart",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.73
         },
         {
-          "id": "south",
+          "id": "shelter",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.5
         },
         {
-          "id": "outpost",
+          "id": "lane",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.7
+        },
+        {
+          "id": "gate",
+          "reachable": true,
+          "distance": 0.14
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 1
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -318,65 +358,65 @@
     },
     {
       "mission": 6,
-      "title": "Hold Ashbridge",
-      "size": 100,
+      "title": "The Wrong Orders",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 8434,
+      "reachableCells": 10233,
       "goals": [
         {
-          "id": "home",
+          "id": "toll",
           "reachable": true,
-          "distance": 2
+          "distance": 0.42
         },
         {
-          "id": "infirmary",
+          "id": "fork",
           "reachable": true,
-          "distance": 1.58
+          "distance": 0.58
         },
         {
-          "id": "outer",
+          "id": "fort",
           "reachable": true,
-          "distance": 1.58
+          "distance": 1.7
         },
         {
-          "id": "refugees",
+          "id": "track",
           "reachable": true,
-          "distance": 1.58
+          "distance": 0.58
         },
         {
-          "id": "road",
+          "id": "wagons",
           "reachable": true,
-          "distance": 0.71
+          "distance": 1.5
         },
         {
-          "id": "exit",
+          "id": "shelter",
           "reachable": true,
-          "distance": 0.71
+          "distance": 0.14
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 1
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -385,10 +425,10 @@
     },
     {
       "mission": 7,
-      "title": "Lines in the Earth",
-      "size": 120,
+      "title": "The Empty Pens",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 12056,
+      "reachableCells": 10583,
       "goals": [
         {
           "id": "home",
@@ -396,28 +436,48 @@
           "distance": 2
         },
         {
-          "id": "collection",
+          "id": "pen",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.32
         },
         {
-          "id": "battery",
+          "id": "quarry",
           "reachable": true,
-          "distance": 1.5
+          "distance": 1.7
+        },
+        {
+          "id": "tags",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "enclosure",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "band",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "west",
+          "reachable": true,
+          "distance": 0.51
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 6,
-          "reachable": 6,
-          "visible": 6
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
         },
         {
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 1
+          "visible": 3
         },
         {
           "name": "aether",
@@ -437,10 +497,10 @@
     },
     {
       "mission": 8,
-      "title": "The Forest War",
-      "size": 120,
-      "layout": "labyrinth",
-      "reachableCells": 7725,
+      "title": "The Coil Gate",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 11077,
       "goals": [
         {
           "id": "home",
@@ -448,34 +508,34 @@
           "distance": 2
         },
         {
-          "id": "scout",
+          "id": "gate",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.91
         },
         {
-          "id": "convoy-a",
-          "reachable": true,
-          "distance": 0.14
-        },
-        {
-          "id": "convoy-b",
+          "id": "gallery-a",
           "reachable": true,
           "distance": 0.32
         },
         {
-          "id": "crossing",
+          "id": "gallery-b",
           "reachable": true,
-          "distance": 1.7
+          "distance": 0.58
         },
         {
-          "id": "convoy-a-destination",
+          "id": "gallery-c",
           "reachable": true,
           "distance": 0.51
         },
         {
-          "id": "convoy-b-destination",
+          "id": "lower",
           "reachable": true,
-          "distance": 0.51
+          "distance": 1.9
+        },
+        {
+          "id": "west",
+          "reachable": true,
+          "distance": 0.42
         }
       ],
       "resources": [
@@ -489,7 +549,7 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 1
+          "visible": 3
         },
         {
           "name": "aether",
@@ -501,7 +561,7 @@
           "name": "rift",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -509,55 +569,65 @@
     },
     {
       "mission": 9,
-      "title": "Logic of War",
-      "size": 120,
+      "title": "The Relief Column",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 11517,
+      "reachableCells": 10904,
       "goals": [
         {
-          "id": "home",
+          "id": "descent",
           "reachable": true,
-          "distance": 2
+          "distance": 0.58
         },
         {
-          "id": "foundry",
-          "reachable": true,
-          "distance": 1.73
-        },
-        {
-          "id": "network",
+          "id": "medics",
           "reachable": true,
           "distance": 1.9
         },
         {
-          "id": "siege",
+          "id": "cover",
           "reachable": true,
-          "distance": 1.58
+          "distance": 0.42
+        },
+        {
+          "id": "south-mark",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "north-mark",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "ravine",
+          "reachable": true,
+          "distance": 0.51
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 1
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -566,70 +636,65 @@
     },
     {
       "mission": 10,
-      "title": "Stone and Oath",
-      "size": 120,
-      "layout": "mountain-passes",
-      "reachableCells": 10241,
+      "title": "The Hunger Road",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10532,
       "goals": [
         {
-          "id": "home",
+          "id": "village",
           "reachable": true,
-          "distance": 2
+          "distance": 0.51
         },
         {
-          "id": "temple",
+          "id": "bend",
           "reachable": true,
-          "distance": 1.7
+          "distance": 0.42
         },
         {
-          "id": "upper",
+          "id": "wagons",
           "reachable": true,
           "distance": 1.9
         },
         {
-          "id": "lower",
+          "id": "ridge-road",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.32
         },
         {
-          "id": "garrison",
+          "id": "lane",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.58
         },
         {
-          "id": "harbor",
+          "id": "seam",
           "reachable": true,
-          "distance": 2
-        },
-        {
-          "id": "blockade",
-          "reachable": true,
-          "distance": 3.5
+          "distance": 0.32
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 6,
-          "reachable": 6,
-          "visible": 6
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 6,
-          "reachable": 6,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -638,10 +703,10 @@
     },
     {
       "mission": 11,
-      "title": "Fire Against Steel",
-      "size": 120,
-      "layout": "steppes",
-      "reachableCells": 13810,
+      "title": "The Gravewright’s Road",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10628,
       "goals": [
         {
           "id": "home",
@@ -649,81 +714,39 @@
           "distance": 2
         },
         {
-          "id": "hatchery",
+          "id": "terrace",
           "reachable": true,
-          "distance": 1.58
+          "distance": 0.42
         },
         {
-          "id": "aether",
-          "reachable": true,
-          "distance": 1.7
-        },
-        {
-          "id": "oil",
-          "reachable": true,
-          "distance": 1.5
-        },
-        {
-          "id": "army",
+          "id": "attend",
           "reachable": true,
           "distance": 1.73
-        }
-      ],
-      "resources": [
-        {
-          "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
         },
         {
-          "name": "oil",
-          "total": 6,
-          "reachable": 6,
-          "visible": 4
-        },
-        {
-          "name": "aether",
-          "total": 6,
-          "reachable": 6,
-          "visible": 3
-        },
-        {
-          "name": "rift",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
-        }
-      ],
-      "workersConnected": true,
-      "pass": true
-    },
-    {
-      "mission": 12,
-      "title": "The Terms of Fire",
-      "size": 120,
-      "layout": "plains",
-      "reachableCells": 12167,
-      "goals": [
-        {
-          "id": "home",
+          "id": "chapel",
           "reachable": true,
-          "distance": 2
+          "distance": 0.71
         },
         {
-          "id": "crystals",
+          "id": "record-a",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "record-b",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "record-c",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "vault",
           "reachable": true,
           "distance": 1.53
-        },
-        {
-          "id": "crossing",
-          "reachable": true,
-          "distance": 1.73
-        },
-        {
-          "id": "rival",
-          "reachable": true,
-          "distance": 1.5
         }
       ],
       "resources": [
@@ -737,7 +760,7 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 1
+          "visible": 3
         },
         {
           "name": "aether",
@@ -747,9 +770,66 @@
         },
         {
           "name": "rift",
-          "total": 6,
-          "reachable": 6,
-          "visible": 3
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 12,
+      "title": "The Wolf’s Word",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10768,
+      "goals": [
+        {
+          "id": "tracks",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "block",
+          "reachable": true,
+          "distance": 0.14
+        },
+        {
+          "id": "wagon",
+          "reachable": true,
+          "distance": 0.14
+        },
+        {
+          "id": "pass",
+          "reachable": true,
+          "distance": 0.51
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -757,10 +837,10 @@
     },
     {
       "mission": 13,
-      "title": "The Emperor's Wound",
-      "size": 140,
+      "title": "The Infernal Front",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 15095,
+      "reachableCells": 10358,
       "goals": [
         {
           "id": "home",
@@ -768,19 +848,29 @@
           "distance": 2
         },
         {
-          "id": "lab",
+          "id": "gate",
           "reachable": true,
-          "distance": 1.73
+          "distance": 0.91
         },
         {
-          "id": "archive",
+          "id": "people",
           "reachable": true,
-          "distance": 1.5
+          "distance": 1.7
         },
         {
-          "id": "containment",
+          "id": "road",
           "reachable": true,
-          "distance": 1.53
+          "distance": 0.58
+        },
+        {
+          "id": "siege",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "rear",
+          "reachable": true,
+          "distance": 0.14
         }
       ],
       "resources": [
@@ -814,10 +904,10 @@
     },
     {
       "mission": 14,
-      "title": "Unaccounted Movements",
-      "size": 140,
+      "title": "The Broken Contract",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 16004,
+      "reachableCells": 10681,
       "goals": [
         {
           "id": "home",
@@ -825,24 +915,29 @@
           "distance": 2
         },
         {
-          "id": "settlement",
+          "id": "works",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "ward",
           "reachable": true,
           "distance": 1.53
         },
         {
-          "id": "patrol",
+          "id": "anchor-a",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.71
         },
         {
-          "id": "convoy",
+          "id": "trapped",
           "reachable": true,
-          "distance": 1.73
+          "distance": 1.53
         },
         {
-          "id": "exit",
+          "id": "anchor-b",
           "reachable": true,
-          "distance": 0.58
+          "distance": 0.51
         }
       ],
       "resources": [
@@ -856,7 +951,7 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 3
         },
         {
           "name": "aether",
@@ -868,7 +963,7 @@
           "name": "rift",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -876,60 +971,60 @@
     },
     {
       "mission": 15,
-      "title": "Shelter of the Unclaimed",
-      "size": 140,
+      "title": "The Mercy Crossing",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 16404,
+      "reachableCells": 10292,
       "goals": [
         {
-          "id": "home",
+          "id": "crossing",
           "reachable": true,
-          "distance": 2
+          "distance": 0.58
         },
         {
-          "id": "settlement",
+          "id": "shallows",
           "reachable": true,
           "distance": 1.53
         },
         {
-          "id": "road",
+          "id": "landing",
           "reachable": true,
-          "distance": 1.7
+          "distance": 0.14
         },
         {
-          "id": "refugees",
+          "id": "lane",
           "reachable": true,
-          "distance": 1.7
+          "distance": 0.14
         },
         {
-          "id": "exit",
+          "id": "breach",
           "reachable": true,
-          "distance": 0.42
+          "distance": 0.51
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -938,10 +1033,10 @@
     },
     {
       "mission": 16,
-      "title": "A Necessary Pattern",
-      "size": 140,
+      "title": "Forest in the Factory",
+      "size": 120,
       "layout": "plains",
-      "reachableCells": 16746,
+      "reachableCells": 12206,
       "goals": [
         {
           "id": "home",
@@ -949,19 +1044,29 @@
           "distance": 2
         },
         {
-          "id": "shelter",
+          "id": "depot",
           "reachable": true,
-          "distance": 1.7
+          "distance": 1.9
         },
         {
-          "id": "network",
+          "id": "growth-a",
           "reachable": true,
-          "distance": 1.53
+          "distance": 0.71
         },
         {
-          "id": "district",
+          "id": "growth-b",
           "reachable": true,
-          "distance": 1.58
+          "distance": 0.58
+        },
+        {
+          "id": "sample",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "siege",
+          "reachable": true,
+          "distance": 0.71
         }
       ],
       "resources": [
@@ -975,7 +1080,7 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 3
         },
         {
           "name": "aether",
@@ -995,10 +1100,10 @@
     },
     {
       "mission": 17,
-      "title": "Deviation",
-      "size": 140,
+      "title": "The Last Signal",
+      "size": 120,
       "layout": "plains",
-      "reachableCells": 16734,
+      "reachableCells": 12336,
       "goals": [
         {
           "id": "home",
@@ -1006,19 +1111,49 @@
           "distance": 2
         },
         {
-          "id": "interference",
+          "id": "foundry",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "power",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "trapped",
           "reachable": true,
           "distance": 1.53
         },
         {
-          "id": "production",
+          "id": "out",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.42
+        },
+        {
+          "id": "beacon",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "conduit-a",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "conduit-b",
+          "reachable": true,
+          "distance": 0.14
+        },
+        {
+          "id": "archive",
+          "reachable": true,
+          "distance": 1.7
         },
         {
           "id": "relay",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.42
         }
       ],
       "resources": [
@@ -1032,7 +1167,7 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 3
         },
         {
           "name": "aether",
@@ -1044,7 +1179,7 @@
           "name": "rift",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -1052,10 +1187,10 @@
     },
     {
       "mission": 18,
-      "title": "The Price of Peace",
-      "size": 140,
+      "title": "The Hoard Road",
+      "size": 120,
       "layout": "plains",
-      "reachableCells": 16425,
+      "reachableCells": 11886,
       "goals": [
         {
           "id": "home",
@@ -1063,89 +1198,32 @@
           "distance": 2
         },
         {
-          "id": "settlement",
+          "id": "valley",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "vault",
           "reachable": true,
           "distance": 1.9
         },
         {
-          "id": "node",
+          "id": "ridge",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.71
         },
         {
-          "id": "residents",
+          "id": "growth-a",
           "reachable": true,
-          "distance": 1.73
+          "distance": 0.71
         },
         {
-          "id": "exit",
+          "id": "cave",
           "reachable": true,
-          "distance": 0.14
-        }
-      ],
-      "resources": [
-        {
-          "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "distance": 0.51
         },
         {
-          "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 2
-        },
-        {
-          "name": "aether",
-          "total": 3,
-          "reachable": 3,
-          "visible": 0
-        },
-        {
-          "name": "rift",
-          "total": 3,
-          "reachable": 3,
-          "visible": 0
-        }
-      ],
-      "workersConnected": true,
-      "pass": true
-    },
-    {
-      "mission": 19,
-      "title": "Without Consent",
-      "size": 140,
-      "layout": "plains",
-      "reachableCells": 16402,
-      "goals": [
-        {
-          "id": "home",
-          "reachable": true,
-          "distance": 2
-        },
-        {
-          "id": "north-node",
-          "reachable": true,
-          "distance": 1.5
-        },
-        {
-          "id": "south-node",
-          "reachable": true,
-          "distance": 1.9
-        },
-        {
-          "id": "north-residents",
-          "reachable": true,
-          "distance": 1.73
-        },
-        {
-          "id": "south-residents",
-          "reachable": true,
-          "distance": 1.53
-        },
-        {
-          "id": "exit",
+          "id": "growth-b",
           "reachable": true,
           "distance": 0.58
         }
@@ -1180,11 +1258,73 @@
       "pass": true
     },
     {
+      "mission": 19,
+      "title": "The Man at the Gate",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10695,
+      "goals": [
+        {
+          "id": "wheel",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "mark-a",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "mark-b",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "lower",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "junction",
+          "reachable": true,
+          "distance": 0.42
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
       "mission": 20,
-      "title": "Firebreak",
-      "size": 160,
-      "layout": "mountain-passes",
-      "reachableCells": 18345,
+      "title": "The Orphan Hive",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10228,
       "goals": [
         {
           "id": "home",
@@ -1192,24 +1332,29 @@
           "distance": 2
         },
         {
-          "id": "hatchery",
+          "id": "fork",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "hive",
           "reachable": true,
           "distance": 1.7
         },
         {
-          "id": "pass",
+          "id": "scouts",
           "reachable": true,
-          "distance": 1.7
+          "distance": 1.53
         },
         {
-          "id": "siege",
+          "id": "tunnel",
           "reachable": true,
-          "distance": 1.7
+          "distance": 0.51
         },
         {
-          "id": "outer",
+          "id": "ridge",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.71
         }
       ],
       "resources": [
@@ -1229,13 +1374,13 @@
           "name": "aether",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         },
         {
           "name": "rift",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -1243,10 +1388,10 @@
     },
     {
       "mission": 21,
-      "title": "The Fall of the Crossings",
-      "size": 160,
+      "title": "The Queen’s Passage",
+      "size": 110,
       "layout": "plains",
-      "reachableCells": 19233,
+      "reachableCells": 10106,
       "goals": [
         {
           "id": "home",
@@ -1254,34 +1399,29 @@
           "distance": 2
         },
         {
-          "id": "gateway",
+          "id": "causeway",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.14
         },
         {
-          "id": "traffic",
+          "id": "pod",
           "reachable": true,
-          "distance": 1.9
+          "distance": 1.5
         },
         {
-          "id": "rear",
-          "reachable": true,
-          "distance": 1.73
-        },
-        {
-          "id": "exit",
+          "id": "chamber",
           "reachable": true,
           "distance": 0.32
         },
         {
-          "id": "harbor",
+          "id": "feeding",
           "reachable": true,
-          "distance": 2
+          "distance": 1.53
         },
         {
-          "id": "blockade",
+          "id": "under",
           "reachable": true,
-          "distance": 3.5
+          "distance": 0.32
         }
       ],
       "resources": [
@@ -1307,7 +1447,7 @@
           "name": "rift",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -1315,75 +1455,70 @@
     },
     {
       "mission": 22,
-      "title": "A Common Oath",
-      "size": 160,
-      "layout": "steppes",
-      "reachableCells": 22040,
+      "title": "The Labyrinth",
+      "size": 120,
+      "layout": "labyrinth",
+      "reachableCells": 8738,
       "goals": [
         {
-          "id": "home",
+          "id": "entrance",
           "reachable": true,
-          "distance": 2
+          "distance": 0.32
         },
         {
-          "id": "west",
-          "reachable": true,
-          "distance": 1.7
-        },
-        {
-          "id": "east",
-          "reachable": true,
-          "distance": 1.73
-        },
-        {
-          "id": "supply",
-          "reachable": true,
-          "distance": 1.7
-        },
-        {
-          "id": "stronghold",
-          "reachable": true,
-          "distance": 1.53
-        },
-        {
-          "id": "exit",
+          "id": "marker-a",
           "reachable": true,
           "distance": 0.42
         },
         {
-          "id": "harbor",
+          "id": "rootgate",
           "reachable": true,
-          "distance": 2
+          "distance": 0.51
         },
         {
-          "id": "blockade",
+          "id": "marker-b",
           "reachable": true,
-          "distance": 3.5
+          "distance": 0.32
+        },
+        {
+          "id": "chamber",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "cradle",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "vestibule",
+          "reachable": true,
+          "distance": 0.58
         }
       ],
       "resources": [
         {
           "name": "ore",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "oil",
-          "total": 3,
-          "reachable": 3,
-          "visible": 3
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         },
         {
           "name": "aether",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         },
         {
           "name": "rift",
-          "total": 3,
-          "reachable": 3,
+          "total": 0,
+          "reachable": 0,
           "visible": 0
         }
       ],
@@ -1392,10 +1527,10 @@
     },
     {
       "mission": 23,
-      "title": "The Ground Between Worlds",
-      "size": 160,
-      "layout": "labyrinth",
-      "reachableCells": 13116,
+      "title": "The Marsh Below",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 11787,
       "goals": [
         {
           "id": "home",
@@ -1403,29 +1538,34 @@
           "distance": 2
         },
         {
-          "id": "overlook",
+          "id": "vestibule",
           "reachable": true,
-          "distance": 1.53
+          "distance": 0.32
         },
         {
-          "id": "crossing",
+          "id": "bell",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.71
+        },
+        {
+          "id": "sluice",
+          "reachable": true,
+          "distance": 1.5
+        },
+        {
+          "id": "tower",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "back",
+          "reachable": true,
+          "distance": 0.42
         },
         {
           "id": "relay",
           "reachable": true,
-          "distance": 1.73
-        },
-        {
-          "id": "column",
-          "reachable": true,
-          "distance": 1.9
-        },
-        {
-          "id": "exit",
-          "reachable": true,
-          "distance": 0.86
+          "distance": 0.58
         }
       ],
       "resources": [
@@ -1451,7 +1591,7 @@
           "name": "rift",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 0
         }
       ],
       "workersConnected": true,
@@ -1459,10 +1599,10 @@
     },
     {
       "mission": 24,
-      "title": "Breaking the Pattern",
-      "size": 160,
-      "layout": "steppes",
-      "reachableCells": 24422,
+      "title": "The Dark Academy",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 12574,
       "goals": [
         {
           "id": "home",
@@ -1470,34 +1610,29 @@
           "distance": 2
         },
         {
-          "id": "station",
+          "id": "terrace",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.51
         },
         {
-          "id": "survey",
+          "id": "camp",
           "reachable": true,
-          "distance": 1.73
+          "distance": 1.5
         },
         {
-          "id": "relay-a",
+          "id": "node-a",
           "reachable": true,
-          "distance": 1.53
+          "distance": 0.91
         },
         {
-          "id": "relay-b",
+          "id": "node-b",
           "reachable": true,
-          "distance": 1.9
+          "distance": 0.71
         },
         {
-          "id": "relay-c",
+          "id": "node-c",
           "reachable": true,
-          "distance": 1.53
-        },
-        {
-          "id": "exit",
-          "reachable": true,
-          "distance": 0.32
+          "distance": 0.91
         }
       ],
       "resources": [
@@ -1511,7 +1646,7 @@
           "name": "oil",
           "total": 3,
           "reachable": 3,
-          "visible": 2
+          "visible": 3
         },
         {
           "name": "aether",
@@ -1531,10 +1666,10 @@
     },
     {
       "mission": 25,
-      "title": "One More Choice",
-      "size": 180,
-      "layout": "mountain-passes",
-      "reachableCells": 25976,
+      "title": "The Silver Road",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 11107,
       "goals": [
         {
           "id": "home",
@@ -1542,44 +1677,734 @@
           "distance": 2
         },
         {
-          "id": "approach",
+          "id": "bridge",
           "reachable": true,
-          "distance": 1.5
+          "distance": 0.32
         },
         {
-          "id": "support",
+          "id": "supply",
           "reachable": true,
-          "distance": 1.7
+          "distance": 0.42
         },
         {
-          "id": "outer-west",
-          "reachable": true,
-          "distance": 1.39
-        },
-        {
-          "id": "outer-east",
-          "reachable": true,
-          "distance": 1.7
-        },
-        {
-          "id": "defense",
-          "reachable": true,
-          "distance": 0.51
-        },
-        {
-          "id": "support-west",
-          "reachable": true,
-          "distance": 1.53
-        },
-        {
-          "id": "support-east",
+          "id": "crews",
           "reachable": true,
           "distance": 1.9
         },
         {
-          "id": "heart",
+          "id": "camp",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "people",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "far",
+          "reachable": true,
+          "distance": 0.71
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 6,
+          "reachable": 6,
+          "visible": 3
+        },
+        {
+          "name": "oil",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "aether",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 26,
+      "title": "The Deep Gate",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 12424,
+      "goals": [
+        {
+          "id": "home",
+          "reachable": true,
+          "distance": 2
+        },
+        {
+          "id": "gate",
+          "reachable": true,
+          "distance": 0.76
+        },
+        {
+          "id": "yard",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "brace-a",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "brace-b",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "side",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "people",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "road",
+          "reachable": true,
+          "distance": 0.71
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "oil",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "aether",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 27,
+      "title": "Two-Sun Ford",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 12026,
+      "goals": [
+        {
+          "id": "home",
+          "reachable": true,
+          "distance": 2
+        },
+        {
+          "id": "tally",
+          "reachable": true,
+          "distance": 1.53
+        },
+        {
+          "id": "tents",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "rear",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "mill",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "stake",
+          "reachable": true,
+          "distance": 0.42
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "oil",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "aether",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 28,
+      "title": "A Choice of His Own",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10333,
+      "goals": [
+        {
+          "id": "hollow",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "gate",
+          "reachable": true,
+          "distance": 0.91
+        },
+        {
+          "id": "crew",
+          "reachable": true,
+          "distance": 1.9
+        },
+        {
+          "id": "safe",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "bloom",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "aperture",
+          "reachable": true,
+          "distance": 0.14
+        },
+        {
+          "id": "camp",
+          "reachable": true,
+          "distance": 0.58
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 29,
+      "title": "Enemies at One Table",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 12794,
+      "goals": [
+        {
+          "id": "table",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "tents",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "rear",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "north",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "stores",
+          "reachable": true,
+          "distance": 1.53
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 30,
+      "title": "It Knows Our Plans",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 11982,
+      "goals": [
+        {
+          "id": "marker",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "east",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "lane-a",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "lane-b",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "train",
+          "reachable": true,
+          "distance": 1.7
+        },
+        {
+          "id": "north",
+          "reachable": true,
+          "distance": 1.5
+        },
+        {
+          "id": "regroup",
+          "reachable": true,
+          "distance": 0.71
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 31,
+      "title": "The Black Wyrm’s Debt",
+      "size": 120,
+      "layout": "plains",
+      "reachableCells": 12410,
+      "goals": [
+        {
+          "id": "home",
+          "reachable": true,
+          "distance": 2
+        },
+        {
+          "id": "ridge",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "anchor",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "transport",
+          "reachable": true,
+          "distance": 1.5
+        },
+        {
+          "id": "out",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "nest",
+          "reachable": true,
+          "distance": 0.42
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "oil",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "aether",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 32,
+      "title": "Tok",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10572,
+      "goals": [
+        {
+          "id": "pass",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "marker-a",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "blocked",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "last",
+          "reachable": true,
+          "distance": 0.42
+        },
+        {
+          "id": "families",
+          "reachable": true,
+          "distance": 1.5
+        },
+        {
+          "id": "shelter",
+          "reachable": true,
+          "distance": 0.14
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 33,
+      "title": "It Knows Me",
+      "size": 100,
+      "layout": "plains",
+      "reachableCells": 8369,
+      "goals": [
+        {
+          "id": "shelter",
           "reachable": true,
           "distance": 1.58
+        },
+        {
+          "id": "trees",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "west",
+          "reachable": true,
+          "distance": 0.71
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 34,
+      "title": "The Surveyor’s Map",
+      "size": 130,
+      "layout": "plains",
+      "reachableCells": 14055,
+      "goals": [
+        {
+          "id": "home",
+          "reachable": true,
+          "distance": 2
+        },
+        {
+          "id": "tower-a",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "tower-b",
+          "reachable": true,
+          "distance": 0.51
+        },
+        {
+          "id": "lanes",
+          "reachable": true,
+          "distance": 0.32
+        },
+        {
+          "id": "tower-c",
+          "reachable": true,
+          "distance": 0.58
+        },
+        {
+          "id": "rim",
+          "reachable": true,
+          "distance": 0.32
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "oil",
+          "total": 3,
+          "reachable": 3,
+          "visible": 3
+        },
+        {
+          "name": "aether",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 3,
+          "reachable": 3,
+          "visible": 0
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 35,
+      "title": "The Maw Beneath",
+      "size": 150,
+      "layout": "plains",
+      "reachableCells": 19062,
+      "goals": [
+        {
+          "id": "home",
+          "reachable": true,
+          "distance": 2
+        },
+        {
+          "id": "riverbank",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "span",
+          "reachable": true,
+          "distance": 1.58
+        },
+        {
+          "id": "trunk-a",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "trunk-b",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "trunk-c",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "bypass",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "heart",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "ward-west",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "lens",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "lane-b",
+          "reachable": true,
+          "distance": 0.71
+        },
+        {
+          "id": "lane-m",
+          "reachable": true,
+          "distance": 0.71
         }
       ],
       "resources": [
@@ -1606,6 +2431,48 @@
           "total": 3,
           "reachable": 3,
           "visible": 2
+        }
+      ],
+      "workersConnected": true,
+      "pass": true
+    },
+    {
+      "mission": 36,
+      "title": "The Count",
+      "size": 110,
+      "layout": "plains",
+      "reachableCells": 10307,
+      "goals": [
+        {
+          "id": "wall",
+          "reachable": true,
+          "distance": 0.71
+        }
+      ],
+      "resources": [
+        {
+          "name": "ore",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "oil",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "aether",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
+        },
+        {
+          "name": "rift",
+          "total": 0,
+          "reachable": 0,
+          "visible": 0
         }
       ],
       "workersConnected": true,

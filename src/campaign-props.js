@@ -88,7 +88,19 @@ function drawLive(ctx,p,x,y,z,t){ctx.save();ctx.translate(x,y);ctx.scale(z,z);co
  else if(p.kind==='storm'){for(let i=0;i<70;i++){const x0=((i*97+t*160)%560)-280,y0=((i*61+t*620)%420)-250;ctx.strokeStyle='rgba(170,190,205,.32)';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0-4,y0+13);ctx.stroke();}}
  ctx.restore();}
 // layer 'back' is under people, 'front' over them.
-function draw(ctx,g,point,zoom,layer){const c=g.campaign;if(!c)return;const list=c.props.filter(p=>(!!p.front||['mist','fog','ward','diagram','storm','smoke'].includes(p.kind)&&p.kind!=='ward')===(layer==='front')).sort((a,b)=>a.x+a.y-b.x-b.y);
+// Roads are scenery only: a worn ribbon with verges, wheel ruts and stones along each authored route. They never change movement.
+function roads(ctx,g,point,zoom){const list=g.campaign.roads;if(!list?.length)return;const dirt=(g.campaign.number||0)>=30?['#6d6a5c','#8a8676']:['#7d6a4c','#a08a64'];
+ const h=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v);};
+ list.forEach((r,ri)=>{const [x1,y1,x2,y2]=r,len=Math.hypot(x2-x1,y2-y1);if(len<1)return;const nx=-(y2-y1)/len,ny=(x2-x1)/len,steps=Math.max(2,Math.ceil(len/1.4)),pts=[];
+  for(let i=0;i<=steps;i++){const f=i/steps,w=Math.sin(f*Math.PI*3+ri)*.7*Math.sin(f*Math.PI);pts.push({x:x1+(x2-x1)*f+nx*w,y:y1+(y2-y1)*f+ny*w,f});}
+  const q=pts.map(p=>point(p.x,p.y));if(q.every(v=>v.x<-200||v.x>innerWidth+200)||q.every(v=>v.y<-200||v.y>innerHeight+200))return;
+  const ribbon=(half,fill,alpha)=>{const L=[],R=[];pts.forEach((p,i)=>{const e=Math.min(1,Math.min(p.f,1-p.f)*len/3),k=half*(.55+.45*e)*(1+(h(i,ri)-.5)*.16);L.push(point(p.x+nx*k,p.y+ny*k));R.push(point(p.x-nx*k,p.y-ny*k));});
+   ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.beginPath();L.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i].x,R[i].y);ctx.closePath();ctx.fill();};
+  ctx.save();ribbon(1.45,'#3f4a2c',.2);ribbon(1.05,dirt[0],1);ribbon(.62,dirt[1],.35);
+  ctx.globalAlpha=.55;ctx.strokeStyle='#4a3d28';ctx.lineWidth=Math.max(1,1.4*zoom);for(const side of[-.32,.32]){ctx.beginPath();pts.forEach((p,i)=>{const v=point(p.x+nx*side,p.y+ny*side);i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y);});ctx.stroke();}
+  for(let i=0;i<len*3;i++){const f=h(i,ri+9),o=(h(i,ri+3)-.5)*1.9,v=point(x1+(x2-x1)*f+nx*o,y1+(y2-y1)*f+ny*o);ctx.globalAlpha=.7;ctx.fillStyle=h(i,ri+5)>.5?'#6f6a5a':'#a39a84';ctx.beginPath();ctx.ellipse(v.x,v.y,(.9+h(i,ri+7)*1.2)*zoom,(.5+h(i,ri+7)*.6)*zoom,0,0,7);ctx.fill();}
+  ctx.restore();});}
+function draw(ctx,g,point,zoom,layer){const c=g.campaign;if(!c)return;if(layer==='back')roads(ctx,g,point,zoom);const list=c.props.filter(p=>(!!p.front||['mist','fog','ward','diagram','storm','smoke'].includes(p.kind)&&p.kind!=='ward')===(layer==='front')).sort((a,b)=>a.x+a.y-b.x-b.y);
  for(const p of list){const i=Math.floor(p.y)*g.n+Math.floor(p.x);if(!c.scene&&!g.players[0].explored[i])continue;const q=point(p.x,p.y);if(q.x<-320||q.x>innerWidth+320||q.y<-320||q.y>innerHeight+320)continue;if(live.has(p.kind))drawLive(ctx,p,q.x,q.y,zoom,g.time);else{if(p.kind==='cage'&&p.front&&layer==='front')drawSprite(ctx,'cage',p,q.x,q.y,zoom);else drawSprite(ctx,p.kind,p,q.x,q.y,zoom,p.fade?.45:1);}
   if(p.kind==='cage'&&p.front&&layer==='front')continue;}
  if(layer==='back')for(const p of c.props)if(p.kind==='cage'&&p.front){const q=point(p.x,p.y);drawSprite(ctx,'cage',{...p,front:undefined},q.x,q.y,zoom);}}

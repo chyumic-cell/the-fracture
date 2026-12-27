@@ -1,3 +1,9 @@
+# Itch build with voices, under 1,000 files - 27 December 2026
+
+The 9,612 loose voice files are now 13 packs in assets/audio/voices (50 MB instead of 126 MB, because 6,950 files were exact copies). The recordings are unchanged byte for byte; see [UNIT-VOICES.md](UNIT-VOICES.md). The repository went from 10,482 files to under 900. The player's own civilization's pack loads when a match starts.
+
+`node tools/build-itch.cjs` makes dist/the-fracture-itch.zip: 104 files, 28 MB, now with unit voices. The unzipped build was played inside a frame on another origin, as itch serves games, and straight from disk: all twelve civilizations spoke, all 35 missions opened, and nothing failed to load. It has not been tried on itch.io itself.
+
 # Faster loading - 27 December 2026
 
 A match now opens as soon as the first screen has its pictures (src/startup.js). Everything else is ordered through art.order (src/async-art.js) and drawn while you play: by 2 to 5 background workers on the web, or in short slices between frames when index.html is opened as a plain file. The sprite rasterizer is also about a third faster with identical output.

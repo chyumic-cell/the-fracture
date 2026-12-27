@@ -11,6 +11,8 @@ The live game now uses the user-approved neural military voice as part of an off
 
 ## Files and reproducibility
 
+Since 27 December 2026 the recordings ship as 13 packs in `assets/audio/voices` (one per civilization plus the commander's warnings) instead of 9,612 loose files. They are byte for byte the same recordings, with identical ones stored once. `node tools/pack-voices.cjs --unpack` restores the loose files for the recording and verification tools; `node tools/pack-voices.cjs` packs them again after a change.
+
 `src/voice-bank.js` is the installed manifest; `src/audio.js` handles playback. `docs/VOICE-RECORDING-MANIFEST.json` contains every unit profile, line, category and path. Source dialogue and profile assignments are in `tests/prepare-neural-voices.cjs`; local generation is in `tests/render-neural-voices.py`. The generator and temporary model tools are development dependencies only, under `.art-work`; playing requires none of them.
 
 Speech uses the Kokoro-82M stock model/voices, licensed Apache-2.0: https://huggingface.co/hexgrad/Kokoro-82M . The local inference wrapper is kokoro-onnx: https://github.com/thewh1teagle/kokoro-onnx . Dialogue, nonverbal synthesis and sound processing are authored for this game. No commercial-game recordings or cloned celebrity voice are used. Model weights are development files only and are not loaded during gameplay. Consult the linked model repository for its license text and notices.

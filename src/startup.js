@@ -3,44 +3,51 @@
 const yieldToUI=()=>new Promise(resolve=>setTimeout(resolve,0));
 // A mission begins where its first scene is staged, so that is the ground to have ready.
 function opening(game){const c=game.campaign,id=c?.scene?.id||c?.sceneQueue?.[0],s=id&&root.FractureScenes?.scenes.find(x=>x.id===id);if(!s)return null;if(c.scene)return c.scene.anchor;return c.sites.find(q=>q.id===s.at)||null;}
+/* A match opens as soon as everything on the first screen has its picture. Whatever the player can only meet later (the other
+   armies, more poses, buildings not built yet) is ordered in the background, nearest need first, and arrives during play. */
 async function prepare(art,game,report){
- const start=opening(game)||game.starts[0],cam=art.project(start.x,start.y,game.surfaceHeight(start.x,start.y)),view={w:innerWidth-300,h:innerHeight-75,top:48},zoom=1.2,layer=art.terrain(game),jobs=[],seen=new Set(),stats={assets:0,maxAssetMs:0};
- const add=(key,job)=>{if(!seen.has(key)){seen.add(key);jobs.push(job);}};
- // Build-menu thumbnails share the same expensive meshes as battlefield structures.
- // Warm them one at a time before play instead of making the first UI frame draw all of them.
- const D=root.FD,own=D.factions[game.players[0].faction];
- for(const d of own.buildings)add('b'+d.id,()=>art.building(d,own));
- for(const environment of root.FractureEnvironments.types(game.options))for(let variant=0;variant<4;variant++)add('tree'+environment+variant,()=>art.tree({variant},{...game.options,environment}));
- for(let resource=0;resource<4;resource++)for(let id=0;id<4;id++)add('resource'+resource+','+id,()=>art.resource({resource,id}));
- // Keep a real pose ready before a new unit type first enters view.
- for(const id of new Set(game.players.map(p=>p.faction))){const f=D.factions[id];for(const d of f.units)for(let direction=0;direction<8;direction++)add('portrait'+d.id+','+direction,()=>art.unit(d,f,direction*Math.PI/4,'idle',0));}
-
- // Everyone in this mission has a picture ready before the first scene; those in it also have their faces drawn.
- if(game.campaign&&root.FractureCast){const own=new Set(),types=new Set(),A=root.FractureCastArt,here=root.FractureScenes.scenes.filter(x=>x.mission===game.campaign.number),first=here.find(x=>x.id===(game.campaign.scene?.id||game.campaign.sceneQueue?.[0]));for(const x of here)for(const id of [...(x.cast||[]).map(c=>c[0]),...x.beats.filter(b=>b[0]==='enter').map(b=>b[1])]){if(A?.has(id))own.add(id);else if(root.FractureCast.cast[id]?.type)types.add(root.FractureCast.cast[id].type);}
-  for(const id of types){const d=D.units[id],f=D.factions[d.faction];for(let direction=0;direction<8;direction++)add('cast'+id+','+direction,()=>art.unit(d,f,direction*Math.PI/4,'idle',0));}
-  for(const id of own)for(let direction=0;direction<8;direction++)add('person'+id+direction,()=>A.sprite(id,art,direction*Math.PI/4,null,'idle',0,true));
-  if(A)for(const id of new Set((first?.beats||[]).filter(b=>b[0]==='say').map(b=>b[1])))for(const talk of [0,1])add('face'+id+talk,()=>A.portrait(id,art,talk));}
- for(const d of own.extensions)add('x'+d.id,()=>art.extension(d,own));
- const frames=[own.buildings[0],own.buildings.find(d=>['defense','extractor'].includes(d.kind)),own.extensions[0]].filter(Boolean);for(const d of frames)for(const progress of [.1,.5,.9])for(const front of [false,true])add('scaf'+d.id+progress+front,()=>art.construction(d,own,progress,front));
- for(const e of game.entities){if(e.hp<=0||!(game.options.spectate||e.owner===0||game.visible(0,e)))continue;const p=art.project(e.x,e.y,game.surfaceHeight(e.x,e.y));if(Math.abs(p.x-cam.x)>view.w/(2*zoom)+180||Math.abs(p.y-cam.y)>view.h/(2*zoom)+180)continue;
-  const d=game.def(e),f=e.campaignFaction?D.factions[e.campaignFaction]:e.owner===undefined?null:D.factions[game.players[e.owner].faction];
-  if(e.kind==='building'){add('b'+d.id,()=>art.building(d,f));const x=f.extensions.find(x=>x.name===e.extension||e.queue?.some(q=>q.kind==='extension'&&q.type===x.id));if(x)add('x'+x.id,()=>art.extension(x,f));}
+ const began=performance.now(),D=root.FD,order=art.order,own=D.factions[game.players[0].faction],start=opening(game)||game.starts[0],cam=art.project(start.x,start.y,game.surfaceHeight(start.x,start.y)),view={w:innerWidth-300,h:innerHeight-75,top:48},zoom=1.2,layer=art.terrain(game),jobs=[],keys=[],seen=new Set(),stats={assets:0,maxAssetMs:0},A=root.FractureCastArt,all=[0,1,2,3,4,5,6,7];
+ order.forget();
+ const add=(key,job)=>{if(!seen.has(key)){seen.add(key);jobs.push(job);}},need=k=>{if(k)keys.push(k);},face=d=>d*Math.PI/4,facing=e=>((Math.round((e.face||0)/(Math.PI/4))%8)+8)%8;
+ const building=(m,d,f)=>d.kind==='wall'?null:order.object(m,'building',d,f,'architecture7_'+d.id),extension=(m,d,f)=>order.object(m,'extension',d,f,'extension4_'+d.id);
+ const near=[];for(const e of game.entities){if(e.hp<=0)continue;const still=e.kind!=='unit',margin=still?700:180;if(!still&&!(game.options.spectate||e.owner===0||game.visible(0,e)))continue;const p=art.project(e.x,e.y,game.surfaceHeight(e.x,e.y));if(Math.abs(p.x-cam.x)>view.w/(2*zoom)+margin||Math.abs(p.y-cam.y)>view.h/(2*zoom)+margin)continue;near.push([e,game.def(e),e.campaignFaction?D.factions[e.campaignFaction]:e.owner===undefined?null:D.factions[game.players[e.owner].faction]]);}
+ const types=new Map();
+ for(const [e,d,f] of near){
+  if(e.kind==='building'){if(d.kind==='wall')add('b'+d.id,()=>art.building(d,f));else need(building('now',d,f));const x=f.extensions.find(x=>x.name===e.extension||e.queue?.some(q=>q.kind==='extension'&&q.type===x.id));if(x)need(extension('now',x,f));if(e.progress<1)for(const front of [false,true])add('scaf'+d.id+front,()=>art.construction(d,f,e.progress,front));}
   if(e.kind==='tree')add('t'+root.FractureEnvironments.scenery(game.options,e.x,e.y)+e.variant,()=>art.tree(e,game.options));
   if(e.kind==='resource')add('r'+e.resource+'_'+e.id%4,()=>art.resource(e));
-  if(e.kind==='unit'){
-   const actions=d.worker?['idle','walk','gather','build']:['idle','walk'];
-   for(let direction=0;direction<8;direction++)for(const action of actions)for(let frame=0;frame<(action==='idle'&&!d.air?1:['gather','build'].includes(action)?4:6);frame++)add(['u',d.id,direction,action,frame].join(),()=>art.unit(d,f,direction*Math.PI/4,action,frame));
-   add('current'+d.id+e.action+e.face,()=>art.unit(d,f,e.face,e.action,Math.floor(e.phase||0)%6));
-  }
+  if(e.kind==='unit'){if(e.campaignActor&&A?.has(e.campaignActor)){need(A.order('now',e.campaignActor,art,facing(e),e.campaignPose,'idle',0));continue;}types.set(d.id,[d,f]);need(order.unit('now',d,f,e.face,'idle',0));if(e.action!=='idle')need(order.unit('now',d,f,e.face,e.action,Math.floor(e.phase||0)%6));}
  }
- let ground=0,completed=0;const update=()=>report(.15+.85*(ground*.45+(jobs.length?completed/jobs.length:1)*.55),ground<1?'Drawing terrain and preparing units':'Preparing buildings and units');
+ // Buildings already standing elsewhere on the map, before anything else that can wait.
+ for(const e of game.entities)if(e.kind==='building'&&e.hp>0&&e.owner!==undefined)building('later',game.def(e),e.campaignFaction?D.factions[e.campaignFaction]:D.factions[game.players[e.owner].faction]);
+ // The people of the first scene, from every side, and the face that speaks first.
+ const cast=new Set(),extras=new Set();
+ if(game.campaign&&root.FractureCast){const here=root.FractureScenes.scenes.filter(x=>x.mission===game.campaign.number),first=here.find(x=>x.id===(game.campaign.scene?.id||game.campaign.sceneQueue?.[0]));
+  const list=x=>[...(x.cast||[]).map(c=>c[0]),...x.beats.filter(b=>b[0]==='enter').map(b=>b[1])],plain=id=>{const t=root.FractureCast.cast[id]?.type;return t&&[D.units[t],D.factions[D.units[t].faction]];};
+  if(first)for(const id of new Set((first.cast||[]).map(c=>c[0])))for(const dir of all)if(A?.has(id))need(A.order('now',id,art,dir,null,'idle',0));else if(plain(id))need(order.unit('now',...plain(id),face(dir),'idle',0));
+  const lines=(first?.beats||[]).filter(b=>b[0]==='say').map(b=>b[1]);if(A&&lines[0])for(const talk of [0,1])need(A.orderFace('now',lines[0],art,talk));
+  for(const x of here)for(const id of list(x))(A?.has(id)?cast:extras).add(id);
+  if(A){for(const id of new Set(lines))for(const talk of [0,1])A.orderFace('later',id,art,talk);for(const id of cast)for(const dir of all)A.order('later',id,art,dir,null,'idle',0);for(const id of new Set([...here].flatMap(x=>x.beats.filter(b=>b[0]==='say').map(b=>b[1]))))for(const talk of [0,1])A.orderFace('later',id,art,talk);}
+  for(const id of extras)if(plain(id))for(const dir of all)order.unit('later',...plain(id),face(dir),'idle',0);
+ }
+ // In the order they are likely to be wanted: turning and walking, work, what can be built and trained, then everyone else.
+ const mine=[...types.values()];
+ for(const [d,f] of mine)for(const dir of all)order.unit('later',d,f,face(dir),'idle',0);
+ for(const [d,f] of mine)for(const dir of all)for(let i=0;i<6;i++)order.unit('later',d,f,face(dir),'walk',i);
+ for(const stage of [.1,.5,.9])for(const front of [false,true])for(const d of [own.buildings[0],own.buildings.find(d=>['defense','extractor'].includes(d.kind)),own.extensions[0]].filter(Boolean)){const kind=d.building?'extension':['defense','extractor'].includes(d.kind)?'small':'large';order.object('later','construction',d,own,['construction4',own.id,kind,Math.min(2,Math.floor(stage*3)),front].join(),{progress:stage,front});}
+ for(const [d,f] of mine)if(d.worker)for(const action of ['build','gather'])for(const dir of all)for(let i=0;i<4;i++)order.unit('later',d,f,face(dir),action,i);
+ for(const d of own.buildings)building('later',d,own);
+ for(const id of new Set(game.players.map(p=>p.faction)))for(const d of D.factions[id].units)for(const dir of all)order.unit('later',d,D.factions[id],face(dir),'idle',0);
+ for(const d of own.extensions)extension('later',d,own);
+ let ground=0,completed=0;const total=()=>jobs.length+keys.length||1,update=()=>report(.15+.85*(ground*.45+completed/total()*.55),ground<1?'Drawing terrain and preparing units':'Preparing buildings and units'),tally=()=>{completed++;stats.assets++;update();};
  const terrainReady=layer.prepare?layer.prepare(cam,zoom,view,p=>{ground=p;update();}):Promise.resolve();
  // Attach rejection handling immediately, even while asset work is still running.
- let terrainError;const checkedTerrain=terrainReady.catch(e=>{terrainError=e;});
- try{for(const job of jobs){await yieldToUI();const began=performance.now();job();stats.maxAssetMs=Math.max(stats.maxAssetMs,performance.now()-began);completed++;stats.assets++;update();}await checkedTerrain;if(terrainError)throw terrainError;
+ let trouble;const waits=Promise.all([terrainReady,order.wait(keys,tally)]).catch(e=>{trouble=e;});
+ try{let breath=performance.now();for(const job of jobs){if(performance.now()-breath>24){await yieldToUI();breath=performance.now();}const t=performance.now();job();stats.maxAssetMs=Math.max(stats.maxAssetMs,performance.now()-t);tally();}
+  await waits;if(trouble)throw trouble;
   // Prepare starting fog too; no hidden-world simulation advances during preparation.
   if(layer.drawFog){const c=document.createElement('canvas');c.width=view.w;c.height=view.h;layer.drawFog(c.getContext('2d'),cam,zoom,view);}
-  layer.startupStats=stats;return layer;
+  stats.ms=Math.round(performance.now()-began);layer.startupStats=stats;return layer;
  }catch(error){layer.dispose?.();throw error;}
 }
 root.FractureStartup={prepare,opening};

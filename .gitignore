@@ -21,5 +21,8 @@ Desktop.ini
 *.log
 docs/qualitative/**/*.analysis.json
 
+# Loose voice recordings (node tools/pack-voices.cjs --unpack); the game plays the packs in assets/audio/voices
+assets/audio/units/
+
 # The itch.io build (node tools/build-itch.cjs)
 dist/

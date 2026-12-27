@@ -276,7 +276,7 @@ class Art{
  archiveUnit(key,c){
  if(!c?.getContext)return;this.unitArchive??=new Map();if(this.unitArchive.has(key))return;
  const ctx=c.getContext('2d'),full=ctx.getImageData(0,0,c.width,c.height);let x0=c.width,y0=c.height,x1=-1,y1=-1;
- for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(full.data[(y*c.width+x)*4+3]){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+ const W=c.width,all=new Uint32Array(full.data.buffer);for(let i=0;i<all.length;i++)if(all[i]>>>24){const x=i%W,y=(i-x)/W;if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;y1=y;}
  if(x1<0)return;const pixels=ctx.getImageData(x0,y0,x1-x0+1,y1-y0+1),p=c.ownerPaint,owner=p?{x:p.x,y:p.y,w:p.data.width,h:p.data.height,indices:p.indices,light:p.light,color:p.color}:null;
  this.unitArchive.set(key,{x:x0,y:y0,pixels,owner,weaponMuzzle:c.weaponMuzzle});this.unitArchiveBytes=(this.unitArchiveBytes||0)+pixels.data.byteLength;
  while(this.unitArchiveBytes>64*1024*1024){const k=this.unitArchive.keys().next().value;this.unitArchiveBytes-=this.unitArchive.get(k).pixels.data.byteLength;this.unitArchive.delete(k);}

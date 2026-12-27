@@ -1,3 +1,11 @@
+# Faster loading - 27 December 2026
+
+A match now opens as soon as the first screen has its pictures (src/startup.js). Everything else is ordered through art.order (src/async-art.js) and drawn while you play: by 2 to 5 background workers on the web, or in short slices between frames when index.html is opened as a plain file. The sprite rasterizer is also about a third faster with identical output.
+
+Measured on a two-core machine without a graphics card, before and after: skirmish 18.9 s to 1.5-1.9 s, four players 31.5 s to 1.7-1.8 s, mission 1 29.3 s to 2.6-3.8 s, mission 29 31.6 s to 3.3-4.5 s. All 35 missions and 12 civilizations were opened in a row without errors. In the first seconds of play, frames are slightly less even than before while the background drawing finishes. As a plain file, that takes about a minute and can cause a few short hitches.
+
+New: tests/background-pictures-browser.cjs (626 buildings, extensions, scaffolds and campaign people match the page). These fail before and after this change: motion-detail, sprite-worker-parity-browser (Mindjack Slave only, a tiny difference), and, in the Linux copies used here, browser-gameplay, ruins-gates-browser and extensions-construction-browser.
+
 # The Quiet Thing - 26 December 2026
 
 The 25-mission campaign was replaced by The Quiet Thing: 35 missions and an epilogue, with in-engine scenes and choices that carry forward. The first campaign is archived in legacy/campaign-tarin; its pictures and recordings remain in assets/campaign but the game no longer loads them. Old campaign saves do not carry over. Coverage, tests and known limits are in [CAMPAIGN.md](CAMPAIGN.md). Campaign notes further down this file describe the archived campaign.

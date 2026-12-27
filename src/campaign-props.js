@@ -88,50 +88,7 @@ function drawLive(ctx,p,x,y,z,t){ctx.save();ctx.translate(x,y);ctx.scale(z,z);co
  else if(p.kind==='storm'){for(let i=0;i<70;i++){const x0=((i*97+t*160)%560)-280,y0=((i*61+t*620)%420)-250;ctx.strokeStyle='rgba(170,190,205,.32)';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0-4,y0+13);ctx.stroke();}}
  ctx.restore();}
 // layer 'back' is under people, 'front' over them.
-// Roads are scenery only. Each campaign bakes its routes once into a pixel-art ground texture (packed dirt, deep wheel ruts, gravel, stones,
-// and an edge that dithers into the grass), then lays it over the terrain with the map's own projection. Nothing here touches movement.
-const roadBakes=new WeakMap(),RS=14;
-function bakeRoads(list,n,grey){
- const hash=(x,y,k)=>{const v=Math.sin(x*127.1+y*311.7+k*74.7)*43758.5453;return v-Math.floor(v);};
- const vn=(x,y,k)=>{const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=hash(xi,yi,k),b=hash(xi+1,yi,k),c=hash(xi,yi+1,k),d=hash(xi+1,yi+1,k);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;};
- let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of list){x0=Math.min(x0,r[0],r[2]);y0=Math.min(y0,r[1],r[3]);x1=Math.max(x1,r[0],r[2]);y1=Math.max(y1,r[1],r[3]);}
- x0=Math.max(0,Math.floor(x0-5));y0=Math.max(0,Math.floor(y0-5));x1=Math.min(n,Math.ceil(x1+5));y1=Math.min(n,Math.ceil(y1+5));
- const W=(x1-x0)*RS,H=(y1-y0)*RS,cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d'),im=cx.createImageData(W,H),px=im.data;
- const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
- const dirt=(grey?['#77756a','#6a685e','#85836f','#5d5b52']:['#8b7552','#7b6644','#9a8460','#6c593c']).map(hex),rutC=hex(grey?'#4c4a42':'#52412b'),ridge=hex(grey?'#8e8c7c':'#a08a62'),grit=[hex('#b8ad90'),hex('#d0c7ac'),hex('#4a4136')],grass=[hex('#3f5a2a'),hex('#52713a'),hex('#2f4a22'),hex('#6a8a45')],dark=hex(grey?'#55544a':'#5f4e34');
- const put=(i,c,sh=1,a=255)=>{px[i]=Math.min(255,c[0]*sh);px[i+1]=Math.min(255,c[1]*sh);px[i+2]=Math.min(255,c[2]*sh);px[i+3]=a;};
- list.forEach((r,ri)=>{const [ax,ay,bx,by]=r,len=Math.hypot(bx-ax,by-ay);if(len<1)return;const ux=(bx-ax)/len,uy=(by-ay)/len,nx=-uy,ny=ux,hw=1.2;
-  const calm=Math.min(1,len/22),wob=f=>(Math.sin(f*Math.PI*3+ri*1.7)*.75*Math.sin(f*Math.PI)+(vn(f*len*.35,ri,3)-.5)*.5*Math.sin(f*Math.PI))*calm;
-  const bxmin=Math.max(x0,Math.floor(Math.min(ax,bx)-3)),bxmax=Math.min(x1,Math.ceil(Math.max(ax,bx)+3)),bymin=Math.max(y0,Math.floor(Math.min(ay,by)-3)),bymax=Math.min(y1,Math.ceil(Math.max(ay,by)+3));
-  for(let py=Math.floor(bymin*RS);py<bymax*RS;py++)for(let qx=Math.floor(bxmin*RS);qx<bxmax*RS;qx++){
-   const tx=(qx+.5)/RS,ty=(py+.5)/RS,rx=tx-ax,ry=ty-ay,along=rx*ux+ry*uy,f=along/len;if(f<-.02||f>1.02)continue;
-   const lat=rx*nx+ry*ny-wob(Math.max(0,Math.min(1,f))),end=Math.min(1,Math.min(f+.02,1.02-f)*len/3.2),half=hw*(.86+.14*Math.max(0,end));
-   const edge=(vn(tx*3.1,ty*3.1,5)-.5)*.55+(hash(qx,py,9)-.5)*.16,d=Math.abs(lat)/half-edge*.4;if(d>1.32)continue;
-   const o=((py-y0*RS)*W+(qx-x0*RS))*4,gx=Math.floor(qx/2),gy=Math.floor(py/2);
-   if(d<.86){
-    const mott=vn(tx*2.2,ty*2.2,1)*.6+vn(tx*7,ty*7,2)*.4,ci=Math.min(3,Math.floor(mott*4+(hash(gx,gy,4)-.5)*1.4+.5)),c=dirt[Math.max(0,ci)];let sh=.94+hash(qx,py,6)*.12;
-    const rl=Math.abs(Math.abs(lat)/half-.42);
-    if(rl<.1+vn(along*1.3,ri,7)*.06){put(o,rutC,1-(.1-rl)*1.4+(hash(qx,py,8)-.5)*.1);continue;}
-    if(rl<.19&&lat*0+hash(gx,gy,11)>.35){put(o,ridge,.96+hash(qx,py,12)*.1);continue;}
-    if(Math.abs(lat)/half<.2&&hash(gx,gy,13)>.55){put(o,dirt[3],1.05);continue;}
-    const e=hash(gx,gy,14);if(e>.965){put(o,grit[1],.95);continue;}if(e>.925){put(o,grit[0],.9);continue;}if(e<.03){put(o,grit[2],1);continue;}
-    if(lat>half*.72)sh*=.82;if(lat<-half*.72)sh*=1.06;put(o,c,sh);
-   }else{
-    const t=(d-.86)/.46,k=hash(qx,py,15);
-    if(k<1-t*.95){const g=hash(gx,gy,16);if(g>.72)put(o,grass[Math.floor(hash(qx,py,17)*4)],1);else if(g>.25)put(o,dark,.9+hash(qx,py,18)*.18);else put(o,dirt[1],.85);}
-    else if(k>.985)put(o,grass[3],1);
-   }
-  }
-  // Stones and tufts that spill past the edge.
-  for(let i=0;i<len*4;i++){const f=hash(i,ri,21),side=hash(i,ri,22)>.5?1:-1,off=hw*(1.0+hash(i,ri,23)*.5),cxm=ax+bx*0-ax+(bx-ax)*f+nx*(side*off+wob(f)),cym=ay+(by-ay)*f+ny*(side*off+wob(f)),sx=Math.floor((cxm-x0)*RS),sy=Math.floor((cym-y0)*RS);
-   if(sx<2||sy<2||sx>=W-3||sy>=H-3)continue;const stone=hash(i,ri,24)>.45,col=stone?(hash(i,ri,25)>.5?grit[0]:[116,110,98]):grass[Math.floor(hash(i,ri,26)*4)],w=stone?2+Math.floor(hash(i,ri,27)*3):1,h=stone?2:3+Math.floor(hash(i,ri,28)*2);
-   for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const o=((sy-(stone?0:yy))*W+sx+xx)*4;put(o,col,stone?(yy?.78:1.05):1);}}
- });
- cx.putImageData(im,0,0);return{cv,x0,y0};
-}
-function roads(ctx,g,point,zoom){const list=g.campaign.roads;if(!list?.length)return;let bake=roadBakes.get(list);if(!bake){bake=bakeRoads(list,g.n,(g.campaign.number||0)>=30);roadBakes.set(list,bake);}
- const o=point(0,0),a=point(1,0),b=point(0,1);ctx.save();ctx.imageSmoothingEnabled=true;ctx.transform(a.x-o.x,a.y-o.y,b.x-o.x,b.y-o.y,o.x,o.y);ctx.translate(bake.x0,bake.y0);ctx.scale(1/RS,1/RS);ctx.drawImage(bake.cv,0,0);ctx.restore();}
-function draw(ctx,g,point,zoom,layer){const c=g.campaign;if(!c)return;if(layer==='back')roads(ctx,g,point,zoom);const list=c.props.filter(p=>(!!p.front||['mist','fog','ward','diagram','storm','smoke'].includes(p.kind)&&p.kind!=='ward')===(layer==='front')).sort((a,b)=>a.x+a.y-b.x-b.y);
+function draw(ctx,g,point,zoom,layer){const c=g.campaign;if(!c)return;const list=c.props.filter(p=>(!!p.front||['mist','fog','ward','diagram','storm','smoke'].includes(p.kind)&&p.kind!=='ward')===(layer==='front')).sort((a,b)=>a.x+a.y-b.x-b.y);
  for(const p of list){const i=Math.floor(p.y)*g.n+Math.floor(p.x);if(!c.scene&&!g.players[0].explored[i])continue;const q=point(p.x,p.y);if(q.x<-320||q.x>innerWidth+320||q.y<-320||q.y>innerHeight+320)continue;if(live.has(p.kind))drawLive(ctx,p,q.x,q.y,zoom,g.time);else{if(p.kind==='cage'&&p.front&&layer==='front')drawSprite(ctx,'cage',p,q.x,q.y,zoom);else drawSprite(ctx,p.kind,p,q.x,q.y,zoom,p.fade?.45:1);}
   if(p.kind==='cage'&&p.front&&layer==='front')continue;}
  if(layer==='back')for(const p of c.props)if(p.kind==='cage'&&p.front){const q=point(p.x,p.y);drawSprite(ctx,'cage',{...p,front:undefined},q.x,q.y,zoom);}}

@@ -442,3 +442,9 @@ body.still.cinematic :is(#hud,#command,#battlefieldOverview,#status,#campaignObj
 /* Small screens: a wide resource bar scrolls inside itself instead of widening the whole page. */
 html{overflow:hidden}
 @media(max-width:1279px){#hud{max-width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#hud>*{flex-shrink:0}#hud::before{display:none}}
+
+/* Cinematic bars: a scene is framed like film. They slide in with the scene and out with it. */
+#scene::before,#scene::after{content:'';position:fixed;left:0;right:0;height:8vh;background:#000;z-index:-1;pointer-events:none;animation:sceneBars .9s ease-out both}
+#scene::before{top:0}#scene::after{bottom:0;animation-name:sceneBarsB}
+@keyframes sceneBars{from{transform:translateY(-100%)}to{transform:none}}@keyframes sceneBarsB{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#scene::before,#scene::after{animation:none}}

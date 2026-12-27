@@ -75,7 +75,7 @@ const cast={
  rguard:P('Dominion guard','GUARD','reptilians_u2','#7a9060'),revenant:P('Licensed Revenant','REVENANT','night_u8','#90a0a0'),
  revenant2:P('Licensed Revenant','REVENANT','night_u8','#8a9898'),farmer:P('Farmer','FARMER','humans_u0','#a8925a'),
  ferryman:P('Ferryman','FERRYMAN','humans_u0','#6f8a90'),civil1:P('Townsman','CIVILIAN','humans_u0','#8f8878'),
- civil2:P('Night townsman','CIVILIAN','night_u0','#80788f'),drone:P('Construction drone','DRONE','machines_u4','#9aa0a0'),
+ civil2:P('Night townsman','CIVILIAN','night_u0','#80788f'),crowd9:P('Night townsperson','CIVILIAN','night_u0','#8f8878'),crowd10:P('Market townsperson','CIVILIAN','humans_u0','#8f8878'),crowd11:P('Night townsperson','CIVILIAN','night_u0','#8f8878'),crowd12:P('Market townsperson','CIVILIAN','humans_u0','#8f8878'),crowd1:P('Market townsperson','CIVILIAN','humans_u0','#8f8878'),crowd2:P('Night townsperson','CIVILIAN','night_u0','#8f8878'),crowd3:P('Market townsperson','CIVILIAN','humans_u4','#8f8878'),crowd4:P('Night townsperson','CIVILIAN','night_u0','#8f8878'),crowd5:P('Market townsperson','CIVILIAN','humans_u0','#8f8878'),crowd6:P('Market townsperson','CIVILIAN','humans_u4','#8f8878'),crowd7:P('Night townsperson','CIVILIAN','night_u0','#8f8878'),crowd8:P('Market townsperson','CIVILIAN','humans_u0','#8f8878'),drone:P('Construction drone','DRONE','machines_u4','#9aa0a0'),
  tender:P('Young brood tender','TENDER','insects_u0','#e0d0a0',{scale:.8}),settler:P('East-bank settler','SETTLER','night_u0','#7f8fa8'),
  // Bodies of the Chorus. A graft never carries a person's own name.
  wolf:P('Malformed wolf','GRAFT','symbiotes_u1','#5f9f4a',{ridge:true,scale:1.25}),graft1:P('Graft','GRAFT','symbiotes_u2','#7a8a50'),

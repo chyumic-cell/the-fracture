@@ -5,7 +5,8 @@
 
    Beats (src/campaign-scenes.js). Coordinates are tiles from the scene's own anchor.
     say who text      loc text          day text          cap text (sounds and signals, never narration)
-    walk who x y      arrive            wait seconds      enter who x y       exit who x y
+    fell who   (stops someone where they are and drops them)
+    shake strength secs   (screen shake)   walk who x y      arrive            wait seconds      enter who x y       exit who x y
     place who x y     face who target   pose who name     give from to item cam target [zoom]   sfx name    music name|null
     prop id kind x y  drop id           flag key value    choose key          shoot who target
    A last object {if:{flag:value}} limits a beat to one recorded choice. */
@@ -69,8 +70,10 @@ function perform(g,b,quick){const c=g.campaign,sc=c.scene;switch(b[0]){
  case'face':{const u=actor(g,b[1]);if(u)look(u,target(g,sc,b[2]));return 0;}
  case'pose':{const u=actor(g,b[1]);if(u)u.campaignPose=b[2]==='none'?null:b[2];return 0;}
  case'give':{if(quick)return 0;const a=actor(g,b[1]),z=actor(g,b[2]);if(a&&z){look(a,z);look(z,a);sc.item={kind:b[3],from:{x:a.x,y:a.y},to:{x:z.x,y:z.y},at:sc.t};}return .9;}
- case'shoot':{if(quick)return 0;const u=actor(g,b[1]),p=target(g,sc,b[2]);if(u){look(u,p);u.campaignPose='fire';}sc.sfx={name:'shot',n:(sc.sfx?.n||0)+1};sc.flash={at:sc.t,x:u?.x,y:u?.y};return .7;}
+ case'shoot':{if(quick)return 0;const u=actor(g,b[1]),p=target(g,sc,b[2]);if(u){look(u,p);u.campaignPose='fire';}sc.sfx={name:'shot',n:(sc.sfx?.n||0)+1};sc.flash={at:sc.t,x:u?.x,y:u?.y};return typeof b[3]==='number'?b[3]:.7;}
  case'prop':{c.props=c.props.filter(p=>p.id!==b[1]);c.props.push({id:b[1],kind:b[2],x:sc.anchor.x+b[3],y:sc.anchor.y+b[4],...(typeof b[5]==='object'&&!b[5].if?b[5]:{})});return 0;}
+ case'fell':{const u=actor(g,b[1]);if(u){delete sc.walks[b[1]];u.order=null;u.path=[];u.action='idle';delete u.march;u.campaignPose='lie';}return 0;}
+ case'shake':if(!quick)sc.quake={at:sc.t,mag:typeof b[1]==='number'?b[1]:8,dur:typeof b[2]==='number'?b[2]:.5};return 0;
  case'drop':c.props=c.props.filter(p=>p.id!==b[1]);return 0;
  case'flag':c.flags[b[1]]=b[2];return 0;
  case'power':engine().grantPower(g,b[1]);return 0;

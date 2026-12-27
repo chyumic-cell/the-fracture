@@ -1,3 +1,7 @@
+# Scene direction pass - 27 December 2026
+
+All scenes got a director's pass: close-ups on faces and objects, silences before the hardest lines, screen shake on impacts, letterbox bars, and bystanders who react. Mission 1's opening no longer leaves two idle grafts standing on the farm all mission, and Joss's shooting in mission 3 is now a sustained volley into a crowd of twelve (new townsfolk looks crowd1-12). Spoken lines were not changed. Not done: grafts still stay on the field in some scenes (missions 22, 24, 35) because they may be intended; there is no rotated camera, only zoom and cuts; the new staging has been checked frame by frame only for missions 3 and 19, and by the automated scene tests (every scene plays to the end, skipping matches watching) for the rest.
+
 # Faster loading - 27 December 2026
 
 A match now opens as soon as the first screen has its pictures (src/startup.js). Everything else is ordered through art.order (src/async-art.js) and drawn while you play: by 2 to 5 background workers on the web, or in short slices between frames when index.html is opened as a plain file. The sprite rasterizer is also about a third faster with identical output.

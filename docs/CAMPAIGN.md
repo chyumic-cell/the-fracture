@@ -7,6 +7,7 @@
 - A scene runs on the live battlefield. The actors are the same entities the player commands. Combat, waves and timers hold still.
 - The interface leaves over half a second and returns the same way. With reduced motion it fades instead.
 - Dialogue types itself in letter by letter at reading speed, beside the speaker's face, with a beep per letter pitched for each speaker. A tap, Enter or Space finishes the line, then moves on. Auto, Music, Blips, Pause and Skip are on screen; text speed is in the pause menu and Campaign Settings.
+- Scenes are framed like film: black bars slide in, the camera pushes to extreme close-ups on faces, objects and reactions (`cam who zoom`), the screen shakes on shots and impacts (`shake`), and music cuts to silence before the worst moments. `shoot who target secs` can fire rapid volleys and `fell who` drops a running person where they stand. Mission 3's market shooting is a sustained volley into a twelve-person crowd.
 - Lines spoken during play use a strip at the top and never pause the game.
 - Every scene has a tune (`music` in `campaign-scenes.js`). While you command, a march plays, and a battle tune while your people are under attack.
 - Skipping applies the scene's whole end state. A skip stops at a decision, because only the player can make it.

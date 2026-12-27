@@ -106,3 +106,9 @@ Open `art-review.html` to inspect every civilization's units, buildings and phys
 The current detail pass includes higher-resolution unit sprites, fitted equipment, revised walking/work poses, faction-specific architectural fittings, dedicated add-ons, layered scaffolding and richer terrain materials. To apply it to an already open game: F5 to save, refresh, then F9 to load.
 
 Campaign checks have different scopes; they are listed in [docs/CAMPAIGN.md](docs/CAMPAIGN.md).
+
+## Itch.io build and file count
+
+The repository is under 1,000 files, which is itch.io's limit for an HTML game. The 9,612 unit voice lines are bundled into 13 pack scripts in `assets/audio/packs` (every byte unchanged) with an index in `src/voice-packs.js`; `src/audio.js` finds each line by its original path. After regenerating voices, run `node tools/pack-voices.cjs`. The per-line originals are not kept in the repository (they stay in git history).
+
+`dist/the-fracture-itch.zip` is the whole playable game built from the main branch (`node tools/build-itch.cjs`, run after committing). It is stored with Git LFS because it is over 100 MB: download it from its file page on GitHub, then upload it to itch.io as an HTML game.

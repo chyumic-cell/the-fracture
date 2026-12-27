@@ -22,7 +22,8 @@ Desktop.ini
 docs/qualitative/**/*.analysis.json
 
 # The itch.io build (node tools/build-itch.cjs)
-dist/
+dist/*
+!dist/the-fracture-itch.zip
 
 # Original per-line voice files live outside the repo; the game ships tools/pack-voices.cjs output (assets/audio/packs + src/voice-packs.js)
 assets/audio/units/

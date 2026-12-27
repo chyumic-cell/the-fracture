@@ -1,3 +1,7 @@
+# File count and itch build - 27 December 2026
+
+The whole game is 885+ files in main (under itch.io's 1,000), because the 9,612 unit voice files are now 13 pack scripts. Playback was checked over http and from file:// with the originals removed; the `neural-audio-browser` and `audio-neutral-browser` tests were already failing (they click a help button the main menu now covers) and were not re-checked. The first voice line of each faction waits for its pack (about 10 MB) to load once.
+
 # Scene direction pass - 27 December 2026
 
 All scenes got a director's pass: close-ups on faces and objects, silences before the hardest lines, screen shake on impacts, letterbox bars, and bystanders who react. Mission 1's opening no longer leaves two idle grafts standing on the farm all mission, and Joss's shooting in mission 3 is now a sustained volley into a crowd of twelve (new townsfolk looks crowd1-12). Spoken lines were not changed. Not done: grafts still stay on the field in some scenes (missions 22, 24, 35) because they may be intended; there is no rotated camera, only zoom and cuts; the new staging has been checked frame by frame only for missions 3 and 19, and by the automated scene tests (every scene plays to the end, skipping matches watching) for the rest.

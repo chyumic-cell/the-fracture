@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{background:#2b3a2a;color:#ddd;font:10px sans-serif;margin:8px}h3{margin:8px 0 2px}.g{display:flex;flex-wrap:wrap;gap:4px}.c{width:104px;text-align:center}.c canvas{width:96px;height:96px}</style>
+<script src="../src/combat.js"></script>
+<script src="../src/expansion-data.js"></script>
+<script src="../src/civilizations.js"></script>
+<script src="../src/civ-mechanics.js"></script>
+<script src="../src/civs/humans.js"></script>
+<script src="../src/civs/reptilians.js"></script>
+<script src="../src/civs/machines.js"></script>
+<script src="../src/civs/insects.js"></script>
+<script src="../src/civs/primates.js"></script>
+<script src="../src/civs/wizards.js"></script>
+<script src="../src/civs/elders.js"></script>
+<script src="../src/civs/myth.js"></script>
+<script src="../src/civs/dragons.js"></script>
+<script src="../src/civs/night.js"></script>
+<script src="../src/civs/infernal.js"></script>
+<script src="../src/civs/symbiotes.js"></script>
+<script src="../src/data.js"></script>
+<script src="../src/icons.js"></script></head><body><div id="o"></div><script>const D=window.FD,o=document.getElementById("o");for(const f of Object.values(D.factions)){const h=document.createElement("h3");h.textContent=f.name||f.id;o.appendChild(h);const g=document.createElement("div");g.className="g";o.appendChild(g);for(const d of [...f.units,...f.buildings].filter(d=>!/·/.test(d.name))){const c=document.createElement("div");c.className="c";c.appendChild(FractureIcons.paint(FractureIcons.choose(d),f.id,96));const t=document.createElement("div");t.textContent=d.name;c.appendChild(t);g.appendChild(c);}}</script></body></html>

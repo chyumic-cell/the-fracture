@@ -775,3 +775,4 @@ Final long-run check: a Normal Human-versus-Reptilian AI match (48×48, seed 42)
 
 
 - Symbiote disguise (render-only) for missions 1–24, mission 1 Lycan pack attack with eleven bodies, mission 3 Joss chase and escape: implemented and covered by the scene, runtime and browser tests. The wider audit of other scenes against the "big enough to believe" principle is not finished; only missions 1 and 3 were reworked in this pass. Fewer early Symbiote units in the battle waves was not attempted (the disguise only hides them).
+- Soldiers no longer surrender mid-fight (no red→green walk-off); they fight and die. Scripted withdrawals and the end-of-mission walk-off remain.

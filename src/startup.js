@@ -16,7 +16,7 @@ async function prepare(art,game,report){
   if(e.kind==='building'){if(d.kind==='wall')add('b'+d.id,()=>art.building(d,f));else need(building('now',d,f));const x=f.extensions.find(x=>x.name===e.extension||e.queue?.some(q=>q.kind==='extension'&&q.type===x.id));if(x)need(extension('now',x,f));if(e.progress<1)for(const front of [false,true])add('scaf'+d.id+front,()=>art.construction(d,f,e.progress,front));}
   if(e.kind==='tree')add('t'+root.FractureEnvironments.scenery(game.options,e.x,e.y)+e.variant,()=>art.tree(e,game.options));
   if(e.kind==='resource')add('r'+e.resource+'_'+e.id%4,()=>art.resource(e));
-  if(e.kind==='unit'){if(e.campaignActor&&A?.has(e.campaignActor)){need(A.order('now',e.campaignActor,art,facing(e),e.campaignPose,'idle',0));continue;}types.set(d.id,[d,f]);need(order.unit('now',d,f,e.face,'idle',0));if(e.action!=='idle')need(order.unit('now',d,f,e.face,e.action,Math.floor(e.phase||0)%6));}
+  if(e.kind==='unit'){if(e.campaignActor&&A?.has(e.campaignActor)){need(A.order('now',e.campaignActor,art,facing(e),e.campaignPose,'idle',0));continue;}const dl=e.campaignGuise&&D.units[e.campaignGuise]||d;types.set(dl.id,[dl,f]);need(order.unit('now',dl,f,e.face,'idle',0));if(e.action!=='idle')need(order.unit('now',dl,f,e.face,e.action,Math.floor(e.phase||0)%6));}
  }
  // Buildings already standing elsewhere on the map, before anything else that can wait.
  for(const e of game.entities)if(e.kind==='building'&&e.hp>0&&e.owner!==undefined)building('later',game.def(e),e.campaignFaction?D.factions[e.campaignFaction]:D.factions[game.players[e.owner].faction]);

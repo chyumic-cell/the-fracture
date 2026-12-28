@@ -773,3 +773,5 @@ Final long-run check: a Normal Human-versus-Reptilian AI match (48×48, seed 42)
 - Read the complete 25-mission campaign brief and reviewed every mission for narrative continuity and average-player fairness. Findings: docs/CAMPAIGN-REVIEW.md. At that review date the campaign was unimplemented. The implementation and validation state above supersedes that historical finding.
 - Fresh validation passed: 41 simulation, 11 legacy gameplay, 16 AI strategy, 13 combat groups (532 roster/approach cases), three building-passage checks, and isolated browser gameplay/save-load/offline checks. These are Skirmish foundation checks, not campaign playtests. Runtime code and the original brief were unchanged.
 
+
+- Symbiote disguise (render-only) for missions 1–24, mission 1 Lycan pack attack with eleven bodies, mission 3 Joss chase and escape: implemented and covered by the scene, runtime and browser tests. The wider audit of other scenes against the "big enough to believe" principle is not finished; only missions 1 and 3 were reworked in this pass. Fewer early Symbiote units in the battle waves was not attempted (the disguise only hides them).

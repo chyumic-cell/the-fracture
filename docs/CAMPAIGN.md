@@ -58,3 +58,9 @@ The command playtest uses ordinary orders and wins all 35 missions at Easy, Stan
 - Missions are short for an experienced commander, roughly one to seven minutes of battle each before scenes. Pacing and difficulty need human playtesting.
 - The optional orbital strike in 17 does not leave separate fragments; the evidence is the same either way.
 - Screenplay notes for writers are not shown in the game.
+
+## Symbiote disguise (missions 1–24)
+Until the Chorus is named (mission 25) the Symbiotes' units are drawn as ordinary units of a host faction (`campaignGuise`, `campaignFaction`; chosen per mission by `HOSTS` in `src/campaign.js`, Night Lycans in mission 1) with one small pulsing green vein (`FractureCampaignProps.tell`). Only the drawing changes: stats, speed and weapons stay the Symbiotes'. Corpses and the selection panel keep the disguise. From mission 25 they show openly.
+
+## Staging principle
+Story beats must be big enough to be believed. Mission 1 is a full Lycan pack (eight, drawn from the Night Kingdom tracker/assault-trooper art) that runs through the wall and kills defenders, and eleven bodies are laid out afterward. In mission 3 Joss fires into the crowd, flees, is chased and fired at by the guards, and escapes into the reeds. Dialogue is untouched.

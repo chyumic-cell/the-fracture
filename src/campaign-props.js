@@ -88,9 +88,14 @@ function drawLive(ctx,p,x,y,z,t){ctx.save();ctx.translate(x,y);ctx.scale(z,z);co
  else if(p.kind==='storm'){for(let i=0;i<70;i++){const x0=((i*97+t*160)%560)-280,y0=((i*61+t*620)%420)-250;ctx.strokeStyle='rgba(170,190,205,.32)';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0-4,y0+13);ctx.stroke();}}
  ctx.restore();}
 // layer 'back' is under people, 'front' over them.
+// The small mark on a disguised carrier: a bright vein under the clothes and a faint glow. Easy to miss, easy to find once you know.
+function tell(ctx,e,vs,time){const k=.72+.28*Math.sin(time*2.1+e.id*1.7),s=vs||1;ctx.save();
+ const g=ctx.createRadialGradient(1.5*s,-19*s,0,1.5*s,-19*s,5.5*s);g.addColorStop(0,'rgba(150,235,90,'+(.3*k)+')');g.addColorStop(1,'rgba(150,235,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(1.5*s,-19*s,5.5*s,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(170,245,110,'+(.9*k)+')';ctx.lineWidth=.9*Math.max(.9,s*.8);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(2.4*s,-26*s);ctx.lineTo(1*s,-22*s);ctx.lineTo(2.6*s,-18*s);ctx.lineTo(1*s,-13*s);ctx.stroke();
+ ctx.lineWidth=.6*Math.max(.9,s*.8);ctx.beginPath();ctx.moveTo(1*s,-22*s);ctx.lineTo(-1.2*s,-20.5*s);ctx.moveTo(2.6*s,-18*s);ctx.lineTo(4.4*s,-16.5*s);ctx.stroke();ctx.restore();}
 function draw(ctx,g,point,zoom,layer){const c=g.campaign;if(!c)return;const list=c.props.filter(p=>(!!p.front||['mist','fog','ward','diagram','storm','smoke'].includes(p.kind)&&p.kind!=='ward')===(layer==='front')).sort((a,b)=>a.x+a.y-b.x-b.y);
  for(const p of list){const i=Math.floor(p.y)*g.n+Math.floor(p.x);if(!c.scene&&!g.players[0].explored[i])continue;const q=point(p.x,p.y);if(q.x<-320||q.x>innerWidth+320||q.y<-320||q.y>innerHeight+320)continue;if(live.has(p.kind))drawLive(ctx,p,q.x,q.y,zoom,g.time);else{if(p.kind==='cage'&&p.front&&layer==='front')drawSprite(ctx,'cage',p,q.x,q.y,zoom);else drawSprite(ctx,p.kind,p,q.x,q.y,zoom,p.fade?.45:1);}
   if(p.kind==='cage'&&p.front&&layer==='front')continue;}
  if(layer==='back')for(const p of c.props)if(p.kind==='cage'&&p.front){const q=point(p.x,p.y);drawSprite(ctx,'cage',{...p,front:undefined},q.x,q.y,zoom);}}
-const api={draw,drawSprite,sprite,models:M,clear:()=>cache.clear(),kinds:[...Object.keys(M),...live]};root.FractureCampaignProps=api;if(typeof module!=='undefined')module.exports=api;
+const api={draw,drawSprite,sprite,tell,models:M,clear:()=>cache.clear(),kinds:[...Object.keys(M),...live]};root.FractureCampaignProps=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

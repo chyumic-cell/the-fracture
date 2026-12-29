@@ -521,6 +521,25 @@ function step(g,p,ctx){
   const dock=D.buildings[p.faction+'_dock'],near=workers.filter(u=>dist(u,s.lastExpansion)<18&&!['build','repair','extract'].includes(u.order?.kind));
   if(near.length&&!own.some(b=>b.type===dock.id&&dist(b,s.lastExpansion)<24)&&dock.cost.every((v,i)=>p.stock[i]-v>=(p.aiReserve?.[i]||0))){let built=false;for(let r=3;r<19&&!built;r+=2)for(let k=0;k<16;k++){const a=k*Math.PI/8,q={x:s.lastExpansion.x+Math.cos(a)*r,y:s.lastExpansion.y+Math.sin(a)*r};if(unsafe(q)||g.placement(dock.id,p.id,q.x,q.y))continue;const spot=g.approach(near[0],{...q,size:dock.size},1);if(dist(g.path(near[0],spot).at(-1)||near[0],spot)>2)continue;built=g.build(dock.id,p.id,q.x,q.y,[near[0].id]).ok;if(built)break;}}
  }
+ // Infernal Empire tower line (a human player's winning plan): towers are summoned, not built, so no worker walks out and nothing is
+ // put at risk. Every tower is itself a summoning anchor, so the line creeps toward the threat, and it grows with the banked Ore
+ // instead of letting a surplus float. Visible information only: the line leans toward enemies this player has actually seen.
+ if(p.faction==='infernal'&&(ctx.config.grade>=6||ctx.config.playbook?.fortifications)&&g.time>300&&g.time>(s.nextSummonLine||0)){
+  s.nextSummonLine=g.time+10;const tower=D.factions.infernal.buildings.find(b=>b.kind==='defense'),rank=ctx.config.playbook?.rank||3,bank=p.stock[0],have=own.filter(b=>g.def(b)?.kind==='defense'&&!b.pendingSite);
+  const seen=ctx.knownEnemies.filter(e=>g.time-(e.seenAt||0)<150&&dist(e,p.home)<90),pressed=seen.some(e=>g.time-(e.seenAt||0)<45&&dist(e,p.home)<48&&(g.def(e).damage>0||g.def(e).kind==='defense')),
+   cap=Math.min(48,rank*2+4+(pressed?4:0)+Math.floor(Math.max(0,bank-300)/250)),probe=workers[0];
+  // Under attack a summoned tower is the cheapest, safest reinforcement there is: spend nearly everything on it.
+  if(tower&&have.length<cap&&canBuy(tower)&&g.affordable(p.id,tower.cost)&&bank-tower.cost[0]>=(pressed?15:Math.max(160,(p.aiReserve?.[0]||0)))){
+   const anchors=[...ready.filter(b=>['hq','extractor','deepMine','market','defense'].includes(g.def(b).kind))];
+   let site=null,best=-Infinity;
+   for(const anchor of anchors){if(anchor.kind==='building'&&anchor.progress<1)continue;for(let r=4;r<=8.5;r+=2)for(let k=0;k<16;k++){const a=k*Math.PI/8,q={x:Math.floor(anchor.x+Math.cos(a)*r)+.5,y:Math.floor(anchor.y+Math.sin(a)*r)+.5},i=Math.floor(q.y)*g.n+Math.floor(q.x);
+    if(q.x<3||q.y<3||q.x>g.n-4||q.y>g.n-4||!p.explored[i]||unsafe(q)||g.placement(tower.id,p.id,q.x,q.y))continue;
+    const near=have.reduce((m,b)=>Math.min(m,dist(b,q)),99);if(near<4.5)continue;
+    const lean=seen.reduce((n,e)=>n+Math.max(0,dist(e,p.home)-dist(e,q)),0)/Math.max(1,seen.length),home=dist(q,p.home),value=lean*.9+(near<8?14:0)-Math.max(0,home-34)*1.2-(have.length?0:home*.2)+(dist(q,anchor)<6?2:0);
+    if(value>best&&(!probe||E.keepsRoutes(g,p,tower,q,probe,[...workers.filter(u=>u.id!==probe.id).slice(0,6),...ready.filter(b=>['hq','extractor','deepMine','market'].includes(g.def(b).kind)).map(b=>g.approach(probe,b,1))]))){best=value;site=q;}}}
+   if(site&&g.build(tower.id,p.id,site.x,site.y,[]).ok){s.defenseBuiltAt=g.time;s.summonLine=(s.summonLine||0)+1;p.plan='Summoning an Ash Tower line without risking a single unit';}
+  }
+ }
  // Fortify charted narrow land approaches with ordinary paid towers. The
  // cliff tests use remembered terrain, never hidden enemy geography.
  if((ctx.config.grade>=6||ctx.config.playbook?.fortifications)&&s.defenseBuiltAt!==g.time&&g.time>(s.nextFortification||180)&&!unsafe(p.home)){

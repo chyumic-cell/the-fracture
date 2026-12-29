@@ -844,7 +844,12 @@ function showMatchReport(){
 }
 function openMenu(){if(!playing)return;game.paused=true;$('pauseMenu').showModal();}function resume(){game.paused=false;$('pauseMenu').close();}function setup(){if(window.FractureCampaignUI)document.getElementById('campaignObjectives').hidden=true;playing=false;game.paused=true;window.FractureAudio?.update(game);$('setup').hidden=false;for(const id of ['hud','command','status','battlefieldOverview'])$(id).hidden=true;$('pauseMenu').close();$('result').close();}
 
-$('menuButton').onclick=openMenu;$('resume').onclick=resume;$('quit').onclick=()=>{if(game.campaign){setup();return;}$('pauseMenu').close();if(!game.options.spectate)game.resign(0);game.paused=false;game.tick(.01);showMatchReport();};$('matchReport').onclick=()=>{$('pauseMenu').close();showMatchReport();};$('result').addEventListener('cancel',()=>{game.paused=false;});$('watchMatch').onclick=()=>{$('result').close();game.paused=false;uiAt=0;};$('another').onclick=setup;$('pause').onclick=()=>{game.paused=!game.paused;uiAt=0;};$('idleWorkers').onclick=e=>selectIdle(e.shiftKey);$('pauseMenu').addEventListener('cancel',()=>game.paused=false);
+$('menuButton').onclick=openMenu;$('resume').onclick=resume;$('quit').onclick=()=>{if(game.campaign){setup();return;}$('pauseMenu').close();if(game.options.spectate||game.winner!==null){game.paused=false;game.tick(.01);showMatchReport();return;}$('leaveMenu').showModal();};
+$('leaveSave').onclick=()=>{$('leaveMenu').close();save();game.paused=false;setup();};
+$('leaveNoSave').onclick=()=>{$('leaveMenu').close();game.paused=false;setup();};
+$('leaveResign').onclick=()=>{$('leaveMenu').close();game.resign(0);game.paused=false;game.tick(.01);showMatchReport();};
+$('leaveCancel').onclick=()=>{$('leaveMenu').close();$('pauseMenu').showModal();};
+$('leaveMenu').addEventListener('cancel',()=>{$('pauseMenu').showModal();});$('matchReport').onclick=()=>{$('pauseMenu').close();showMatchReport();};$('result').addEventListener('cancel',()=>{game.paused=false;});$('watchMatch').onclick=()=>{$('result').close();game.paused=false;uiAt=0;};$('another').onclick=setup;$('pause').onclick=()=>{game.paused=!game.paused;uiAt=0;};$('idleWorkers').onclick=e=>selectIdle(e.shiftKey);$('pauseMenu').addEventListener('cancel',()=>game.paused=false);
 
 function manual(){manualWasPaused=game.paused;game.paused=true;$('help').showModal();}$('helpButton').onclick=manual;$('manual').onclick=manual;$('closeHelp').onclick=()=>$('help').close();$('help').addEventListener('close',()=>{game.paused=manualWasPaused;});
 
@@ -912,7 +917,7 @@ function frame(now){const dt=Math.max(0,Math.min(.1,(now-lastFrame)/1000));lastF
 
  if(now>toastUntil)$('toast').hidden=true;if(!loading&&playing){window.FractureSceneUI?.frame(game,now,dt);render();window.FractureCampaignUI?.markers(ctx,point,game);window.FractureSceneUI?.overlay(ctx,point,game,zoom);}requestAnimationFrame(frame);}
 
-window.fracture={get game(){return game;},get selection(){return selection;},get terrain(){return terrain;},activate,launchMatch,setup,center,toast,point,unproject,choose,art,get playing(){return playing;},get loading(){return loading;},get view(){return{x:cam.x,y:cam.y,zoom};},set view(v){pendingView=null;cam={x:v.x,y:v.y};if(v.zoom)zoom=v.zoom;},project:(x,y)=>art.project(x,y,game.surfaceHeight(x,y)),get mode(){return mode;},set mode(v){mode=v;}};requestAnimationFrame(frame);
+window.fracture={loadText:async text=>{await launchMatch(()=>playableSave(Game.restore(text)));},get game(){return game;},get selection(){return selection;},get terrain(){return terrain;},activate,launchMatch,setup,center,toast,point,unproject,choose,art,get playing(){return playing;},get loading(){return loading;},get view(){return{x:cam.x,y:cam.y,zoom};},set view(v){pendingView=null;cam={x:v.x,y:v.y};if(v.zoom)zoom=v.zoom;},project:(x,y)=>art.project(x,y,game.surfaceHeight(x,y)),get mode(){return mode;},set mode(v){mode=v;}};requestAnimationFrame(frame);
 
 })();
 

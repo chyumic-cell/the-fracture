@@ -14,6 +14,9 @@ const advanced=group('advancedSettings','Resources & match options',['resourceAm
 advanced.append(panel.querySelector('.setup-options'));grid.after(battlefield,advanced);
 // Resuming a saved game is a primary skirmish action, not a custom rule.
 $('start').after($('load'));
+// A downloaded save file can be opened from the skirmish screen next to Resume Save, not only from the in-game pause menu.
+{const pick=document.createElement('input');pick.type='file';pick.accept='.json';pick.id='importMain';pick.hidden=true;const open=document.createElement('button');open.id='loadFile';open.type='button';open.className=$('load').className;open.textContent='OPEN SAVE FILE';open.title='Open a save file you exported earlier';open.onclick=()=>{pick.value='';pick.click();};
+ pick.onchange=async()=>{const file=pick.files[0];if(!file)return;try{await window.fracture.loadText(await file.text());}catch(err){window.fracture.toast('Invalid save: '+err.message);}};$('load').after(open,pick);}
 function chooseMode(skirmish,focus=true){panel.hidden=!skirmish;menu.hidden=skirmish;setup.classList.toggle('choosing-mode',!skirmish);if(focus)(skirmish?back:$('skirmishButton')).focus();}
 $('skirmishButton').onclick=()=>chooseMode(true);back.onclick=()=>chooseMode(false);
 // Returning from a match starts at the same two-choice entrance.
